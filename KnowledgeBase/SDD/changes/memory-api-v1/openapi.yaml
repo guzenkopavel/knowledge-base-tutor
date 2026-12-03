@@ -1,0 +1,3495 @@
+openapi: 3.1.1
+info:
+  title: Память цифрового собеседника
+  version: 1.0.0-draft.1
+  description: Кандидат v1. Базовый путь /v1. Домен примера зарезервирован, опубликованный сервер отсутствует. Правила
+    вызовов — client.md.
+servers:
+- url: https://memory.example.invalid/v1
+security:
+- applicationBearer: []
+paths:
+  /sessions:
+    post:
+      operationId: openSession
+      summary: Открыть или найти сессию
+      x-permission: session.open
+      parameters:
+      - $ref: '#/components/parameters/Key'
+      responses:
+        '200':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+              examples:
+                EmptySession:
+                  $ref: '#/components/examples/EmptySession'
+                WebSession:
+                  $ref: '#/components/examples/WebSession'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Open'
+            examples:
+              OpenMira:
+                $ref: '#/components/examples/OpenMira'
+              OpenWeb:
+                $ref: '#/components/examples/OpenWeb'
+  /sessions/{session_id}/events:
+    post:
+      operationId: appendEvent
+      summary: Принять финальное событие
+      x-permission: event.write
+      parameters:
+      - $ref: '#/components/parameters/Session'
+      - $ref: '#/components/parameters/Key'
+      responses:
+        '200':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventReceipt'
+              examples:
+                DeliveryAck:
+                  $ref: '#/components/examples/DeliveryAck'
+                EndAck:
+                  $ref: '#/components/examples/EndAck'
+                NextAck:
+                  $ref: '#/components/examples/NextAck'
+                CallAck:
+                  $ref: '#/components/examples/CallAck'
+                SameAck:
+                  $ref: '#/components/examples/SameAck'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Append'
+            examples:
+              Delivery:
+                $ref: '#/components/examples/Delivery'
+              EndTurn:
+                $ref: '#/components/examples/EndTurn'
+              NextUser:
+                $ref: '#/components/examples/NextUser'
+              Call:
+                $ref: '#/components/examples/Call'
+              SameInput:
+                $ref: '#/components/examples/SameInput'
+  /sessions/{session_id}/commands:
+    post:
+      operationId: applyCommand
+      summary: Изменить долговременную память
+      x-permission: зависит от op
+      parameters:
+      - $ref: '#/components/parameters/Session'
+      - $ref: '#/components/parameters/Key'
+      responses:
+        '200':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Receipt'
+              examples:
+                Enabled:
+                  $ref: '#/components/examples/Enabled'
+                PreferenceAck:
+                  $ref: '#/components/examples/PreferenceAck'
+                PlanAck:
+                  $ref: '#/components/examples/PlanAck'
+                RevisionAck:
+                  $ref: '#/components/examples/RevisionAck'
+                ForgetAck:
+                  $ref: '#/components/examples/ForgetAck'
+                QuietAck:
+                  $ref: '#/components/examples/QuietAck'
+                RewindAck:
+                  $ref: '#/components/examples/RewindAck'
+                ShareAck:
+                  $ref: '#/components/examples/ShareAck'
+                Disabled:
+                  $ref: '#/components/examples/Disabled'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Command'
+            examples:
+              Enable:
+                $ref: '#/components/examples/Enable'
+              SavePreference:
+                $ref: '#/components/examples/SavePreference'
+              PinPlan:
+                $ref: '#/components/examples/PinPlan'
+              RevisePlan:
+                $ref: '#/components/examples/RevisePlan'
+              ForgetPlan:
+                $ref: '#/components/examples/ForgetPlan'
+              QuietPlan:
+                $ref: '#/components/examples/QuietPlan'
+              Rewind:
+                $ref: '#/components/examples/Rewind'
+              SharePreference:
+                $ref: '#/components/examples/SharePreference'
+              Disable:
+                $ref: '#/components/examples/Disable'
+      description: remember по consent_ref требует memory.write_explicit и права на происхождение сведений. Остальные
+        команды требуют owner.manage и текущую if_version. Для revise нужен действующий consent_ref. Доступ к owner-командам
+        возможен с замороженной памятью для удаления и сужения прав, а также для осознанного включения.
+  /sessions/{session_id}/records:
+    get:
+      operationId: listRecords
+      summary: Показать владельцу действующие записи
+      x-permission: owner.read
+      parameters:
+      - $ref: '#/components/parameters/Session'
+      - $ref: '#/components/parameters/Min'
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Records'
+              examples:
+                RecordsPage:
+                  $ref: '#/components/examples/RecordsPage'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /sessions/{session_id}/state:
+    get:
+      operationId: getWorkingState
+      summary: Прочитать рабочий контекст, включая открытые инструменты
+      x-permission: session.read
+      parameters:
+      - $ref: '#/components/parameters/Session'
+      - $ref: '#/components/parameters/Min'
+      - $ref: '#/components/parameters/Checkpoint'
+      - $ref: '#/components/parameters/Cap'
+      responses:
+        '200':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkingSet'
+              examples:
+                EmptyState:
+                  $ref: '#/components/examples/EmptyState'
+                Resumed:
+                  $ref: '#/components/examples/Resumed'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      description: Без checkpoint_id получить разрешённый дословный хвост текущей сессии. С checkpoint_id использовать
+        проверенное резюме и весь незакрытый хвост. Бюджет по умолчанию 8192. Если окно не помещается, вернуть 422
+        и предложить compact.
+  /sessions/{session_id}/compact:
+    post:
+      operationId: compactSession
+      summary: Сжать завершённый префикс и вернуть продолжение
+      x-permission: session.compact или transient.compact
+      parameters:
+      - $ref: '#/components/parameters/Session'
+      responses:
+        '200':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkingSet'
+              examples:
+                Compacted:
+                  $ref: '#/components/examples/Compacted'
+                TransientResult:
+                  $ref: '#/components/examples/TransientResult'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Compact'
+            examples:
+              StoredCompact:
+                $ref: '#/components/examples/StoredCompact'
+              TransientCompact:
+                $ref: '#/components/examples/TransientCompact'
+              BadBudget:
+                $ref: '#/components/examples/BadBudget'
+      description: Синхронно вернуть достаточное для продолжения окно. В stored выдаётся checkpoint_id при создании
+        резюме. В transient ID курсора не выдаётся, ссылки открываются клиентом. Нет скрытого запуска долгосрочного
+        извлечения.
+  /sessions/{session_id}/recall:
+    post:
+      operationId: recallSources
+      summary: Найти разрешённые основания или открыть их по ID
+      x-permission: memory.search
+      parameters:
+      - $ref: '#/components/parameters/Session'
+      responses:
+        '200':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Hits'
+              examples:
+                PreferenceHits:
+                  $ref: '#/components/examples/PreferenceHits'
+                PlanHits:
+                  $ref: '#/components/examples/PlanHits'
+                NoHits:
+                  $ref: '#/components/examples/NoHits'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Recall'
+            examples:
+              FindPreference:
+                $ref: '#/components/examples/FindPreference'
+              LookupPlan:
+                $ref: '#/components/examples/LookupPlan'
+              PurgedLookup:
+                $ref: '#/components/examples/PurgedLookup'
+  /sessions/{session_id}/context:
+    post:
+      operationId: prepareContext
+      summary: Собрать пакет для одного вызова модели
+      x-permission: memory.context
+      parameters:
+      - $ref: '#/components/parameters/Session'
+      responses:
+        '200':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Packet'
+              examples:
+                ContextPacket:
+                  $ref: '#/components/examples/ContextPacket'
+                ReadOnlyPacket:
+                  $ref: '#/components/examples/ReadOnlyPacket'
+                AfterRevisionPacket:
+                  $ref: '#/components/examples/AfterRevisionPacket'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Context'
+            examples:
+              BeforeModel:
+                $ref: '#/components/examples/BeforeModel'
+              ReadOnly:
+                $ref: '#/components/examples/ReadOnly'
+              AfterRevision:
+                $ref: '#/components/examples/AfterRevision'
+  /gateway/chat/completions:
+    post:
+      operationId: proxyChat
+      summary: Передать текстовый Chat Completions запрос
+      x-permission: model.proxy; дополнительные разрешения зависят от memory
+      parameters:
+      - $ref: '#/components/parameters/GatewaySession'
+      - $ref: '#/components/parameters/Key'
+      responses:
+        '200':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Completion'
+              examples:
+                NormalReply:
+                  $ref: '#/components/examples/NormalReply'
+            text/event-stream:
+              schema:
+                type: string
+              examples:
+                Stream:
+                  $ref: '#/components/examples/Stream'
+          headers:
+            X-Memory-Request-Id:
+              required: true
+              schema:
+                $ref: '#/components/schemas/Id'
+              description: Квитанция попытки шлюза. Не подтверждает доставку человеку.
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '413':
+          $ref: '#/components/responses/E413'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '502':
+          $ref: '#/components/responses/E502'
+        '503':
+          $ref: '#/components/responses/E503'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GatewayRequest'
+            examples:
+              SelectiveStream:
+                $ref: '#/components/examples/SelectiveStream'
+              Transit:
+                $ref: '#/components/examples/Transit'
+              GatewayReadOnly:
+                $ref: '#/components/examples/GatewayReadOnly'
+      description: 'Один подготовленный текстовый upstream из конфигурации приложения. У запроса без memory выключены
+        capture и inject. chat.completion.chunk передаётся как SSE data, успешный конец data: [DONE]. После начала
+        потока ошибку сигнализирует прекращение без [DONE], клиент не перезапускает генерацию автоматически.'
+components:
+  securitySchemes:
+    applicationBearer:
+      type: http
+      scheme: bearer
+      description: Credential приложения или ограниченная делегация. Выдача за рамками data plane. Полномочия проверяются
+        сервером.
+  parameters:
+    Session:
+      name: session_id
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/Id'
+      description: ID из openSession. Селектор не даёт полномочий.
+    Key:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema:
+        $ref: '#/components/schemas/Id'
+      description: Уникальный ключ намерения в пространстве tenant, вызывающего приложения, операции и сессии. При
+        неизвестном исходе записи повторить без изменения тела.
+    GatewaySession:
+      name: X-Memory-Session
+      in: header
+      required: true
+      schema:
+        $ref: '#/components/schemas/Id'
+      description: ID привязанной сессии. Токен приложения передаётся в Authorization.
+    Min:
+      name: min_version
+      in: query
+      required: false
+      schema:
+        type: integer
+        minimum: 0
+        maximum: 2147483647
+      description: Минимальная версия допустимого чтения.
+    Checkpoint:
+      name: checkpoint_id
+      in: query
+      required: false
+      schema:
+        $ref: '#/components/schemas/Id'
+      description: Курсор последнего compaction для этой сессии и ветви.
+    Cap:
+      name: budget_tokens
+      in: query
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 32768
+      description: Бюджет рабочего пакета, o200k_base. По умолчанию 8192.
+    Cursor:
+      name: cursor
+      in: query
+      required: false
+      schema:
+        $ref: '#/components/schemas/Id'
+      description: Непрозрачный курсор следующей страницы снимка.
+    Limit:
+      name: limit
+      in: query
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+      description: Размер страницы, по умолчанию 25.
+  responses:
+    E400:
+      description: Некорректный запрос или неподдерживаемый формат
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Error'
+            - properties:
+                code:
+                  enum:
+                  - invalid_request
+                  - unsupported_format
+          examples:
+            BadFormat:
+              $ref: '#/components/examples/BadFormat'
+    E401:
+      description: Требуются действительные credentials
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Error'
+            - properties:
+                code:
+                  enum:
+                  - unauthenticated
+    E403:
+      description: Доступ запрещён или память выключена
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Error'
+            - properties:
+                code:
+                  enum:
+                  - forbidden
+                  - memory_disabled
+          examples:
+            'Off':
+              $ref: '#/components/examples/Off'
+    E404:
+      description: Объект отсутствует или скрыт
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Error'
+            - properties:
+                code:
+                  enum:
+                  - not_found
+    E409:
+      description: Устаревшее состояние, конфликт ключа, открытый ход или неопределённая попытка
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Error'
+            - properties:
+                code:
+                  enum:
+                  - version_conflict
+                  - idempotency_conflict
+                  - stale_context
+                  - attempt_unknown
+                  - open_turn
+          examples:
+            Stale:
+              $ref: '#/components/examples/Stale'
+            KeyConflict:
+              $ref: '#/components/examples/KeyConflict'
+            Boundary:
+              $ref: '#/components/examples/Boundary'
+            Unknown:
+              $ref: '#/components/examples/Unknown'
+    E413:
+      description: Слишком большой вход
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Error'
+            - properties:
+                code:
+                  enum:
+                  - too_large
+    E422:
+      description: Неверное событие или бюджет
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Error'
+            - properties:
+                code:
+                  enum:
+                  - budget_too_small
+                  - invalid_event
+          examples:
+            Budget:
+              $ref: '#/components/examples/Budget'
+    E429:
+      description: Превышен лимит
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Error'
+            - properties:
+                code:
+                  enum:
+                  - rate_limited
+      headers:
+        Retry-After:
+          schema:
+            type: integer
+            minimum: 0
+          description: Секунды до следующей попытки, если известны.
+    E502:
+      description: Ошибка upstream до начала потока
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Error'
+            - properties:
+                code:
+                  enum:
+                  - upstream_error
+    E503:
+      description: Временная недоступность или не достигнута минимальная версия
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Error'
+            - properties:
+                code:
+                  enum:
+                  - unavailable
+          examples:
+            Lag:
+              $ref: '#/components/examples/Lag'
+      headers:
+        Retry-After:
+          schema:
+            type: integer
+            minimum: 0
+          description: Секунды до следующей попытки, если известны.
+  schemas:
+    Id:
+      type: string
+      pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+    SourceRef:
+      type: object
+      additionalProperties: false
+      properties:
+        authority:
+          type: string
+          enum:
+          - service
+          - client
+        id:
+          $ref: '#/components/schemas/Id'
+        rev:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+      required:
+      - authority
+      - id
+      - rev
+      description: Одна редакция. При authority=client ID открывает только клиент. Service ID разрешается через
+        recall.by_refs в пределах текущих прав.
+    Stamp:
+      type: object
+      additionalProperties: false
+      properties:
+        version:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        policy_epoch:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        branch_rev:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+      required:
+      - version
+      - policy_epoch
+      - branch_rev
+      description: version — барьер чтения в отношениях; релевантный отзыв общего поля также двигает барьер у получателя.
+        seq отдельно нумерует события сессии.
+    Selector:
+      type: object
+      additionalProperties: false
+      properties:
+        user:
+          $ref: '#/components/schemas/Id'
+        persona:
+          $ref: '#/components/schemas/Id'
+        channel:
+          $ref: '#/components/schemas/Id'
+        audience:
+          type: string
+          enum:
+          - private
+          - group
+        scene:
+          $ref: '#/components/schemas/Id'
+        branch:
+          $ref: '#/components/schemas/Id'
+      required:
+      - user
+      - persona
+      - channel
+      - audience
+      description: Селекторы проверяются по bearer. Без scene — реальный разговор, без branch — main.
+    Open:
+      type: object
+      additionalProperties: false
+      properties:
+        client_session:
+          $ref: '#/components/schemas/Id'
+          description: Стабильный ключ доверенного приложения для повторного открытия. Повторный вызов с новым Idempotency-Key
+            читает актуальные реквизиты той же сессии.
+        select:
+          $ref: '#/components/schemas/Selector'
+      required:
+      - client_session
+      - select
+    Scope:
+      type: object
+      additionalProperties: false
+      properties:
+        tenant:
+          $ref: '#/components/schemas/Id'
+        user:
+          $ref: '#/components/schemas/Id'
+        persona:
+          $ref: '#/components/schemas/Id'
+        relation:
+          $ref: '#/components/schemas/Id'
+        channel:
+          $ref: '#/components/schemas/Id'
+        audience:
+          type: string
+          enum:
+          - private
+          - group
+        scene:
+          anyOf:
+          - $ref: '#/components/schemas/Id'
+          - type: 'null'
+        branch:
+          $ref: '#/components/schemas/Id'
+      required:
+      - tenant
+      - user
+      - persona
+      - relation
+      - channel
+      - audience
+      - scene
+      - branch
+    Session:
+      type: object
+      additionalProperties: false
+      properties:
+        session_id:
+          $ref: '#/components/schemas/Id'
+        scope:
+          $ref: '#/components/schemas/Scope'
+        stamp:
+          $ref: '#/components/schemas/Stamp'
+        last_seq:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        memory:
+          type: string
+          enum:
+          - 'off'
+          - 'on'
+        consent_ref:
+          anyOf:
+          - $ref: '#/components/schemas/Id'
+          - type: 'null'
+          description: Только для полномочного писателя при memory=on, иначе null. Не заменяет bearer.
+      required:
+      - session_id
+      - scope
+      - stamp
+      - last_seq
+      - memory
+      - consent_ref
+      description: consent_ref выдаётся авторизованному писателю после включения; для остальных null.
+    Evidence:
+      type: object
+      additionalProperties: false
+      properties:
+        ref:
+          $ref: '#/components/schemas/SourceRef'
+        speaker:
+          $ref: '#/components/schemas/Id'
+        origin:
+          type: string
+          enum:
+          - conversation
+          - form
+          - import
+          - inference
+          - tool
+        at:
+          type: string
+          format: date-time
+        modality:
+          type: string
+          enum:
+          - text
+          - voice
+          - structured
+        citation:
+          type: string
+          enum:
+          - quote
+          - value_only
+        excerpt:
+          type: string
+          minLength: 1
+          maxLength: 16000
+        recorded_at:
+          type: string
+          format: date-time
+          description: Время первой фиксации этой редакции сервисом. Обязательно для authority=service.
+      required:
+      - ref
+      - speaker
+      - origin
+      - at
+      - modality
+      - citation
+      allOf:
+      - if:
+          properties:
+            citation:
+              const: quote
+        then:
+          required:
+          - excerpt
+        else:
+          not:
+            required:
+            - excerpt
+      - if:
+          properties:
+            ref:
+              properties:
+                authority:
+                  const: service
+        then:
+          required:
+          - recorded_at
+    Meta:
+      type: object
+      additionalProperties: false
+      properties:
+        event_id:
+          $ref: '#/components/schemas/Id'
+        turn_id:
+          $ref: '#/components/schemas/Id'
+        source_id:
+          $ref: '#/components/schemas/Id'
+        source_rev:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        speaker:
+          $ref: '#/components/schemas/Id'
+        role:
+          type: string
+          enum:
+          - user
+          - persona
+          - agent
+          - tool
+          - importer
+        origin:
+          type: string
+          enum:
+          - conversation
+          - form
+          - import
+          - inference
+          - tool
+        at:
+          type: string
+          format: date-time
+          description: Время события с UTC-смещением источника. При неточной локальной дате не превращать план в
+            состоявшийся факт.
+        modality:
+          type: string
+          enum:
+          - text
+          - voice
+          - structured
+      required:
+      - event_id
+      - turn_id
+      - source_id
+      - source_rev
+      - speaker
+      - role
+      - origin
+      - at
+      - modality
+    EventPayload:
+      oneOf:
+      - type: object
+        additionalProperties: false
+        properties:
+          kind:
+            type: string
+            const: message
+          text:
+            type: string
+            minLength: 1
+            maxLength: 16000
+          stage:
+            type: string
+            enum:
+            - final_input
+            - generated
+        required:
+        - kind
+        - text
+        - stage
+      - type: object
+        additionalProperties: false
+        properties:
+          kind:
+            type: string
+            const: delivery
+          target:
+            $ref: '#/components/schemas/SourceRef'
+          confirmed:
+            type: string
+            enum:
+            - shown
+            - played
+          prefix_chars:
+            type: integer
+            minimum: 0
+            maximum: 16000
+        required:
+        - kind
+        - target
+        - confirmed
+        - prefix_chars
+      - type: object
+        additionalProperties: false
+        properties:
+          kind:
+            type: string
+            const: tool_call
+          call_id:
+            $ref: '#/components/schemas/Id'
+          name:
+            $ref: '#/components/schemas/Id'
+          arguments:
+            type: string
+            minLength: 1
+            maxLength: 16000
+        required:
+        - kind
+        - call_id
+        - name
+        - arguments
+      - type: object
+        additionalProperties: false
+        properties:
+          kind:
+            type: string
+            const: tool_result
+          call_id:
+            $ref: '#/components/schemas/Id'
+          result:
+            type: string
+            minLength: 1
+            maxLength: 16000
+          status:
+            type: string
+            enum:
+            - completed
+            - failed
+            - cancelled
+        required:
+        - kind
+        - call_id
+        - result
+        - status
+      - type: object
+        additionalProperties: false
+        properties:
+          kind:
+            type: string
+            const: handoff
+          from:
+            $ref: '#/components/schemas/Id'
+          to:
+            $ref: '#/components/schemas/Id'
+          call_id:
+            $ref: '#/components/schemas/Id'
+        required:
+        - kind
+        - from
+        - to
+        - call_id
+      - type: object
+        additionalProperties: false
+        properties:
+          kind:
+            type: string
+            const: turn_end
+        required:
+        - kind
+    Event:
+      type: object
+      additionalProperties: false
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/EventPayload'
+          description: text — только финальный ввод либо сгенерированный текст. Подтверждение показа/звука идёт
+            отдельным событием.
+      required:
+      - meta
+      - data
+    Append:
+      type: object
+      additionalProperties: false
+      properties:
+        event:
+          $ref: '#/components/schemas/Event'
+        consent_ref:
+          $ref: '#/components/schemas/Id'
+        policy_epoch:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        branch_rev:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        attests:
+          type: object
+          additionalProperties: false
+          properties:
+            from_seq:
+              type: integer
+              minimum: 1
+              maximum: 2147483647
+            through_seq:
+              type: integer
+              minimum: 1
+              maximum: 2147483647
+            stream:
+              $ref: '#/components/schemas/Id'
+          required:
+          - from_seq
+          - through_seq
+          - stream
+          description: Необязательная аттестация отправителя полноты именованного потока за указанный уже принятый
+            диапазон seq. Остальные каналы не охватывает.
+      required:
+      - event
+      - consent_ref
+      - policy_epoch
+      - branch_rev
+      description: Один финальный envelope. Доставка ссылается на редакцию сообщения. Для повтора прежнего события
+        нужны те же метаданные.
+      allOf:
+      - properties:
+          event:
+            properties:
+              data:
+                if:
+                  properties:
+                    kind:
+                      const: delivery
+                then:
+                  properties:
+                    target:
+                      $ref: '#/components/schemas/ServiceRef'
+    Row:
+      type: object
+      additionalProperties: false
+      properties:
+        seq:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        event:
+          $ref: '#/components/schemas/Event'
+      required:
+      - seq
+      - event
+    InlineSource:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        rev:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        speaker:
+          $ref: '#/components/schemas/Id'
+        origin:
+          type: string
+          enum:
+          - form
+          - import
+          - inference
+          - conversation
+        at:
+          type: string
+          format: date-time
+        modality:
+          type: string
+          enum:
+          - text
+          - voice
+          - structured
+        text:
+          type: string
+          minLength: 1
+          maxLength: 16000
+      required:
+      - id
+      - rev
+      - speaker
+      - origin
+      - at
+      - modality
+      - text
+    Basis:
+      oneOf:
+      - type: object
+        additionalProperties: false
+        properties:
+          refs:
+            type: array
+            items:
+              $ref: '#/components/schemas/ServiceRef'
+            minItems: 1
+            maxItems: 16
+        required:
+        - refs
+      - type: object
+        additionalProperties: false
+        properties:
+          inline:
+            $ref: '#/components/schemas/InlineSource'
+        required:
+        - inline
+    Fact:
+      type: object
+      additionalProperties: false
+      properties:
+        field:
+          $ref: '#/components/schemas/Id'
+        value:
+          type:
+          - string
+          - number
+          - boolean
+          maxLength: 4096
+          description: Скалярное типизированное значение. Календарную дату без времени передавайте строкой YYYY-MM-DD.
+        kind:
+          type: string
+          enum:
+          - stated_preference
+          - reported_plan
+          - reported_event
+          - agent_advice
+          - hypothesis
+          - fiction
+        effective_at:
+          type: string
+          format: date-time
+      required:
+      - field
+      - value
+      - kind
+    Target:
+      oneOf:
+      - type: object
+        additionalProperties: false
+        properties:
+          record_id:
+            $ref: '#/components/schemas/Id'
+        required:
+        - record_id
+      - type: object
+        additionalProperties: false
+        properties:
+          source:
+            $ref: '#/components/schemas/ServiceRef'
+        required:
+        - source
+    Command:
+      oneOf:
+      - type: object
+        additionalProperties: false
+        properties:
+          op:
+            type: string
+            const: set_memory
+          if_version:
+            type: integer
+            minimum: 0
+            maximum: 2147483647
+          enabled:
+            type: boolean
+          consent_action:
+            $ref: '#/components/schemas/Id'
+          resume_previous:
+            type: boolean
+            default: false
+            description: При осознанном включении разрешить использование не удалённых записей до паузы. При false
+              они остаются доступны только владельцу.
+        required:
+        - op
+        - if_version
+        - enabled
+        - consent_action
+        allOf:
+        - if:
+            properties:
+              enabled:
+                const: false
+          then:
+            not:
+              required:
+              - resume_previous
+      - type: object
+        additionalProperties: false
+        properties:
+          op:
+            type: string
+            const: remember
+          fact:
+            $ref: '#/components/schemas/Fact'
+          basis:
+            $ref: '#/components/schemas/Basis'
+          consent_ref:
+            $ref: '#/components/schemas/Id'
+          area:
+            type: string
+            enum:
+            - relation
+            - scene
+        required:
+        - op
+        - fact
+        - basis
+        - consent_ref
+        - area
+      - type: object
+        additionalProperties: false
+        properties:
+          op:
+            type: string
+            const: revise
+          if_version:
+            type: integer
+            minimum: 0
+            maximum: 2147483647
+          record_id:
+            $ref: '#/components/schemas/Id'
+          fact:
+            $ref: '#/components/schemas/Fact'
+          basis:
+            $ref: '#/components/schemas/Basis'
+          consent_ref:
+            $ref: '#/components/schemas/Id'
+        required:
+        - op
+        - if_version
+        - record_id
+        - fact
+        - basis
+        - consent_ref
+      - type: object
+        additionalProperties: false
+        properties:
+          op:
+            type: string
+            const: forget
+          if_version:
+            type: integer
+            minimum: 0
+            maximum: 2147483647
+          target:
+            $ref: '#/components/schemas/Target'
+        required:
+        - op
+        - if_version
+        - target
+      - type: object
+        additionalProperties: false
+        properties:
+          op:
+            type: string
+            const: set_mention
+          if_version:
+            type: integer
+            minimum: 0
+            maximum: 2147483647
+          record_id:
+            $ref: '#/components/schemas/Id'
+          initiative:
+            type: string
+            enum:
+            - allow
+            - deny
+        required:
+        - op
+        - if_version
+        - record_id
+        - initiative
+      - type: object
+        additionalProperties: false
+        properties:
+          op:
+            type: string
+            const: set_recipients
+          if_version:
+            type: integer
+            minimum: 0
+            maximum: 2147483647
+          record_id:
+            $ref: '#/components/schemas/Id'
+          personas:
+            type: array
+            items:
+              $ref: '#/components/schemas/Id'
+            minItems: 0
+            maxItems: 32
+            uniqueItems: true
+        required:
+        - op
+        - if_version
+        - record_id
+        - personas
+      - type: object
+        additionalProperties: false
+        properties:
+          op:
+            type: string
+            const: rewind
+          if_version:
+            type: integer
+            minimum: 0
+            maximum: 2147483647
+          keep_through_seq:
+            type: integer
+            minimum: 0
+            maximum: 2147483647
+        required:
+        - op
+        - if_version
+        - keep_through_seq
+    Record:
+      type: object
+      additionalProperties: false
+      properties:
+        record_id:
+          $ref: '#/components/schemas/Id'
+        record_rev:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        area:
+          type: string
+          enum:
+          - relation
+          - scene
+          - shared
+        fact:
+          $ref: '#/components/schemas/Fact'
+        basis:
+          type: array
+          items:
+            $ref: '#/components/schemas/Evidence'
+          minItems: 0
+          maxItems: 16
+        actor:
+          $ref: '#/components/schemas/Id'
+        source_status:
+          type: string
+          enum:
+          - explicit
+          - derived
+        initiative:
+          type: string
+          enum:
+          - allow
+          - deny
+        recipients:
+          type: array
+          items:
+            $ref: '#/components/schemas/Id'
+          minItems: 0
+          maxItems: 32
+      required:
+      - record_id
+      - record_rev
+      - area
+      - fact
+      - basis
+      - actor
+      - source_status
+      - initiative
+      - recipients
+    Receipt:
+      type: object
+      additionalProperties: false
+      properties:
+        receipt_id:
+          $ref: '#/components/schemas/Id'
+        stamp:
+          $ref: '#/components/schemas/Stamp'
+          description: Версия на момент квитанции. Повтор ключа после отзыва не раскрывает содержимое источника
+            или действительный grant.
+        source:
+          $ref: '#/components/schemas/SourceRef'
+          description: Для inline-источника возвращается его service ref, если он доступен писателю.
+        seq:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        record_id:
+          $ref: '#/components/schemas/Id'
+        record_rev:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        consent_ref:
+          $ref: '#/components/schemas/Id'
+        applied:
+          type: string
+          enum:
+          - accepted
+          - already_present
+      required:
+      - receipt_id
+      - stamp
+      - applied
+      description: 'Новая запись события: source и seq. Создание/правка поля: record_id и record_rev. Включение:
+        consent_ref. Повтор ключа возвращает исходную квитанцию, применение новой команды к известному источнику
+        рассматривается отдельно.'
+      allOf:
+      - dependentRequired:
+          seq:
+          - source
+          record_rev:
+          - record_id
+    Records:
+      type: object
+      additionalProperties: false
+      properties:
+        stamp:
+          $ref: '#/components/schemas/Stamp'
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Record'
+          minItems: 0
+          maxItems: 100
+        next_cursor:
+          anyOf:
+          - $ref: '#/components/schemas/Id'
+          - type: 'null'
+      required:
+      - stamp
+      - items
+      - next_cursor
+    Coverage:
+      type: object
+      additionalProperties: false
+      properties:
+        observation:
+          type: string
+          enum:
+          - unknown_gaps
+          - client_attested_range
+        range:
+          type: object
+          additionalProperties: false
+          properties:
+            from_seq:
+              type: integer
+              minimum: 1
+              maximum: 2147483647
+            through_seq:
+              type: integer
+              minimum: 1
+              maximum: 2147483647
+            stream:
+              $ref: '#/components/schemas/Id'
+          required:
+          - from_seq
+          - through_seq
+          - stream
+        facts:
+          type: string
+          enum:
+          - current
+          - partial
+          - not_requested
+        pending:
+          type: boolean
+      required:
+      - observation
+      - facts
+      - pending
+      description: facts/pending описывают доступные проекции, не историю за пределами захвата. Только клиентское
+        подтверждение именованного диапазона позволяет вернуть client_attested_range. При разовой обработке или
+        пустом окне отключённой памяти facts=not_requested и pending=false.
+      allOf:
+      - if:
+          properties:
+            observation:
+              const: client_attested_range
+        then:
+          required:
+          - range
+        else:
+          not:
+            required:
+            - range
+    Budget:
+      type: object
+      additionalProperties: false
+      properties:
+        tokens:
+          type: integer
+          minimum: 1
+          maximum: 32768
+        encoding:
+          type: string
+          enum:
+          - o200k_base
+      required:
+      - tokens
+      - encoding
+    Summary:
+      type: object
+      additionalProperties: false
+      properties:
+        from_seq:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        through_seq:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        points:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              text:
+                type: string
+                minLength: 1
+                maxLength: 4096
+              sources:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SourceRef'
+                minItems: 1
+                maxItems: 16
+            required:
+            - text
+            - sources
+          minItems: 0
+          maxItems: 128
+      required:
+      - from_seq
+      - through_seq
+      - points
+      description: Пункты с основаниями. Диапазон включает только завершённые ходы и не разрезает параллельные вызовы.
+    OpenCall:
+      type: object
+      additionalProperties: false
+      properties:
+        turn_id:
+          $ref: '#/components/schemas/Id'
+        call_id:
+          $ref: '#/components/schemas/Id'
+        name:
+          $ref: '#/components/schemas/Id'
+        source:
+          $ref: '#/components/schemas/SourceRef'
+      required:
+      - turn_id
+      - call_id
+      - name
+      - source
+    WorkingSet:
+      type: object
+      additionalProperties: false
+      properties:
+        mode:
+          type: string
+          enum:
+          - stored
+          - transient
+        stamp:
+          $ref: '#/components/schemas/Stamp'
+          description: При mode=transient это версия доступности сессии, не версия истории клиента.
+        snapshot_seq:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        checkpoint_id:
+          anyOf:
+          - $ref: '#/components/schemas/Id'
+          - type: 'null'
+        summary:
+          anyOf:
+          - $ref: '#/components/schemas/Summary'
+          - type: 'null'
+        tail:
+          type: array
+          items:
+            $ref: '#/components/schemas/Row'
+          minItems: 0
+          maxItems: 2048
+          description: Все разрешённые строки после through_seq до snapshot_seq включительно. При отсутствии summary
+            — весь разрешённый хвост.
+        open_calls:
+          type: array
+          items:
+            $ref: '#/components/schemas/OpenCall'
+          minItems: 0
+          maxItems: 128
+        used_tokens:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+          description: o200k_base от компактного UTF-8 JSON объекта {summary,tail,open_calls}, ключи рекурсивно
+            отсортированы, Unicode без ASCII-экранирования.
+        coverage:
+          $ref: '#/components/schemas/Coverage'
+        checkpoint_expires_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: До этого момента либо более раннего отзыва. null если checkpoint_id отсутствует.
+      required:
+      - mode
+      - stamp
+      - snapshot_seq
+      - checkpoint_id
+      - summary
+      - tail
+      - open_calls
+      - used_tokens
+      - coverage
+      - checkpoint_expires_at
+      allOf:
+      - if:
+          properties:
+            mode:
+              const: transient
+        then:
+          properties:
+            checkpoint_id:
+              type: 'null'
+            coverage:
+              properties:
+                facts:
+                  const: not_requested
+                pending:
+                  const: false
+      - if:
+          properties:
+            checkpoint_id:
+              type: 'null'
+        then:
+          properties:
+            checkpoint_expires_at:
+              type: 'null'
+        else:
+          properties:
+            checkpoint_expires_at:
+              type: string
+    Compact:
+      oneOf:
+      - type: object
+        additionalProperties: false
+        properties:
+          mode:
+            type: string
+            const: stored
+          if_version:
+            type: integer
+            minimum: 0
+            maximum: 2147483647
+          max_through_seq:
+            type: integer
+            minimum: 0
+            maximum: 2147483647
+          keep_recent_turns:
+            type: integer
+            minimum: 0
+            maximum: 32
+          budget:
+            $ref: '#/components/schemas/Budget'
+        required:
+        - mode
+        - if_version
+        - max_through_seq
+        - keep_recent_turns
+        - budget
+        description: Отдельный синхронный запрос, граница — максимальный разрешённый конец префикса. Версия должна
+          точно совпасть.
+      - type: object
+        additionalProperties: false
+        properties:
+          mode:
+            type: string
+            const: transient
+          rows:
+            type: array
+            items:
+              $ref: '#/components/schemas/Row'
+            minItems: 0
+            maxItems: 512
+          max_through_seq:
+            type: integer
+            minimum: 0
+            maximum: 2147483647
+          keep_recent_turns:
+            type: integer
+            minimum: 0
+            maximum: 32
+          budget:
+            $ref: '#/components/schemas/Budget'
+        required:
+        - mode
+        - rows
+        - max_through_seq
+        - keep_recent_turns
+        - budget
+        description: Источник строк — клиент. Вся история для этой операции передаётся в теле, ID не импортируются.
+          Серверное состояние разговора не читается. В transient payload delivery.target и произвольные ссылки внутри
+          переданной истории имеют authority=client.
+    Filters:
+      type: object
+      additionalProperties: false
+      properties:
+        area:
+          type: string
+          enum:
+          - relation
+          - scene
+          - shared
+        kinds:
+          type: array
+          items:
+            type: string
+            enum:
+            - stated_preference
+            - reported_plan
+            - reported_event
+            - agent_advice
+            - hypothesis
+            - fiction
+          minItems: 1
+          maxItems: 6
+        event_from:
+          type: string
+          format: date-time
+        event_before:
+          type: string
+          format: date-time
+        known_at:
+          type: string
+          format: date-time
+      required: []
+    Recall:
+      type: object
+      additionalProperties: false
+      properties:
+        lookup:
+          oneOf:
+          - type: object
+            additionalProperties: false
+            properties:
+              query:
+                type: string
+                minLength: 1
+                maxLength: 2048
+            required:
+            - query
+          - type: object
+            additionalProperties: false
+            properties:
+              by_refs:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ServiceRef'
+                minItems: 1
+                maxItems: 32
+            required:
+            - by_refs
+        purpose:
+          type: string
+          enum:
+          - direct_answer
+          - initiative
+          - owner_view
+        filters:
+          $ref: '#/components/schemas/Filters'
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 32
+        min_version:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+      required:
+      - lookup
+      - purpose
+    Hit:
+      type: object
+      additionalProperties: false
+      properties:
+        evidence:
+          $ref: '#/components/schemas/Evidence'
+        record_id:
+          $ref: '#/components/schemas/Id'
+        kind:
+          type: string
+          enum:
+          - message
+          - fact
+          - advice
+          - scene
+        text:
+          type: string
+          minLength: 1
+          maxLength: 16000
+      required:
+      - evidence
+      - kind
+      - text
+    Hits:
+      type: object
+      additionalProperties: false
+      properties:
+        stamp:
+          $ref: '#/components/schemas/Stamp'
+        hits:
+          type: array
+          items:
+            $ref: '#/components/schemas/Hit'
+          minItems: 0
+          maxItems: 32
+        coverage:
+          $ref: '#/components/schemas/Coverage'
+      required:
+      - stamp
+      - hits
+      - coverage
+    Context:
+      type: object
+      additionalProperties: false
+      properties:
+        purpose:
+          type: string
+          enum:
+          - direct_answer
+          - initiative
+        query:
+          type: string
+          minLength: 1
+          maxLength: 2048
+        budget:
+          $ref: '#/components/schemas/Budget'
+        min_version:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        already_present:
+          type: array
+          items:
+            $ref: '#/components/schemas/ServiceRef'
+          minItems: 0
+          maxItems: 128
+        checkpoint_id:
+          $ref: '#/components/schemas/Id'
+      required:
+      - purpose
+      - budget
+      description: query факультативен. Если он отсутствует, вернуть необходимые ограничения, профиль и допустимый
+        текущий хвост без тематического поиска.
+    Block:
+      type: object
+      additionalProperties: false
+      properties:
+        kind:
+          type: string
+          enum:
+          - constraint
+          - preference
+          - summary
+          - turn
+          - episode
+        text:
+          type: string
+          minLength: 1
+          maxLength: 16000
+        evidence:
+          type: array
+          items:
+            $ref: '#/components/schemas/Evidence'
+          minItems: 0
+          maxItems: 32
+      required:
+      - kind
+      - text
+      - evidence
+    Packet:
+      type: object
+      additionalProperties: false
+      properties:
+        packet_id:
+          $ref: '#/components/schemas/Id'
+        stamp:
+          $ref: '#/components/schemas/Stamp'
+        expires_at:
+          type: string
+          format: date-time
+        blocks:
+          type: array
+          items:
+            $ref: '#/components/schemas/Block'
+          minItems: 0
+          maxItems: 128
+          description: Сначала обязательные ограничения, затем предпочтения, резюме, хвост и эпизоды. Для точной
+            цитаты нужна evidence с citation=quote.
+        rendered:
+          type: string
+        used_tokens:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+          description: o200k_base от rendered. rendered = тексты blocks в том же порядке, соединённые одним LF.
+            Транспортные поля и provider framing вне бюджета.
+        coverage:
+          $ref: '#/components/schemas/Coverage'
+      required:
+      - packet_id
+      - stamp
+      - expires_at
+      - blocks
+      - rendered
+      - used_tokens
+      - coverage
+    Error:
+      type: object
+      additionalProperties: false
+      properties:
+        code:
+          type: string
+          enum:
+          - invalid_request
+          - unauthenticated
+          - forbidden
+          - memory_disabled
+          - not_found
+          - version_conflict
+          - idempotency_conflict
+          - stale_context
+          - attempt_unknown
+          - budget_too_small
+          - open_turn
+          - unsupported_format
+          - invalid_event
+          - too_large
+          - rate_limited
+          - unavailable
+          - upstream_error
+        message:
+          type: string
+          minLength: 1
+          maxLength: 2048
+        current_version:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        min_tokens:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        request_id:
+          $ref: '#/components/schemas/Id'
+      required:
+      - code
+      - message
+      - request_id
+    GatewayInput:
+      type: object
+      additionalProperties: false
+      properties:
+        index:
+          type: integer
+          minimum: 0
+          maximum: 127
+        selected:
+          type: boolean
+        meta:
+          $ref: '#/components/schemas/Meta'
+      required:
+      - index
+      - selected
+      - meta
+    GatewayOutput:
+      type: object
+      additionalProperties: false
+      properties:
+        selected:
+          type: boolean
+        meta:
+          $ref: '#/components/schemas/Meta'
+      required:
+      - selected
+      - meta
+    GatewayMemory:
+      type: object
+      additionalProperties: false
+      properties:
+        capture:
+          type: string
+          enum:
+          - 'off'
+          - selected
+          - all
+        inject:
+          type: string
+          enum:
+          - 'off'
+          - gateway
+        inputs:
+          type: array
+          items:
+            $ref: '#/components/schemas/GatewayInput'
+          minItems: 0
+          maxItems: 128
+        output:
+          $ref: '#/components/schemas/GatewayOutput'
+        policy_epoch:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        branch_rev:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        consent_ref:
+          $ref: '#/components/schemas/Id'
+        client_packet_id:
+          $ref: '#/components/schemas/Id'
+        budget:
+          $ref: '#/components/schemas/Budget'
+        purpose:
+          type: string
+          enum:
+          - direct_answer
+          - initiative
+      required:
+      - capture
+      - inject
+      - policy_epoch
+      - branch_rev
+      allOf:
+      - if:
+          properties:
+            capture:
+              enum:
+              - selected
+              - all
+        then:
+          required:
+          - inputs
+          - consent_ref
+        else:
+          not:
+            anyOf:
+            - required:
+              - inputs
+            - required:
+              - output
+            - required:
+              - consent_ref
+      - if:
+          properties:
+            inject:
+              const: gateway
+        then:
+          required:
+          - budget
+          - purpose
+          not:
+            required:
+            - client_packet_id
+        else:
+          not:
+            anyOf:
+            - required:
+              - budget
+            - required:
+              - purpose
+    GatewayRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        model:
+          $ref: '#/components/schemas/Id'
+        messages:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              role:
+                type: string
+                enum:
+                - user
+                - assistant
+                - system
+              content:
+                type: string
+                minLength: 1
+                maxLength: 16000
+            required:
+            - role
+            - content
+          minItems: 1
+          maxItems: 128
+        stream:
+          type: boolean
+        memory:
+          $ref: '#/components/schemas/GatewayMemory'
+      required:
+      - model
+      - messages
+      description: Текстовое подмножество Chat Completions. stream по умолчанию false. Без memory оба действия off.
+        Расширение memory снимается перед отправкой. Другие поля вызывают unsupported_format до upstream.
+    Completion:
+      type: object
+      required:
+      - id
+      - object
+      - created
+      - model
+      - choices
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 256
+        object:
+          type: string
+          const: chat.completion
+        created:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        model:
+          type: string
+          minLength: 1
+          maxLength: 256
+        choices:
+          type: array
+          items:
+            type: object
+            required:
+            - index
+            - message
+            - finish_reason
+            properties:
+              index:
+                type: integer
+                const: 0
+              message:
+                type: object
+                required:
+                - role
+                - content
+                properties:
+                  role:
+                    type: string
+                    const: assistant
+                  content:
+                    type: string
+              finish_reason:
+                type: string
+                minLength: 1
+                maxLength: 128
+          minItems: 1
+          maxItems: 1
+      description: Внешний текстовый ответ upstream. Разрешены дополнительные поля официального протокола.
+    ServiceRef:
+      allOf:
+      - $ref: '#/components/schemas/SourceRef'
+      - properties:
+          authority:
+            const: service
+      description: Ссылка для открытия на сервере. Authorization проверяется при каждом чтении.
+    EventReceipt:
+      allOf:
+      - $ref: '#/components/schemas/Receipt'
+      - required:
+        - source
+        - seq
+      description: Позиция логического события и актуальная ссылка для последующей доставки или закрепления.
+  examples:
+    OpenMira:
+      value:
+        client_session: chat-tg-7
+        select:
+          user: u7
+          persona: mira
+          channel: telegram
+          audience: private
+    EmptySession:
+      value:
+        session_id: s1
+        scope:
+          tenant: studio
+          user: u7
+          persona: mira
+          relation: u7:mira
+          channel: telegram
+          audience: private
+          scene: null
+          branch: main
+        stamp:
+          version: 0
+          policy_epoch: 0
+          branch_rev: 1
+        last_seq: 0
+        memory: 'off'
+        consent_ref: null
+    OpenWeb:
+      value:
+        client_session: chat-web-2
+        select:
+          user: u7
+          persona: mira
+          channel: web
+          audience: private
+    WebSession:
+      value:
+        session_id: s2
+        scope:
+          tenant: studio
+          user: u7
+          persona: mira
+          relation: u7:mira
+          channel: web
+          audience: private
+          scene: null
+          branch: main
+        stamp:
+          version: 7
+          policy_epoch: 1
+          branch_rev: 1
+        last_seq: 0
+        memory: 'on'
+        consent_ref: null
+    Enable:
+      value:
+        op: set_memory
+        enabled: true
+        if_version: 0
+        consent_action: ui:on:1
+    Enabled:
+      value:
+        receipt_id: ack1
+        stamp:
+          version: 1
+          policy_epoch: 1
+          branch_rev: 1
+        applied: accepted
+        consent_ref: grant1
+    SavePreference:
+      value:
+        op: remember
+        fact:
+          field: format
+          value: short
+          kind: stated_preference
+        basis:
+          inline:
+            id: app:f1
+            rev: 1
+            speaker: u7
+            origin: form
+            at: '2026-12-02T19:00:00+07:00'
+            modality: structured
+            text: Мне удобны короткие ответы.
+        consent_ref: grant1
+        area: relation
+    PreferenceAck:
+      value:
+        receipt_id: ack2
+        stamp:
+          version: 2
+          policy_epoch: 1
+          branch_rev: 1
+        applied: accepted
+        source:
+          authority: service
+          id: app:f1
+          rev: 1
+        record_id: m-format
+        record_rev: 1
+    RecordsPage:
+      value:
+        stamp:
+          version: 2
+          policy_epoch: 1
+          branch_rev: 1
+        items:
+        - record_id: m-format
+          record_rev: 1
+          area: relation
+          fact:
+            field: format
+            value: short
+            kind: stated_preference
+          basis:
+          - ref:
+              authority: service
+              id: app:f1
+              rev: 1
+            speaker: u7
+            origin: form
+            at: '2026-12-02T19:00:00+07:00'
+            modality: structured
+            citation: quote
+            excerpt: Мне удобны короткие ответы.
+            recorded_at: '2026-12-02T19:00:00+07:00'
+          actor: u7
+          source_status: explicit
+          initiative: allow
+          recipients: []
+        next_cursor: null
+    FindPreference:
+      value:
+        lookup:
+          query: Как общаться?
+        purpose: direct_answer
+        min_version: 2
+        limit: 5
+    PreferenceHits:
+      value:
+        stamp:
+          version: 2
+          policy_epoch: 1
+          branch_rev: 1
+        hits:
+        - evidence:
+            ref:
+              authority: service
+              id: app:f1
+              rev: 1
+            speaker: u7
+            origin: form
+            at: '2026-12-02T19:00:00+07:00'
+            modality: structured
+            citation: quote
+            excerpt: Мне удобны короткие ответы.
+            recorded_at: '2026-12-02T19:00:00+07:00'
+          kind: fact
+          record_id: m-format
+          text: Мне удобны короткие ответы.
+        coverage:
+          observation: unknown_gaps
+          facts: current
+          pending: false
+    BeforeModel:
+      value:
+        purpose: direct_answer
+        query: Как мне отвечать?
+        budget:
+          tokens: 512
+          encoding: o200k_base
+        min_version: 2
+    ContextPacket:
+      value:
+        packet_id: p2
+        stamp:
+          version: 2
+          policy_epoch: 1
+          branch_rev: 1
+        expires_at: '2026-12-02T19:05:00+07:00'
+        blocks:
+        - kind: preference
+          text: Мне удобны короткие ответы.
+          evidence:
+          - ref:
+              authority: service
+              id: app:f1
+              rev: 1
+            speaker: u7
+            origin: form
+            at: '2026-12-02T19:00:00+07:00'
+            modality: structured
+            citation: quote
+            excerpt: Мне удобны короткие ответы.
+            recorded_at: '2026-12-02T19:00:00+07:00'
+        rendered: Мне удобны короткие ответы.
+        used_tokens: 7
+        coverage:
+          observation: unknown_gaps
+          facts: current
+          pending: false
+    SelectiveStream:
+      value:
+        model: chat-main
+        stream: true
+        messages:
+        - role: system
+          content: Ты Мира.
+        - role: user
+          content: Завтра первая репетиция с новой группой.
+        memory:
+          capture: selected
+          inject: 'off'
+          policy_epoch: 1
+          branch_rev: 1
+          consent_ref: grant1
+          inputs:
+          - index: 1
+            selected: true
+            meta:
+              event_id: e1
+              turn_id: t1
+              source_id: app:r1
+              source_rev: 1
+              speaker: u7
+              role: user
+              origin: conversation
+              at: '2026-12-02T20:10:00+07:00'
+              modality: text
+          output:
+            selected: true
+            meta:
+              event_id: e2
+              turn_id: t1
+              source_id: app:a1
+              source_rev: 1
+              speaker: mira
+              role: persona
+              origin: conversation
+              at: '2026-12-02T20:10:00+07:00'
+              modality: text
+    Transit:
+      value:
+        model: chat-main
+        messages:
+        - role: user
+          content: Привет!
+    NormalReply:
+      value:
+        id: chatcmpl-alt
+        object: chat.completion
+        created: 1796220000
+        model: chat-main
+        choices:
+        - index: 0
+          message:
+            role: assistant
+            content: Привет!
+          finish_reason: stop
+    Stream:
+      value: |+
+        data: {"id":"chatcmpl-17","object":"chat.completion.chunk","created":1796220000,"model":"chat-main","choices":[{"index":0,"delta":{"role":"assistant","content":"Держу кулачки!"},"finish_reason":null}]}
+
+        data: {"id":"chatcmpl-17","object":"chat.completion.chunk","created":1796220000,"model":"chat-main","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
+
+        data: [DONE]
+
+    SameInput:
+      value:
+        event:
+          meta:
+            event_id: e1
+            turn_id: t1
+            source_id: app:r1
+            source_rev: 1
+            speaker: u7
+            role: user
+            origin: conversation
+            at: '2026-12-02T20:10:00+07:00'
+            modality: text
+          data:
+            kind: message
+            text: Завтра первая репетиция с новой группой.
+            stage: final_input
+        consent_ref: grant1
+        branch_rev: 1
+        policy_epoch: 1
+    SameAck:
+      value:
+        receipt_id: ack-same
+        stamp:
+          version: 4
+          policy_epoch: 1
+          branch_rev: 1
+        applied: already_present
+        seq: 1
+        source:
+          authority: service
+          id: app:r1
+          rev: 1
+    Delivery:
+      value:
+        event:
+          meta:
+            event_id: e3
+            turn_id: t1
+            source_id: app:d1
+            source_rev: 1
+            speaker: app
+            role: agent
+            origin: conversation
+            at: '2026-12-02T20:10:00+07:00'
+            modality: text
+          data:
+            kind: delivery
+            target:
+              authority: service
+              id: app:a1
+              rev: 1
+            confirmed: shown
+            prefix_chars: 14
+        consent_ref: grant1
+        branch_rev: 1
+        policy_epoch: 1
+    DeliveryAck:
+      value:
+        receipt_id: ack5
+        stamp:
+          version: 5
+          policy_epoch: 1
+          branch_rev: 1
+        applied: accepted
+        seq: 3
+        source:
+          authority: service
+          id: app:d1
+          rev: 1
+    EndTurn:
+      value:
+        event:
+          meta:
+            event_id: e4
+            turn_id: t1
+            source_id: app:end1
+            source_rev: 1
+            speaker: app
+            role: agent
+            origin: conversation
+            at: '2026-12-02T20:10:00+07:00'
+            modality: text
+          data:
+            kind: turn_end
+        consent_ref: grant1
+        branch_rev: 1
+        policy_epoch: 1
+    EndAck:
+      value:
+        receipt_id: ack6
+        stamp:
+          version: 6
+          policy_epoch: 1
+          branch_rev: 1
+        applied: accepted
+        seq: 4
+        source:
+          authority: service
+          id: app:end1
+          rev: 1
+    NextUser:
+      value:
+        event:
+          meta:
+            event_id: e5
+            turn_id: t2
+            source_id: app:r2
+            source_rev: 1
+            speaker: u7
+            role: user
+            origin: conversation
+            at: '2026-12-02T20:11:00+07:00'
+            modality: text
+          data:
+            kind: message
+            stage: final_input
+            text: Проверь мои заметки.
+        consent_ref: grant1
+        branch_rev: 1
+        policy_epoch: 1
+    NextAck:
+      value:
+        receipt_id: ack8
+        stamp:
+          version: 8
+          policy_epoch: 1
+          branch_rev: 1
+        applied: accepted
+        seq: 5
+        source:
+          authority: service
+          id: app:r2
+          rev: 1
+    Call:
+      value:
+        event:
+          meta:
+            event_id: e6
+            turn_id: t2
+            source_id: app:c1
+            source_rev: 1
+            speaker: mira
+            role: persona
+            origin: tool
+            at: '2026-12-02T20:11:00+07:00'
+            modality: text
+          data:
+            kind: tool_call
+            call_id: call7
+            name: notes
+            arguments: '{}'
+        consent_ref: grant1
+        branch_rev: 1
+        policy_epoch: 1
+    CallAck:
+      value:
+        receipt_id: ack9
+        stamp:
+          version: 9
+          policy_epoch: 1
+          branch_rev: 1
+        applied: accepted
+        seq: 6
+        source:
+          authority: service
+          id: app:c1
+          rev: 1
+    PinPlan:
+      value:
+        op: remember
+        area: relation
+        fact:
+          field: rehearsal_date
+          value: '2026-12-03'
+          kind: reported_plan
+        basis:
+          refs:
+          - authority: service
+            id: app:r1
+            rev: 1
+        consent_ref: grant1
+    PlanAck:
+      value:
+        receipt_id: ack7
+        stamp:
+          version: 7
+          policy_epoch: 1
+          branch_rev: 1
+        applied: accepted
+        record_id: m-plan
+        record_rev: 1
+    LookupPlan:
+      value:
+        lookup:
+          by_refs:
+          - authority: service
+            id: app:r1
+            rev: 1
+        purpose: direct_answer
+        min_version: 7
+    PlanHits:
+      value:
+        stamp:
+          version: 7
+          policy_epoch: 1
+          branch_rev: 1
+        hits:
+        - evidence:
+            ref:
+              authority: service
+              id: app:r1
+              rev: 1
+            speaker: u7
+            origin: conversation
+            at: '2026-12-02T20:10:00+07:00'
+            modality: text
+            citation: quote
+            excerpt: Завтра первая репетиция с новой группой.
+            recorded_at: '2026-12-02T20:10:00+07:00'
+          kind: message
+          text: Завтра первая репетиция с новой группой.
+        coverage:
+          observation: unknown_gaps
+          facts: partial
+          pending: true
+    ReadOnly:
+      value:
+        purpose: direct_answer
+        query: Какие были планы?
+        budget:
+          tokens: 512
+          encoding: o200k_base
+        min_version: 7
+    ReadOnlyPacket:
+      value:
+        packet_id: p7
+        stamp:
+          version: 7
+          policy_epoch: 1
+          branch_rev: 1
+        expires_at: '2026-12-02T20:15:00+07:00'
+        blocks:
+        - kind: preference
+          text: Мне удобны короткие ответы.
+          evidence:
+          - ref:
+              authority: service
+              id: app:f1
+              rev: 1
+            speaker: u7
+            origin: form
+            at: '2026-12-02T19:00:00+07:00'
+            modality: structured
+            citation: quote
+            excerpt: Мне удобны короткие ответы.
+            recorded_at: '2026-12-02T19:00:00+07:00'
+        - kind: episode
+          text: План на 3 декабря. Участие не подтверждено.
+          evidence:
+          - ref:
+              authority: service
+              id: app:r1
+              rev: 1
+            speaker: u7
+            origin: conversation
+            at: '2026-12-02T20:10:00+07:00'
+            modality: text
+            citation: quote
+            excerpt: Завтра первая репетиция с новой группой.
+            recorded_at: '2026-12-02T20:10:00+07:00'
+        rendered: |-
+          Мне удобны короткие ответы.
+          План на 3 декабря. Участие не подтверждено.
+        used_tokens: 22
+        coverage:
+          observation: unknown_gaps
+          facts: partial
+          pending: true
+    EmptyState:
+      value:
+        mode: stored
+        stamp:
+          version: 0
+          policy_epoch: 0
+          branch_rev: 1
+        snapshot_seq: 0
+        checkpoint_id: null
+        summary: null
+        tail: []
+        open_calls: []
+        used_tokens: 12
+        coverage:
+          observation: unknown_gaps
+          facts: not_requested
+          pending: false
+        checkpoint_expires_at: null
+    StoredCompact:
+      value:
+        mode: stored
+        if_version: 9
+        max_through_seq: 4
+        keep_recent_turns: 0
+        budget:
+          tokens: 1024
+          encoding: o200k_base
+    Compacted:
+      value:
+        mode: stored
+        stamp:
+          version: 9
+          policy_epoch: 1
+          branch_rev: 1
+        snapshot_seq: 6
+        checkpoint_id: cp4
+        summary:
+          from_seq: 1
+          through_seq: 4
+          points:
+          - text: Пользователь планирует репетицию на 3 декабря.
+            sources:
+            - authority: service
+              id: app:r1
+              rev: 1
+          - text: Мира пожелала удачи. Клиент подтвердил показ.
+            sources:
+            - authority: service
+              id: app:a1
+              rev: 1
+            - authority: service
+              id: app:d1
+              rev: 1
+        tail:
+        - seq: 5
+          event:
+            meta:
+              event_id: e5
+              turn_id: t2
+              source_id: app:r2
+              source_rev: 1
+              speaker: u7
+              role: user
+              origin: conversation
+              at: '2026-12-02T20:11:00+07:00'
+              modality: text
+            data:
+              kind: message
+              stage: final_input
+              text: Проверь мои заметки.
+        - seq: 6
+          event:
+            meta:
+              event_id: e6
+              turn_id: t2
+              source_id: app:c1
+              source_rev: 1
+              speaker: mira
+              role: persona
+              origin: tool
+              at: '2026-12-02T20:11:00+07:00'
+              modality: text
+            data:
+              kind: tool_call
+              call_id: call7
+              name: notes
+              arguments: '{}'
+        open_calls:
+        - turn_id: t2
+          call_id: call7
+          name: notes
+          source:
+            authority: service
+            id: app:c1
+            rev: 1
+        used_tokens: 323
+        coverage:
+          observation: unknown_gaps
+          facts: partial
+          pending: true
+        checkpoint_expires_at: '2026-12-03T20:11:00+07:00'
+    Resumed:
+      value:
+        mode: stored
+        stamp:
+          version: 9
+          policy_epoch: 1
+          branch_rev: 1
+        snapshot_seq: 6
+        checkpoint_id: cp4
+        summary:
+          from_seq: 1
+          through_seq: 4
+          points:
+          - text: Пользователь планирует репетицию на 3 декабря.
+            sources:
+            - authority: service
+              id: app:r1
+              rev: 1
+          - text: Мира пожелала удачи. Клиент подтвердил показ.
+            sources:
+            - authority: service
+              id: app:a1
+              rev: 1
+            - authority: service
+              id: app:d1
+              rev: 1
+        tail:
+        - seq: 5
+          event:
+            meta:
+              event_id: e5
+              turn_id: t2
+              source_id: app:r2
+              source_rev: 1
+              speaker: u7
+              role: user
+              origin: conversation
+              at: '2026-12-02T20:11:00+07:00'
+              modality: text
+            data:
+              kind: message
+              stage: final_input
+              text: Проверь мои заметки.
+        - seq: 6
+          event:
+            meta:
+              event_id: e6
+              turn_id: t2
+              source_id: app:c1
+              source_rev: 1
+              speaker: mira
+              role: persona
+              origin: tool
+              at: '2026-12-02T20:11:00+07:00'
+              modality: text
+            data:
+              kind: tool_call
+              call_id: call7
+              name: notes
+              arguments: '{}'
+        open_calls:
+        - turn_id: t2
+          call_id: call7
+          name: notes
+          source:
+            authority: service
+            id: app:c1
+            rev: 1
+        used_tokens: 323
+        coverage:
+          observation: unknown_gaps
+          facts: partial
+          pending: true
+        checkpoint_expires_at: '2026-12-03T20:11:00+07:00'
+    TransientCompact:
+      value:
+        mode: transient
+        rows:
+        - seq: 1
+          event:
+            meta:
+              event_id: e1
+              turn_id: t1
+              source_id: app:r1
+              source_rev: 1
+              speaker: u7
+              role: user
+              origin: conversation
+              at: '2026-12-02T20:10:00+07:00'
+              modality: text
+            data:
+              kind: message
+              text: Завтра первая репетиция с новой группой.
+              stage: final_input
+        - seq: 2
+          event:
+            meta:
+              event_id: e4
+              turn_id: t1
+              source_id: app:end1
+              source_rev: 1
+              speaker: app
+              role: agent
+              origin: conversation
+              at: '2026-12-02T20:10:00+07:00'
+              modality: text
+            data:
+              kind: turn_end
+        - seq: 3
+          event:
+            meta:
+              event_id: e5
+              turn_id: t2
+              source_id: app:r2
+              source_rev: 1
+              speaker: u7
+              role: user
+              origin: conversation
+              at: '2026-12-02T20:11:00+07:00'
+              modality: text
+            data:
+              kind: message
+              stage: final_input
+              text: Проверь мои заметки.
+        max_through_seq: 2
+        keep_recent_turns: 0
+        budget:
+          tokens: 512
+          encoding: o200k_base
+    TransientResult:
+      value:
+        mode: transient
+        stamp:
+          version: 0
+          policy_epoch: 0
+          branch_rev: 1
+        snapshot_seq: 3
+        checkpoint_id: null
+        summary:
+          from_seq: 1
+          through_seq: 2
+          points:
+          - text: Пользователь планирует репетицию на 3 декабря.
+            sources:
+            - authority: client
+              id: app:r1
+              rev: 1
+        tail:
+        - seq: 3
+          event:
+            meta:
+              event_id: e5
+              turn_id: t2
+              source_id: app:r2
+              source_rev: 1
+              speaker: u7
+              role: user
+              origin: conversation
+              at: '2026-12-02T20:11:00+07:00'
+              modality: text
+            data:
+              kind: message
+              stage: final_input
+              text: Проверь мои заметки.
+        open_calls: []
+        used_tokens: 150
+        coverage:
+          observation: unknown_gaps
+          facts: not_requested
+          pending: false
+        checkpoint_expires_at: null
+    RevisePlan:
+      value:
+        op: revise
+        if_version: 9
+        record_id: m-plan
+        fact:
+          field: rehearsal_date
+          value: '2026-12-04'
+          kind: reported_plan
+        basis:
+          inline:
+            id: app:f2
+            rev: 1
+            speaker: u7
+            origin: form
+            at: '2026-12-03T18:00:00+07:00'
+            modality: structured
+            text: Перенесли на пятницу.
+        consent_ref: grant1
+    RevisionAck:
+      value:
+        receipt_id: ack10
+        stamp:
+          version: 10
+          policy_epoch: 1
+          branch_rev: 1
+        applied: accepted
+        record_id: m-plan
+        record_rev: 2
+        source:
+          authority: service
+          id: app:f2
+          rev: 1
+    ForgetPlan:
+      value:
+        op: forget
+        if_version: 9
+        target:
+          source:
+            authority: service
+            id: app:r1
+            rev: 1
+    ForgetAck:
+      value:
+        receipt_id: ack10
+        stamp:
+          version: 10
+          policy_epoch: 2
+          branch_rev: 1
+        applied: accepted
+    QuietPlan:
+      value:
+        op: set_mention
+        if_version: 9
+        record_id: m-plan
+        initiative: deny
+    QuietAck:
+      value:
+        receipt_id: ack10
+        stamp:
+          version: 10
+          policy_epoch: 2
+          branch_rev: 1
+        applied: accepted
+        record_id: m-plan
+        record_rev: 2
+    SharePreference:
+      value:
+        op: set_recipients
+        if_version: 9
+        record_id: m-format
+        personas:
+        - literary
+    ShareAck:
+      value:
+        receipt_id: ack10
+        stamp:
+          version: 10
+          policy_epoch: 2
+          branch_rev: 1
+        applied: accepted
+        record_id: m-format
+        record_rev: 2
+    Rewind:
+      value:
+        op: rewind
+        if_version: 9
+        keep_through_seq: 0
+    RewindAck:
+      value:
+        receipt_id: ack10
+        stamp:
+          version: 10
+          policy_epoch: 1
+          branch_rev: 2
+        applied: accepted
+    Disable:
+      value:
+        op: set_memory
+        enabled: false
+        if_version: 9
+        consent_action: ui:off:2
+    Disabled:
+      value:
+        receipt_id: ack10
+        stamp:
+          version: 10
+          policy_epoch: 2
+          branch_rev: 1
+        applied: accepted
+    BadFormat:
+      value:
+        code: unsupported_format
+        message: В v1 шлюз принимает только текстовые messages.
+        request_id: req-err
+    'Off':
+      value:
+        code: memory_disabled
+        message: Память в этой области приостановлена.
+        request_id: req-err
+    Stale:
+      value:
+        code: stale_context
+        message: Соберите новый ввод без прежнего курсора.
+        request_id: req-err
+        current_version: 10
+    KeyConflict:
+      value:
+        code: idempotency_conflict
+        message: Тело отличается от первоначального.
+        request_id: req-err
+    Boundary:
+      value:
+        code: open_turn
+        message: Выбранная граница отката разрывает ход.
+        request_id: req-err
+    Unknown:
+      value:
+        code: attempt_unknown
+        message: Попытка уже могла дойти до модели.
+        request_id: req-err
+    Budget:
+      value:
+        code: budget_too_small
+        message: Не помещается обязательный хвост.
+        request_id: req-err
+        min_tokens: 229
+    Lag:
+      value:
+        code: unavailable
+        message: Барьер чтения пока недостижим.
+        request_id: req-err
+    AfterRevision:
+      value:
+        purpose: direct_answer
+        query: На какой день перенесли репетицию?
+        budget:
+          tokens: 512
+          encoding: o200k_base
+        min_version: 10
+    AfterRevisionPacket:
+      value:
+        packet_id: p10
+        stamp:
+          version: 10
+          policy_epoch: 1
+          branch_rev: 1
+        expires_at: '2026-12-03T18:05:00+07:00'
+        blocks:
+        - kind: episode
+          text: План перенесли на пятницу, 4 декабря.
+          evidence:
+          - ref:
+              authority: service
+              id: app:f2
+              rev: 1
+            speaker: u7
+            origin: form
+            at: '2026-12-03T18:00:00+07:00'
+            recorded_at: '2026-12-03T18:00:00+07:00'
+            modality: structured
+            citation: quote
+            excerpt: Перенесли на пятницу.
+        rendered: План перенесли на пятницу, 4 декабря.
+        used_tokens: 12
+        coverage:
+          observation: unknown_gaps
+          facts: partial
+          pending: true
+    PurgedLookup:
+      value:
+        lookup:
+          by_refs:
+          - authority: service
+            id: app:r1
+            rev: 1
+        purpose: direct_answer
+        min_version: 10
+    NoHits:
+      value:
+        stamp:
+          version: 10
+          policy_epoch: 2
+          branch_rev: 1
+        hits: []
+        coverage:
+          observation: unknown_gaps
+          facts: partial
+          pending: true
+    BadBudget:
+      value:
+        mode: stored
+        if_version: 9
+        max_through_seq: 4
+        keep_recent_turns: 0
+        budget:
+          tokens: 1
+          encoding: o200k_base
+    GatewayReadOnly:
+      value:
+        model: chat-main
+        messages:
+        - role: user
+          content: Привет!
+        memory:
+          capture: 'off'
+          inject: gateway
+          policy_epoch: 1
+          branch_rev: 1
+          purpose: direct_answer
+          budget:
+            tokens: 256
+            encoding: o200k_base
+x-walkthrough:
+  description: main по порядку, по умолчанию session_id=s1. После main каждая ветвь starts_at_main_end независима.
+    input/output ссылаются на components.examples. Для каждого нового запроса записи и proxy использовать отдельный
+    Idempotency-Key.
+  main:
+  - op: openSession
+    input: OpenMira
+    output: EmptySession
+  - op: getWorkingState
+    output: EmptyState
+  - op: compactSession
+    input: TransientCompact
+    output: TransientResult
+  - op: applyCommand
+    input: Enable
+    output: Enabled
+  - op: applyCommand
+    input: SavePreference
+    output: PreferenceAck
+  - op: listRecords
+    output: RecordsPage
+  - op: recallSources
+    input: FindPreference
+    output: PreferenceHits
+  - op: prepareContext
+    input: BeforeModel
+    output: ContextPacket
+  - op: proxyChat
+    input: SelectiveStream
+    output: Stream
+    commits:
+    - seq: 1
+      version: 3
+      source_id: app:r1
+    - seq: 2
+      version: 4
+      source_id: app:a1
+  - op: appendEvent
+    input: SameInput
+    output: SameAck
+  - op: appendEvent
+    input: Delivery
+    output: DeliveryAck
+  - op: appendEvent
+    input: EndTurn
+    output: EndAck
+  - op: applyCommand
+    input: PinPlan
+    output: PlanAck
+  - op: openSession
+    input: OpenWeb
+    output: WebSession
+  - op: recallSources
+    input: LookupPlan
+    output: PlanHits
+    session: s2
+  - op: prepareContext
+    input: ReadOnly
+    output: ReadOnlyPacket
+    session: s2
+  - op: appendEvent
+    input: NextUser
+    output: NextAck
+  - op: appendEvent
+    input: Call
+    output: CallAck
+  - op: compactSession
+    input: StoredCompact
+    output: Compacted
+  - op: getWorkingState
+    output: Resumed
+    query:
+      checkpoint_id: cp4
+      min_version: 9
+  starts_at_main_end:
+    correction:
+    - op: applyCommand
+      input: RevisePlan
+      output: RevisionAck
+    - op: prepareContext
+      input: AfterRevision
+      output: AfterRevisionPacket
+      session: s2
+    forget:
+    - op: applyCommand
+      input: ForgetPlan
+      output: ForgetAck
+    - op: recallSources
+      input: PurgedLookup
+      output: NoHits
+    - op: getWorkingState
+      output: Stale
+      status: 409
+      query:
+        checkpoint_id: cp4
+    rewind:
+    - op: applyCommand
+      input: Rewind
+      output: RewindAck
+    mention:
+    - op: applyCommand
+      input: QuietPlan
+      output: QuietAck
+    sharing:
+    - op: applyCommand
+      input: SharePreference
+      output: ShareAck
+    pause:
+    - op: applyCommand
+      input: Disable
+      output: Disabled
+    budget:
+    - op: compactSession
+      input: BadBudget
+      output: Budget
+      status: 422
+    transit:
+    - op: proxyChat
+      input: Transit
+      output: NormalReply
+    injection:
+    - op: proxyChat
+      input: GatewayReadOnly
+      output: NormalReply
