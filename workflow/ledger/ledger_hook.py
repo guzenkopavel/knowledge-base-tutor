@@ -7,7 +7,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import os
 import re
 import shlex
 import sys
@@ -23,13 +22,13 @@ from ledger_core import (
 from ledger_runtime import (
     ExecutionOwner,
     StateStore,
+    git_directory,
+    ledger_is_disabled,
     process_interactions,
     process_session_start,
+    repository_root_from,
 )
 from ledger_shell import classify_shell, visible_content_command
-
-
-DISABLED_VALUES = {"0", "false", "no", "off"}
 
 
 def classify_post_tool(payload: Dict[str, Any], repository_root: Path) -> Interaction:
@@ -116,36 +115,6 @@ def process_payload(
         return None
 
     return None
-
-
-def repository_root_from(start: Path) -> Optional[Path]:
-    current = start.resolve()
-    for candidate in (current,) + tuple(current.parents):
-        if (candidate / ".git").exists():
-            return candidate
-    return None
-
-
-def git_directory(repository_root: Path) -> Optional[Path]:
-    marker = repository_root / ".git"
-    if marker.is_dir():
-        return marker
-    if marker.is_file():
-        try:
-            first_line = marker.read_text(encoding="utf-8").splitlines()[0]
-        except (OSError, UnicodeError, IndexError):
-            return None
-        if not first_line.startswith("gitdir:"):
-            return None
-        value = first_line.split(":", 1)[1].strip()
-        path = Path(value)
-        return path if path.is_absolute() else (repository_root / path).resolve()
-    return None
-
-
-def ledger_is_disabled(git_dir: Path) -> bool:
-    configured = os.environ.get("TUTOR_EXECUTION_LEDGER", "").strip().lower()
-    return configured in DISABLED_VALUES or (git_dir / "execution-ledger.disabled").exists()
 
 
 def _hook_output(event_name: str, context: Optional[str]) -> Optional[Dict[str, Any]]:
@@ -453,23 +422,34 @@ def _set_enabled(enabled: bool) -> int:
     return 0
 
 
-def _status() -> int:
+def _status(owner: Optional[ExecutionOwner] = None) -> int:
     repository_root = repository_root_from(Path.cwd())
     git_dir = git_directory(repository_root) if repository_root else None
     if repository_root is None or git_dir is None:
         print("Ledger: unavailable")
         return 1
     print("Ledger: {}".format("disabled" if ledger_is_disabled(git_dir) else "enabled"))
-    print("State: {}".format(git_dir / "execution-ledger"))
+    store = StateStore(git_dir / "execution-ledger")
+    print("State: {}".format(store.root))
+    if owner is not None:
+        count = store.interaction_count(owner)
+        print("Interactions: {}".format(count if count is not None else "no session recorded"))
     return 0
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Execution Ledger Codex adapter")
+    parser = argparse.ArgumentParser(description="Execution Ledger")
     parser.add_argument("action", nargs="?", choices=("hook", "status", "enable", "disable"), default="hook")
+    parser.add_argument("--host", choices=("codex", "claude", "grok", "antigravity"))
+    parser.add_argument("--session", help="Идентификатор сессии из события клиента")
+    parser.add_argument("--agent", default="", help="Идентификатор вложенного агента, если он передан клиентом")
     arguments = parser.parse_args()
+    if arguments.host or arguments.session or arguments.agent:
+        if arguments.action != "status" or not arguments.host or not arguments.session:
+            parser.error("для счётчика укажите status --host HOST --session ID")
     if arguments.action == "status":
-        return _status()
+        owner = ExecutionOwner(arguments.host, arguments.session, arguments.agent) if arguments.host else None
+        return _status(owner)
     if arguments.action == "enable":
         return _set_enabled(True)
     if arguments.action == "disable":

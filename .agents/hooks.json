@@ -1,0 +1,16 @@
+{
+  "execution-ledger": {
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B \"$(git rev-parse --show-toplevel)/workflow/ledger/ledger_event_hook.py\" antigravity",
+            "timeout": 2
+          }
+        ]
+      }
+    ]
+  }
+}

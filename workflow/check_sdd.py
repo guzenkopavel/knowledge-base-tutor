@@ -1,20 +1,28 @@
 #!/usr/bin/env python3
-"""Небольшая структурная проверка одного общего или локального SDD change."""
+"""Проверка SDD change и завершение последнего шага плана."""
 
 from __future__ import annotations
 
 import argparse
+from datetime import date
+import os
 from pathlib import Path
 import re
+import subprocess
 import sys
+import tempfile
 from urllib.parse import unquote
 
 
 ROOT = Path(__file__).resolve().parent.parent
+KB = ROOT / "KnowledgeBase"
+SPECS = KB / "SDD/specs"
+CHANGES = KB / "SDD/changes"
+ARCHIVE = CHANGES / "archive"
 TASK = re.compile(r"(?m)^###\s+(T-[A-Za-z0-9-]+)\s*[-:]\s*(.+)$")
 REQ = re.compile(r"(?m)^#{3,4}\s+(REQ-[A-Za-z0-9-]+)\b[^\n]*$")
 LINK = re.compile(r"!?\[[^\]]*\]\((<[^>]+>|[^\s)]+)(?:\s+[^)]*)?\)")
-PLACEHOLDER = re.compile(r"<[^<>\n]+>")
+RequirementKey = tuple[Path, str]
 
 
 def value(text: str, name: str) -> str | None:
@@ -23,7 +31,7 @@ def value(text: str, name: str) -> str | None:
 
 
 def unfilled(field: str | None) -> bool:
-    return not field or field.casefold() == "pending" or bool(PLACEHOLDER.search(field))
+    return not field or field.casefold() == "pending" or "{{TODO}}" in field
 
 
 def section(text: str, heading: str, level: int = 2) -> str | None:
@@ -50,27 +58,20 @@ def path_in_repo(raw: str, errors: list[str], label: str) -> Path | None:
     return path
 
 
-def change_root(change: Path, errors: list[str]) -> Path | None:
-    if change.parent.name != "changes" or change.parent.parent.name != "SDD" or change.parent.parent.parent.name != "KnowledgeBase":
-        errors.append("change должен находиться в <KB>/SDD/changes/<имя>/")
-        return None
-    return change.parent.parent
-
-
-def blocks(text: str, op: str) -> dict[str, str]:
-    body = section(section(text, "Contract delta") or "", op, 3) or ""
+def blocks(body: str) -> list[tuple[str, str]]:
     found = list(REQ.finditer(body))
-    return {
-        match.group(1): body[match.start(): found[index + 1].start() if index + 1 < len(found) else len(body)].strip()
+    return [
+        (match.group(1), body[match.start(): found[index + 1].start() if index + 1 < len(found) else len(body)].strip())
         for index, match in enumerate(found)
-    }
+    ]
 
 
-def target_for(block: str, default: str, errors: list[str], req: str) -> Path | None:
-    raw = value(block, "Target spec") or default
-    path = path_in_repo(raw, errors, req)
-    if path and (path.name != "spec.md" or path.parent.parent.name != "specs" or path.parent.parent.parent.name != "SDD" or path.parent.parent.parent.parent.name != "KnowledgeBase"):
-        errors.append(f"{req}: Target spec должен быть в <KB>/SDD/specs/<область>/spec.md")
+def spec_target(raw: str, errors: list[str], label: str) -> Path | None:
+    path = path_in_repo(raw, errors, label)
+    if path is None:
+        return None
+    if path.name != "spec.md" or not path.is_relative_to(SPECS) or path.parent == SPECS:
+        errors.append(f"{label}: нужен путь в KnowledgeBase/SDD/specs/<область>/spec.md")
         return None
     return path
 
@@ -86,8 +87,10 @@ def canonical_block(block: str, source: Path) -> str:
         raw = match.group(1).strip("<>")
         if raw.startswith(("https://", "http://", "mailto:", "data:", "#")):
             return match.group(0)
-        resolved = (source.parent / unquote(raw.split("#", 1)[0])).resolve()
-        return match.group(0).replace(match.group(1), str(resolved))
+        filename, separator, fragment = raw.partition("#")
+        resolved = (source.parent / unquote(filename)).resolve()
+        start, end = match.start(1) - match.start(), match.end(1) - match.start()
+        return match[0][:start] + str(resolved) + separator + fragment + match[0][end:]
 
     return LINK.sub(normalize, text)
 
@@ -113,13 +116,59 @@ def validate_links(file: Path, future: Path | None, change: Path, errors: list[s
         errors.append(f"{file.relative_to(ROOT)}: ссылка не ведёт к файлу: {raw}")
 
 
-def validate_tasks(text: str, archive: bool, errors: list[str]) -> None:
+def knowledge_paths(field: str | None, label: str, errors: list[str]) -> set[Path]:
+    if unfilled(field):
+        errors.append(f"{label}: нужны документы базы знаний или none с причиной")
+        return set()
+    parts = re.split(r"\s+[—–-]\s+", field, maxsplit=1)
+    if len(parts) != 2 or not parts[1].strip():
+        errors.append(f"{label}: добавьте описание правки или причину после тире")
+        return set()
+    if parts[0] == "none":
+        return set()
+    names = re.findall(r"\x60([^\x60]+)\x60", parts[0])
+    if not names:
+        errors.append(f"{label}: укажите пути Markdown в обратных кавычках либо none — причина")
+    paths = set()
+    for name in names:
+        path = path_in_repo(name, errors, label)
+        if path is None:
+            continue
+        if (path.suffix != ".md" or not path.is_relative_to(KB)
+                or path.is_relative_to(KB / "SDD") or path.is_relative_to(KB / "discovery")):
+            errors.append(f"{label}: {name} должен указывать на долговременные знания в KnowledgeBase/")
+        else:
+            paths.add(path)
+    return paths
+
+
+def check_knowledge_index(paths: set[Path], errors: list[str]) -> None:
+    remaining = set(paths)
+    queue = [KB / "index.md"]
+    seen: set[Path] = set()
+    while queue and remaining:
+        article = queue.pop()
+        if article in seen or not article.is_file():
+            continue
+        seen.add(article)
+        remaining.discard(article)
+        for link in LINK.finditer(article.read_text(encoding="utf-8")):
+            raw = link[1].strip("<>").partition("#")[0]
+            if not raw or "://" in raw:
+                continue
+            target = (article.parent / unquote(raw)).resolve()
+            if (target.suffix == ".md" and target.is_relative_to(KB)
+                    and not target.is_relative_to(KB / "SDD") and not target.is_relative_to(KB / "discovery")):
+                queue.append(target)
+    for path in sorted(remaining):
+        errors.append(f"Knowledge result: проверьте наличие статьи и путь от KnowledgeBase/index.md к {path.relative_to(ROOT)}")
+
+
+def validate_tasks(text: str, closing: bool, requirements: dict[RequirementKey, tuple[str, str]], errors: list[str]) -> None:
     status = value(text, "Status")
-    allowed = {"draft", "active", "paused", "awaiting_acceptance"}
-    if status not in allowed:
-        errors.append(f"tasks.md: Status должен быть одним из {', '.join(sorted(allowed))}")
-    if archive and status != "awaiting_acceptance":
-        errors.append("archive-check требует Status: awaiting_acceptance")
+    if status not in {"draft", "active", "paused"} or (closing and status != "active"):
+        errors.append("tasks.md: допустимы draft, active, paused. Для закрытия нужен active")
+    planned = knowledge_paths(value(text, "Knowledge update"), "Knowledge update", errors)
     if value(text, "Spec") != "spec.md":
         errors.append("tasks.md: Spec должен указывать spec.md")
     if value(text, "Execution profile") not in {"adaptive", "guided"}:
@@ -144,102 +193,195 @@ def validate_tasks(text: str, archive: bool, errors: list[str]) -> None:
     ids = [entry.group(1) for entry in entries]
     if len(ids) != len(set(ids)):
         errors.append("tasks.md: повторяются идентификаторы задач")
-    if ids[-1] != "T-FINAL" or "Final review" not in entries[-1].group(2):
-        errors.append("tasks.md: последняя задача должна быть T-FINAL: Final review")
+    if ids[-2:] != ["T-FINAL", "T-ARCHIVE"]:
+        errors.append("tasks.md: последние задачи по порядку — T-FINAL и T-ARCHIVE")
+    owners: dict[str, set[str]] = {}
+    for path, req in requirements:
+        owners.setdefault(req, set()).add(path.relative_to(ROOT).as_posix())
+    done: set[str] = set()
     for index, entry in enumerate(entries):
         body = text[entry.end(): entries[index + 1].start() if index + 1 < len(entries) else len(text)]
         body = body.split("\n## ", 1)[0]
-        task_id = entry.group(1)
-        for name in ("Status", "Depends on", "Covers", "Knowledge", "Boundaries", "Done when", "Verification"):
-            field = value(body, name)
-            if unfilled(field):
-                errors.append(f"{task_id}: заполните {name}")
-        deps = value(body, "Depends on") or ""
-        for dep in re.findall(r"\bT-[A-Za-z0-9-]+\b", deps):
-            if dep not in ids[:index]:
-                errors.append(f"{task_id}: неизвестная или будущая зависимость {dep}")
-        if task_id == "T-FINAL" and set(ids[:-1]) - set(re.findall(r"\bT-[A-Za-z0-9-]+\b", deps)):
-            errors.append("T-FINAL: зависит не от всех остальных задач")
-        task_status = value(body, "Status")
-        if task_status not in {"pending", "active", "done", "blocked"}:
-            errors.append(f"{task_id}: неверный Status")
+        task = entry.group(1)
+        state = value(body, "Status")
+        if state not in {"pending", "active", "done", "blocked"}:
+            errors.append(f"{task}: неверный Status")
+        deps_field = value(body, "Depends on")
+        deps = set(re.findall(r"\bT-[A-Za-z0-9-]+\b", deps_field or ""))
+        if unfilled(deps_field) or deps.difference(ids[:index]):
+            errors.append(f"{task}: проверьте Depends on и порядок зависимостей")
+        if state in {"active", "done"} and not deps.issubset(done):
+            errors.append(f"{task}: сначала завершите зависимости")
+        if task == "T-ARCHIVE":
+            if deps != {"T-FINAL"} or state == "done":
+                errors.append("T-ARCHIVE: в открытом плане этот шаг следует за T-FINAL, завершает его --finish")
+            if closing and state != "active":
+                errors.append("T-ARCHIVE: для закрытия начните последний шаг плана")
+            continue
+        if task == "T-FINAL" and deps != set(ids[:index]):
+            errors.append("T-FINAL: нужна зависимость от всех предшествующих задач")
+        for name in ("Covers", "Knowledge", "Boundaries", "Done when", "Verification"):
+            if unfilled(value(body, name)):
+                errors.append(f"{task}: заполните {name}")
+        covers = value(body, "Covers") or ""
+        for match in re.finditer(r"\bREQ-[A-Za-z0-9-]+\b", covers):
+            candidates = owners.get(match[0], set())
+            if len(candidates) > 1 and not any(
+                re.search(r"(?:^|[\s,\x60])" + re.escape(p + "#") + "$", covers[:match.start()]) for p in candidates
+            ):
+                errors.append(f"{task}: уточните Covers для {match[0]} путём спецификации перед #")
         completion = section(body, "Completion", 4)
         if not completion:
-            errors.append(f"{task_id}: отсутствует Completion")
-        elif task_status == "done" or archive:
-            for name in ("Changed", "Contract", "Boundaries", "Leading risk", "Evidence"):
-                field = value(completion, name)
-                if unfilled(field):
-                    errors.append(f"{task_id}: Completion / {name} не заполнен")
-            if task_id != "T-FINAL" and unfilled(value(completion, "verify_now")):
-                errors.append(f"{task_id}: Completion / verify_now не заполнен")
-        if archive and task_status != "done":
-            errors.append(f"{task_id}: archive-check требует Status: done")
-        if status == "awaiting_acceptance" or archive:
-            if task_status != "done":
-                errors.append(f"{task_id}: готовый план требует Status: done")
-            if task_id == "T-FINAL" and value(completion or "", "Verdict") != "ready":
-                errors.append("T-FINAL: готовый план требует Verdict: ready")
-    acceptance = section(text, "Приёмка")
-    if not acceptance:
-        errors.append("tasks.md: отсутствует раздел Приёмка")
-    elif archive and (value(acceptance, "Acceptance") != "accepted" or value(acceptance, "Acceptance evidence") == "none" or unfilled(value(acceptance, "Acceptance evidence"))):
-        errors.append("tasks.md: archive-check требует явную приёмку актуального результата")
+            errors.append(f"{task}: отсутствует Completion")
+        if closing and state != "done":
+            errors.append(f"{task}: для закрытия нужен Status: done")
+        if state != "done":
+            continue
+        done.add(task)
+        completion = completion or ""
+        for name in ("Changed", "Contract", "Boundaries", "Leading risk", "Evidence"):
+            if unfilled(value(completion, name)):
+                errors.append(f"{task}: Completion / {name} не заполнен")
+        if task != "T-FINAL":
+            if unfilled(value(completion, "verify_now")):
+                errors.append(f"{task}: Completion / verify_now не заполнен")
+            continue
+        if value(completion, "Verdict") != "ready":
+            errors.append("T-FINAL: нужны выполненные критерии и Verdict: ready")
+        actual = knowledge_paths(value(completion, "Knowledge result"), "Knowledge result", errors)
+        if planned != actual:
+            errors.append("T-FINAL: согласуйте Knowledge update и фактический Knowledge result")
+        check_knowledge_index(actual, errors)
 
 
-def validate_merge(spec: str, archive_path: Path, errors: list[str]) -> None:
-    default = value(spec, "Canonical spec") or ""
-    for op in ("ADDED", "MODIFIED"):
-        for req, block in blocks(spec, op).items():
-            target = target_for(block, default, errors, req)
-            if not target or not target.is_file():
-                errors.append(f"{req}: целевая спецификация отсутствует после переноса")
+def collect_requirements(delta: str, default: Path | None, errors: list[str]) -> dict[RequirementKey, tuple[str, str]]:
+    requirements = {}
+    for op in ("ADDED", "MODIFIED", "REMOVED"):
+        body = section(delta, op, 3)
+        if body is None:
+            errors.append(f"spec.md: отсутствует раздел {op}")
+            continue
+        entries = blocks(body)
+        if not entries and body.strip() != "none":
+            errors.append(f"spec.md: в {op} нужны блоки #### REQ-* или none")
+        for req, block in entries:
+            override = value(block, "Target spec")
+            target = default if override is None else spec_target(override, errors, req)
+            if target is None:
                 continue
-            current = target.read_text(encoding="utf-8")
-            matches = [m for m in REQ.finditer(current) if m.group(1) == req]
-            if not matches:
-                errors.append(f"{req}: требование не перенесено в {target.relative_to(ROOT)}")
-                continue
-            if len(matches) != 1:
-                errors.append(f"{req}: в основной спецификации повторяется идентификатор")
-                continue
-            match = matches[0]
-            following = re.search(r"(?m)^#{1,3}\s+", current[match.end():])
-            end = match.end() + following.start() if following else len(current)
-            actual = current[match.start():end].strip()
-            expected = canonical_block(block, archive_path / "spec.md")
-            if canonical_block(actual, target) != expected:
-                errors.append(f"{req}: целевой блок отличается от принятой дельты")
-    removed_blocks = blocks(spec, "REMOVED")
-    for req, block in removed_blocks.items():
-        target = target_for(block, default, errors, req)
-        if target and not target.is_file():
-            errors.append(f"{req}: основная спецификация отсутствует после удаления")
-        elif target and any(m.group(1) == req for m in REQ.finditer(target.read_text(encoding="utf-8"))):
-            errors.append(f"{req}: удалённое требование осталось в основной спецификации")
+            key = target, req
+            if key in requirements:
+                errors.append(f"{target.relative_to(ROOT)}#{req}: повтор требования одной области")
+            requirements[key] = op, block
+    if not requirements:
+        errors.append("spec.md: Contract impact: changed требует дельту требований")
+    return requirements
+
+
+def validate_merge(requirements: dict[RequirementKey, tuple[str, str]], archive_path: Path, errors: list[str]) -> None:
+    for (target, req), (op, block) in requirements.items():
+        label = f"{target.relative_to(ROOT)}#{req}"
+        if not target.is_file():
+            errors.append(f"{label}: целевая спецификация отсутствует после переноса")
+            continue
+        current = target.read_text(encoding="utf-8")
+        matches = [m for m in REQ.finditer(current) if m.group(1) == req]
+        if op == "REMOVED":
+            if matches:
+                errors.append(f"{label}: удалённое требование осталось в основной спецификации")
+            continue
+        if len(matches) != 1:
+            errors.append(f"{label}: нужен один перенесённый блок")
+            continue
+        match = matches[0]
+        following = re.search(r"(?m)^#{1,3}\s+", current[match.end():])
+        end = match.end() + following.start() if following else len(current)
+        actual = canonical_block(current[match.start():end].strip(), target)
+        if actual != canonical_block(block, archive_path / "spec.md"):
+            errors.append(f"{label}: целевой блок отличается от принятой дельты")
 
 
 def validate_active_count(errors: list[str]) -> None:
-    active: list[Path] = []
-    for tasks in ROOT.rglob("KnowledgeBase/SDD/changes/*/tasks.md"):
-        if tasks.parent.parent.name != "changes" or tasks.parent.parent.parent.name != "SDD":
-            continue
-        if value(tasks.read_text(encoding="utf-8"), "Status") == "active":
-            active.append(tasks.relative_to(ROOT))
+    pattern = "KnowledgeBase/SDD/changes/*/tasks.md"
+    if (ROOT / ".git").exists():
+        result = subprocess.run(
+            ["git", "ls-files", "-coz", "--exclude-standard", "--", ":(top,glob)" + pattern],
+            cwd=ROOT, capture_output=True,
+        )
+        if result.returncode:
+            errors.append("Не удалось получить список планов рабочего дерева Git")
+            return
+        plans = {ROOT / os.fsdecode(name) for name in result.stdout.split(b"\0") if name}
+    else:
+        plans = set(ROOT.glob(pattern))
+    active = sorted(p.relative_to(ROOT) for p in plans if p.parent != ARCHIVE and p.is_file()
+                    and value(p.read_text(encoding="utf-8"), "Status") == "active")
     if len(active) > 1:
         errors.append("В рабочем дереве несколько активных планов: " + ", ".join(map(str, active)))
 
 
+def archive_destination(change: Path, tasks: str, errors: list[str]) -> Path | None:
+    last = next((entry for entry in TASK.finditer(tasks) if entry[1] == "T-ARCHIVE"), None)
+    body = tasks[last.end():].split("\n## ", 1)[0] if last else ""
+    raw = value(body, "Archive path") or ""
+    path = path_in_repo(raw, errors, "Archive path")
+    if path is None:
+        return None
+    try:
+        date.fromisoformat(path.name[:10])
+    except ValueError:
+        errors.append("Archive path: имя начинается с даты YYYY-MM-DD")
+    if path.parent != ARCHIVE or path.name[10:11] != "-" or not path.name[11:]:
+        errors.append("Archive path должен быть в KnowledgeBase/SDD/changes/archive/<дата>-<имя>/")
+    if change.parent == ARCHIVE:
+        if path != change:
+            errors.append("Archive path не совпадает с текущим архивом")
+    elif path.name[11:] != change.name or path.exists():
+        errors.append("Archive path занят или не соответствует имени change")
+    return path
+
+
+def finish(change: Path, destination: Path, tasks: str) -> None:
+    archive_task = next(entry for entry in TASK.finditer(tasks) if entry[1] == "T-ARCHIVE")
+    header = re.sub(r"(?m)^([ \t]*-?[ \t]*Status:[ \t]*)active[ \t]*$", r"\g<1>complete", tasks[:archive_task.end()], count=1)
+    tail = re.sub(r"(?m)^([ \t]*-?[ \t]*Status:[ \t]*)active[ \t]*$", r"\g<1>done", tasks[archive_task.end():], count=1)
+    if header == tasks[:archive_task.end()] or tail == tasks[archive_task.end():]:
+        raise ValueError("Проверьте строки Status плана и T-ARCHIVE по шаблону")
+    if (change / "tasks.md").read_text(encoding="utf-8") != tasks:
+        raise ValueError("tasks.md изменился во время завершения, перечитайте план")
+    # A retry at the saved destination completes an interrupted status write.
+    if change != destination:
+        destination.parent.mkdir(exist_ok=True)
+        if destination.exists():
+            raise FileExistsError(destination)
+        change.rename(destination)
+    path = destination / "tasks.md"
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=destination, delete=False) as handle:
+        temporary = Path(handle.name)
+        try:
+            handle.write(header + tail)
+            handle.close()
+            temporary.chmod(path.stat().st_mode & 0o777)
+            temporary.replace(path)
+        finally:
+            temporary.unlink(missing_ok=True)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--archive-check", action="store_true", help="Проверить приёмку и перенос до перемещения change")
-    parser.add_argument("change", type=Path, help="Путь к одному открытому SDD change")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--archive-check", action="store_true", help="Проверить последний шаг без записи")
+    mode.add_argument("--finish", action="store_true", help="Проверить и завершить T-ARCHIVE")
+    parser.add_argument("change", type=Path, help="Каталог изменения")
     args = parser.parse_args()
     errors: list[str] = []
     change = (ROOT / args.change).resolve()
-    if not change.is_relative_to(ROOT) or not change.is_dir():
-        parser.error("change должен быть существующим каталогом внутри репозитория")
-    sdd = change_root(change, errors)
+    in_archive = change.parent == ARCHIVE
+    if not ((change.parent == CHANGES and change != ARCHIVE) or (args.finish and in_archive)):
+        parser.error("change должен находиться в KnowledgeBase/SDD/changes/<имя>/")
+    if not change.is_dir():
+        parser.error("каталог change отсутствует. Для продолжения после перемещения используйте записанный Archive path")
+    closing = args.archive_check or args.finish
     spec_file, tasks_file, design_file = (change / name for name in ("spec.md", "tasks.md", "design.md"))
     for file in (spec_file, tasks_file):
         if not file.is_file():
@@ -249,6 +391,14 @@ def main() -> int:
         return 1
     spec = spec_file.read_text(encoding="utf-8")
     tasks = tasks_file.read_text(encoding="utf-8")
+    if in_archive and value(tasks, "Status") == "complete":
+        # Historical contracts can legitimately differ from the current ones.
+        last = list(TASK.finditer(tasks))
+        if (last and last[-1][1] == "T-ARCHIVE" and value(tasks[last[-1].end():], "Status") == "done"
+                and value(tasks[last[-1].end():], "Archive path") == change.relative_to(ROOT).as_posix()):
+            print(f"SDD complete — {change.relative_to(ROOT)}")
+            return 0
+        parser.error("состояние архивного плана не соответствует завершению")
     if value(spec, "Status") != "accepted":
         errors.append("spec.md: нужен Status: accepted")
     impact = value(spec, "Contract impact")
@@ -259,56 +409,43 @@ def main() -> int:
         errors.append("spec.md: для Contract impact: changed нужен Canonical spec")
     if impact == "none" and canonical != "none":
         errors.append("spec.md: для Contract impact: none нужен Canonical spec: none")
-    if canonical != "none":
-        target_for("", canonical, errors, "Canonical spec")
+    default_target = spec_target(canonical, errors, "Canonical spec") if canonical != "none" else None
     for heading in ("Исходные материалы", "Согласованные требования пользователя", "Согласованные изменения исходных материалов", "Намерение и границы", "Приёмка"):
         if not section(spec, heading):
             errors.append(f"spec.md: отсутствует раздел {heading}")
     user_requirements = section(spec, "Согласованные требования пользователя") or ""
     if not re.search(r"\bUSR-[A-Za-z0-9-]+\b", user_requirements):
         errors.append("spec.md: нужны согласованные USR-условия")
-    if impact == "changed":
-        delta = section(spec, "Contract delta")
-        if not delta:
-            errors.append("spec.md: отсутствует Contract delta")
-        else:
-            for op in ("ADDED", "MODIFIED", "REMOVED"):
-                if section(delta, op, 3) is None:
-                    errors.append(f"spec.md: отсутствует раздел {op}")
-            removed = section(delta, "REMOVED", 3) or ""
-            if re.search(r"\bREQ-[A-Za-z0-9-]+\b", removed) and not blocks(spec, "REMOVED"):
-                errors.append("spec.md: REMOVED требует блоки #### REQ-* с владельцем требования")
-            all_ids = [match.group(1) for op in ("ADDED", "MODIFIED", "REMOVED") for match in REQ.finditer(section(delta, op, 3) or "")]
-            if len(all_ids) != len(set(all_ids)):
-                errors.append("spec.md: один REQ встречается в нескольких операциях")
-            if not all_ids and all((section(delta, op, 3) or "").strip() == "none" for op in ("ADDED", "MODIFIED", "REMOVED")):
-                errors.append("spec.md: Contract impact: changed требует дельту требований")
+    delta = section(spec, "Contract delta")
+    if impact == "none" and REQ.search(delta or ""):
+        errors.append("spec.md: Contract impact: none несовместим с дельтой требований")
+    requirements = collect_requirements(delta or "", default_target, errors) if impact == "changed" else {}
     design = value(tasks, "Design")
     if design_file.exists():
         if design != "design.md" or value(design_file.read_text(encoding="utf-8"), "Status") != "accepted":
             errors.append("design.md: файл должен быть accepted и указан в tasks.md")
     elif design != "none":
         errors.append("tasks.md: без design.md требуется Design: none")
-    validate_tasks(tasks, args.archive_check, errors)
+    validate_tasks(tasks, closing, requirements, errors)
     validate_active_count(errors)
-    archive_path = None
-    if args.archive_check and sdd:
-        archive_raw = value(tasks, "Archive path") or ""
-        archive_path = path_in_repo(archive_raw, errors, "Archive path")
-        if archive_path and archive_path.parent != sdd / "changes" / "archive":
-            errors.append("Archive path должен находиться в archive/ того же SDD-корня")
-        if archive_path and archive_path.exists():
-            errors.append("Archive path уже существует")
-        if archive_path:
-            validate_merge(spec, archive_path, errors)
+    destination = archive_destination(change, tasks, errors) if closing else None
+    if destination:
+        validate_merge(requirements, destination, errors)
     for file in (spec_file, tasks_file, design_file):
         if file.is_file():
-            future = archive_path / file.name if archive_path else None
-            validate_links(file, future, change, errors)
+            validate_links(file, destination / file.name if destination else None, change, errors)
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
-    print(f"SDD structure: ok — {change.relative_to(ROOT)}")
+    if args.finish:
+        try:
+            finish(change, destination, tasks)
+        except (OSError, ValueError) as error:
+            print(f"T-ARCHIVE: {error}. Проверьте открытый и записанный архивный путь.", file=sys.stderr)
+            return 1
+        print(f"SDD complete — {destination.relative_to(ROOT)}")
+    else:
+        print(f"SDD structure: ok — {change.relative_to(ROOT)}")
     return 0
 
 

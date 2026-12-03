@@ -6,12 +6,13 @@ Design: none
 Execution profile: adaptive
 Execution scope: change
 Evidence profile: normal
+Knowledge update: {{TODO}} — пути статей в обратных кавычках и ожидаемая правка либо none — причина
 
 ## Evidence strategy
 
-- Primary verifier: <один основной сигнал, область, этап и критерий успеха; none с причиной, если исполнение не нужно>
-- Early verification: <конкретный риск для раннего сигнала либо none>
-- Escalation: <какая новая причина или изменённая область требует повтора/расширения>
+- Primary verifier: {{TODO}} (один основной сигнал, область, этап и критерий успеха; none с причиной, если исполнение не нужно)
+- Early verification: {{TODO}} (конкретный риск для раннего сигнала либо none)
+- Escalation: {{TODO}} (какая новая причина или изменённая область требует повтора/расширения)
 
 ## Сверка плана
 
@@ -19,15 +20,15 @@ Evidence profile: normal
 
 ## Задачи
 
-### T-001: <Результат>
+### T-001: {{TODO}} (Результат)
 
 - Status: pending
 - Depends on: none
 - Covers: REQ-1
-- Knowledge: none — <почему общие или локальные концепты не применяются>
-- Boundaries: <важные ограничения и сохраняемое поведение>
-- Done when: <наблюдаемый результат>
-- Verification: <выбранный полезный сигнал или причина отложить до финала>
+- Knowledge: none — {{TODO}} (почему концепты базы не применяются)
+- Boundaries: {{TODO}} (важные ограничения и сохраняемое поведение)
+- Done when: {{TODO}} (наблюдаемый результат)
+- Verification: {{TODO}} (выбранный полезный сигнал или причина отложить до финала)
 
 #### Completion
 
@@ -35,8 +36,8 @@ Evidence profile: normal
 - Contract: pending
 - Boundaries: pending
 - Leading risk: pending
-- Evidence: не проверено — <почему, либо команда/инструмент, область, версия, результат и exit code>
-- verify_now: no — <почему запуск отложен, уже актуален или нужен после этой задачи>
+- Evidence: не проверено — {{TODO}} (почему, либо команда/инструмент, область, версия, результат и exit code)
+- verify_now: no — {{TODO}} (почему запуск отложен, уже актуален или нужен после этой задачи)
 
 ### T-FINAL: Final review
 
@@ -54,17 +55,16 @@ Evidence profile: normal
 - Contract: pending
 - Boundaries: pending
 - Leading risk: pending
-- Evidence: не проверено — <почему, либо команда/инструмент, область, версия, результат и exit code>
+- Evidence: не проверено — {{TODO}} (почему, либо команда/инструмент, область, версия, результат и exit code)
+- Knowledge result: pending
 - Verdict: pending
+
+### T-ARCHIVE: Перенести требования и закрыть изменение
+
+- Status: pending
+- Depends on: T-FINAL
+- Archive path: none
 
 ## Проверки
 
 Общий для задач результат или блокер сохранять здесь один раз: сигнал, область, версия, результат, exit code при запуске и условие повтора. Не создавать запись до первого фактического сигнала.
-
-## Приёмка
-
-- Acceptance: pending
-- Acceptance evidence: none
-- Archive path: none
-
-После готовности итоговой задачи ставьте `Status: awaiting_acceptance`. `Acceptance: accepted` заполняется только по явной приёмке актуального результата; `Status: complete` — после успешного `workflow/check_sdd.py --archive-check <путь-к-change>` и перед перемещением в архив. Архивный путь находится в `changes/archive/` того же KB.
