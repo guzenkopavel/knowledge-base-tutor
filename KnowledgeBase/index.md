@@ -4,6 +4,7 @@
 
 ## Контракты сервисов
 
+- [Состав релиза v1 трёх сервисов](SDD/changes/memory-api-v1/spec.md#состав-релиза-v1), [установка на одной VPS](SDD/changes/memory-api-v1/design.md#развёртывание-на-одной-vps) и [план реализации](SDD/changes/memory-api-v1/tasks.md).
 - [Три внешних API — выбор компонентов, методы и примеры](discovery/service-api.md) и [коллекция Postman](discovery/service-api.postman_collection.json).
 - [Память v1 — руководство клиента](SDD/changes/memory-api-v1/client.md) и [OpenAPI](SDD/changes/memory-api-v1/openapi.yaml). Требования трёх владельцев собраны в [принятой дельте v1](SDD/changes/memory-api-v1/spec.md).
 
