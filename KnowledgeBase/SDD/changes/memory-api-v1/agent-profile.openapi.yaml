@@ -554,6 +554,7 @@ components:
     bearer:
       type: http
       scheme: bearer
+      description: Приложение и допустимый tenant определяются по проверенному credential. При сервисной делегации сохраняется исходный app_id.
   schemas:
     Id:
       type: string
