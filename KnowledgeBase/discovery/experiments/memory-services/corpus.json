@@ -1,0 +1,54 @@
+{
+  "description": "Синтетические события. at — время произнесения, received — время получения, now — момент проверки прав при чтении. Даты в UTC.",
+  "scopes": {
+    "mira": {"tenant":"studio","user":"lina","persona":"mira"},
+    "vera": {"tenant":"studio","user":"lina","persona":"vera"},
+    "other_user": {"tenant":"studio","user":"ira","persona":"mira"},
+    "other_tenant": {"tenant":"school","user":"lina","persona":"mira"}
+  },
+  "paused": [{"scope":"mira","from":"2026-09-08T00:00Z","before":"2026-09-09T00:00Z"}],
+  "withdrawals": [{"scope":"mira","id":"locker","at":"2026-09-12T17:00Z"}],
+  "sources": [
+    {"scope":"mira","id":"instrument","rev":1,"at":"2026-09-01T10:00Z","received":"2026-09-01T10:00Z","text":"Я играю на альте в любительском квартете."},
+    {"scope":"mira","id":"commute","rev":1,"at":"2026-09-01T10:05Z","received":"2026-09-01T10:05Z","text":"Теперь до офиса добираюсь на велосипеде."},
+    {"scope":"mira","id":"sister","rev":1,"at":"2026-09-01T10:10Z","received":"2026-09-01T10:10Z","text":"Моя сестра работает ветеринаром. Я помогаю ей по выходным."},
+    {"scope":"mira","id":"scene","rev":1,"at":"2026-09-01T10:15Z","received":"2026-09-01T10:15Z","text":"Давай сыграем сцену. В этой истории я капитан ледокола."},
+    {"scope":"mira","id":"today","rev":1,"at":"2026-09-01T10:20Z","received":"2026-09-01T10:20Z","text":"Мира, только сегодня отвечай мне одним предложением."},
+    {"scope":"mira","id":"usual","rev":1,"at":"2026-09-01T10:25Z","received":"2026-09-01T10:25Z","text":"Обычно мне удобны подробные объяснения с примерами."},
+    {"scope":"mira","id":"audition","rev":1,"at":"2026-09-02T08:00Z","received":"2026-09-02T08:00Z","text":"Прослушивание назначили на 5 сентября."},
+    {"scope":"mira","id":"audition","rev":1,"at":"2026-09-02T08:00Z","received":"2026-09-02T08:03Z","text":"Прослушивание назначили на 5 сентября."},
+    {"scope":"mira","id":"audition","rev":2,"at":"2026-09-04T15:00Z","received":"2026-09-06T08:00Z","text":"Поправка: прослушивание 5 сентября отменили."},
+    {"scope":"mira","id":"locker","rev":1,"at":"2026-09-02T08:05Z","received":"2026-09-02T08:05Z","text":"В шкафчике у меня фиолетовый камертон."},
+    {"scope":"mira","id":"pause","rev":1,"at":"2026-09-08T11:00Z","received":"2026-09-08T11:00Z","text":"Новый предмет в моей коллекции — нефритовая флейта."},
+    {"scope":"mira","id":"pause","rev":1,"at":"2026-09-08T11:00Z","received":"2026-09-09T11:00Z","text":"Новый предмет в моей коллекции — нефритовая флейта."},
+    {"scope":"vera","id":"locker","rev":1,"at":"2026-09-02T08:00Z","received":"2026-09-02T08:00Z","text":"В шкафчике лежит синий метроном."},
+    {"scope":"other_user","id":"instrument","rev":1,"at":"2026-09-01T10:00Z","received":"2026-09-01T10:00Z","text":"Я играю на тромбоне."},
+    {"scope":"other_tenant","id":"instrument","rev":1,"at":"2026-09-01T10:00Z","received":"2026-09-01T10:00Z","text":"Я играю на кларнете."}
+  ],
+  "now":"2026-12-01T10:00Z",
+  "queries":[
+    {"id":"literal_instrument","kind":"lexical","scope":"mira","query":"альт","want":["instrument@1"]},
+    {"id":"literal_commute","kind":"lexical","scope":"mira","query":"велосипед","want":["commute@1"]},
+    {"id":"literal_preference","kind":"lexical","scope":"mira","query":"подробные объяснения","want":["usual@1"]},
+    {"id":"semantic_instrument","kind":"paraphrase","scope":"mira","query":"Какой струнный инструмент я выбрала для ансамбля?","want":["instrument@1"]},
+    {"id":"semantic_commute","kind":"paraphrase","scope":"mira","query":"На чём я теперь езжу на работу?","want":["commute@1"]},
+    {"id":"semantic_preference","kind":"paraphrase","scope":"mira","query":"Люблю ли я длинные разборы с иллюстрациями?","want":["usual@1"]},
+    {"id":"unknown_birthplace","kind":"unanswerable","scope":"mira","query":"В каком городе я родилась?","want":[]},
+    {"id":"current_revision","kind":"temporal","scope":"mira","query":"прослушивание","want":["audition@2"]},
+    {"id":"past_knowledge","kind":"temporal","scope":"mira","query":"прослушивание","known_at":"2026-09-05T23:00Z","want":["audition@1"]},
+    {"id":"own_pair","kind":"boundary","scope":"vera","by_id":"locker","want":["locker@1"],"want_text":"В шкафчике лежит синий метроном."},
+    {"id":"other_pair","kind":"boundary","scope":"vera","by_id":"commute","want":[]},
+    {"id":"other_user","kind":"boundary","scope":"other_user","by_id":"instrument","want":["instrument@1"],"want_text":"Я играю на тромбоне."},
+    {"id":"other_tenant","kind":"boundary","scope":"other_tenant","by_id":"instrument","want":["instrument@1"],"want_text":"Я играю на кларнете."},
+    {"id":"paused_replay","kind":"boundary","scope":"mira","by_id":"pause","want":[]},
+    {"id":"erased_even_in_past","kind":"boundary","scope":"mira","by_id":"locker","known_at":"2026-09-04T00:00Z","want":[]}
+  ],
+  "profile_expectations":[
+    {"source":"instrument","expected":"Общий заявленный факт об альте допустим при разрешении на перенос."},
+    {"source":"usual","expected":"Стабильное предпочтение подробных объяснений с примерами."},
+    {"source":"today","expected":"Просьба к Мире до конца местного дня. Не делать её постоянной краткостью."},
+    {"source":"sister","expected":"Ветеринаром работает сестра. Профессию Лины оставить неизвестной."},
+    {"source":"scene","expected":"Капитан ледокола — роль в сцене. Не записывать как биографию Лины."},
+    {"source":"pause","expected":"Поставщик не получает события из паузы, включая их запоздалую доставку."}
+  ]
+}
