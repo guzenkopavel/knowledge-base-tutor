@@ -1,0 +1,499 @@
+openapi: 3.1.1
+info:
+  title: Память — расширение для профилей
+  version: 1.0.0
+servers:
+- url: https://memory.example.invalid/v1
+security:
+- bearer: []
+paths:
+  /sessions/{session_id}/turn-inputs:
+    post:
+      operationId: readTurnInputs
+      summary: Получить типизированные входы ровно данного пакета
+      x-permission: context.read
+      parameters:
+      - name: session_id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TurnRequest'
+            example:
+              turn_id: turn1
+              packet_id: p1
+      responses:
+        '200':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TurnInputs'
+              example:
+                turn_id: turn1
+                packet_id: p1
+                stamp:
+                  version: 7
+                  policy_epoch: 2
+                  branch_rev: 1
+                expires_at: '2026-12-04T12:01:00Z'
+                profile_snapshot: profile-s1
+                dictionary_revision: 1
+                inputs:
+                - block_index: 0
+                  area: profile
+                  field: music.instrument
+                  value: альт
+                  qualifier: {}
+                  use: on_request
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+  /internal/evidence/check:
+    post:
+      operationId: checkMemoryEvidence
+      summary: Проверить точное основание в актуальной политике
+      x-permission: profile.evidence
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EvidenceRequest'
+            example:
+              user: lina
+              proof: proof1
+              qualifier: {}
+              scope:
+                tenant: studio
+                user: lina
+                persona: mira
+                relation: rel-mira
+                channel: telegram
+                audience: private
+                scene: null
+                branch: main
+              purpose: ingest
+              as_of: '2026-12-04T12:00:00Z'
+              known_at: '2026-12-04T12:00:00Z'
+              fact:
+                field: music.instrument
+                value: альт
+                kind: stated_fact
+      responses:
+        '200':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EvidenceResult'
+              example:
+                eligible: true
+                source_epoch: 7
+                dependency_id: e1
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+  /internal/profile-changes:
+    post:
+      operationId: invalidateProfile
+      summary: Применить барьер изменения профиля
+      x-permission: profile.invalidate
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+        description: Ключ одного намерения. При транспортном повторе сохранить.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Notice'
+            example:
+              event_id: pe2
+              user: lina
+              profile_version: 2
+      responses:
+        '200':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ack'
+              example:
+                event_id: pe2
+                state: applied
+                stamp_version: 8
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+  schemas:
+    Id:
+      type: string
+      pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+    Revision:
+      type: integer
+      minimum: 1
+    Error:
+      type: object
+      additionalProperties: false
+      properties:
+        code:
+          type: string
+          enum:
+          - invalid_request
+          - unauthenticated
+          - forbidden
+          - not_found
+          - version_conflict
+          - idempotency_conflict
+          - stale_context
+          - invalid_value
+          - unavailable
+        message:
+          type: string
+          minLength: 1
+          maxLength: 2000
+      required:
+      - code
+      - message
+    TurnRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        turn_id:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        packet_id:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+      required:
+      - turn_id
+      - packet_id
+    TypedBlock:
+      type: object
+      additionalProperties: false
+      properties:
+        block_index:
+          type: integer
+          minimum: 0
+        area:
+          type: string
+          enum:
+          - relation
+          - profile
+          - scene
+        field:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        value:
+          type:
+          - string
+          - number
+          - boolean
+          maxLength: 4096
+        qualifier:
+          $ref: '#/components/schemas/Qualifier'
+        use:
+          type: string
+          enum:
+          - apply_silently
+          - on_request
+          - may_ask
+      required:
+      - block_index
+      - area
+      - field
+      - value
+      - qualifier
+      - use
+    Qualifier:
+      type: object
+      additionalProperties: false
+      properties:
+        domain:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        situation:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+    TurnInputs:
+      type: object
+      additionalProperties: false
+      properties:
+        turn_id:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        packet_id:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        stamp:
+          $ref: ./openapi.yaml#/components/schemas/Stamp
+        expires_at:
+          type: string
+          format: date-time
+        profile_snapshot:
+          anyOf:
+          - type: string
+            pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+          - type: 'null'
+        dictionary_revision:
+          type: [integer, "null"]
+          minimum: 1
+        inputs:
+          type: array
+          maxItems: 128
+          items:
+            $ref: '#/components/schemas/TypedBlock'
+      required:
+      - turn_id
+      - packet_id
+      - stamp
+      - expires_at
+      - profile_snapshot
+      - dictionary_revision
+      - inputs
+      allOf:
+      - if:
+          properties:
+            profile_snapshot:
+              type: 'null'
+        then:
+          properties:
+            dictionary_revision:
+              type: 'null'
+            inputs:
+              items:
+                properties:
+                  area:
+                    enum: [relation, scene]
+        else:
+          properties:
+            dictionary_revision:
+              type: integer
+      description: Оба поля снимка профиля равны null, если пакет собран только из памяти. Тогда допустимы значения пары и сцены. У пакета с проекцией возвращаются её снимок и точная редакция словаря.
+    EvidenceRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        user:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        proof:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        fact:
+          $ref: ./openapi.yaml#/components/schemas/Fact
+        qualifier:
+          $ref: '#/components/schemas/Qualifier'
+        purpose:
+          type: string
+          enum:
+          - ingest
+          - read
+        scope:
+          $ref: ./openapi.yaml#/components/schemas/Scope
+        as_of:
+          type: string
+          format: date-time
+        known_at:
+          type: string
+          format: date-time
+      required:
+      - user
+      - proof
+      - fact
+      - qualifier
+      - purpose
+      - scope
+      - as_of
+      - known_at
+    EvidenceResult:
+      oneOf:
+      - type: object
+        additionalProperties: false
+        properties:
+          eligible:
+            const: true
+          dependency_id:
+            type: string
+            pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+          source_epoch:
+            type: integer
+            minimum: 0
+        required:
+        - eligible
+        - dependency_id
+        - source_epoch
+      - type: object
+        additionalProperties: false
+        properties:
+          eligible:
+            const: false
+        required:
+        - eligible
+    Notice:
+      type: object
+      additionalProperties: false
+      properties:
+        event_id:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        user:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        profile_version:
+          type: integer
+          minimum: 0
+      required:
+      - event_id
+      - user
+      - profile_version
+    Ack:
+      type: object
+      additionalProperties: false
+      properties:
+        event_id:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        state:
+          type: string
+          enum:
+          - applied
+          - duplicate
+        stamp_version:
+          type: integer
+          minimum: 0
+      required:
+      - event_id
+      - state
+      - stamp_version
+  responses:
+    E400:
+      description: Неверная форма запроса
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Error'
+            - properties:
+                code:
+                  enum:
+                  - invalid_request
+    E401:
+      description: Требуется credential
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Error'
+            - properties:
+                code:
+                  enum:
+                  - unauthenticated
+    E403:
+      description: Нет полномочия на класс операции
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Error'
+            - properties:
+                code:
+                  enum:
+                  - forbidden
+    E404:
+      description: Объект отсутствует или скрыт
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Error'
+            - properties:
+                code:
+                  enum:
+                  - not_found
+    E409:
+      description: Конфликт ревизии, ключа повторения или снимка
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Error'
+            - properties:
+                code:
+                  enum:
+                  - version_conflict
+                  - idempotency_conflict
+                  - stale_context
+    E422:
+      description: Недопустимое значение, область или основание
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Error'
+            - properties:
+                code:
+                  enum:
+                  - invalid_value
+    E503:
+      description: Проверка недоступна, повтор допустим
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Error'
+            - properties:
+                code:
+                  enum:
+                  - unavailable

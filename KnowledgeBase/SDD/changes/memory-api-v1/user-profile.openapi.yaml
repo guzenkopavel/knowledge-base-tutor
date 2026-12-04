@@ -1,0 +1,1264 @@
+openapi: 3.1.1
+info:
+  title: Цифровой профиль пользователя
+  version: 1.0.0
+servers:
+- url: https://profiles.example.invalid/v1
+security:
+- bearer: []
+paths:
+  /dictionary:
+    get:
+      operationId: getProfileDictionary
+      summary: Загрузить версию справочника типов и действий
+      x-permission: profile.dictionary
+      description: Без revision возвращается текущий словарь продукта. По номеру возвращается соответствующая неизменяемая редакция. Неизвестная или недоступная редакция даёт 404. Для действующего снимка его редакция доступна уполномоченному читателю.
+      parameters:
+      - name: revision
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      responses:
+        '200':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Dictionary'
+              example:
+                dictionary_revision: 1
+                fields:
+                - field: music.instrument
+                  value_type: string
+                  allowed_values: []
+                  purpose: fact
+                  action_axis: null
+                  accept_hypothesis: false
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+  /users/{user_id}/claims:
+    get:
+      operationId: listUserClaims
+      summary: Показать субъекту собственные значения и кандидатов
+      x-permission: profile.manage
+      parameters:
+      - name: user_id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 25
+      - name: state
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - active
+          - candidate
+          - disputed
+      responses:
+        '200':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OwnerPage'
+              example:
+                profile_version: 1
+                items:
+                - claim_id: c1
+                  revision: 1
+                  state: active
+                  fact:
+                    field: music.instrument
+                    value: альт
+                    kind: stated_fact
+                  basis_type: setting
+                  qualifier: {}
+                  initiative: deny
+                  recorded_at: '2026-12-04T12:00:00Z'
+                next_cursor: null
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+    post:
+      operationId: addUserClaim
+      summary: Принять настройку, импорт или обоснованное извлечение
+      x-permission: profile.write
+      parameters:
+      - name: user_id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+        description: Ключ одного намерения. При транспортном повторе сохранить.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SetClaim'
+            example:
+              expected_profile_version: 0
+              input:
+                fact:
+                  field: music.instrument
+                  value: альт
+                  kind: stated_fact
+                basis:
+                  type: setting
+                  form_id: settings1
+      responses:
+        '201':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Receipt'
+              example:
+                profile_version: 1
+                claim_id: c1
+                revision: 1
+                state: active
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+  /users/{user_id}/claims/{claim_id}/changes:
+    post:
+      operationId: changeUserClaim
+      summary: Исправить, подтвердить, отклонить, ограничить или забыть
+      x-permission: profile.manage
+      parameters:
+      - name: user_id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+      - name: claim_id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+        description: Ключ одного намерения. При транспортном повторе сохранить.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Change'
+            example:
+              action: replace
+              expected_profile_version: 1
+              expected_revision: 1
+              input:
+                fact:
+                  field: music.instrument
+                  value: виолончель
+                  kind: stated_fact
+                basis:
+                  type: setting
+                  form_id: settings2
+      responses:
+        '200':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Receipt'
+              example:
+                profile_version: 2
+                claim_id: c1
+                revision: 2
+                state: active
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+  /users/{user_id}/access:
+    get:
+      operationId: getUserAccess
+      summary: Прочитать ограничения субъекта
+      x-permission: profile.manage
+      parameters:
+      - name: user_id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+      responses:
+        '200':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessState'
+              example:
+                profile_version: 1
+                access:
+                  readers:
+                    mode: product_policy
+                  allow_group: false
+                  excluded_fields: []
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+    put:
+      operationId: setUserAccess
+      summary: Заменить ограничения в пределах внешнего допуска
+      x-permission: profile.manage
+      parameters:
+      - name: user_id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+        description: Ключ одного намерения. При транспортном повторе сохранить.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangeAccess'
+            example:
+              expected_profile_version: 1
+              access:
+                readers:
+                  mode: product_policy
+                allow_group: false
+                excluded_fields:
+                - music.instrument
+      responses:
+        '200':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessState'
+              example:
+                profile_version: 2
+                access:
+                  readers:
+                    mode: product_policy
+                  allow_group: false
+                  excluded_fields:
+                  - music.instrument
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+  /users/{user_id}/views:
+    post:
+      operationId: readUserProjection
+      summary: Подготовить разрешённые значения для заданного чтения
+      x-permission: profile.project
+      description: Вызывается напрямую авторизованным потребителем или делегированно через Memory. Селекторы проверяются по удостоверенной области. Снимок закрепляет редакцию словаря. При запрете поля его значение отсутствует, при отзыве или истечении ранее запрошенного снимка возвращается 409 stale_context.
+      parameters:
+      - name: user_id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ViewRequest'
+            example:
+              read_id: read1
+              scope:
+                tenant: studio
+                user: lina
+                persona: mira
+                relation: rel-mira
+                channel: telegram
+                audience: private
+                scene: null
+                branch: main
+              as_of: '2026-12-04T12:00:00Z'
+              known_at: '2026-12-04T12:00:00Z'
+              mode: live
+      responses:
+        '200':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Projection'
+              example:
+                profile_version: 1
+                profile_snapshot: profile-s1
+                dictionary_revision: 1
+                expires_at: '2026-12-04T12:01:00Z'
+                features:
+                - view_id: view-c1
+                  revision: 1
+                  field: music.instrument
+                  value: альт
+                  qualifier: {}
+                  use: on_request
+                next_cursor: null
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+  /internal/source-changes:
+    post:
+      operationId: invalidateSource
+      summary: Инвалидировать производные от источника
+      x-permission: memory.invalidate
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+        description: Ключ одного намерения. При транспортном повторе сохранить.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Invalidation'
+            example:
+              event_id: me2
+              user: lina
+              source_id: e1
+              source_revision: 2
+              source_epoch: 8
+              action: forgotten
+      responses:
+        '200':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ack'
+              example:
+                event_id: me2
+                state: applied
+                profile_version: 3
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+  /users/{user_id}/erasure:
+    post:
+      operationId: eraseUserProfile
+      summary: Стереть значения и закрыть воспроизведение прежних оснований
+      x-permission: profile.erase
+      parameters:
+      - name: user_id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+        description: Ключ одного намерения. При транспортном повторе сохранить.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Erase'
+            example:
+              expected_profile_version: 2
+      responses:
+        '200':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erased'
+              example:
+                profile_version: 3
+                state: erased
+                erased_at: '2026-12-04T12:00:00Z'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+  schemas:
+    Id:
+      type: string
+      pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+    Revision:
+      type: integer
+      minimum: 1
+    Error:
+      type: object
+      additionalProperties: false
+      properties:
+        code:
+          type: string
+          enum:
+          - invalid_request
+          - unauthenticated
+          - forbidden
+          - not_found
+          - version_conflict
+          - idempotency_conflict
+          - stale_context
+          - invalid_value
+          - unavailable
+        message:
+          type: string
+          minLength: 1
+          maxLength: 2000
+      required:
+      - code
+      - message
+    Fact:
+      allOf:
+      - $ref: ./openapi.yaml#/components/schemas/Fact
+      - properties:
+          kind:
+            type: string
+            enum:
+            - stated_fact
+            - stated_preference
+            - reported_plan
+            - reported_event
+            - hypothesis
+    Basis:
+      oneOf:
+      - type: object
+        additionalProperties: false
+        properties:
+          type:
+            const: setting
+          form_id:
+            type: string
+            pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        required:
+        - type
+        - form_id
+      - type: object
+        additionalProperties: false
+        properties:
+          type:
+            const: import
+          import_id:
+            type: string
+            pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+          item_id:
+            type: string
+            pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+          source_revision:
+            type: integer
+            minimum: 1
+        required:
+        - type
+        - import_id
+        - item_id
+        - source_revision
+      - type: object
+        additionalProperties: false
+        properties:
+          type:
+            const: memory
+          proofs:
+            type: array
+            maxItems: 16
+            items:
+              type: string
+              pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+            minItems: 1
+            uniqueItems: true
+        required:
+        - type
+        - proofs
+    Qualifier:
+      type: object
+      additionalProperties: false
+      properties:
+        domain:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        situation:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+    ClaimInput:
+      type: object
+      additionalProperties: false
+      properties:
+        fact:
+          $ref: '#/components/schemas/Fact'
+        qualifier:
+          $ref: '#/components/schemas/Qualifier'
+        basis:
+          $ref: '#/components/schemas/Basis'
+      required:
+      - fact
+      - basis
+    SetClaim:
+      type: object
+      additionalProperties: false
+      properties:
+        expected_profile_version:
+          type: integer
+          minimum: 0
+        input:
+          $ref: '#/components/schemas/ClaimInput'
+      required:
+      - expected_profile_version
+      - input
+    Claim:
+      type: object
+      additionalProperties: false
+      properties:
+        claim_id:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        revision:
+          type: integer
+          minimum: 1
+        state:
+          type: string
+          enum:
+          - active
+          - candidate
+          - disputed
+        fact:
+          $ref: '#/components/schemas/Fact'
+        basis_type:
+          type: string
+          enum:
+          - setting
+          - import
+          - memory
+        qualifier:
+          $ref: '#/components/schemas/Qualifier'
+        initiative:
+          type: string
+          enum:
+          - allow
+          - deny
+        recorded_at:
+          type: string
+          format: date-time
+      required:
+      - claim_id
+      - revision
+      - state
+      - fact
+      - basis_type
+      - qualifier
+      - initiative
+      - recorded_at
+    Receipt:
+      type: object
+      additionalProperties: false
+      properties:
+        profile_version:
+          type: integer
+          minimum: 0
+        claim_id:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        revision:
+          type: integer
+          minimum: 1
+        state:
+          type: string
+          enum:
+          - active
+          - candidate
+          - disputed
+          - forgotten
+          - rejected
+      required:
+      - profile_version
+      - claim_id
+      - revision
+      - state
+    OwnerPage:
+      type: object
+      additionalProperties: false
+      properties:
+        profile_version:
+          type: integer
+          minimum: 0
+        items:
+          type: array
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/Claim'
+        next_cursor:
+          anyOf:
+          - type: string
+            pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+          - type: 'null'
+      required:
+      - profile_version
+      - items
+      - next_cursor
+    Change:
+      oneOf:
+      - type: object
+        additionalProperties: false
+        properties:
+          action:
+            const: replace
+          expected_profile_version:
+            type: integer
+            minimum: 0
+          expected_revision:
+            type: integer
+            minimum: 1
+          input:
+            $ref: '#/components/schemas/ClaimInput'
+        required:
+        - action
+        - expected_profile_version
+        - expected_revision
+        - input
+      - type: object
+        additionalProperties: false
+        properties:
+          action:
+            type: string
+            enum:
+            - confirm
+            - reject
+            - forget
+          expected_profile_version:
+            type: integer
+            minimum: 0
+          expected_revision:
+            type: integer
+            minimum: 1
+        required:
+        - action
+        - expected_profile_version
+        - expected_revision
+      - type: object
+        additionalProperties: false
+        properties:
+          action:
+            const: set_mention
+          expected_profile_version:
+            type: integer
+            minimum: 0
+          expected_revision:
+            type: integer
+            minimum: 1
+          initiative:
+            type: string
+            enum:
+            - allow
+            - deny
+        required:
+        - action
+        - expected_profile_version
+        - expected_revision
+        - initiative
+    Access:
+      type: object
+      additionalProperties: false
+      properties:
+        readers:
+          oneOf:
+          - type: object
+            additionalProperties: false
+            properties:
+              mode:
+                const: product_policy
+            required:
+            - mode
+          - type: object
+            additionalProperties: false
+            properties:
+              mode:
+                const: allowlist
+              personas:
+                type: array
+                maxItems: 100
+                items:
+                  type: string
+                  pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+                uniqueItems: true
+            required:
+            - mode
+            - personas
+        allow_group:
+          type: boolean
+        excluded_fields:
+          type: array
+          maxItems: 100
+          items:
+            type: string
+            pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+          uniqueItems: true
+      required:
+      - readers
+      - allow_group
+      - excluded_fields
+    AccessState:
+      type: object
+      additionalProperties: false
+      properties:
+        profile_version:
+          type: integer
+          minimum: 0
+        access:
+          $ref: '#/components/schemas/Access'
+      required:
+      - profile_version
+      - access
+    ChangeAccess:
+      type: object
+      additionalProperties: false
+      properties:
+        expected_profile_version:
+          type: integer
+          minimum: 0
+        access:
+          $ref: '#/components/schemas/Access'
+      required:
+      - expected_profile_version
+      - access
+    FieldDef:
+      type: object
+      additionalProperties: false
+      properties:
+        field:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        value_type:
+          type: string
+          enum:
+          - string
+          - number
+          - boolean
+        allowed_values:
+          type: array
+          maxItems: 100
+          items:
+            type:
+            - string
+            - number
+            - boolean
+            maxLength: 4096
+        purpose:
+          type: string
+          enum:
+          - fact
+          - preference
+          - observation
+        action_axis:
+          anyOf:
+          - type: string
+            pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+          - type: 'null'
+        accept_hypothesis:
+          type: boolean
+      required:
+      - field
+      - value_type
+      - allowed_values
+      - purpose
+      - action_axis
+      - accept_hypothesis
+    Dictionary:
+      type: object
+      additionalProperties: false
+      properties:
+        dictionary_revision:
+          type: integer
+          minimum: 1
+        fields:
+          type: array
+          maxItems: 200
+          items:
+            $ref: '#/components/schemas/FieldDef'
+      required:
+      - dictionary_revision
+      - fields
+    ViewRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        read_id:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        purpose:
+          type: string
+          enum: [direct_answer, initiative]
+          default: direct_answer
+          description: Снимок действует только для указанной цели. Для инициативы необходимо явное значение initiative и разрешение на инициативное использование поля.
+        scope:
+          $ref: ./openapi.yaml#/components/schemas/Scope
+        as_of:
+          type: string
+          format: date-time
+        known_at:
+          type: string
+          format: date-time
+        mode:
+          type: string
+          enum:
+          - live
+          - at
+          - between
+          - changes
+        valid_at:
+          type: string
+          format: date-time
+        from:
+          type: string
+          format: date-time
+        before:
+          type: string
+          format: date-time
+        since_profile_version:
+          type: integer
+          minimum: 0
+        profile_snapshot:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        fields:
+          type: array
+          maxItems: 100
+          items:
+            type: string
+            pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+          uniqueItems: true
+        cursor:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+      required:
+      - read_id
+      - scope
+      - as_of
+      - known_at
+      - mode
+      oneOf:
+      - properties:
+          mode:
+            const: live
+        not:
+          anyOf:
+          - required:
+            - valid_at
+          - required:
+            - from
+          - required:
+            - before
+          - required:
+            - since_profile_version
+      - properties:
+          mode:
+            const: at
+        required:
+        - valid_at
+        not:
+          anyOf:
+          - required:
+            - from
+          - required:
+            - before
+          - required:
+            - since_profile_version
+      - properties:
+          mode:
+            const: between
+        required:
+        - from
+        - before
+        not:
+          anyOf:
+          - required:
+            - valid_at
+          - required:
+            - since_profile_version
+      - properties:
+          mode:
+            const: changes
+        required:
+        - since_profile_version
+        not:
+          anyOf:
+          - required:
+            - valid_at
+          - required:
+            - from
+          - required:
+            - before
+    Feature:
+      type: object
+      additionalProperties: false
+      properties:
+        view_id:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        revision:
+          type: integer
+          minimum: 1
+        field:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        value:
+          type:
+          - string
+          - number
+          - boolean
+          maxLength: 4096
+        qualifier:
+          $ref: '#/components/schemas/Qualifier'
+        use:
+          type: string
+          enum:
+          - apply_silently
+          - on_request
+          - may_ask
+      required:
+      - view_id
+      - revision
+      - field
+      - value
+      - qualifier
+      - use
+    Projection:
+      type: object
+      additionalProperties: false
+      properties:
+        profile_version:
+          type: integer
+          minimum: 0
+        dictionary_revision:
+          type: integer
+          minimum: 1
+        profile_snapshot:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        expires_at:
+          type: string
+          format: date-time
+        features:
+          type: array
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/Feature'
+        next_cursor:
+          anyOf:
+          - type: string
+            pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+          - type: 'null'
+      required:
+      - profile_version
+      - profile_snapshot
+      - dictionary_revision
+      - expires_at
+      - features
+      - next_cursor
+    Invalidation:
+      type: object
+      additionalProperties: false
+      properties:
+        event_id:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        user:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        source_id:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        source_revision:
+          type: integer
+          minimum: 1
+        action:
+          type: string
+          enum:
+          - corrected
+          - forgotten
+          - rewound
+          - access_changed
+        source_epoch:
+          type: integer
+          minimum: 0
+      required:
+      - event_id
+      - user
+      - source_id
+      - source_revision
+      - action
+      - source_epoch
+    Ack:
+      type: object
+      additionalProperties: false
+      properties:
+        event_id:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        state:
+          type: string
+          enum:
+          - applied
+          - duplicate
+        profile_version:
+          type: integer
+          minimum: 0
+      required:
+      - event_id
+      - state
+      - profile_version
+    Erase:
+      type: object
+      additionalProperties: false
+      properties:
+        expected_profile_version:
+          type: integer
+          minimum: 0
+      required:
+      - expected_profile_version
+    Erased:
+      type: object
+      additionalProperties: false
+      properties:
+        profile_version:
+          type: integer
+          minimum: 0
+        state:
+          const: erased
+        erased_at:
+          type: string
+          format: date-time
+      required:
+      - profile_version
+      - state
+      - erased_at
+  responses:
+    E400:
+      description: Неверная форма запроса
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Error'
+            - properties:
+                code:
+                  enum:
+                  - invalid_request
+    E401:
+      description: Требуется credential
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Error'
+            - properties:
+                code:
+                  enum:
+                  - unauthenticated
+    E403:
+      description: Нет полномочия на класс операции
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Error'
+            - properties:
+                code:
+                  enum:
+                  - forbidden
+    E404:
+      description: Объект отсутствует или скрыт
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Error'
+            - properties:
+                code:
+                  enum:
+                  - not_found
+    E409:
+      description: Конфликт ревизии, ключа повторения или снимка
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Error'
+            - properties:
+                code:
+                  enum:
+                  - version_conflict
+                  - idempotency_conflict
+                  - stale_context
+    E422:
+      description: Недопустимое значение, область или основание
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Error'
+            - properties:
+                code:
+                  enum:
+                  - invalid_value
+    E503:
+      description: Проверка недоступна, повтор допустим
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Error'
+            - properties:
+                code:
+                  enum:
+                  - unavailable

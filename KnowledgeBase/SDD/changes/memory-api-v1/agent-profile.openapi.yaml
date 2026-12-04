@@ -1,0 +1,1065 @@
+openapi: 3.1.1
+info:
+  title: Цифровой профиль агента
+  version: 1.0.0
+servers:
+- url: https://personas.example.invalid/v1
+security:
+- bearer: []
+paths:
+  /personas:
+    get:
+      operationId: listPersonas
+      summary: Доступные действующие персонажи
+      x-permission: persona.read
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 25
+      responses:
+        '200':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Catalogue'
+              example:
+                items:
+                - persona_id: mira
+                  revision: 1
+                  name: Мира
+                next_cursor: null
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+    post:
+      operationId: createPersona
+      summary: Опубликовать первую версию
+      x-permission: persona.author
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+        description: Ключ одного намерения. При транспортном повторе сохранить.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Create'
+            example:
+              persona_id: mira
+              visibility: tenant
+              card:
+                name: Мира
+                age_band: adult
+                profession: наставница
+                domains:
+                - музыка
+                tone:
+                  warmth: warm
+                  address: formal
+                  length: balanced
+                editable:
+                - length
+                - warmth
+      responses:
+        '201':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Version'
+              example:
+                persona_id: mira
+                revision: 1
+                visibility: tenant
+                card:
+                  name: Мира
+                  age_band: adult
+                  profession: наставница
+                  domains:
+                  - музыка
+                  tone:
+                    warmth: warm
+                    address: formal
+                    length: balanced
+                  editable:
+                  - length
+                  - warmth
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+  /personas/{persona_id}/versions:
+    post:
+      operationId: publishPersona
+      summary: Опубликовать полную новую редакцию
+      x-permission: persona.author
+      parameters:
+      - name: persona_id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+        description: Ключ одного намерения. При транспортном повторе сохранить.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Publish'
+            example:
+              expected_revision: 1
+              card:
+                name: Мира
+                age_band: adult
+                profession: наставница
+                domains:
+                - музыка
+                tone:
+                  warmth: warm
+                  address: formal
+                  length: balanced
+                editable:
+                - length
+                - warmth
+      responses:
+        '201':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Version'
+              example:
+                persona_id: mira
+                revision: 2
+                visibility: tenant
+                card:
+                  name: Мира
+                  age_band: adult
+                  profession: наставница
+                  domains:
+                  - музыка
+                  tone:
+                    warmth: warm
+                    address: formal
+                    length: balanced
+                  editable:
+                  - length
+                  - warmth
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+    get:
+      operationId: listPersonaVersions
+      summary: Доступная история публикаций
+      x-permission: persona.read
+      parameters:
+      - name: persona_id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 25
+      responses:
+        '200':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Versions'
+              example:
+                items:
+                - persona_id: mira
+                  revision: 1
+                  name: Мира
+                next_cursor: null
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+  /personas/{persona_id}/versions/{revision}:
+    get:
+      operationId: getPersonaVersion
+      summary: Прочитать конкретный канон
+      x-permission: persona.read
+      parameters:
+      - name: persona_id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+      - name: revision
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      responses:
+        '200':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Version'
+              example:
+                persona_id: mira
+                revision: 1
+                visibility: tenant
+                card:
+                  name: Мира
+                  age_band: adult
+                  profession: наставница
+                  domains:
+                  - музыка
+                  tone:
+                    warmth: warm
+                    address: formal
+                    length: balanced
+                  editable:
+                  - length
+                  - warmth
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+  /personas/{persona_id}/variants/{variant_id}:
+    put:
+      operationId: savePersonaVariant
+      summary: Создать, изменить или явно перевести свой вариант
+      x-permission: persona.customize
+      parameters:
+      - name: persona_id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+      - name: variant_id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+        description: Ключ одного намерения. При транспортном повторе сохранить.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SaveVariant'
+            example:
+              expected_revision: 0
+              base_revision: 1
+              overrides:
+                length: compact
+      responses:
+        '200':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Variant'
+              example:
+                persona_id: mira
+                variant_id: mine
+                revision: 1
+                base_revision: 1
+                overrides:
+                  length: compact
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+  /personas/{persona_id}/resolve:
+    post:
+      operationId: resolvePersona
+      summary: Получить эффективную карточку по привязке чата
+      x-permission: persona.read
+      parameters:
+      - name: persona_id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Resolve'
+            example:
+              base_revision: 1
+              variant_id: mine
+              expected_variant_revision: 1
+      responses:
+        '200':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Effective'
+              example:
+                persona_id: mira
+                base_revision: 1
+                variant_id: mine
+                variant_revision: 1
+                card:
+                  name: Мира
+                  age_band: adult
+                  profession: наставница
+                  domains:
+                  - музыка
+                  tone:
+                    warmth: warm
+                    address: formal
+                    length: compact
+                  editable:
+                  - length
+                  - warmth
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+  /personas/{persona_id}/retirement:
+    post:
+      operationId: retirePersona
+      summary: Закрыть использование персоны и вариантов
+      x-permission: persona.author
+      parameters:
+      - name: persona_id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+        description: Ключ одного намерения. При транспортном повторе сохранить.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Retire'
+            example:
+              expected_revision: 2
+      responses:
+        '200':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Retired'
+              example:
+                persona_id: mira
+                revision: 3
+                state: retired
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+  /personas/{persona_id}/variants:
+    get:
+      operationId: listPersonaVariants
+      summary: Список собственных вариантов с полями переопределения
+      x-permission: persona.customize
+      parameters:
+      - name: persona_id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 25
+      responses:
+        '200':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Variants'
+              example:
+                items:
+                - persona_id: mira
+                  variant_id: mine
+                  revision: 1
+                  base_revision: 1
+                  overrides:
+                    length: compact
+                next_cursor: null
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+        '503':
+          $ref: '#/components/responses/E503'
+components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+  schemas:
+    Id:
+      type: string
+      pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+    Revision:
+      type: integer
+      minimum: 1
+    Error:
+      type: object
+      additionalProperties: false
+      properties:
+        code:
+          type: string
+          enum:
+          - invalid_request
+          - unauthenticated
+          - forbidden
+          - not_found
+          - version_conflict
+          - idempotency_conflict
+          - stale_context
+          - invalid_value
+          - unavailable
+        message:
+          type: string
+          minLength: 1
+          maxLength: 2000
+      required:
+      - code
+      - message
+    Style:
+      type: object
+      additionalProperties: false
+      properties:
+        address:
+          type: string
+          enum:
+          - formal
+          - familiar
+        warmth:
+          type: string
+          enum:
+          - reserved
+          - warm
+        directness:
+          type: string
+          enum:
+          - gentle
+          - direct
+        register:
+          type: string
+          enum:
+          - business
+          - neutral
+          - conversational
+          - literary
+        length:
+          type: string
+          enum:
+          - compact
+          - balanced
+          - detailed
+        reasoning:
+          type: string
+          enum:
+          - examples
+          - analytical
+          - questions
+        pressure:
+          type: string
+          enum:
+          - steady
+          - expressive
+        humor:
+          type: string
+          enum:
+          - 'off'
+          - light
+        initiative:
+          type: string
+          enum:
+          - wait
+          - suggest
+    Card:
+      type: object
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        biography:
+          type: string
+          minLength: 1
+          maxLength: 2000
+        age_band:
+          type: string
+          enum:
+          - child
+          - adolescent
+          - adult
+          - older_adult
+          - unspecified
+        profession:
+          type: string
+          minLength: 1
+          maxLength: 160
+        domains:
+          type: array
+          maxItems: 24
+          items:
+            type: string
+            minLength: 1
+            maxLength: 80
+          uniqueItems: true
+        knowledge_limits:
+          type: array
+          maxItems: 16
+          items:
+            type: string
+            minLength: 1
+            maxLength: 200
+        tone:
+          $ref: '#/components/schemas/Style'
+        goals:
+          type: array
+          maxItems: 12
+          items:
+            type: string
+            minLength: 1
+            maxLength: 160
+        examples:
+          type: array
+          maxItems: 8
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              situation:
+                type: string
+                minLength: 1
+                maxLength: 160
+              reply:
+                type: string
+                minLength: 1
+                maxLength: 400
+            required:
+            - situation
+            - reply
+        editable:
+          type: array
+          maxItems: 9
+          items:
+            type: string
+            enum:
+            - address
+            - warmth
+            - directness
+            - register
+            - length
+            - reasoning
+            - pressure
+            - humor
+            - initiative
+          uniqueItems: true
+      required:
+      - name
+      - age_band
+      - profession
+      - domains
+      - tone
+      - editable
+    Version:
+      type: object
+      additionalProperties: false
+      properties:
+        persona_id:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        revision:
+          type: integer
+          minimum: 1
+        visibility:
+          type: string
+          enum:
+          - private
+          - tenant
+        card:
+          $ref: '#/components/schemas/Card'
+      required:
+      - persona_id
+      - revision
+      - visibility
+      - card
+    Catalogue:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          maxItems: 100
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              persona_id:
+                type: string
+                pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+              revision:
+                type: integer
+                minimum: 1
+              name:
+                type: string
+                minLength: 1
+                maxLength: 120
+            required:
+            - persona_id
+            - revision
+            - name
+        next_cursor:
+          anyOf:
+          - type: string
+            pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+          - type: 'null'
+      required:
+      - items
+      - next_cursor
+    Create:
+      type: object
+      additionalProperties: false
+      properties:
+        persona_id:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        visibility:
+          type: string
+          enum:
+          - private
+          - tenant
+        card:
+          $ref: '#/components/schemas/Card'
+      required:
+      - persona_id
+      - visibility
+      - card
+    Publish:
+      type: object
+      additionalProperties: false
+      properties:
+        expected_revision:
+          type: integer
+          minimum: 1
+        card:
+          $ref: '#/components/schemas/Card'
+      required:
+      - expected_revision
+      - card
+    Retire:
+      type: object
+      additionalProperties: false
+      properties:
+        expected_revision:
+          type: integer
+          minimum: 1
+      required:
+      - expected_revision
+    Retired:
+      type: object
+      additionalProperties: false
+      properties:
+        persona_id:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        revision:
+          type: integer
+          minimum: 1
+        state:
+          const: retired
+      required:
+      - persona_id
+      - revision
+      - state
+    SaveVariant:
+      type: object
+      additionalProperties: false
+      properties:
+        expected_revision:
+          type: integer
+          minimum: 0
+        base_revision:
+          type: integer
+          minimum: 1
+        overrides:
+          $ref: '#/components/schemas/Style'
+      required:
+      - expected_revision
+      - base_revision
+      - overrides
+    Variant:
+      type: object
+      additionalProperties: false
+      properties:
+        variant_id:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        persona_id:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        revision:
+          type: integer
+          minimum: 1
+        base_revision:
+          type: integer
+          minimum: 1
+        overrides:
+          $ref: '#/components/schemas/Style'
+      required:
+      - variant_id
+      - persona_id
+      - revision
+      - base_revision
+      - overrides
+    Resolve:
+      type: object
+      additionalProperties: false
+      properties:
+        base_revision:
+          type: integer
+          minimum: 1
+        variant_id:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        expected_variant_revision:
+          type: integer
+          minimum: 1
+      dependentRequired:
+        expected_variant_revision:
+        - variant_id
+    Effective:
+      type: object
+      additionalProperties: false
+      properties:
+        persona_id:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        base_revision:
+          type: integer
+          minimum: 1
+        variant_id:
+          anyOf:
+          - type: string
+            pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+          - type: 'null'
+        variant_revision:
+          anyOf:
+          - type: integer
+            minimum: 1
+          - type: 'null'
+        card:
+          $ref: '#/components/schemas/Card'
+      required:
+      - persona_id
+      - base_revision
+      - variant_id
+      - variant_revision
+      - card
+      oneOf:
+      - properties:
+          variant_id:
+            type: 'null'
+          variant_revision:
+            type: 'null'
+      - properties:
+          variant_id:
+            type: string
+            pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+          variant_revision:
+            type: integer
+            minimum: 1
+    Variants:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/Variant'
+        next_cursor:
+          anyOf:
+          - type: string
+            pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+          - type: 'null'
+      required:
+      - items
+      - next_cursor
+    Versions:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          maxItems: 100
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              persona_id:
+                type: string
+                pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+              revision:
+                type: integer
+                minimum: 1
+              name:
+                type: string
+                minLength: 1
+                maxLength: 120
+            required:
+            - persona_id
+            - revision
+            - name
+        next_cursor:
+          anyOf:
+          - type: string
+            pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+          - type: 'null'
+      required:
+      - items
+      - next_cursor
+  responses:
+    E400:
+      description: Неверная форма запроса
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Error'
+            - properties:
+                code:
+                  enum:
+                  - invalid_request
+    E401:
+      description: Требуется credential
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Error'
+            - properties:
+                code:
+                  enum:
+                  - unauthenticated
+    E403:
+      description: Нет полномочия на класс операции
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Error'
+            - properties:
+                code:
+                  enum:
+                  - forbidden
+    E404:
+      description: Объект отсутствует или скрыт
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Error'
+            - properties:
+                code:
+                  enum:
+                  - not_found
+    E409:
+      description: Конфликт ревизии, ключа повторения или снимка
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Error'
+            - properties:
+                code:
+                  enum:
+                  - version_conflict
+                  - idempotency_conflict
+                  - stale_context
+    E422:
+      description: Недопустимое значение, область или основание
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Error'
+            - properties:
+                code:
+                  enum:
+                  - invalid_value
+    E503:
+      description: Проверка недоступна, повтор допустим
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Error'
+            - properties:
+                code:
+                  enum:
+                  - unavailable
