@@ -34,6 +34,39 @@ MAX_STATE_BYTES = 2_000_000
 Result = TypeVar("Result")
 
 
+def repository_root_from(start: Path) -> Optional[Path]:
+    current = start.resolve()
+    for candidate in (current,) + tuple(current.parents):
+        if (candidate / ".git").exists():
+            return candidate
+    return None
+
+
+def git_directory(repository_root: Path) -> Optional[Path]:
+    marker = repository_root / ".git"
+    if marker.is_dir():
+        return marker
+    if marker.is_file():
+        try:
+            first_line = marker.read_text(encoding="utf-8").splitlines()[0]
+        except (OSError, UnicodeError, IndexError):
+            return None
+        if not first_line.startswith("gitdir:"):
+            return None
+        value = first_line.split(":", 1)[1].strip()
+        path = Path(value)
+        return path if path.is_absolute() else (repository_root / path).resolve()
+    return None
+
+
+def ledger_is_disabled(git_dir: Path) -> bool:
+    switches = ("SDD_EXECUTION_LEDGER", "TUTOR_EXECUTION_LEDGER")
+    return (git_dir / "execution-ledger.disabled").exists() or any(
+        os.environ.get(key, "").strip().lower() in {"0", "false", "no", "off"}
+        for key in switches
+    )
+
+
 @dataclass(frozen=True)
 class ExecutionOwner:
     host: str
@@ -47,6 +80,11 @@ class StateStore:
 
     def path_for(self, _owner: object = None) -> Path:
         return self.root / "state.json"
+
+    def interaction_count(self, owner: ExecutionOwner) -> Optional[int]:
+        document = self._load(self.path_for())
+        saved = document["owners"].get(_owner_digest(owner))
+        return LedgerState.from_dict(saved).interaction_count if saved is not None else None
 
     def update(
         self,

@@ -16,13 +16,15 @@ from ledger_core import Category, Coverage, Effect, Interaction
 from ledger_runtime import (
     ExecutionOwner,
     StateStore,
+    git_directory,
+    ledger_is_disabled,
     process_interactions,
     process_session_start,
+    repository_root_from,
 )
 from ledger_shell import classify_shell
 
 
-DISABLED_VALUES = {"0", "false", "no", "off"}
 READ_ONLY_TOOLS = {"Glob", "Grep", "WebFetch", "WebSearch"}
 TRANSIENT_TOOLS = {
     "AskUserQuestion",
@@ -95,36 +97,6 @@ def process_payload(
         return None
 
     return None
-
-
-def repository_root_from(start: Path) -> Optional[Path]:
-    current = start.resolve()
-    for candidate in (current,) + tuple(current.parents):
-        if (candidate / ".git").exists():
-            return candidate
-    return None
-
-
-def git_directory(repository_root: Path) -> Optional[Path]:
-    marker = repository_root / ".git"
-    if marker.is_dir():
-        return marker
-    if marker.is_file():
-        try:
-            first_line = marker.read_text(encoding="utf-8").splitlines()[0]
-        except (OSError, UnicodeError, IndexError):
-            return None
-        if not first_line.startswith("gitdir:"):
-            return None
-        value = first_line.split(":", 1)[1].strip()
-        path = Path(value)
-        return path if path.is_absolute() else (repository_root / path).resolve()
-    return None
-
-
-def ledger_is_disabled(git_dir: Path) -> bool:
-    configured = os.environ.get("TUTOR_EXECUTION_LEDGER", "").strip().lower()
-    return configured in DISABLED_VALUES or (git_dir / "execution-ledger.disabled").exists()
 
 
 def _classify_tool(
