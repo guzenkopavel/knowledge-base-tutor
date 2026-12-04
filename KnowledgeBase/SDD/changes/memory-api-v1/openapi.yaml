@@ -1,7 +1,7 @@
 openapi: 3.1.1
 info:
   title: Память цифрового собеседника
-  version: 1.0.0-draft.1
+  version: 1.0.0-draft.2
   description: Кандидат v1. Базовый путь /v1. Домен примера зарезервирован, опубликованный сервер отсутствует. Правила
     вызовов — client.md.
 servers:
@@ -28,6 +28,8 @@ paths:
                   $ref: '#/components/examples/EmptySession'
                 WebSession:
                   $ref: '#/components/examples/WebSession'
+                LiterarySession:
+                  $ref: '#/components/examples/LiterarySession'
         '400':
           $ref: '#/components/responses/E400'
         '401':
@@ -57,6 +59,10 @@ paths:
                 $ref: '#/components/examples/OpenMira'
               OpenWeb:
                 $ref: '#/components/examples/OpenWeb'
+              OpenLiterary:
+                $ref: '#/components/examples/OpenLiterary'
+      description: Возвращает действующие права чтения и накопления для этого потребителя из конфигурации приложения,
+        режима подключения и полномочий вызывающего. Начальный режим задаёт продукт.
   /sessions/{session_id}/events:
     post:
       operationId: appendEvent
@@ -118,6 +124,11 @@ paths:
                 $ref: '#/components/examples/Call'
               SameInput:
                 $ref: '#/components/examples/SameInput'
+              DuringPause:
+                $ref: '#/components/examples/DuringPause'
+      description: При выключенном накоплении возвращается 403 memory_disabled. После возобновления просроченную эпоху
+        или write_ref отклонить с 409 stale_context. Новым допуском нельзя ретроспективно записать реплики интервала
+        паузы.
   /sessions/{session_id}/commands:
     post:
       operationId: applyCommand
@@ -148,10 +159,20 @@ paths:
                   $ref: '#/components/examples/QuietAck'
                 RewindAck:
                   $ref: '#/components/examples/RewindAck'
-                ShareAck:
-                  $ref: '#/components/examples/ShareAck'
                 Disabled:
                   $ref: '#/components/examples/Disabled'
+                MusicAck:
+                  $ref: '#/components/examples/MusicAck'
+                MiraAddressAck:
+                  $ref: '#/components/examples/MiraAddressAck'
+                LiteraryAddressAck:
+                  $ref: '#/components/examples/LiteraryAddressAck'
+                CorrectInstrumentAck:
+                  $ref: '#/components/examples/CorrectInstrumentAck'
+                InstrumentGone:
+                  $ref: '#/components/examples/InstrumentGone'
+                ResumedPolicy:
+                  $ref: '#/components/examples/ResumedPolicy'
         '400':
           $ref: '#/components/responses/E400'
         '401':
@@ -191,13 +212,25 @@ paths:
                 $ref: '#/components/examples/QuietPlan'
               Rewind:
                 $ref: '#/components/examples/Rewind'
-              SharePreference:
-                $ref: '#/components/examples/SharePreference'
               Disable:
                 $ref: '#/components/examples/Disable'
-      description: remember по consent_ref требует memory.write_explicit и права на происхождение сведений. Остальные
-        команды требуют owner.manage и текущую if_version. Для revise нужен действующий consent_ref. Доступ к owner-командам
-        возможен с замороженной памятью для удаления и сужения прав, а также для осознанного включения.
+              Music:
+                $ref: '#/components/examples/Music'
+              MiraAddress:
+                $ref: '#/components/examples/MiraAddress'
+              LiteraryAddress:
+                $ref: '#/components/examples/LiteraryAddress'
+              CorrectInstrument:
+                $ref: '#/components/examples/CorrectInstrument'
+              ForgetInstrument:
+                $ref: '#/components/examples/ForgetInstrument'
+              Resume:
+                $ref: '#/components/examples/Resume'
+      description: remember требует memory.write_explicit и действующего write_ref. revise дополнительно требует owner.manage,
+        как и остальные команды владельца. set_policy требует product.policy. Все команды кроме remember требуют if_version.
+        Владелец может забыть или сузить использование при выключенной записи. Регистрация политики, выдача полномочий
+        и интерфейс пользователя принадлежат продукту. Регистратор может назначить один режим нескольким контактам.
+        Переданный контроллером policy_ref выбирает только заранее разрешённый вариант.
   /sessions/{session_id}/records:
     get:
       operationId: listRecords
@@ -278,7 +311,7 @@ paths:
           $ref: '#/components/responses/E503'
       description: Без checkpoint_id получить разрешённый дословный хвост текущей сессии. С checkpoint_id использовать
         проверенное резюме и весь незакрытый хвост. Бюджет по умолчанию 8192. Если окно не помещается, вернуть 422
-        и предложить compact.
+        и предложить compact. При закрытом чтении без курсора возвращает пустое окно. Старый checkpoint закрывается.
   /sessions/{session_id}/compact:
     post:
       operationId: compactSession
@@ -331,7 +364,8 @@ paths:
                 $ref: '#/components/examples/BadBudget'
       description: Синхронно вернуть достаточное для продолжения окно. В stored выдаётся checkpoint_id при создании
         резюме. В transient ID курсора не выдаётся, ссылки открываются клиентом. Нет скрытого запуска долгосрочного
-        извлечения.
+        извлечения. stored требует права читать историю и сохранять рабочий checkpoint. При выключенной записи используйте
+        transient с переданным клиентом материалом.
   /sessions/{session_id}/recall:
     post:
       operationId: recallSources
@@ -353,6 +387,18 @@ paths:
                   $ref: '#/components/examples/PlanHits'
                 NoHits:
                   $ref: '#/components/examples/NoHits'
+                ProfileAtLiterary:
+                  $ref: '#/components/examples/ProfileAtLiterary'
+                PrivateHidden:
+                  $ref: '#/components/examples/PrivateHidden'
+                CorrectedProfile:
+                  $ref: '#/components/examples/CorrectedProfile'
+                GoneAtLiterary:
+                  $ref: '#/components/examples/GoneAtLiterary'
+                PreviousDuringPause:
+                  $ref: '#/components/examples/PreviousDuringPause'
+                NoGapSource:
+                  $ref: '#/components/examples/NoGapSource'
         '400':
           $ref: '#/components/responses/E400'
         '401':
@@ -384,6 +430,20 @@ paths:
                 $ref: '#/components/examples/LookupPlan'
               PurgedLookup:
                 $ref: '#/components/examples/PurgedLookup'
+              FindInstrument:
+                $ref: '#/components/examples/FindInstrument'
+              TryPrivateSource:
+                $ref: '#/components/examples/TryPrivateSource'
+              FindCorrected:
+                $ref: '#/components/examples/FindCorrected'
+              CheckOldView:
+                $ref: '#/components/examples/CheckOldView'
+              ReadPrevious:
+                $ref: '#/components/examples/ReadPrevious'
+              LookForGap:
+                $ref: '#/components/examples/LookForGap'
+      description: Чтение при access.read=true независимо от access.write. Допуск вычисляется до поиска. Разрешённое
+        значение profile может вернуться без права на оригинал. Прямой поиск закрытого источника даёт пустую выдачу.
   /sessions/{session_id}/context:
     post:
       operationId: prepareContext
@@ -405,6 +465,8 @@ paths:
                   $ref: '#/components/examples/ReadOnlyPacket'
                 AfterRevisionPacket:
                   $ref: '#/components/examples/AfterRevisionPacket'
+                LiteraryPacket:
+                  $ref: '#/components/examples/LiteraryPacket'
         '400':
           $ref: '#/components/responses/E400'
         '401':
@@ -436,6 +498,10 @@ paths:
                 $ref: '#/components/examples/ReadOnly'
               AfterRevision:
                 $ref: '#/components/examples/AfterRevision'
+              LiteraryContext:
+                $ref: '#/components/examples/LiteraryContext'
+      description: Только при разрешённом чтении. Пакет пересобирается после исправления/отзыва исходника, общей записи,
+        локального правила или допуска. Материал текущего запроса при закрытой записи обрабатывается эфемерно.
   /gateway/chat/completions:
     post:
       operationId: proxyChat
@@ -650,6 +716,8 @@ components:
               $ref: '#/components/examples/Boundary'
             Unknown:
               $ref: '#/components/examples/Unknown'
+            OldGrant:
+              $ref: '#/components/examples/OldGrant'
     E413:
       description: Слишком большой вход
       content:
@@ -747,8 +815,8 @@ components:
       - authority
       - id
       - rev
-      description: Одна редакция. При authority=client ID открывает только клиент. Service ID разрешается через
-        recall.by_refs в пределах текущих прав.
+      description: Одна редакция. При authority=client ID открывает только клиент. Service ID разрешается через recall.by_refs
+        в пределах текущих прав.
     Stamp:
       type: object
       additionalProperties: false
@@ -769,8 +837,9 @@ components:
       - version
       - policy_epoch
       - branch_rev
-      description: version — барьер чтения в отношениях; релевантный отзыв общего поля также двигает барьер у получателя.
-        seq отдельно нумерует события сессии.
+      description: version — барьер внутри пространства приложения и пользователя, сравнимый в его авторизованных
+        сессиях; числа могут иметь пропуски. Не сообщает о доступности чужих записей. policy_epoch относится к текущему
+        допуску, branch_rev к ветви сессии. seq нумерует события сессии.
     Selector:
       type: object
       additionalProperties: false
@@ -857,24 +926,38 @@ components:
           type: integer
           minimum: 0
           maximum: 2147483647
-        memory:
-          type: string
-          enum:
-          - 'off'
-          - 'on'
-        consent_ref:
+        write_ref:
           anyOf:
           - $ref: '#/components/schemas/Id'
           - type: 'null'
-          description: Только для полномочного писателя при memory=on, иначе null. Не заменяет bearer.
+          description: Выдаётся писателю по действующей политике на текущую пару и эпоху. Иначе null. Требует действительного
+            bearer и полномочий на целевую область.
+        access:
+          $ref: '#/components/schemas/Access'
       required:
       - session_id
       - scope
       - stamp
       - last_seq
-      - memory
-      - consent_ref
-      description: consent_ref выдаётся авторизованному писателю после включения; для остальных null.
+      - write_ref
+      - access
+      description: access — эффективные права вызывающего в данном контакте. При write=false история паузы недоступна
+        для последующего накопления. Управление уже записанным и transient.compact проверяются отдельно.
+      allOf:
+      - if:
+          properties:
+            access:
+              properties:
+                write:
+                  const: false
+        then:
+          properties:
+            write_ref:
+              type: 'null'
+        else:
+          properties:
+            write_ref:
+              $ref: '#/components/schemas/Id'
     Evidence:
       type: object
       additionalProperties: false
@@ -891,6 +974,7 @@ components:
           - import
           - inference
           - tool
+          - profile_view
         at:
           type: string
           format: date-time
@@ -941,6 +1025,22 @@ components:
         then:
           required:
           - recorded_at
+      - if:
+          properties:
+            origin:
+              const: profile_view
+        then:
+          properties:
+            citation:
+              const: value_only
+            modality:
+              const: structured
+            ref:
+              properties:
+                authority:
+                  const: service
+      description: Для origin=profile_view ref открывает только нормализованное представление. speaker — субъект опубликованного
+        значения, at/recorded_at — время редакции представления. Метаданные исходной личной беседы скрыты.
     Meta:
       type: object
       additionalProperties: false
@@ -976,8 +1076,8 @@ components:
         at:
           type: string
           format: date-time
-          description: Время события с UTC-смещением источника. При неточной локальной дате не превращать план в
-            состоявшийся факт.
+          description: Время события с UTC-смещением источника. При неточной локальной дате не превращать план в состоявшийся
+            факт.
         modality:
           type: string
           enum:
@@ -1112,8 +1212,8 @@ components:
           $ref: '#/components/schemas/Meta'
         data:
           $ref: '#/components/schemas/EventPayload'
-          description: text — только финальный ввод либо сгенерированный текст. Подтверждение показа/звука идёт
-            отдельным событием.
+          description: text — только финальный ввод либо сгенерированный текст. Подтверждение показа/звука идёт отдельным
+            событием.
       required:
       - meta
       - data
@@ -1123,7 +1223,7 @@ components:
       properties:
         event:
           $ref: '#/components/schemas/Event'
-        consent_ref:
+        write_ref:
           $ref: '#/components/schemas/Id'
         policy_epoch:
           type: integer
@@ -1155,7 +1255,7 @@ components:
             диапазон seq. Остальные каналы не охватывает.
       required:
       - event
-      - consent_ref
+      - write_ref
       - policy_epoch
       - branch_rev
       description: Один финальный envelope. Доставка ссылается на редакцию сообщения. Для повтора прежнего события
@@ -1268,6 +1368,7 @@ components:
           - agent_advice
           - hypothesis
           - fiction
+          - stated_fact
         effective_at:
           type: string
           format: date-time
@@ -1275,6 +1376,8 @@ components:
       - field
       - value
       - kind
+      description: kind описывает смысл и происхождение утверждения. area располагается у записи и задаёт владельца,
+        проверенного приложением.
     Target:
       oneOf:
       - type: object
@@ -1297,35 +1400,20 @@ components:
         additionalProperties: false
         properties:
           op:
-            type: string
-            const: set_memory
+            const: set_policy
           if_version:
             type: integer
             minimum: 0
             maximum: 2147483647
-          enabled:
-            type: boolean
-          consent_action:
+          policy_ref:
             $ref: '#/components/schemas/Id'
-          resume_previous:
-            type: boolean
-            default: false
-            description: При осознанном включении разрешить использование не удалённых записей до паузы. При false
-              они остаются доступны только владельцу.
         required:
         - op
         - if_version
-        - enabled
-        - consent_action
-        allOf:
-        - if:
-            properties:
-              enabled:
-                const: false
-          then:
-            not:
-              required:
-              - resume_previous
+        - policy_ref
+        description: Только доверенный контроллер product.policy применяет предварительно зарегистрированную конфигурацию
+          к потоку текущей пары. Авторизация ограничивает набор конфигураций. Начальная политика уже действует при
+          openSession.
       - type: object
         additionalProperties: false
         properties:
@@ -1336,19 +1424,34 @@ components:
             $ref: '#/components/schemas/Fact'
           basis:
             $ref: '#/components/schemas/Basis'
-          consent_ref:
+          write_ref:
             $ref: '#/components/schemas/Id'
           area:
-            type: string
-            enum:
-            - relation
-            - scene
+            $ref: '#/components/schemas/Area'
         required:
         - op
         - fact
         - basis
-        - consent_ref
+        - write_ref
         - area
+        allOf:
+        - if:
+            properties:
+              area:
+                const: profile
+          then:
+            properties:
+              fact:
+                properties:
+                  kind:
+                    enum:
+                    - stated_fact
+                    - stated_preference
+                    - reported_event
+                    - reported_plan
+        description: В profile допускается обоснованное нормализованное сведение о реальном пользователе. Сценическое
+          основание, совет агента или неподтверждённая гипотеза не допускают такого повышения области. Сервер проверяет
+          право записи и основание.
       - type: object
         additionalProperties: false
         properties:
@@ -1365,15 +1468,34 @@ components:
             $ref: '#/components/schemas/Fact'
           basis:
             $ref: '#/components/schemas/Basis'
-          consent_ref:
+          write_ref:
             $ref: '#/components/schemas/Id'
+          area:
+            $ref: '#/components/schemas/Area'
         required:
         - op
         - if_version
         - record_id
         - fact
         - basis
-        - consent_ref
+        - write_ref
+        - area
+        description: Операция проверяет совпадение area с владельцем цели. Область существующей записи неизменна.
+        allOf:
+        - if:
+            properties:
+              area:
+                const: profile
+          then:
+            properties:
+              fact:
+                properties:
+                  kind:
+                    enum:
+                    - stated_fact
+                    - stated_preference
+                    - reported_event
+                    - reported_plan
       - type: object
         additionalProperties: false
         properties:
@@ -1386,10 +1508,14 @@ components:
             maximum: 2147483647
           target:
             $ref: '#/components/schemas/Target'
+          area:
+            $ref: '#/components/schemas/Area'
         required:
         - op
         - if_version
         - target
+        - area
+        description: Операция проверяет совпадение area с владельцем цели. Область существующей записи неизменна.
       - type: object
         additionalProperties: false
         properties:
@@ -1407,35 +1533,15 @@ components:
             enum:
             - allow
             - deny
+          area:
+            $ref: '#/components/schemas/Area'
         required:
         - op
         - if_version
         - record_id
         - initiative
-      - type: object
-        additionalProperties: false
-        properties:
-          op:
-            type: string
-            const: set_recipients
-          if_version:
-            type: integer
-            minimum: 0
-            maximum: 2147483647
-          record_id:
-            $ref: '#/components/schemas/Id'
-          personas:
-            type: array
-            items:
-              $ref: '#/components/schemas/Id'
-            minItems: 0
-            maxItems: 32
-            uniqueItems: true
-        required:
-        - op
-        - if_version
-        - record_id
-        - personas
+        - area
+        description: Операция проверяет совпадение area с владельцем цели. Область существующей записи неизменна.
       - type: object
         additionalProperties: false
         properties:
@@ -1465,11 +1571,7 @@ components:
           minimum: 1
           maximum: 2147483647
         area:
-          type: string
-          enum:
-          - relation
-          - scene
-          - shared
+          $ref: '#/components/schemas/Area'
         fact:
           $ref: '#/components/schemas/Fact'
         basis:
@@ -1490,12 +1592,6 @@ components:
           enum:
           - allow
           - deny
-        recipients:
-          type: array
-          items:
-            $ref: '#/components/schemas/Id'
-          minItems: 0
-          maxItems: 32
       required:
       - record_id
       - record_rev
@@ -1505,7 +1601,21 @@ components:
       - actor
       - source_status
       - initiative
-      - recipients
+      allOf:
+      - if:
+          properties:
+            area:
+              const: profile
+        then:
+          properties:
+            fact:
+              properties:
+                kind:
+                  enum:
+                  - stated_fact
+                  - stated_preference
+                  - reported_event
+                  - reported_plan
     Receipt:
       type: object
       additionalProperties: false
@@ -1514,8 +1624,8 @@ components:
           $ref: '#/components/schemas/Id'
         stamp:
           $ref: '#/components/schemas/Stamp'
-          description: Версия на момент квитанции. Повтор ключа после отзыва не раскрывает содержимое источника
-            или действительный grant.
+          description: Версия на момент квитанции. Повтор ключа после отзыва не раскрывает содержимое источника или
+            действительный grant.
         source:
           $ref: '#/components/schemas/SourceRef'
           description: Для inline-источника возвращается его service ref, если он доступен писателю.
@@ -1529,26 +1639,33 @@ components:
           type: integer
           minimum: 1
           maximum: 2147483647
-        consent_ref:
+        write_ref:
           $ref: '#/components/schemas/Id'
         applied:
           type: string
           enum:
           - accepted
           - already_present
+        area:
+          $ref: '#/components/schemas/Area'
+        access:
+          $ref: '#/components/schemas/Access'
       required:
       - receipt_id
       - stamp
       - applied
-      description: 'Новая запись события: source и seq. Создание/правка поля: record_id и record_rev. Включение:
-        consent_ref. Повтор ключа возвращает исходную квитанцию, применение новой команды к известному источнику
-        рассматривается отдельно.'
+      description: Для события — source, seq, area физического источника. Для работы с полем — его область, ID и ревизия.
+        Для forget источника — area. Изменение политики возвращает access и при наличии права актуальный write_ref.
       allOf:
       - dependentRequired:
           seq:
           - source
+          - area
           record_rev:
           - record_id
+          record_id:
+          - record_rev
+          - area
     Records:
       type: object
       additionalProperties: false
@@ -1609,8 +1726,8 @@ components:
       - facts
       - pending
       description: facts/pending описывают доступные проекции, не историю за пределами захвата. Только клиентское
-        подтверждение именованного диапазона позволяет вернуть client_attested_range. При разовой обработке или
-        пустом окне отключённой памяти facts=not_requested и pending=false.
+        подтверждение именованного диапазона позволяет вернуть client_attested_range. При разовой обработке или пустом
+        окне при закрытом чтении facts=not_requested и pending=false.
       allOf:
       - if:
           properties:
@@ -1735,8 +1852,8 @@ components:
           type: integer
           minimum: 0
           maximum: 2147483647
-          description: o200k_base от компактного UTF-8 JSON объекта {summary,tail,open_calls}, ключи рекурсивно
-            отсортированы, Unicode без ASCII-экранирования.
+          description: o200k_base от компактного UTF-8 JSON объекта {summary,tail,open_calls}, ключи рекурсивно отсортированы,
+            Unicode без ASCII-экранирования.
         coverage:
           $ref: '#/components/schemas/Coverage'
         checkpoint_expires_at:
@@ -1849,11 +1966,7 @@ components:
       additionalProperties: false
       properties:
         area:
-          type: string
-          enum:
-          - relation
-          - scene
-          - shared
+          $ref: '#/components/schemas/Area'
         kinds:
           type: array
           items:
@@ -1865,8 +1978,9 @@ components:
             - agent_advice
             - hypothesis
             - fiction
+            - stated_fact
           minItems: 1
-          maxItems: 6
+          maxItems: 7
         event_from:
           type: string
           format: date-time
@@ -1941,10 +2055,22 @@ components:
           type: string
           minLength: 1
           maxLength: 16000
+        area:
+          $ref: '#/components/schemas/Area'
+        record_rev:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
       required:
       - evidence
       - kind
       - text
+      - area
+      dependentRequired:
+        record_id:
+        - record_rev
+        record_rev:
+        - record_id
     Hits:
       type: object
       additionalProperties: false
@@ -2007,6 +2133,7 @@ components:
           - summary
           - turn
           - episode
+          - profile_fact
         text:
           type: string
           minLength: 1
@@ -2017,10 +2144,26 @@ components:
             $ref: '#/components/schemas/Evidence'
           minItems: 0
           maxItems: 32
+        area:
+          $ref: '#/components/schemas/Area'
+        record_rev:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        record_id:
+          $ref: '#/components/schemas/Id'
       required:
       - kind
       - text
       - evidence
+      - area
+      dependentRequired:
+        record_id:
+        - record_rev
+        record_rev:
+        - record_id
+      description: area указывает владельца материала. Контекст может соединять блоки разных областей в пределах допуска.
+        Для использования нормализованного чужого источника предоставляется только profile_view.
     Packet:
       type: object
       additionalProperties: false
@@ -2038,16 +2181,16 @@ components:
             $ref: '#/components/schemas/Block'
           minItems: 0
           maxItems: 128
-          description: Сначала обязательные ограничения, затем предпочтения, резюме, хвост и эпизоды. Для точной
-            цитаты нужна evidence с citation=quote.
+          description: Сначала обязательные ограничения, затем предпочтения, резюме, хвост и эпизоды. Для точной цитаты
+            нужна evidence с citation=quote.
         rendered:
           type: string
         used_tokens:
           type: integer
           minimum: 0
           maximum: 2147483647
-          description: o200k_base от rendered. rendered = тексты blocks в том же порядке, соединённые одним LF.
-            Транспортные поля и provider framing вне бюджета.
+          description: o200k_base от rendered. rendered = тексты blocks в том же порядке, соединённые одним LF. Транспортные
+            поля и provider framing вне бюджета.
         coverage:
           $ref: '#/components/schemas/Coverage'
       required:
@@ -2158,7 +2301,7 @@ components:
           type: integer
           minimum: 0
           maximum: 2147483647
-        consent_ref:
+        write_ref:
           $ref: '#/components/schemas/Id'
         client_packet_id:
           $ref: '#/components/schemas/Id'
@@ -2184,7 +2327,7 @@ components:
         then:
           required:
           - inputs
-          - consent_ref
+          - write_ref
         else:
           not:
             anyOf:
@@ -2193,7 +2336,7 @@ components:
             - required:
               - output
             - required:
-              - consent_ref
+              - write_ref
       - if:
           properties:
             inject:
@@ -2316,6 +2459,25 @@ components:
         - source
         - seq
       description: Позиция логического события и актуальная ссылка для последующей доставки или закрепления.
+    Access:
+      type: object
+      additionalProperties: false
+      properties:
+        read:
+          type: boolean
+        write:
+          type: boolean
+      required:
+      - read
+      - write
+    Area:
+      type: string
+      enum:
+      - profile
+      - relation
+      - scene
+      description: profile принадлежит одному пользователю внутри доверенного пространства приложения. relation принадлежит
+        паре, scene — конкретной сцене и ветви пары. Сервер определяет владельца по сессии и политике.
   examples:
     OpenMira:
       value:
@@ -2342,8 +2504,10 @@ components:
           policy_epoch: 0
           branch_rev: 1
         last_seq: 0
-        memory: 'off'
-        consent_ref: null
+        write_ref: null
+        access:
+          read: false
+          write: false
     OpenWeb:
       value:
         client_session: chat-web-2
@@ -2369,14 +2533,15 @@ components:
           policy_epoch: 1
           branch_rev: 1
         last_seq: 0
-        memory: 'on'
-        consent_ref: null
+        write_ref: null
+        access:
+          read: true
+          write: false
     Enable:
       value:
-        op: set_memory
-        enabled: true
+        op: set_policy
         if_version: 0
-        consent_action: ui:on:1
+        policy_ref: standard
     Enabled:
       value:
         receipt_id: ack1
@@ -2385,7 +2550,10 @@ components:
           policy_epoch: 1
           branch_rev: 1
         applied: accepted
-        consent_ref: grant1
+        write_ref: grant1
+        access:
+          read: true
+          write: true
     SavePreference:
       value:
         op: remember
@@ -2402,7 +2570,7 @@ components:
             at: '2026-12-02T19:00:00+07:00'
             modality: structured
             text: Мне удобны короткие ответы.
-        consent_ref: grant1
+        write_ref: grant1
         area: relation
     PreferenceAck:
       value:
@@ -2418,6 +2586,7 @@ components:
           rev: 1
         record_id: m-format
         record_rev: 1
+        area: relation
     RecordsPage:
       value:
         stamp:
@@ -2447,7 +2616,6 @@ components:
           actor: u7
           source_status: explicit
           initiative: allow
-          recipients: []
         next_cursor: null
     FindPreference:
       value:
@@ -2478,6 +2646,8 @@ components:
           kind: fact
           record_id: m-format
           text: Мне удобны короткие ответы.
+          area: relation
+          record_rev: 1
         coverage:
           observation: unknown_gaps
           facts: current
@@ -2513,6 +2683,7 @@ components:
             citation: quote
             excerpt: Мне удобны короткие ответы.
             recorded_at: '2026-12-02T19:00:00+07:00'
+          area: relation
         rendered: Мне удобны короткие ответы.
         used_tokens: 7
         coverage:
@@ -2533,7 +2704,7 @@ components:
           inject: 'off'
           policy_epoch: 1
           branch_rev: 1
-          consent_ref: grant1
+          write_ref: grant1
           inputs:
           - index: 1
             selected: true
@@ -2578,13 +2749,17 @@ components:
             content: Привет!
           finish_reason: stop
     Stream:
-      value: |+
-        data: {"id":"chatcmpl-17","object":"chat.completion.chunk","created":1796220000,"model":"chat-main","choices":[{"index":0,"delta":{"role":"assistant","content":"Держу кулачки!"},"finish_reason":null}]}
+      value: 'data: {"id":"chatcmpl-17","object":"chat.completion.chunk","created":1796220000,"model":"chat-main","choices":[{"index":0,"delta":{"role":"assistant","content":"Держу
+        кулачки!"},"finish_reason":null}]}
+
 
         data: {"id":"chatcmpl-17","object":"chat.completion.chunk","created":1796220000,"model":"chat-main","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
 
+
         data: [DONE]
 
+
+        '
     SameInput:
       value:
         event:
@@ -2602,7 +2777,7 @@ components:
             kind: message
             text: Завтра первая репетиция с новой группой.
             stage: final_input
-        consent_ref: grant1
+        write_ref: grant1
         branch_rev: 1
         policy_epoch: 1
     SameAck:
@@ -2618,6 +2793,7 @@ components:
           authority: service
           id: app:r1
           rev: 1
+        area: relation
     Delivery:
       value:
         event:
@@ -2639,7 +2815,7 @@ components:
               rev: 1
             confirmed: shown
             prefix_chars: 14
-        consent_ref: grant1
+        write_ref: grant1
         branch_rev: 1
         policy_epoch: 1
     DeliveryAck:
@@ -2655,6 +2831,7 @@ components:
           authority: service
           id: app:d1
           rev: 1
+        area: relation
     EndTurn:
       value:
         event:
@@ -2670,7 +2847,7 @@ components:
             modality: text
           data:
             kind: turn_end
-        consent_ref: grant1
+        write_ref: grant1
         branch_rev: 1
         policy_epoch: 1
     EndAck:
@@ -2686,6 +2863,7 @@ components:
           authority: service
           id: app:end1
           rev: 1
+        area: relation
     NextUser:
       value:
         event:
@@ -2703,7 +2881,7 @@ components:
             kind: message
             stage: final_input
             text: Проверь мои заметки.
-        consent_ref: grant1
+        write_ref: grant1
         branch_rev: 1
         policy_epoch: 1
     NextAck:
@@ -2719,6 +2897,7 @@ components:
           authority: service
           id: app:r2
           rev: 1
+        area: relation
     Call:
       value:
         event:
@@ -2737,7 +2916,7 @@ components:
             call_id: call7
             name: notes
             arguments: '{}'
-        consent_ref: grant1
+        write_ref: grant1
         branch_rev: 1
         policy_epoch: 1
     CallAck:
@@ -2753,6 +2932,7 @@ components:
           authority: service
           id: app:c1
           rev: 1
+        area: relation
     PinPlan:
       value:
         op: remember
@@ -2766,7 +2946,7 @@ components:
           - authority: service
             id: app:r1
             rev: 1
-        consent_ref: grant1
+        write_ref: grant1
     PlanAck:
       value:
         receipt_id: ack7
@@ -2777,6 +2957,7 @@ components:
         applied: accepted
         record_id: m-plan
         record_rev: 1
+        area: relation
     LookupPlan:
       value:
         lookup:
@@ -2807,6 +2988,7 @@ components:
             recorded_at: '2026-12-02T20:10:00+07:00'
           kind: message
           text: Завтра первая репетиция с новой группой.
+          area: relation
         coverage:
           observation: unknown_gaps
           facts: partial
@@ -2842,6 +3024,7 @@ components:
             citation: quote
             excerpt: Мне удобны короткие ответы.
             recorded_at: '2026-12-02T19:00:00+07:00'
+          area: relation
         - kind: episode
           text: План на 3 декабря. Участие не подтверждено.
           evidence:
@@ -2856,9 +3039,10 @@ components:
             citation: quote
             excerpt: Завтра первая репетиция с новой группой.
             recorded_at: '2026-12-02T20:10:00+07:00'
-        rendered: |-
-          Мне удобны короткие ответы.
-          План на 3 декабря. Участие не подтверждено.
+          area: relation
+        rendered: 'Мне удобны короткие ответы.
+
+          План на 3 декабря. Участие не подтверждено.'
         used_tokens: 22
         coverage:
           observation: unknown_gaps
@@ -3154,7 +3338,8 @@ components:
             at: '2026-12-03T18:00:00+07:00'
             modality: structured
             text: Перенесли на пятницу.
-        consent_ref: grant1
+        write_ref: grant1
+        area: relation
     RevisionAck:
       value:
         receipt_id: ack10
@@ -3169,6 +3354,7 @@ components:
           authority: service
           id: app:f2
           rev: 1
+        area: relation
     ForgetPlan:
       value:
         op: forget
@@ -3178,6 +3364,7 @@ components:
             authority: service
             id: app:r1
             rev: 1
+        area: relation
     ForgetAck:
       value:
         receipt_id: ack10
@@ -3186,12 +3373,14 @@ components:
           policy_epoch: 2
           branch_rev: 1
         applied: accepted
+        area: relation
     QuietPlan:
       value:
         op: set_mention
         if_version: 9
         record_id: m-plan
         initiative: deny
+        area: relation
     QuietAck:
       value:
         receipt_id: ack10
@@ -3202,23 +3391,7 @@ components:
         applied: accepted
         record_id: m-plan
         record_rev: 2
-    SharePreference:
-      value:
-        op: set_recipients
-        if_version: 9
-        record_id: m-format
-        personas:
-        - literary
-    ShareAck:
-      value:
-        receipt_id: ack10
-        stamp:
-          version: 10
-          policy_epoch: 2
-          branch_rev: 1
-        applied: accepted
-        record_id: m-format
-        record_rev: 2
+        area: relation
     Rewind:
       value:
         op: rewind
@@ -3234,10 +3407,9 @@ components:
         applied: accepted
     Disable:
       value:
-        op: set_memory
-        enabled: false
+        op: set_policy
         if_version: 9
-        consent_action: ui:off:2
+        policy_ref: read-previous
     Disabled:
       value:
         receipt_id: ack10
@@ -3246,6 +3418,9 @@ components:
           policy_epoch: 2
           branch_rev: 1
         applied: accepted
+        access:
+          read: true
+          write: false
     BadFormat:
       value:
         code: unsupported_format
@@ -3254,7 +3429,7 @@ components:
     'Off':
       value:
         code: memory_disabled
-        message: Память в этой области приостановлена.
+        message: Политика запрещает долговременную запись для этой попытки.
         request_id: req-err
     Stale:
       value:
@@ -3319,6 +3494,7 @@ components:
             modality: structured
             citation: quote
             excerpt: Перенесли на пятницу.
+          area: relation
         rendered: План перенесли на пятницу, 4 декабря.
         used_tokens: 12
         coverage:
@@ -3369,6 +3545,453 @@ components:
           budget:
             tokens: 256
             encoding: o200k_base
+    Music:
+      value:
+        op: remember
+        fact:
+          field: instrument
+          value: виолончель
+          kind: stated_fact
+        basis:
+          inline:
+            id: app:Music
+            rev: 1
+            speaker: u7
+            origin: conversation
+            at: '2026-12-04T10:00:00+07:00'
+            modality: text
+            text: Я уже семь лет играю на виолончели.
+        write_ref: grant1
+        area: profile
+    MusicAck:
+      value:
+        receipt_id: ack-Music
+        stamp:
+          version: 10
+          policy_epoch: 1
+          branch_rev: 1
+        applied: accepted
+        source:
+          authority: service
+          id: app:Music
+          rev: 1
+        record_id: m-interest
+        record_rev: 1
+        area: profile
+    MiraAddress:
+      value:
+        op: remember
+        fact:
+          field: address
+          value: ты
+          kind: stated_preference
+        basis:
+          inline:
+            id: app:MiraAddress
+            rev: 1
+            speaker: u7
+            origin: conversation
+            at: '2026-12-04T10:00:00+07:00'
+            modality: text
+            text: Мира, давай на ты.
+        write_ref: grant1
+        area: relation
+    MiraAddressAck:
+      value:
+        receipt_id: ack-MiraAddress
+        stamp:
+          version: 11
+          policy_epoch: 1
+          branch_rev: 1
+        applied: accepted
+        source:
+          authority: service
+          id: app:MiraAddress
+          rev: 1
+        record_id: m-mira-address
+        record_rev: 1
+        area: relation
+    OpenLiterary:
+      value:
+        client_session: literary-web
+        select:
+          user: u7
+          persona: literary
+          channel: web
+          audience: private
+    LiterarySession:
+      value:
+        session_id: s3
+        scope:
+          tenant: studio
+          user: u7
+          persona: literary
+          relation: u7:literary
+          channel: web
+          audience: private
+          scene: null
+          branch: main
+        stamp:
+          version: 11
+          policy_epoch: 1
+          branch_rev: 1
+        last_seq: 0
+        write_ref: lit1
+        access:
+          read: true
+          write: true
+    LiteraryAddress:
+      value:
+        op: remember
+        fact:
+          field: address
+          value: вы
+          kind: stated_preference
+        basis:
+          inline:
+            id: app:LiteraryAddress
+            rev: 1
+            speaker: u7
+            origin: conversation
+            at: '2026-12-04T10:00:00+07:00'
+            modality: text
+            text: Пожалуйста, обращайтесь ко мне на вы.
+        write_ref: lit1
+        area: relation
+    LiteraryAddressAck:
+      value:
+        receipt_id: ack-LiteraryAddress
+        stamp:
+          version: 12
+          policy_epoch: 1
+          branch_rev: 1
+        applied: accepted
+        source:
+          authority: service
+          id: app:LiteraryAddress
+          rev: 1
+        record_id: m-lit-address
+        record_rev: 1
+        area: relation
+    FindInstrument:
+      value:
+        purpose: direct_answer
+        lookup:
+          query: На чём я играю?
+        filters:
+          area: profile
+        min_version: 12
+    ProfileAtLiterary:
+      value:
+        stamp:
+          version: 12
+          policy_epoch: 1
+          branch_rev: 1
+        hits:
+        - area: profile
+          record_id: m-interest
+          record_rev: 1
+          kind: fact
+          text: 'Инструмент: виолончель.'
+          evidence:
+            ref:
+              authority: service
+              id: view-instrument
+              rev: 1
+            speaker: u7
+            origin: profile_view
+            at: '2026-12-04T10:00:00+07:00'
+            modality: structured
+            citation: value_only
+            recorded_at: '2026-12-04T10:00:00+07:00'
+        coverage:
+          observation: unknown_gaps
+          facts: current
+          pending: false
+    TryPrivateSource:
+      value:
+        min_version: 12
+        purpose: direct_answer
+        lookup:
+          by_refs:
+          - authority: service
+            id: app:Music
+            rev: 1
+    PrivateHidden:
+      value:
+        stamp:
+          version: 12
+          policy_epoch: 1
+          branch_rev: 1
+        hits: []
+        coverage:
+          observation: unknown_gaps
+          facts: partial
+          pending: true
+    LiteraryContext:
+      value:
+        purpose: direct_answer
+        query: Как обратиться и какой взять музыкальный пример?
+        min_version: 12
+        budget:
+          tokens: 512
+          encoding: o200k_base
+    LiteraryPacket:
+      value:
+        packet_id: p-lit
+        stamp:
+          version: 12
+          policy_epoch: 1
+          branch_rev: 1
+        expires_at: '2026-12-04T10:05:00+07:00'
+        blocks:
+        - kind: preference
+          text: 'Обращение: вы.'
+          evidence:
+          - ref:
+              authority: service
+              id: app:LiteraryAddress
+              rev: 1
+            speaker: u7
+            origin: conversation
+            at: '2026-12-04T10:00:00+07:00'
+            modality: text
+            citation: quote
+            excerpt: Пожалуйста, обращайтесь ко мне на вы.
+            recorded_at: '2026-12-04T10:00:00+07:00'
+          area: relation
+          record_id: m-lit-address
+          record_rev: 1
+        - kind: profile_fact
+          area: profile
+          record_id: m-interest
+          record_rev: 1
+          text: 'Инструмент: виолончель.'
+          evidence:
+          - ref:
+              authority: service
+              id: view-instrument
+              rev: 1
+            speaker: u7
+            origin: profile_view
+            at: '2026-12-04T10:00:00+07:00'
+            modality: structured
+            citation: value_only
+            recorded_at: '2026-12-04T10:00:00+07:00'
+        rendered: 'Обращение: вы.
+
+          Инструмент: виолончель.'
+        used_tokens: 15
+        coverage:
+          observation: unknown_gaps
+          facts: current
+          pending: false
+    CorrectInstrument:
+      value:
+        op: revise
+        fact:
+          field: instrument
+          value: альт
+          kind: stated_fact
+        basis:
+          inline:
+            id: app:instrument2
+            rev: 1
+            speaker: u7
+            origin: conversation
+            at: '2026-12-04T10:00:00+07:00'
+            modality: text
+            text: 'Я ошиблась: играю на альте.'
+        write_ref: grant1
+        area: profile
+        record_id: m-interest
+        if_version: 12
+    CorrectInstrumentAck:
+      value:
+        receipt_id: ack13
+        stamp:
+          version: 13
+          policy_epoch: 1
+          branch_rev: 1
+        applied: accepted
+        source:
+          authority: service
+          id: app:instrument2
+          rev: 1
+        record_id: m-interest
+        record_rev: 2
+        area: profile
+    FindCorrected:
+      value:
+        purpose: direct_answer
+        lookup:
+          query: На чём я играю?
+        filters:
+          area: profile
+        min_version: 13
+    CorrectedProfile:
+      value:
+        stamp:
+          version: 13
+          policy_epoch: 1
+          branch_rev: 1
+        hits:
+        - area: profile
+          record_id: m-interest
+          record_rev: 2
+          kind: fact
+          text: 'Инструмент: альт.'
+          evidence:
+            ref:
+              authority: service
+              id: view-instrument
+              rev: 2
+            speaker: u7
+            origin: profile_view
+            at: '2026-12-04T10:00:00+07:00'
+            modality: structured
+            citation: value_only
+            recorded_at: '2026-12-04T10:00:00+07:00'
+        coverage:
+          observation: unknown_gaps
+          facts: current
+          pending: false
+    ForgetInstrument:
+      value:
+        op: forget
+        area: profile
+        if_version: 13
+        target:
+          record_id: m-interest
+    InstrumentGone:
+      value:
+        receipt_id: ack14
+        stamp:
+          version: 14
+          policy_epoch: 2
+          branch_rev: 1
+        applied: accepted
+        record_id: m-interest
+        record_rev: 3
+        area: profile
+    CheckOldView:
+      value:
+        min_version: 14
+        purpose: direct_answer
+        lookup:
+          by_refs:
+          - authority: service
+            id: view-instrument
+            rev: 2
+    GoneAtLiterary:
+      value:
+        stamp:
+          version: 14
+          policy_epoch: 2
+          branch_rev: 1
+        hits: []
+        coverage:
+          observation: unknown_gaps
+          facts: partial
+          pending: true
+    DuringPause:
+      value:
+        event:
+          meta:
+            event_id: pause1
+            turn_id: paused
+            source_id: app:paused
+            source_rev: 1
+            speaker: u7
+            role: user
+            origin: conversation
+            at: '2026-12-04T09:00:00+07:00'
+            modality: text
+          data:
+            kind: message
+            stage: final_input
+            text: Фраза из паузы.
+        write_ref: grant1
+        branch_rev: 1
+        policy_epoch: 1
+    ReadPrevious:
+      value:
+        lookup:
+          query: Как общаться?
+        purpose: direct_answer
+        min_version: 10
+        limit: 5
+    PreviousDuringPause:
+      value:
+        stamp:
+          version: 10
+          policy_epoch: 2
+          branch_rev: 1
+        hits:
+        - evidence:
+            ref:
+              authority: service
+              id: app:f1
+              rev: 1
+            speaker: u7
+            origin: form
+            at: '2026-12-02T19:00:00+07:00'
+            modality: structured
+            citation: quote
+            excerpt: Мне удобны короткие ответы.
+            recorded_at: '2026-12-02T19:00:00+07:00'
+          kind: fact
+          record_id: m-format
+          text: Мне удобны короткие ответы.
+          area: relation
+          record_rev: 1
+        coverage:
+          observation: unknown_gaps
+          facts: current
+          pending: false
+    Resume:
+      value:
+        op: set_policy
+        if_version: 10
+        policy_ref: standard
+    ResumedPolicy:
+      value:
+        receipt_id: ack-resume
+        stamp:
+          version: 11
+          policy_epoch: 3
+          branch_rev: 1
+        applied: accepted
+        write_ref: grant3
+        access:
+          read: true
+          write: true
+    LookForGap:
+      value:
+        min_version: 11
+        purpose: direct_answer
+        lookup:
+          by_refs:
+          - authority: service
+            id: app:paused
+            rev: 1
+    NoGapSource:
+      value:
+        stamp:
+          version: 11
+          policy_epoch: 3
+          branch_rev: 1
+        hits: []
+        coverage:
+          observation: unknown_gaps
+          facts: partial
+          pending: true
+    OldGrant:
+      value:
+        code: stale_context
+        message: Эпоха записи завершена. Пропущенное событие нельзя повторять.
+        request_id: req-pause
+        current_version: 11
 x-walkthrough:
   description: main по порядку, по умолчанию session_id=s1. После main каждая ветвь starts_at_main_end независима.
     input/output ссылаются на components.examples. Для каждого нового запроса записи и proxy использовать отдельный
@@ -3472,14 +4095,27 @@ x-walkthrough:
     - op: applyCommand
       input: QuietPlan
       output: QuietAck
-    sharing:
-    - op: applyCommand
-      input: SharePreference
-      output: ShareAck
     pause:
     - op: applyCommand
       input: Disable
       output: Disabled
+    - op: appendEvent
+      input: DuringPause
+      output: 'Off'
+      status: 403
+    - op: recallSources
+      input: ReadPrevious
+      output: PreviousDuringPause
+    - op: applyCommand
+      input: Resume
+      output: ResumedPolicy
+    - op: appendEvent
+      input: DuringPause
+      output: OldGrant
+      status: 409
+    - op: recallSources
+      input: LookForGap
+      output: NoGapSource
     budget:
     - op: compactSession
       input: BadBudget
@@ -3493,3 +4129,46 @@ x-walkthrough:
     - op: proxyChat
       input: GatewayReadOnly
       output: NormalReply
+    profile_and_relations:
+    - op: applyCommand
+      input: Music
+      output: MusicAck
+    - op: applyCommand
+      input: MiraAddress
+      output: MiraAddressAck
+    - op: openSession
+      input: OpenLiterary
+      output: LiterarySession
+    - op: applyCommand
+      input: LiteraryAddress
+      output: LiteraryAddressAck
+      session: s3
+    - op: recallSources
+      input: FindInstrument
+      output: ProfileAtLiterary
+      session: s3
+    - op: recallSources
+      input: TryPrivateSource
+      output: PrivateHidden
+      session: s3
+    - op: prepareContext
+      input: LiteraryContext
+      output: LiteraryPacket
+      session: s3
+    - op: applyCommand
+      input: CorrectInstrument
+      output: CorrectInstrumentAck
+    - op: recallSources
+      input: FindCorrected
+      output: CorrectedProfile
+    - op: recallSources
+      input: FindCorrected
+      output: CorrectedProfile
+      session: s3
+    - op: applyCommand
+      input: ForgetInstrument
+      output: InstrumentGone
+    - op: recallSources
+      input: CheckOldView
+      output: GoneAtLiterary
+      session: s3
