@@ -7,6 +7,8 @@ import argparse
 import hmac
 import json
 import os
+import time
+from uuid import uuid4
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Lock
 from urllib.error import HTTPError
@@ -47,10 +49,13 @@ class Relay(BaseHTTPRequestHandler):
         request = Request(UPSTREAM, data=json.dumps(args).encode(), headers={
             "Content-Type": "application/json", "Authorization": "Bearer " + os.environ["OPENROUTER_API_KEY"],
         })
+        call_id = uuid4().hex
+        print(json.dumps({"event": "start", "time": time.time(), "call": call_id, "route": self.path}), flush=True)
         try:
             with urlopen(request, timeout=95) as response:
                 result = json.load(response)
-            print(json.dumps({"route": self.path, "usage": result.get("usage")}), flush=True)
+            print(json.dumps({"event": "response", "time": time.time(), "call": call_id,
+                              "route": self.path, "usage": result.get("usage")}), flush=True)
             self.reply(200, result)
         except HTTPError as exc:
             self.reply(exc.code, {"error": {"message": f"OpenRouter HTTP {exc.code}"}})
@@ -72,13 +77,16 @@ class Relay(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--max-calls", type=int, default=16)
     args = parser.parse_args()
+    if args.max_calls < 1:
+        parser.error("max-calls must be positive")
     token = os.environ["PILOT_GATEWAY_TOKEN"]
     if not token or not os.environ["OPENROUTER_API_KEY"]:
         parser.error("Set both credentials in the environment")
     with ThreadingHTTPServer(("127.0.0.1", args.port), Relay) as server:
         server.authorization = "Bearer " + token
         server.encoder = TextEmbedding(ENCODER)
-        server.remaining = 16
+        server.remaining = args.max_calls
         server.lock = Lock()
         server.serve_forever()
