@@ -37,6 +37,8 @@ def load_contracts():
             if route.startswith("/internal/"):
                 continue
             for method, op in methods.items():
+                if method.lower() not in {"get", "put", "post", "delete", "options", "head", "patch", "trace"}:
+                    continue
                 key = op["operationId"]
                 if key in operations:
                     raise ValueError(f"Повтор operationId {key}")

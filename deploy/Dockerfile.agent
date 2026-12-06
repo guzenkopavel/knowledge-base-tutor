@@ -1,0 +1,18 @@
+FROM public.ecr.aws/docker/library/node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 AS build
+WORKDIR /app/services/agent-profile
+COPY services/agent-profile/package*.json ./
+RUN npm ci
+COPY services/agent-profile/tsconfig.json ./
+COPY services/agent-profile/src ./src
+RUN ./node_modules/.bin/tsc && npm prune --omit=dev
+
+FROM public.ecr.aws/docker/library/node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+WORKDIR /app
+COPY --from=build /app/services/agent-profile/package.json ./services/agent-profile/package.json
+COPY --from=build /app/services/agent-profile/node_modules ./services/agent-profile/node_modules
+COPY --from=build /app/services/agent-profile/dist ./services/agent-profile/dist
+COPY services/agent-profile/migrations ./services/agent-profile/migrations
+COPY services/common/registry.sql ./services/common/registry.sql
+USER node
+ENV NODE_ENV=production
+CMD ["node", "services/agent-profile/dist/server.js"]

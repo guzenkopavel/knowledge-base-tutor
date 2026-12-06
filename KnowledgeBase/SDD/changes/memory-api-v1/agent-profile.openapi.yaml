@@ -8,6 +8,9 @@ security:
 - bearer: []
 paths:
   /personas:
+    parameters:
+    - $ref: '#/components/parameters/DelegatedTenant'
+    - $ref: '#/components/parameters/DelegatedUser'
     get:
       operationId: listPersonas
       summary: Доступные действующие персонажи
@@ -58,6 +61,7 @@ paths:
       operationId: createPersona
       summary: Опубликовать первую версию
       x-permission: persona.author
+      x-conditional-permission: persona.publish_tenant для visibility=tenant
       parameters:
       - name: Idempotency-Key
         in: header
@@ -128,10 +132,14 @@ paths:
         '503':
           $ref: '#/components/responses/E503'
   /personas/{persona_id}/versions:
+    parameters:
+    - $ref: '#/components/parameters/DelegatedTenant'
+    - $ref: '#/components/parameters/DelegatedUser'
     post:
       operationId: publishPersona
       summary: Опубликовать полную новую редакцию
       x-permission: persona.author
+      x-conditional-permission: persona.publish_tenant для visibility=tenant
       parameters:
       - name: persona_id
         in: path
@@ -259,6 +267,9 @@ paths:
         '503':
           $ref: '#/components/responses/E503'
   /personas/{persona_id}/versions/{revision}:
+    parameters:
+    - $ref: '#/components/parameters/DelegatedTenant'
+    - $ref: '#/components/parameters/DelegatedUser'
     get:
       operationId: getPersonaVersion
       summary: Прочитать конкретный канон
@@ -315,6 +326,9 @@ paths:
         '503':
           $ref: '#/components/responses/E503'
   /personas/{persona_id}/variants/{variant_id}:
+    parameters:
+    - $ref: '#/components/parameters/DelegatedTenant'
+    - $ref: '#/components/parameters/DelegatedUser'
     put:
       operationId: savePersonaVariant
       summary: Создать, изменить или явно перевести свой вариант
@@ -380,6 +394,9 @@ paths:
         '503':
           $ref: '#/components/responses/E503'
   /personas/{persona_id}/resolve:
+    parameters:
+    - $ref: '#/components/parameters/DelegatedTenant'
+    - $ref: '#/components/parameters/DelegatedUser'
     post:
       operationId: resolvePersona
       summary: Получить эффективную карточку по привязке чата
@@ -441,6 +458,9 @@ paths:
         '503':
           $ref: '#/components/responses/E503'
   /personas/{persona_id}/retirement:
+    parameters:
+    - $ref: '#/components/parameters/DelegatedTenant'
+    - $ref: '#/components/parameters/DelegatedUser'
     post:
       operationId: retirePersona
       summary: Закрыть использование персоны и вариантов
@@ -494,6 +514,9 @@ paths:
         '503':
           $ref: '#/components/responses/E503'
   /personas/{persona_id}/variants:
+    parameters:
+    - $ref: '#/components/parameters/DelegatedTenant'
+    - $ref: '#/components/parameters/DelegatedUser'
     get:
       operationId: listPersonaVariants
       summary: Список собственных вариантов с полями переопределения
@@ -550,6 +573,21 @@ paths:
         '503':
           $ref: '#/components/responses/E503'
 components:
+  parameters:
+    DelegatedTenant:
+      name: X-Companion-Tenant
+      in: header
+      required: false
+      description: Сужает область credential до разрешённого tenant; при неоднозначности обязателен.
+      schema:
+        $ref: '#/components/schemas/Id'
+    DelegatedUser:
+      name: X-Companion-User
+      in: header
+      required: false
+      description: Сужает область principal до разрешённого пользователя; при неоднозначности обязателен.
+      schema:
+        $ref: '#/components/schemas/Id'
   securitySchemes:
     bearer:
       type: http

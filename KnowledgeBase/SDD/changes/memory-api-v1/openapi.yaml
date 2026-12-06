@@ -1060,8 +1060,8 @@ components:
       properties:
         client_session:
           $ref: '#/components/schemas/Id'
-          description: Стабильный ключ доверенного приложения для повторного открытия. Повторный вызов с новым Idempotency-Key
-            читает актуальные реквизиты той же сессии.
+          description: Стабильный ключ доверенного приложения в пределах tenant для повторного открытия. Повторный вызов с новым
+            Idempotency-Key читает актуальные реквизиты той же сессии; другой tenant может использовать тот же ключ независимо.
         select:
           $ref: '#/components/schemas/Selector'
       required:
@@ -5549,6 +5549,7 @@ components:
         used_tokens: 141
     EventsOnFifth:
       value:
+        turn_id: turn-EventsOnFifth
         lookup:
           query: прослушивание
         purpose: direct_answer
@@ -5605,6 +5606,7 @@ components:
               zone: Asia/Novosibirsk
     SinceLastContact:
       value:
+        turn_id: turn-SinceLastContact
         lookup:
           query: прослушивание
         purpose: direct_answer
@@ -6021,6 +6023,7 @@ components:
       value:
         min_version: 13
         purpose: direct_answer
+        turn_id: turn-PastAfterForget
         lookup:
           by_refs:
           - authority: service
@@ -6032,6 +6035,7 @@ components:
           known_at: '2026-12-05T00:00:00+07:00'
     KnowledgeOnly:
       value:
+        turn_id: turn-KnowledgeOnly
         lookup:
           query: когда прослушивание
         purpose: direct_answer

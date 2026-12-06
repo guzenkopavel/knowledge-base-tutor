@@ -1,0 +1,15 @@
+# Optional control image for the existing profile-extraction worker.
+# Use only with a separately provisioned control database.
+services:
+  memory-profile-extraction-worker:
+    image: companion-memobase-control:dev
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.memobase-control
+    environment:
+      MEMOBASE_CONTROL_DATABASE_URL: ${MEMOBASE_CONTROL_DATABASE_URL:?required}
+      MEMOBASE_CONTROL_REDIS_URL: ${MEMOBASE_CONTROL_REDIS_URL:?required}
+      MEMOBASE_LLM_API_KEY: ${MEMOBASE_LLM_API_KEY:?required}
+      MEMOBASE_LLM_BASE_URL: ${MEMOBASE_LLM_BASE_URL:?required}
+      MEMOBASE_BEST_LLM_MODEL: ${MEMOBASE_BEST_LLM_MODEL:?required}
+      MEMOBASE_SUMMARY_LLM_MODEL: ${MEMOBASE_SUMMARY_LLM_MODEL:?required}

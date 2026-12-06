@@ -45,7 +45,8 @@ class Relay(BaseHTTPRequestHandler):
             self.server.remaining -= 1
         args.pop("stream_options", None)
         args.pop("max_completion_tokens", None)
-        args.update(temperature=0.2, reasoning={"effort": "minimal"}, stream=False, max_tokens=4096)
+        args.update(temperature=0.2, reasoning={"effort": "minimal"}, stream=False,
+                    max_tokens=self.server.max_output_tokens)
         request = Request(UPSTREAM, data=json.dumps(args).encode(), headers={
             "Content-Type": "application/json", "Authorization": "Bearer " + os.environ["OPENROUTER_API_KEY"],
         })
@@ -88,5 +89,6 @@ if __name__ == "__main__":
         server.authorization = "Bearer " + token
         server.encoder = TextEmbedding(ENCODER)
         server.remaining = args.max_calls
+        server.max_output_tokens = 4096
         server.lock = Lock()
         server.serve_forever()

@@ -7,6 +7,142 @@ servers:
 security:
 - bearer: []
 paths:
+  /internal/users/{user_id}/extracted-claims:
+    post:
+      operationId: addExtractedUserClaim
+      summary: Доверенное извлечение с объединением независимых оснований
+      description: >-
+        Если в профиле есть ровно одна действующая запись с тем же полным фактом,
+        квалификатором и основанием Memory, новые доказательства добавляются в
+        её новую редакцию при сохранении состояния и права инициативы. При
+        неоднозначности или превышении 16 оснований создаётся отдельная запись.
+        Владелец проверяет новые доказательства и ожидаемую версию профиля;
+        квитанция операции хранится долговечно. Этот внутренний протокол не
+        изменяет семантику обычного добавления или прежних делегированных задач.
+      x-permission: profile.write, profile.delegate
+      parameters:
+      - name: user_id
+        in: path
+        required: true
+        schema: {type: string}
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema: {type: string, minLength: 1, maxLength: 128}
+      - name: X-Expected-App
+        in: header
+        required: true
+        schema: {type: string}
+      - name: X-Expected-Tenant
+        in: header
+        required: true
+        schema: {type: string}
+      - name: X-Profile-Delegation
+        in: header
+        required: true
+        schema: {const: extract-v1}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/SetClaim'}
+      responses:
+        '201':
+          description: Квитанция созданной записи или её новой редакции
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Receipt'}
+        '403': {$ref: '#/components/responses/E403'}
+        '409': {$ref: '#/components/responses/E409'}
+        '422': {$ref: '#/components/responses/E422'}
+        '503': {$ref: '#/components/responses/E503'}
+  /internal/users/{user_id}/delegated-claims:
+    post:
+      operationId: addDelegatedUserClaim
+      summary: Доверенная запись с долговечной квитанцией
+      x-permission: profile.write, profile.delegate
+      parameters:
+      - name: user_id
+        in: path
+        required: true
+        schema: {type: string}
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema: {type: string, minLength: 1, maxLength: 128}
+      - name: X-Expected-App
+        in: header
+        required: true
+        schema: {type: string}
+      - name: X-Expected-Tenant
+        in: header
+        required: true
+        schema: {type: string}
+      - name: X-Profile-Delegation
+        in: header
+        required: true
+        schema: {const: durable-v1}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/SetClaim'}
+      responses:
+        '201':
+          description: Зафиксированная или повторно полученная квитанция
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Receipt'}
+        '403': {$ref: '#/components/responses/E403'}
+        '409': {$ref: '#/components/responses/E409'}
+        '422': {$ref: '#/components/responses/E422'}
+        '503': {$ref: '#/components/responses/E503'}
+  /internal/users/{user_id}/delegated-claims/{claim_id}/changes:
+    post:
+      operationId: changeDelegatedUserClaim
+      summary: Доверенное изменение с долговечной квитанцией
+      x-permission: profile.manage, profile.delegate
+      parameters:
+      - name: user_id
+        in: path
+        required: true
+        schema: {type: string}
+      - name: claim_id
+        in: path
+        required: true
+        schema: {type: string}
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema: {type: string, minLength: 1, maxLength: 128}
+      - name: X-Expected-App
+        in: header
+        required: true
+        schema: {type: string}
+      - name: X-Expected-Tenant
+        in: header
+        required: true
+        schema: {type: string}
+      - name: X-Profile-Delegation
+        in: header
+        required: true
+        schema: {const: durable-v1}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Change'}
+      responses:
+        '200':
+          description: Зафиксированная или повторно полученная квитанция
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Receipt'}
+        '403': {$ref: '#/components/responses/E403'}
+        '404': {$ref: '#/components/responses/E404'}
+        '409': {$ref: '#/components/responses/E409'}
+        '422': {$ref: '#/components/responses/E422'}
+        '503': {$ref: '#/components/responses/E503'}
   /dictionary:
     get:
       operationId: getProfileDictionary
@@ -85,6 +221,25 @@ paths:
           - active
           - candidate
           - disputed
+      - name: known_at
+        in: query
+        required: false
+        description: Срез знания с подтверждённым временем фиксации; текущий отзыв и поправка сохраняют силу. Параметр закрепляется в курсоре.
+        schema:
+          type: string
+          format: date-time
+      - name: X-Expected-App
+        in: header
+        required: false
+        description: Ожидаемое приложение; передаётся вместе с X-Expected-Tenant и сверяется с credential.
+        schema:
+          type: string
+      - name: X-Expected-Tenant
+        in: header
+        required: false
+        description: Ожидаемый tenant; передаётся вместе с X-Expected-App и сверяется с привязкой субъекта.
+        schema:
+          type: string
       responses:
         '200':
           description: Успех
@@ -140,6 +295,18 @@ paths:
           minLength: 1
           maxLength: 128
         description: Ключ одного намерения. При транспортном повторе сохранить.
+      - name: X-Expected-App
+        in: header
+        required: false
+        description: Ожидаемое приложение; передаётся вместе с X-Expected-Tenant и сверяется с credential.
+        schema:
+          type: string
+      - name: X-Expected-Tenant
+        in: header
+        required: false
+        description: Ожидаемый tenant; передаётся вместе с X-Expected-App и сверяется с привязкой субъекта.
+        schema:
+          type: string
       requestBody:
         required: true
         content:
@@ -186,6 +353,7 @@ paths:
     post:
       operationId: changeUserClaim
       summary: Исправить, подтвердить, отклонить, ограничить или забыть
+      description: Для confirm дополнительно требуется profile.confirm; продукт удостоверяет явное подтверждение владельца.
       x-permission: profile.manage
       parameters:
       - name: user_id
@@ -208,6 +376,18 @@ paths:
           minLength: 1
           maxLength: 128
         description: Ключ одного намерения. При транспортном повторе сохранить.
+      - name: X-Expected-App
+        in: header
+        required: false
+        description: Ожидаемое приложение; передаётся вместе с X-Expected-Tenant и сверяется с credential.
+        schema:
+          type: string
+      - name: X-Expected-Tenant
+        in: header
+        required: false
+        description: Ожидаемый tenant; передаётся вместе с X-Expected-App и сверяется с привязкой субъекта.
+        schema:
+          type: string
       requestBody:
         required: true
         content:
@@ -264,6 +444,18 @@ paths:
         schema:
           type: string
           pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+      - name: X-Expected-App
+        in: header
+        required: false
+        description: Ожидаемое приложение; передаётся вместе с X-Expected-Tenant и сверяется с credential.
+        schema:
+          type: string
+      - name: X-Expected-Tenant
+        in: header
+        required: false
+        description: Ожидаемый tenant; передаётся вместе с X-Expected-App и сверяется с привязкой субъекта.
+        schema:
+          type: string
       responses:
         '200':
           description: Успех
@@ -367,6 +559,18 @@ paths:
         schema:
           type: string
           pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+      - name: X-Expected-App
+        in: header
+        required: false
+        description: Ожидаемое приложение при межсервисном вызове; передаётся вместе с X-Expected-Tenant и сверяется с credential.
+        schema:
+          type: string
+      - name: X-Expected-Tenant
+        in: header
+        required: false
+        description: Ожидаемый tenant; передаётся вместе с X-Expected-App и сверяется с областью запроса.
+        schema:
+          type: string
       requestBody:
         required: true
         content:
@@ -402,6 +606,7 @@ paths:
                 features:
                 - view_id: view-c1
                   revision: 1
+                  revised_at: '2026-12-04T11:59:00Z'
                   field: music.instrument
                   value: альт
                   qualifier: {}
@@ -435,6 +640,20 @@ paths:
           minLength: 1
           maxLength: 128
         description: Ключ одного намерения. При транспортном повторе сохранить.
+      - name: X-Expected-App
+        in: header
+        required: false
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        description: Ожидаемое приложение отправителя; передаётся вместе с X-Expected-Tenant и проверяется по credential.
+      - name: X-Expected-Tenant
+        in: header
+        required: false
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
+        description: Ожидаемый tenant отправителя; передаётся вместе с X-Expected-App и проверяется по привязке субъекта.
       requestBody:
         required: true
         content:
@@ -691,6 +910,18 @@ components:
         recorded_at:
           type: string
           format: date-time
+        created_at:
+          type: string
+          format: date-time
+          description: Время создания утверждения для определения границы предметного времени.
+        changed_version:
+          type: integer
+          minimum: 1
+          description: Версия профиля, в которой создана возвращённая редакция.
+        revised_at:
+          type: string
+          format: date-time
+          description: Подтверждённое время фиксации редакции; отсутствует для старых данных без восстановимого времени.
       required:
       - claim_id
       - revision
@@ -713,6 +944,10 @@ components:
         revision:
           type: integer
           minimum: 1
+        revised_at:
+          type: string
+          format: date-time
+          description: Время фиксации редакции владельцем, если доступно.
         state:
           type: string
           enum:
@@ -1049,6 +1284,18 @@ components:
         revision:
           type: integer
           minimum: 1
+        revised_at:
+          type: string
+          format: date-time
+          description: Подтверждённое время фиксации редакции владельцем; отсутствует, если его нельзя восстановить.
+        kind:
+          type: string
+          enum: [stated_fact, stated_preference, reported_plan, reported_event, hypothesis]
+          description: Вид утверждения владельца для типизированного поиска.
+        changed_version:
+          type: integer
+          minimum: 1
+          description: Версия владельца, в которой опубликована редакция представления.
         field:
           type: string
           pattern: ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$
