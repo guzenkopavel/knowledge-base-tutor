@@ -46,7 +46,7 @@ encoder_pid=''
 set -- $(python3 -c 'import socket; ss=[socket.socket() for _ in range(3)]; [s.bind(("127.0.0.1",0)) for s in ss]; print(*[s.getsockname()[1] for s in ss]); [s.close() for s in ss]')
 export MEMORY_PORT="$1" USER_PROFILE_PORT="$2" AGENT_PROFILE_PORT="$3"
 compose() { docker compose --project-directory "$root" -f "$root/compose.yaml" -f "$root/deploy/compose.memobase-control.yaml" -f "$lockdir/profile-proxy.yaml" -f "$lock" -p "$project" "$@"; }
-cleanup() { result=$?; if [ "$result" -ne 0 ]; then compose logs --tail 80 user-profile >&2 || true; fi; compose --profile embedding-worker --profile profile-extraction --profile profile-notifier --profile engine-worker down --volumes --remove-orphans >/dev/null 2>&1 || true; docker rm -f "$project-image-anchor" >/dev/null 2>&1 || true; if [ -n "$encoder_pid" ]; then kill "$encoder_pid" 2>/dev/null || true; wait "$encoder_pid" 2>/dev/null || true; fi; rm -rf "$lockdir"; }
+cleanup() { result=$?; if [ "$result" -ne 0 ]; then compose logs --tail 80 memory user-profile >&2 || true; fi; compose --profile embedding-worker --profile profile-extraction --profile profile-notifier --profile engine-worker down --volumes --remove-orphans >/dev/null 2>&1 || true; docker rm -f "$project-image-anchor" >/dev/null 2>&1 || true; if [ -n "$encoder_pid" ]; then kill "$encoder_pid" 2>/dev/null || true; wait "$encoder_pid" 2>/dev/null || true; fi; rm -rf "$lockdir"; }
 trap cleanup EXIT HUP INT TERM
 lock_images() { python3 deploy/lock-images.py --compose-file "$root/compose.yaml" --compose-file "$root/deploy/compose.memobase-control.yaml" --compose-file "$lockdir/profile-proxy.yaml" "$@"; }
 lock_images "$lock"
@@ -301,11 +301,11 @@ for port in (19011,19012):
  else: raise SystemExit('controlled extraction server did not start')"
 compose exec -T user-profile python - profile < "$root/services/common/tests/check_extraction_compose.py"
 compose run --pull never --rm --no-deps -T migrate-hindsight-fence
-compose cp "$root/services/common/tests/fake_hindsight_fence_embeddings.py" hindsight:/tmp/fake_hindsight_fence_embeddings.py
-compose exec -d -T hindsight python /tmp/fake_hindsight_fence_embeddings.py
+compose cp "$root/services/common/tests/forward_hindsight_embeddings.py" hindsight:/tmp/forward_hindsight_embeddings.py
+compose exec -d -T -e TEST_EMBEDDING_URL="$MEMORY_EMBEDDINGS_URL" -e TEST_EMBEDDING_TOKEN="$MEMORY_EMBEDDINGS_KEY" hindsight python /tmp/forward_hindsight_embeddings.py
 compose exec -T -e HINDSIGHT_FENCE_DATABASE_URL="$HINDSIGHT_DATABASE_URL" memory python - memory < "$root/services/common/tests/check_extraction_compose.py"
 compose exec -T memory python - < "$root/services/common/tests/check_extracted_context_compose.py"
-compose exec -T -e HINDSIGHT_FENCE_DATABASE_URL="$HINDSIGHT_DATABASE_URL" memory python - < "$root/services/common/tests/check_hindsight_vector_cutover.py"
+compose exec -T -e HINDSIGHT_REAL_EMBEDDINGS=1 -e HINDSIGHT_FENCE_DATABASE_URL="$HINDSIGHT_DATABASE_URL" memory python - < "$root/services/common/tests/check_hindsight_vector_cutover.py"
 compose run --pull never --rm --no-deps -T migrate-hindsight-fence
 compose --profile profile-notifier --profile profile-extraction up -d --no-build --pull never --wait --wait-timeout 180 profile-notice-worker memory-profile-extraction-worker
 for service in profile-notice-worker memory-profile-extraction-worker; do

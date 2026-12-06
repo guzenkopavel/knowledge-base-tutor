@@ -71,9 +71,9 @@ with psycopg.connect('', autocommit=True) as db:
             distractors[app] = post(app, '/sessions/' + session['session_id'] + '/events', distractor,
                                     'distractor-event')['source']
 
-    # Register and configure the real banks before admitting their retains. The
-    # controlled embedding server avoids model-quality claims and chunks mode
-    # avoids requiring a generative LLM for this infrastructure test.
+    # Configure real banks before retain. In the normal acceptance suite the
+    # embedding server is controlled; the dedicated run uses local MiniLM.
+    # Chunks mode avoids requiring a generative LLM for this infrastructure test.
     deadline = time.monotonic() + 30
     while time.monotonic() < deadline:
         register_outbox(db)
@@ -208,4 +208,4 @@ with psycopg.connect('', autocommit=True) as db:
     other_jobs.close()
     print('Partial AC-13: Hindsight to pgvector and back preserve correction, deletion and app isolation: OK')
     if real_semantics:
-        print('Semantic rank: actual MiniLM embeddings rank the relevant source ahead of a distractor in both engines: OK')
+        print('Semantic rank: actual MiniLM embeddings return the relevant source first with a distractor indexed in both engines: OK')

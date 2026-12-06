@@ -7,6 +7,7 @@ import json
 import math
 import os
 import time
+import urllib.error
 import urllib.request
 
 
@@ -18,8 +19,14 @@ def post(path,body,key=None):
     if key:
         headers['Idempotency-Key']=key
     request=urllib.request.Request(BASE+path,data=json.dumps(body).encode(),headers=headers,method='POST')
-    with urllib.request.urlopen(request,timeout=30) as response:
-        return json.load(response)
+    try:
+        with urllib.request.urlopen(request,timeout=30) as response:
+            return json.load(response)
+    except urllib.error.HTTPError as error:
+        # Inputs on this disposable benchmark are synthetic. Preserve the
+        # service error instead of hiding it behind the generic HTTP status.
+        detail = error.read(4096).decode('utf-8', errors='replace')
+        raise RuntimeError(f'benchmark {path.rsplit("/", 1)[-1]}: HTTP {error.code}: {detail}') from error
 
 
 session=post('/sessions',{'client_session':'latency-synthetic',
