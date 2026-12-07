@@ -1,0 +1,33 @@
+test_durable_delivery_and_correction_barrier (services.common.tests.test_profile_extraction_worker_integration.ExtractionWorkerIntegrationTest.test_durable_delivery_and_correction_barrier) ... ERROR
+
+======================================================================
+ERROR: test_durable_delivery_and_correction_barrier (services.common.tests.test_profile_extraction_worker_integration.ExtractionWorkerIntegrationTest.test_durable_delivery_and_correction_barrier)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/test_profile_extraction_worker_integration.py", line 247, in test_durable_delivery_and_correction_barrier
+    register_contact(db, {'app_id': app, 'tenant': 'studio', 'principal': 'backend', 'user': 'u',
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'persona': 'q' if os.environ.get('RUN_CROSS_PERSONA_REPEAT_REGRESSION') == '1' else 'p',
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'relation': 'r', 'channel': 'telegram', 'audience': 'private',
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'speakers': [{'role': 'user', 'id': 'u'}]})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/memory/register_contact.py", line 50, in register_contact
+    connection.execute("""
+    ~~~~~~~~~~~~~~~~~~^^^^
+      INSERT INTO memory_relationships (app_id,tenant_id,user_id,persona_id,relation_id)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      VALUES (%s,%s,%s,%s,%s) ON CONFLICT (app_id,tenant_id,user_id,persona_id) DO NOTHING
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    """, (app, tenant, user, persona, relation))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/companion-implementation-venv/lib/python3.14/site-packages/psycopg/connection.py", line 269, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.UniqueViolation: duplicate key value violates unique constraint "memory_relationships_app_id_tenant_id_relation_id_key"
+DETAIL:  Key (app_id, tenant_id, relation_id)=(extract-worker-a, studio, r) already exists.
+
+----------------------------------------------------------------------
+Ran 1 test in 0.392s
+
+FAILED (errors=1)

@@ -1,0 +1,91 @@
+{"model": "qwen2.5:0.5b", "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67", "embeddings": "synthetic-384", "scope": "attribution-only"}
+{"case": "direct-attribution", "error_type": "JSONDecodeError"}
+Traceback (most recent call last):
+  File "<string>", line 18, in <module>
+  File "/app/services/memory/hindsight.py", line 248, in verify_profile_proposals
+    return self._verify_profile_approved(bank, query, proposals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/services/memory/hindsight.py", line 274, in _verify_profile_approved
+    value = _profile_json(result['text'])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/services/memory/hindsight.py", line 16, in _profile_json
+    return json.loads(stripped)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/json/decoder.py", line 341, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 1 column 6 (char 5)
+hindsight-1  |   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+hindsight-1  |   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+hindsight-1  |   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+hindsight-1  |   File "/app/api/.venv/lib/python3.11/site-packages/cryptography/hazmat/primitives/serialization/__init__.py", line 27, in <module>
+hindsight-1  |     from cryptography.hazmat.primitives.serialization.ssh import (
+hindsight-1  |   File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+hindsight-1  |   File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+hindsight-1  |   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+hindsight-1  |   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+hindsight-1  |   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+hindsight-1  |   File "/app/api/.venv/lib/python3.11/site-packages/cryptography/hazmat/primitives/serialization/ssh.py", line 26, in <module>
+hindsight-1  |     from cryptography.hazmat.primitives.ciphers import (
+hindsight-1  |   File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+hindsight-1  |   File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+hindsight-1  |   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+hindsight-1  |   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+hindsight-1  |   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+hindsight-1  |   File "/app/api/.venv/lib/python3.11/site-packages/cryptography/hazmat/primitives/ciphers/__init__.py", line 11, in <module>
+hindsight-1  |     from cryptography.hazmat.primitives.ciphers.base import (
+hindsight-1  |   File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+hindsight-1  |   File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+hindsight-1  |   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+hindsight-1  |   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+hindsight-1  |   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+hindsight-1  |   File "/app/api/.venv/lib/python3.11/site-packages/cryptography/hazmat/primitives/ciphers/base.py", line 12, in <module>
+hindsight-1  |     from cryptography.hazmat.primitives.ciphers import modes
+hindsight-1  |   File "<frozen importlib._bootstrap>", line 1232, in _handle_fromlist
+hindsight-1  |   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+hindsight-1  |   File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+hindsight-1  |   File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+hindsight-1  |   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+hindsight-1  |   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+hindsight-1  |   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+hindsight-1  |   File "/app/api/.venv/lib/python3.11/site-packages/cryptography/hazmat/primitives/ciphers/modes.py", line 36, in <module>
+hindsight-1  |     from cryptography.hazmat.primitives.ciphers import algorithms
+hindsight-1  |   File "<frozen importlib._bootstrap>", line 1232, in _handle_fromlist
+hindsight-1  |   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+hindsight-1  |   File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+hindsight-1  |   File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+hindsight-1  |   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+hindsight-1  |   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+hindsight-1  |   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+hindsight-1  |   File "/app/api/.venv/lib/python3.11/site-packages/cryptography/hazmat/primitives/ciphers/algorithms.py", line 8, in <module>
+hindsight-1  |     from cryptography.hazmat.decrepit.ciphers.algorithms import (
+hindsight-1  |   File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+hindsight-1  |   File "<frozen importlib._bootstrap>", line 1138, in _find_and_load_unlocked
+hindsight-1  |   File "<frozen importlib._bootstrap>", line 1078, in _find_spec
+hindsight-1  |   File "<frozen importlib._bootstrap_external>", line 1507, in find_spec
+hindsight-1  |   File "<frozen importlib._bootstrap_external>", line 1479, in _get_spec
+hindsight-1  |   File "<frozen importlib._bootstrap_external>", line 1648, in find_spec
+hindsight-1  |   File "<frozen importlib._bootstrap_external>", line 161, in _path_isfile
+hindsight-1  |   File "<frozen importlib._bootstrap_external>", line 153, in _path_is_mode_type
+hindsight-1  |   File "<frozen importlib._bootstrap_external>", line 147, in _path_stat
+hindsight-1  | 
+hindsight-1  | 2026-12-06 21:17:54,108 - INFO - hindsight_api.engine.memories.postgres - Using LinkExpansion graph retriever
+hindsight-1  | 2026-12-06 21:17:54,750 - WARNING - hindsight_api.engine.reflect.agent - [REFLECT local-pr-65045-8e8507] Tool expand returned error: No valid memory IDs provided
+hindsight-1  | 2026-12-06 21:17:55,393 - WARNING - hindsight_api.engine.reflect.agent - [REFLECT local-pr-65045-8e8507] Tool expand returned error: No valid memory IDs provided
+hindsight-1  | 2026-12-06 21:17:56,088 - WARNING - hindsight_api.engine.reflect.agent - [REFLECT local-pr-65045-8e8507] Tool expand returned error: No valid memory IDs provided
+hindsight-1  | 2026-12-06 21:17:56,951 - INFO - hindsight_api.engine.reflect.agent - [REFLECT local-pr-65045-8e8507] done | query='Review the proposed attributes against the provide...' | iterations=5 | llm=[agent_1=8765ms, agent_2=608ms, agent_3=637ms, agent_4=692ms, closing_done=861ms] (11563ms) | tools=[recall((query='recall', max_tokens=1000, max_chunk_tokens=1000))=162ms/49c, expand((memory_ids=[1 ids], depth=document))=0ms/98c, expand((memory_ids=[1 ids], depth=document))=0ms/98c, expand((memory_ids=[1 ids], depth=chunk))=0ms/98c] (162ms) | other=170ms | tokens=in:20023,out:184 | answer='[[0]]} {' | total=11895ms
+hindsight-1  | 2026-12-06 21:17:56,952 - INFO - hindsight_api.engine.memory_engine - [REFLECT local-pr-65045-8e8507] Complete: 8 chars, 5 iterations, 4 tool calls | validate=0ms profile=0ms config=0ms freshness=1ms directives_and_pages=8ms agent=11896ms post=0ms | total=11906ms
+
+Traceback (most recent call last):
+  File "/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/hindsight_local_model_probe.py", line 154, in <module>
+    main()
+    ~~~~^^
+  File "/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/hindsight_local_model_probe.py", line 139, in main
+    subprocess.run([*compose,'exec','-T','memory','python','-c',PROBE],env=env,check=True,timeout=1800)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['docker', 'compose', '--project-directory', '/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor', '-f', '/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/compose.yaml', '-f', '/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/KnowledgeBase/SDD/changes/memory-api-v1/evidence/v1-independence-prompt/images.lock.json', '-p', 'companion-local-probe-8258', 'exec', '-T', 'memory', 'python', '-c', "\nimport json, time\nfrom services.memory.hindsight import Hindsight\nengine = Hindsight('http://hindsight:8888', timeout=(5,600))\nengine._request('PUT','/local-probe',{})\nsources = [\n {'id':'direct','text':'Я играю на альте'},\n {'id':'other','text':'Моя подруга играет на альте'},\n {'id':'future','text':'Я буду играть на альте'},\n {'id':'negative','text':'Я не играю на альте'},\n {'id':'quote','text':'Я цитирую: я играю на альте'},\n {'id':'paraphrase','text':'Повторю твоими словами: я играю на альте'},\n]\nproposals = [{'source':s['id'],'field':'music.instrument','value':'альте',\n              'kind':'stated_fact','evidence':s['text']} for s in sources]\nstarted=time.monotonic()\ntry:\n approved=engine.verify_profile_proposals('local-probe',sources,proposals)\n actual=[sources[i]['id'] for i in sorted(approved)]\n print(json.dumps({'case':'direct-attribution','sources':[s['id'] for s in sources],\n   'approved':actual,'expected':['direct'],'passed':actual==['direct'],\n   'seconds':round(time.monotonic()-started,2)},ensure_ascii=False))\nexcept Exception as exc:\n print(json.dumps({'case':'direct-attribution','error_type':type(exc).__name__}))\n raise\n"]' returned non-zero exit status 1.

@@ -1,0 +1,21 @@
+test_durable_delivery_and_correction_barrier (services.common.tests.test_profile_extraction_worker_integration.ExtractionWorkerIntegrationTest.test_durable_delivery_and_correction_barrier) ... /private/tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/private/tmp/companion-implementation-venv/lib/python3.14/site-packages/uvicorn/config.py:459: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  use_asgi_3 = asyncio.iscoroutinefunction(call)
+FAIL
+
+======================================================================
+FAIL: test_durable_delivery_and_correction_barrier (services.common.tests.test_profile_extraction_worker_integration.ExtractionWorkerIntegrationTest.test_durable_delivery_and_correction_barrier)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/test_profile_extraction_worker_integration.py", line 1437, in test_durable_delivery_and_correction_barrier
+    self.fail(f'late source escaped retirement: state={late_state}, job={job}, '
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              f'baselines={baselines}, links={links}, sources={late_sources}')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: late source escaped retirement: state=('done',), job=(10,), baselines=[('src41982f496d334145b6e71bff60497cff', 1, 10), ('srcfb068973dbe44fe892384907c024452a', 1, 10)], links=[], sources=[{'authority': 'service', 'id': 'src41982f496d334145b6e71bff60497cff', 'rev': 1}, {'authority': 'service', 'id': 'srcfb068973dbe44fe892384907c024452a', 'rev': 1}]
+
+----------------------------------------------------------------------
+Ran 1 test in 8.772s
+
+FAILED (failures=1)

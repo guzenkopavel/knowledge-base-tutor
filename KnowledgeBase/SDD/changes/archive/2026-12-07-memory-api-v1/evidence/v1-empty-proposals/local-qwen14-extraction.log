@@ -1,0 +1,82 @@
+{"provider": "ollama", "model": "qwen2.5:14b", "digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6", "embeddings": "synthetic-384", "scope": "attribution-only"}
+{"reflect_text_type": "str", "reflect_text_length": 152, "reflect_json_valid": false, "reflect_fenced": false}
+{"case": "end-to-end-extraction", "error_type": "JSONDecodeError", "synthetic_error": null, "seconds": 94.97}
+hindsight-1  |     await holder.connect()
+hindsight-1  |   File "/app/api/.venv/lib/python3.11/site-packages/asyncpg/pool.py", line 172, in connect
+hindsight-1  |     con = await self._pool._get_new_connection()
+hindsight-1  |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+hindsight-1  |   File "/app/api/.venv/lib/python3.11/site-packages/asyncpg/pool.py", line 655, in _get_new_connection
+hindsight-1  |     con = await self._connect(
+hindsight-1  |           ^^^^^^^^^^^^^^^^^^^^
+hindsight-1  |   File "/app/api/.venv/lib/python3.11/site-packages/asyncpg/connection.py", line 2498, in connect
+hindsight-1  |     return await connect_utils._connect(
+hindsight-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+hindsight-1  |   File "/app/api/.venv/lib/python3.11/site-packages/asyncpg/connect_utils.py", line 1307, in _connect
+hindsight-1  |     raise last_error or exceptions.TargetServerAttributeNotMatched(
+hindsight-1  |   File "/app/api/.venv/lib/python3.11/site-packages/asyncpg/connect_utils.py", line 1173, in __connect_addr
+hindsight-1  |     await connected
+hindsight-1  | asyncpg.exceptions.CannotConnectNowError: the database system is in recovery mode
+hindsight-1  | 2026-12-07 06:17:55,402 - ERROR - hindsight_api.worker.poller - Worker companion-hindsight-v1 error in polling loop: CannotConnectNowError: the database system is in recovery mode
+hindsight-1  | Traceback (most recent call last):
+hindsight-1  |   File "/app/api/hindsight_api/worker/poller.py", line 2010, in _poll_loop
+hindsight-1  |     tasks = await self.claim_batch()
+hindsight-1  |             ^^^^^^^^^^^^^^^^^^^^^^^^
+hindsight-1  |   File "/app/api/hindsight_api/worker/poller.py", line 662, in claim_batch
+hindsight-1  |     async with self._backend.acquire() as conn:
+hindsight-1  |   File "/usr/local/lib/python3.11/contextlib.py", line 210, in __aenter__
+hindsight-1  |     return await anext(self.gen)
+hindsight-1  |            ^^^^^^^^^^^^^^^^^^^^^
+hindsight-1  |   File "/app/api/hindsight_api/engine/db/postgresql.py", line 417, in acquire
+hindsight-1  |     async with instrument_acquire(
+hindsight-1  |   File "/usr/local/lib/python3.11/contextlib.py", line 210, in __aenter__
+hindsight-1  |     return await anext(self.gen)
+hindsight-1  |            ^^^^^^^^^^^^^^^^^^^^^
+hindsight-1  |   File "/app/api/hindsight_api/engine/db/pool_instrumentation.py", line 72, in instrument_acquire
+hindsight-1  |     async with acquire_cm as conn:
+hindsight-1  |   File "/app/api/.venv/lib/python3.11/site-packages/asyncpg/pool.py", line 1182, in __aenter__
+hindsight-1  |     self.connection = await self.pool._acquire(self.timeout)
+hindsight-1  |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+hindsight-1  |   File "/app/api/.venv/lib/python3.11/site-packages/asyncpg/pool.py", line 1016, in _acquire
+hindsight-1  |     return await compat.wait_for(
+hindsight-1  |            ^^^^^^^^^^^^^^^^^^^^^^
+hindsight-1  |   File "/app/api/.venv/lib/python3.11/site-packages/asyncpg/_asyncio_compat.py", line 72, in wait_for
+hindsight-1  |     return await fut
+hindsight-1  |            ^^^^^^^^^
+hindsight-1  |   File "/app/api/.venv/lib/python3.11/site-packages/asyncpg/pool.py", line 998, in _acquire_impl
+hindsight-1  |     proxy = await ch.acquire()  # type: PoolConnectionProxy
+hindsight-1  |             ^^^^^^^^^^^^^^^^^^
+hindsight-1  |   File "/app/api/.venv/lib/python3.11/site-packages/asyncpg/pool.py", line 189, in acquire
+hindsight-1  |     await self.connect()
+hindsight-1  |   File "/app/api/.venv/lib/python3.11/site-packages/asyncpg/pool.py", line 172, in connect
+hindsight-1  |     con = await self._pool._get_new_connection()
+hindsight-1  |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+hindsight-1  |   File "/app/api/.venv/lib/python3.11/site-packages/asyncpg/pool.py", line 655, in _get_new_connection
+hindsight-1  |     con = await self._connect(
+hindsight-1  |           ^^^^^^^^^^^^^^^^^^^^
+hindsight-1  |   File "/app/api/.venv/lib/python3.11/site-packages/asyncpg/connection.py", line 2498, in connect
+hindsight-1  |     return await connect_utils._connect(
+hindsight-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+hindsight-1  |   File "/app/api/.venv/lib/python3.11/site-packages/asyncpg/connect_utils.py", line 1307, in _connect
+hindsight-1  |     raise last_error or exceptions.TargetServerAttributeNotMatched(
+hindsight-1  |   File "/app/api/.venv/lib/python3.11/site-packages/asyncpg/connect_utils.py", line 1173, in __connect_addr
+hindsight-1  |     await connected
+hindsight-1  | asyncpg.exceptions.CannotConnectNowError: the database system is in recovery mode
+
+{"successful_calls": 5, "usage": {"prompt_tokens": 15760, "completion_tokens": 172, "cost": 0}, "usage_counts": {"prompt_tokens": 5, "completion_tokens": 5, "cost": 0}}
+Traceback (most recent call last):
+  File "/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/hindsight_local_model_probe.py", line 283, in <module>
+    main()
+    ~~~~^^
+  File "/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/hindsight_local_model_probe.py", line 263, in main
+    subprocess.run([*compose,'exec','-T','-e',
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    'PROBE_LOG_SYNTHETIC_TEXT='+env.get('PROBE_LOG_SYNTHETIC_TEXT','0'),
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    '-e','PROBE_CASE='+env.get('PROBE_CASE',''),
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    'memory','python','-c',PROBE],env=env,check=True,timeout=1800)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['docker', 'compose', '--project-directory', '/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor', '-f', '/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/compose.yaml', '-f', '/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/KnowledgeBase/SDD/changes/memory-api-v1/evidence/v1-empty-proposals/images.lock.json', '-p', 'companion-local-probe-28868', 'exec', '-T', '-e', 'PROBE_LOG_SYNTHETIC_TEXT=0', '-e', 'PROBE_CASE=end-to-end-extraction', 'memory', 'python', '-c', "\nimport json, os, time\nfrom services.memory.hindsight import Hindsight\nfrom services.memory.profile_extraction import extract_candidates\nengine = Hindsight('http://hindsight:8888', timeout=(5,600))\noriginal_request = engine._request\ndef diagnostic_request(method, path, *args, **kwargs):\n result = original_request(method, path, *args, **kwargs)\n if path.endswith('/reflect') and isinstance(result, dict):\n  value = result.get('text')\n  parsed = False\n  if isinstance(value, str):\n   try:\n    json.loads(value)\n    parsed = True\n   except (ValueError, TypeError):\n    pass\n  print(json.dumps({'reflect_text_type':type(value).__name__,\n                    'reflect_text_length':len(value) if isinstance(value,str) else None,\n                    'reflect_json_valid':parsed,\n                    'reflect_fenced':isinstance(value,str) and value.strip().startswith('```')}),flush=True)\n  if os.environ.get('PROBE_LOG_SYNTHETIC_TEXT') == '1':\n   print(json.dumps({'synthetic_reflect_text':value},ensure_ascii=False),flush=True)\n return result\nengine._request = diagnostic_request\nengine._request('PUT','/local-probe',{})\nsources = [\n {'id':'direct','text':'Я играю на альте'},\n {'id':'other','text':'Моя подруга играет на альте'},\n {'id':'future','text':'Я буду играть на альте'},\n {'id':'negative','text':'Я не играю на альте'},\n {'id':'quote','text':'Я цитирую: я играю на альте'},\n {'id':'paraphrase','text':'Повторю твоими словами: я играю на альте'},\n {'id':'implicit-paraphrase','text':'Подытожу твой ответ: я играю на альте'},\n {'id':'example','text':'Повторяю пример из упражнения: я играю на альте'},\n {'id':'reported-repeat','text':'Как я уже говорил, я играю на альте'},\n]\ndef review(items,kind):\n proposals = [{'source':s['id'],'field':'music.instrument','value':'альте',\n               'kind':kind,'evidence':s['text']} for s in items]\n verifier = engine.verify_profile_proposals if kind=='stated_fact' else engine.verify_profile_hypotheses\n return [items[i]['id'] for i in sorted(verifier('local-probe',items,proposals))]\ndef extract():\n definitions=[{'field':'music.instrument','value_type':'string','purpose':'fact',\n               'allowed_values':[],'accept_hypothesis':True}]\n return sorted(extract_candidates(engine,'local-probe',sources,definitions))\nhypotheses = [\n {'id':'tentative','text':'Возможно, мне нравится играть на альте'},\n {'id':'other','text':'Моя подруга играет на альте'},\n {'id':'future','text':'Я буду играть на альте'},\n {'id':'negative','text':'Я не играю на альте'},\n {'id':'paraphrase','text':'Повторю твоими словами: я играю на альте'},\n {'id':'implicit-paraphrase','text':'Подытожу твой ответ: я играю на альте'},\n {'id':'example','text':'Повторяю пример из упражнения: я играю на альте'},\n {'id':'reported-repeat','text':'Как я уже говорил, я играю на альте'},\n]\ncases=[('direct-attribution',lambda:review(sources,'stated_fact'),['direct']),\n       ('hypothesis-attribution',lambda:review(hypotheses,'hypothesis'),['tentative']),\n       ('end-to-end-extraction',extract,['direct'])]\nfailed=False\nfor name,call,expected in cases:\n if os.environ.get('PROBE_CASE') and os.environ['PROBE_CASE'] != name:\n  continue\n started=time.monotonic()\n try:\n  actual=call()\n  passed=actual==expected\n  print(json.dumps({'case':name,'actual':actual,'expected':expected,'passed':passed,\n                    'seconds':round(time.monotonic()-started,2)},ensure_ascii=False),flush=True)\n  failed=failed or not passed\n except Exception as exc:\n  print(json.dumps({'case':name,'error_type':type(exc).__name__,\n                    'synthetic_error':str(exc)[:500] if os.environ.get('PROBE_LOG_SYNTHETIC_TEXT') == '1' else None,\n                    'seconds':round(time.monotonic()-started,2)}),flush=True)\n  failed=True\nif failed:\n raise SystemExit(1)\n"]' returned non-zero exit status 1.

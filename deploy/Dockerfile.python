@@ -1,0 +1,14 @@
+FROM python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+WORKDIR /app
+COPY services/common/requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt
+RUN mkdir -p /app/token-cache && TIKTOKEN_CACHE_DIR=/app/token-cache python -c "import tiktoken; tiktoken.get_encoding('o200k_base')" && chmod -R a+rX /app/token-cache
+COPY services/common ./services/common
+COPY services/memory ./services/memory
+COPY services/user-profile ./services/user-profile
+COPY services/user_profile ./services/user_profile
+COPY services/agent-profile/migrations ./services/agent-profile/migrations
+COPY deploy/hindsight/fence.sql ./deploy/hindsight/fence.sql
+ENV PYTHONUNBUFFERED=1 PYTHONTZPATH="" TIKTOKEN_CACHE_DIR=/app/token-cache
+USER 65532:65532
+CMD ["uvicorn", "services.common.python_app:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]

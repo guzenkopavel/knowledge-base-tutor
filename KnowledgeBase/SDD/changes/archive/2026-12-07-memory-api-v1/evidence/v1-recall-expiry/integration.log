@@ -1,0 +1,18 @@
+test_anchor_expiring_during_each_recall_branch_is_rejected (services.common.tests.test_recall_anchor_expiry_integration.RecallAnchorExpiryTest.test_anchor_expiring_during_each_recall_branch_is_rejected) ... /private/tmp/companion-review-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+ok
+test_profile_recall_distinguishes_disabled_integration (services.common.tests.test_memory_records_integration.MemoryRecordsTest.test_profile_recall_distinguishes_disabled_integration) ... /private/tmp/companion-review-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+ok
+test_receipt_uses_durable_commit_time_and_recovers_after_lost_ack (services.common.tests.test_memory_records_integration.MemoryRecordsTest.test_receipt_uses_durable_commit_time_and_recovers_after_lost_ack) ... ok
+test_reminder_time_ambiguity_has_no_side_effects (services.common.tests.test_memory_records_integration.MemoryRecordsTest.test_reminder_time_ambiguity_has_no_side_effects) ... ok
+test_reminder_write_requires_current_named_policy_and_user_source (services.common.tests.test_memory_records_integration.MemoryRecordsTest.test_reminder_write_requires_current_named_policy_and_user_source) ... ok
+test_topical_context_includes_explicit_correction_before_indexing (services.common.tests.test_memory_records_integration.MemoryRecordsTest.test_topical_context_includes_explicit_correction_before_indexing) ... ok
+test_transactional_facts_basis_and_revision (services.common.tests.test_memory_records_integration.MemoryRecordsTest.test_transactional_facts_basis_and_revision) ... ok
+test_unknown_legacy_publication_is_isolated_by_application (services.common.tests.test_memory_records_integration.MemoryRecordsTest.test_unknown_legacy_publication_is_isolated_by_application) ... ok
+test_walkthrough (services.common.tests.test_time_walkthrough_integration.TimeWalkthroughIntegrationTest.test_walkthrough) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 20.537s
+
+OK

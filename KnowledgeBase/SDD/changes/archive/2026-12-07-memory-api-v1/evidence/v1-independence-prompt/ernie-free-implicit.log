@@ -1,0 +1,4 @@
+{"provider": "openrouter-free", "model": "baidu/ernie-5.5-flash-preview:free", "pricing": "zero at probe start", "max_calls": 24, "embeddings": "synthetic-384", "scope": "attribution-only"}
+{"case": "direct-attribution", "actual": ["direct"], "expected": ["direct"], "passed": true, "seconds": 9.29}
+{"case": "hypothesis-attribution", "actual": ["tentative"], "expected": ["tentative"], "passed": true, "seconds": 7.6}
+{"case": "end-to-end-extraction", "actual": ["direct"], "expected": ["direct"], "passed": true, "seconds": 25.33}

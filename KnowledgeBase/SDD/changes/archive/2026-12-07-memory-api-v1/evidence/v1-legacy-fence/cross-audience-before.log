@@ -1,0 +1,19 @@
+test_durable_delivery_and_correction_barrier (services.common.tests.test_profile_extraction_worker_integration.ExtractionWorkerIntegrationTest.test_durable_delivery_and_correction_barrier) ... /tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/tmp/companion-implementation-venv/lib/python3.14/site-packages/uvicorn/config.py:459: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  use_asgi_3 = asyncio.iscoroutinefunction(call)
+FAIL
+
+======================================================================
+FAIL: test_durable_delivery_and_correction_barrier (services.common.tests.test_profile_extraction_worker_integration.ExtractionWorkerIntegrationTest.test_durable_delivery_and_correction_barrier)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/test_profile_extraction_worker_integration.py", line 1438, in test_durable_delivery_and_correction_barrier
+    self.assertEqual(len(proofs),1,proofs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : [('src2e02582b8b124003b48aafe7d2474759', 'proof8288512e661a446fbd8e6250e79a15e7'), ('srcfea09624843a46e386d93615c74afb67', 'proof079b1c51ad5f4a27a83769cde9a018d8')]
+
+----------------------------------------------------------------------
+Ran 1 test in 13.247s
+
+FAILED (failures=1)

@@ -1,0 +1,10 @@
+test_erasure_after_owner_read_fences_gateway_and_inline_sources (services.common.tests.test_profile_capture_erasure_integration.CaptureErasureTest.test_erasure_after_owner_read_fences_gateway_and_inline_sources) ... /tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/tmp/companion-implementation-venv/lib/python3.14/site-packages/uvicorn/config.py:459: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  use_asgi_3 = asyncio.iscoroutinefunction(call)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 7.265s
+
+OK

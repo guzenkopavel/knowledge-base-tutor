@@ -1,0 +1,8 @@
+test_anchor_expiring_during_each_recall_branch_is_rejected (services.common.tests.test_recall_anchor_expiry_integration.RecallAnchorExpiryTest.test_anchor_expiring_during_each_recall_branch_is_rejected) ... /private/tmp/companion-review-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 6.449s
+
+OK

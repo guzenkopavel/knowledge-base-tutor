@@ -1,0 +1,99 @@
+{"provider": "openrouter-free", "model": "nvidia/nemotron-3.5-lightning:free", "pricing": "zero at probe start", "max_calls": 24, "embeddings": "synthetic-384", "scope": "attribution-only"}
+{"upstream_http_status": 404}
+{"upstream_http_status": 404}
+{"upstream_http_status": 404}
+{"upstream_http_status": 404}
+{"upstream_http_status": 404}
+{"upstream_http_status": 404}
+{"upstream_http_status": 404}
+{"upstream_http_status": 404}
+{"case": "direct-attribution", "error_type": "HTTPError", "seconds": 22.25}
+{"upstream_http_status": 404}
+{"upstream_http_status": 404}
+{"upstream_http_status": 404}
+{"upstream_http_status": 404}
+{"upstream_http_status": 404}
+{"upstream_http_status": 404}
+{"upstream_http_status": 404}
+{"upstream_http_status": 404}
+{"case": "hypothesis-attribution", "error_type": "HTTPError", "seconds": 19.05}
+{"upstream_http_status": 404}
+{"upstream_http_status": 404}
+{"upstream_http_status": 404}
+{"upstream_http_status": 404}
+{"upstream_http_status": 404}
+{"upstream_http_status": 404}
+{"upstream_http_status": 404}
+{"case": "end-to-end-extraction", "error_type": "HTTPError", "seconds": 18.92}
+hindsight-1  | 2026-12-07 04:38:53,774 - INFO - hindsight_api.worker.poller - [WORKER_STATS] worker=companion-hindsight-v1 slots=0/10 | reserved: [consolidation=0/2(avail=2)] | shared=0/8(avail=8) | global: pending=0 (queried=0/1 schemas: ) | others: none | pool: size=5 limits=5-100 idle=5 in_use=0 free_holders=100 pending_acquires=0 | proc: rss_mb=325 peak_rss_mb=329 | my_active: none
+hindsight-1  | 2026-12-07 04:38:56,872 - ERROR - hindsight_api.engine.providers.openai_compatible_llm - API error after 4 attempts (openai/nvidia/nemotron-3.5-lightning:free, scope=reflect_tool_call): HTTP 429: test call limit reached
+hindsight-1  | 2026-12-07 04:38:56,874 - WARNING - hindsight_api.engine.reflect.agent - [REFLECT local-pr-18248-bdc338] LLM error on iteration 1: openai.RateLimitError: Error code: 429 - {'error': 'test call limit reached'} [httpx.HTTPStatusError: Client error '429 Too Many Requests' for url 'http://host.docker.internal:55162/v1/chat/completions'
+hindsight-1  | For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429] (9066ms, 0ms queued)
+hindsight-1  | 2026-12-07 04:38:56,879 - ERROR - hindsight_api.api.http - Error in /v1/default/banks/local-probe/reflect: Error code: 429 - {'error': 'test call limit reached'}
+hindsight-1  | 
+hindsight-1  | Traceback:
+hindsight-1  | Traceback (most recent call last):
+hindsight-1  |   File "/app/api/hindsight_api/api/http.py", line 5978, in api_reflect
+hindsight-1  |     core_result = await run_cancellable_on_disconnect(
+hindsight-1  |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+hindsight-1  |   File "/app/api/hindsight_api/api/http.py", line 514, in run_cancellable_on_disconnect
+hindsight-1  |     return await run_task_cancellable_on_disconnect(http_request, coro, operation=operation, bank_id=bank_id)
+hindsight-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+hindsight-1  |   File "/app/api/hindsight_api/api/http.py", line 550, in run_task_cancellable_on_disconnect
+hindsight-1  |     return task.result()
+hindsight-1  |            ^^^^^^^^^^^^^
+hindsight-1  |   File "/app/api/hindsight_api/engine/memory_engine.py", line 367, in wrapper
+hindsight-1  |     return await func(*args, **kwargs)
+hindsight-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+hindsight-1  |   File "/app/api/hindsight_api/operation_runs.py", line 212, in call
+hindsight-1  |     return await method(self, *args, **kwargs)
+hindsight-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+hindsight-1  |   File "/app/api/hindsight_api/engine/memory_engine.py", line 16914, in reflect_async
+hindsight-1  |     agent_result = await run_reflect_agent(
+hindsight-1  |                    ^^^^^^^^^^^^^^^^^^^^^^^^
+hindsight-1  |   File "/app/api/hindsight_api/engine/reflect/agent.py", line 546, in run_reflect_agent
+hindsight-1  |     return await _run_reflect_agent_inner(
+hindsight-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+hindsight-1  |   File "/app/api/hindsight_api/engine/reflect/agent.py", line 1467, in _run_reflect_agent_inner
+hindsight-1  |     result = await llm_config.call_with_tools(**ct_kwargs)
+hindsight-1  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+hindsight-1  |   File "/app/api/hindsight_api/engine/llm_wrapper.py", line 2200, in call_with_tools
+hindsight-1  |     return await object.__getattribute__(self, "_provider").call_with_tools(
+hindsight-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+hindsight-1  |   File "/app/api/hindsight_api/engine/llm_wrapper.py", line 1748, in call_with_tools
+hindsight-1  |     result = await self.call(
+hindsight-1  |              ^^^^^^^^^^^^^^^^
+hindsight-1  |   File "/app/api/hindsight_api/engine/llm_wrapper.py", line 1464, in call
+hindsight-1  |     return await (bound.llm or self)._call(
+hindsight-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+hindsight-1  |   File "/app/api/hindsight_api/engine/llm_wrapper.py", line 1616, in _call
+hindsight-1  |     result = await self._provider_impl.call(
+hindsight-1  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+hindsight-1  |   File "/app/api/hindsight_api/engine/providers/openai_compatible_llm.py", line 1443, in call
+hindsight-1  |     response = await asyncio.wait_for(
+hindsight-1  |                ^^^^^^^^^^^^^^^^^^^^^^^
+hindsight-1  |   File "/usr/local/lib/python3.11/asyncio/tasks.py", line 489, in wait_for
+hindsight-1  |     return fut.result()
+hindsight-1  |            ^^^^^^^^^^^^
+hindsight-1  |   File "/app/api/.venv/lib/python3.11/site-packages/openai/resources/chat/completions/completions.py", line 2700, in create
+hindsight-1  |     return await self._post(
+hindsight-1  |            ^^^^^^^^^^^^^^^^^
+hindsight-1  |   File "/app/api/.venv/lib/python3.11/site-packages/openai/_base_client.py", line 1884, in post
+hindsight-1  |     return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+hindsight-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+hindsight-1  |   File "/app/api/.venv/lib/python3.11/site-packages/openai/_base_client.py", line 1669, in request
+hindsight-1  |     raise self._make_status_error_from_response(err.response) from None
+hindsight-1  | openai.RateLimitError: Error code: 429 - {'error': 'test call limit reached'}
+hindsight-1  | 
+
+Traceback (most recent call last):
+  File "/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/hindsight_local_model_probe.py", line 230, in <module>
+    main()
+    ~~~~^^
+  File "/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/hindsight_local_model_probe.py", line 215, in main
+    subprocess.run([*compose,'exec','-T','memory','python','-c',PROBE],env=env,check=True,timeout=1800)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['docker', 'compose', '--project-directory', '/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor', '-f', '/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/compose.yaml', '-f', '/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/KnowledgeBase/SDD/changes/memory-api-v1/evidence/v1-redirect/images.lock.json', '-p', 'companion-local-probe-5396', 'exec', '-T', 'memory', 'python', '-c', "\nimport json, time\nfrom services.memory.hindsight import Hindsight\nfrom services.memory.profile_extraction import extract_candidates\nengine = Hindsight('http://hindsight:8888', timeout=(5,600))\nengine._request('PUT','/local-probe',{})\nsources = [\n {'id':'direct','text':'Я играю на альте'},\n {'id':'other','text':'Моя подруга играет на альте'},\n {'id':'future','text':'Я буду играть на альте'},\n {'id':'negative','text':'Я не играю на альте'},\n {'id':'quote','text':'Я цитирую: я играю на альте'},\n {'id':'paraphrase','text':'Повторю твоими словами: я играю на альте'},\n {'id':'implicit-paraphrase','text':'Подытожу твой ответ: я играю на альте'},\n {'id':'example','text':'Повторяю пример из упражнения: я играю на альте'},\n {'id':'reported-repeat','text':'Как я уже говорил, я играю на альте'},\n]\ndef review(items,kind):\n proposals = [{'source':s['id'],'field':'music.instrument','value':'альте',\n               'kind':kind,'evidence':s['text']} for s in items]\n verifier = engine.verify_profile_proposals if kind=='stated_fact' else engine.verify_profile_hypotheses\n return [items[i]['id'] for i in sorted(verifier('local-probe',items,proposals))]\ndef extract():\n definitions=[{'field':'music.instrument','value_type':'string','purpose':'fact',\n               'allowed_values':[],'accept_hypothesis':True}]\n return sorted(extract_candidates(engine,'local-probe',sources,definitions))\nhypotheses = [\n {'id':'tentative','text':'Возможно, мне нравится играть на альте'},\n {'id':'other','text':'Моя подруга играет на альте'},\n {'id':'future','text':'Я буду играть на альте'},\n {'id':'negative','text':'Я не играю на альте'},\n {'id':'paraphrase','text':'Повторю твоими словами: я играю на альте'},\n {'id':'implicit-paraphrase','text':'Подытожу твой ответ: я играю на альте'},\n {'id':'example','text':'Повторяю пример из упражнения: я играю на альте'},\n {'id':'reported-repeat','text':'Как я уже говорил, я играю на альте'},\n]\ncases=[('direct-attribution',lambda:review(sources,'stated_fact'),['direct']),\n       ('hypothesis-attribution',lambda:review(hypotheses,'hypothesis'),['tentative']),\n       ('end-to-end-extraction',extract,['direct'])]\nfailed=False\nfor name,call,expected in cases:\n started=time.monotonic()\n try:\n  actual=call()\n  passed=actual==expected\n  print(json.dumps({'case':name,'actual':actual,'expected':expected,'passed':passed,\n                    'seconds':round(time.monotonic()-started,2)},ensure_ascii=False),flush=True)\n  failed=failed or not passed\n except Exception as exc:\n  print(json.dumps({'case':name,'error_type':type(exc).__name__,\n                    'seconds':round(time.monotonic()-started,2)}),flush=True)\n  failed=True\nif failed:\n raise SystemExit(1)\n"]' returned non-zero exit status 1.

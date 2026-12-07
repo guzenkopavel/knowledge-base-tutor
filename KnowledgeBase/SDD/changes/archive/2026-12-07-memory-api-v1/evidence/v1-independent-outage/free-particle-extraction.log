@@ -1,0 +1,18 @@
+{"provider": "openrouter-free", "model": "particle-ai/particle-1:free", "pricing": "zero at probe start", "max_calls": 24, "embeddings": "synthetic-384", "scope": "attribution-only"}
+{"request_fields": ["max_tokens", "messages", "model", "provider", "stream"], "response_format_type": null, "tool_choice_type": "NoneType"}
+{"upstream_http_status": 429, "request_fields": ["max_tokens", "messages", "model", "provider", "stream"]}
+{"upstream_http_status": 429, "request_fields": ["max_tokens", "messages", "model", "provider", "stream"]}
+{"upstream_http_status": 429, "request_fields": ["max_tokens", "messages", "model", "provider", "response_format", "stream", "temperature"]}
+{"upstream_http_status": 429, "request_fields": ["max_tokens", "messages", "model", "provider", "response_format", "stream", "temperature"]}
+{"upstream_http_status": 429, "request_fields": ["max_tokens", "messages", "model", "provider", "response_format", "stream", "temperature"]}
+{"upstream_http_status": 429, "request_fields": ["max_tokens", "messages", "model", "provider", "response_format", "stream", "temperature"]}
+{"upstream_http_status": 429, "request_fields": ["max_tokens", "messages", "model", "provider", "response_format", "stream", "temperature"]}
+{"upstream_http_status": 429, "request_fields": ["max_tokens", "messages", "model", "provider", "response_format", "stream", "temperature"]}
+{"reflect_text_type": "str", "reflect_text_length": 150, "reflect_json_valid": false, "reflect_fenced": true}
+{"upstream_http_status": 429, "request_fields": ["max_tokens", "messages", "model", "provider", "response_format", "stream", "temperature"]}
+{"upstream_http_status": 429, "request_fields": ["max_tokens", "messages", "model", "provider", "response_format", "stream", "temperature"]}
+{"upstream_http_status": 429, "request_fields": ["max_tokens", "messages", "model", "provider", "response_format", "stream", "temperature"]}
+{"upstream_http_status": 429, "request_fields": ["max_tokens", "messages", "model", "provider", "response_format", "stream", "temperature"]}
+{"reflect_text_type": "str", "reflect_text_length": 16, "reflect_json_valid": true, "reflect_fenced": false}
+{"case": "end-to-end-extraction", "actual": ["direct"], "expected": ["direct"], "passed": true, "seconds": 170.51}
+{"successful_calls": 6, "usage": {"prompt_tokens": 24144, "completion_tokens": 1501, "cost": 0}, "usage_counts": {"prompt_tokens": 6, "completion_tokens": 6, "cost": 6}}

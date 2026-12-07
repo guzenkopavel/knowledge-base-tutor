@@ -1,0 +1,363 @@
+# Single-installation stack; optional workers are enabled by Compose profiles.
+name: companion
+x-python-image: &python-image
+  image: companion-python:dev
+  build:
+    context: .
+    dockerfile: deploy/Dockerfile.python
+x-migration: &migration
+  <<: *python-image
+  restart: "no"
+  depends_on:
+    postgres:
+      condition: service_healthy
+x-python-api: &python-api
+  <<: *python-image
+  restart: unless-stopped
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=3)"]
+    interval: 10s
+    timeout: 5s
+    retries: 3
+services:
+  postgres:
+    networks: [default, engine]
+    image: pgvector/pgvector@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
+    restart: unless-stopped
+    command: ["postgres", "-c", "track_commit_timestamp=on", "-c", "max_prepared_transactions=32"]
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+      MEMORY_DB_PASSWORD: ${MEMORY_DB_PASSWORD:?required}
+      USER_PROFILE_DB_PASSWORD: ${USER_PROFILE_DB_PASSWORD:?required}
+      AGENT_PROFILE_DB_PASSWORD: ${AGENT_PROFILE_DB_PASSWORD:?required}
+      HINDSIGHT_DB_PASSWORD: ${HINDSIGHT_DB_PASSWORD:?required}
+    volumes:
+      - companion-postgres:/var/lib/postgresql/data
+      - ./deploy/postgres/provision.sh:/docker-entrypoint-initdb.d/01-provision.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  hindsight:
+    # 1.3.1-slim, the version used in the pilots, fixed to a multi-architecture digest.
+    image: ghcr.io/vectorize-io/hindsight-api@sha256:a17b3b74d1daef8f74c09ec6b1e4a99b6b671106d7f296e06946982888972c93
+    networks: [engine]
+    restart: unless-stopped
+    stop_grace_period: 75s
+    environment:
+      HINDSIGHT_API_DATABASE_URL: ${HINDSIGHT_DATABASE_URL:?required}
+      HINDSIGHT_API_LLM_PROVIDER: openai
+      HINDSIGHT_API_LLM_BASE_URL: ${HINDSIGHT_LLM_BASE_URL:?required}
+      HINDSIGHT_API_LLM_MODEL: ${HINDSIGHT_LLM_MODEL:?required}
+      HINDSIGHT_API_LLM_API_KEY: ${HINDSIGHT_LLM_API_KEY:?required}
+      HINDSIGHT_API_REFLECT_LLM_EXTRA_BODY: ${HINDSIGHT_REFLECT_LLM_EXTRA_BODY:-null}
+      HINDSIGHT_API_EMBEDDINGS_PROVIDER: openai
+      HINDSIGHT_API_EMBEDDINGS_OPENAI_BASE_URL: ${HINDSIGHT_EMBEDDINGS_BASE_URL:?required}
+      HINDSIGHT_API_EMBEDDINGS_OPENAI_MODEL: ${HINDSIGHT_EMBEDDINGS_MODEL:?required}
+      HINDSIGHT_API_EMBEDDINGS_OPENAI_DIMENSIONS: ${HINDSIGHT_EMBEDDINGS_DIMENSIONS:?required}
+      HINDSIGHT_API_EMBEDDINGS_OPENAI_API_KEY: ${HINDSIGHT_EMBEDDINGS_API_KEY:?required}
+      HINDSIGHT_API_RERANKER_PROVIDER: rrf
+      HINDSIGHT_API_VECTOR_EXTENSION: pgvector
+      HINDSIGHT_API_TEXT_SEARCH_EXTENSION: native
+      HINDSIGHT_API_TEXT_SEARCH_EXTENSION_NATIVE_LANGUAGE: russian
+      HINDSIGHT_API_ENABLE_OBSERVATIONS: "true"
+      HINDSIGHT_API_ENABLE_AUTO_CONSOLIDATION: "false"
+      HINDSIGHT_API_WORKER_ID: companion-hindsight-v1
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8888/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+  migrate-memory:
+    <<: *migration
+    environment:
+      PGHOST: postgres
+      PGUSER: companion_memory
+      PGDATABASE: companion_memory
+      PGPASSWORD: ${MEMORY_DB_PASSWORD:?required}
+    command: ["python", "-m", "services.common.migrate", "memory"]
+  migrate-hindsight-fence:
+    <<: *python-image
+    profiles: [engine-worker]
+    networks: [engine]
+    restart: "no"
+    environment:
+      HINDSIGHT_FENCE_DATABASE_URL: ${HINDSIGHT_DATABASE_URL:?required}
+    command: ["python", "-m", "services.memory.install_hindsight_fence"]
+    depends_on:
+      hindsight:
+        condition: service_healthy
+  migrate-user-profile:
+    <<: *migration
+    environment:
+      PGHOST: postgres
+      PGUSER: companion_user_profile
+      PGDATABASE: companion_user_profile
+      PGPASSWORD: ${USER_PROFILE_DB_PASSWORD:?required}
+    command: ["python", "-m", "services.common.migrate", "user-profile"]
+  migrate-agent-profile:
+    <<: *migration
+    environment:
+      PGHOST: postgres
+      PGUSER: companion_agent_profile
+      PGDATABASE: companion_agent_profile
+      PGPASSWORD: ${AGENT_PROFILE_DB_PASSWORD:?required}
+    command: ["python", "-m", "services.common.migrate", "agent-profile"]
+  memory:
+    <<: *python-api
+    networks: [default, engine]
+    environment:
+      COMPANION_SERVICE: memory
+      HINDSIGHT_API_URL: http://hindsight:8888
+      COMPACT_LLM_URL: ${COMPACT_LLM_URL:-}
+      COMPACT_LLM_MODEL: ${COMPACT_LLM_MODEL:-}
+      COMPACT_LLM_API_KEY: ${COMPACT_LLM_API_KEY:-}
+      MEMORY_EMBEDDINGS_URL: ${MEMORY_EMBEDDINGS_URL:-}
+      MEMORY_EMBEDDINGS_KEY: ${MEMORY_EMBEDDINGS_KEY:-}
+      USER_PROFILE_API_URL: http://user-profile:8000
+      MEMORY_PROFILE_ROUTES_FILE: /run/companion/memory-profile-routes.json
+      MEMORY_GATEWAY_ROUTES_FILE: /run/companion/memory-gateway-routes.json
+      MEMORY_GATEWAY_HASH_KEY: ${MEMORY_GATEWAY_HASH_KEY:-}
+      PGHOST: postgres
+      PGUSER: companion_memory
+      PGDATABASE: companion_memory
+      PGPASSWORD: ${MEMORY_DB_PASSWORD:?required}
+    volumes:
+      - ${MEMORY_PROFILE_ROUTES_FILE:-./deploy/empty-profile-routes.json}:/run/companion/memory-profile-routes.json:ro
+      - ${MEMORY_GATEWAY_ROUTES_FILE:-./deploy/empty-profile-routes.json}:/run/companion/memory-gateway-routes.json:ro
+    ports: ["127.0.0.1:${MEMORY_PORT:-8081}:8000"]
+    depends_on:
+      migrate-memory:
+        condition: service_completed_successfully
+
+  memory-housekeeping:
+    <<: *python-image
+    restart: unless-stopped
+    command: ["python", "-m", "services.memory.housekeeping"]
+    environment:
+      PGHOST: postgres
+      PGUSER: companion_memory
+      PGDATABASE: companion_memory
+      PGPASSWORD: ${MEMORY_DB_PASSWORD:?required}
+    depends_on:
+      migrate-memory:
+        condition: service_completed_successfully
+
+  memory-engine-worker:
+    <<: *python-image
+    # Enable when an application uses the Hindsight-backed memory engine.
+    profiles: [engine-worker]
+    restart: unless-stopped
+    networks: [default, engine]
+    command: ["python", "-m", "services.memory.engine_worker"]
+    environment:
+      HINDSIGHT_API_URL: http://hindsight:8888
+      HINDSIGHT_FENCE_DATABASE_URL: ${HINDSIGHT_DATABASE_URL:?required}
+      PGHOST: postgres
+      PGUSER: companion_memory
+      PGDATABASE: companion_memory
+      PGPASSWORD: ${MEMORY_DB_PASSWORD:?required}
+    depends_on:
+      migrate-memory:
+        condition: service_completed_successfully
+      hindsight:
+        condition: service_healthy
+      migrate-hindsight-fence:
+        condition: service_completed_successfully
+
+  memory-embedding-worker:
+    <<: *python-image
+    profiles: [embedding-worker]
+    restart: unless-stopped
+    command: ["python", "-m", "services.memory.embedding_worker"]
+    environment:
+      MEMORY_EMBEDDINGS_URL: ${MEMORY_EMBEDDINGS_URL:-}
+      MEMORY_EMBEDDINGS_KEY: ${MEMORY_EMBEDDINGS_KEY:-}
+      PGHOST: postgres
+      PGUSER: companion_memory
+      PGDATABASE: companion_memory
+      PGPASSWORD: ${MEMORY_DB_PASSWORD:?required}
+    depends_on:
+      migrate-memory:
+        condition: service_completed_successfully
+
+  memory-profile-extraction-worker:
+    <<: *python-image
+    profiles: [profile-extraction]
+    restart: unless-stopped
+    networks: [default, engine]
+    command: ["python", "-m", "services.memory.profile_extraction_worker"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import psycopg; from services.common.migrate import verify_migrations; c=psycopg.connect(connect_timeout=3); verify_migrations(c, 'memory'); c.close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    environment:
+      HINDSIGHT_API_URL: http://hindsight:8888
+      USER_PROFILE_API_URL: http://user-profile:8000
+      MEMORY_PROFILE_ROUTES_FILE: /run/companion/memory-profile-routes.json
+      PGHOST: postgres
+      PGUSER: companion_memory
+      PGDATABASE: companion_memory
+      PGPASSWORD: ${MEMORY_DB_PASSWORD:?required}
+    volumes:
+      - ${MEMORY_PROFILE_ROUTES_FILE:-./deploy/empty-profile-routes.json}:/run/companion/memory-profile-routes.json:ro
+    depends_on:
+      migrate-memory:
+        condition: service_completed_successfully
+      hindsight:
+        condition: service_healthy
+      user-profile:
+        condition: service_healthy
+
+  user-profile:
+    <<: *python-api
+    environment:
+      COMPANION_SERVICE: user-profile
+      PROFILE_AUTHORITY_ENFORCED: ${PROFILE_AUTHORITY_ENFORCED:-0}
+      PROFILE_DEFAULT_OWNER_ID: ${PROFILE_DEFAULT_OWNER_ID:-default}
+      PGHOST: postgres
+      PGUSER: companion_user_profile
+      PGDATABASE: companion_user_profile
+      PGPASSWORD: ${USER_PROFILE_DB_PASSWORD:?required}
+      MEMORY_API_URL: http://memory:8000
+      PROFILE_MEMORY_ROUTES_FILE: /run/companion/profile-memory-routes.json
+      PROFILE_DATABASE_ROUTES_FILE: /run/companion/profile-storage/routes.json
+    volumes:
+      - ${PROFILE_MEMORY_ROUTES_FILE:-./deploy/empty-profile-routes.json}:/run/companion/profile-memory-routes.json:ro
+      - ${PROFILE_DATABASE_ROUTES_DIR:-./deploy/profile-storage-routes}:/run/companion/profile-storage:ro
+    ports: ["127.0.0.1:${USER_PROFILE_PORT:-8082}:8000"]
+    depends_on:
+      migrate-user-profile:
+        condition: service_completed_successfully
+  user-profile-housekeeping:
+    <<: *python-image
+    restart: unless-stopped
+    command: ["python", "-m", "services.user_profile.housekeeping"]
+    environment:
+      PROFILE_AUTHORITY_ENFORCED: ${PROFILE_AUTHORITY_ENFORCED:-0}
+      PROFILE_DEFAULT_OWNER_ID: ${PROFILE_DEFAULT_OWNER_ID:-default}
+      PGHOST: postgres
+      PGUSER: companion_user_profile
+      PGDATABASE: companion_user_profile
+      PGPASSWORD: ${USER_PROFILE_DB_PASSWORD:?required}
+      PROFILE_DATABASE_ROUTES_FILE: /run/companion/profile-storage/routes.json
+    volumes:
+      - ${PROFILE_DATABASE_ROUTES_DIR:-./deploy/profile-storage-routes}:/run/companion/profile-storage:ro
+    depends_on:
+      migrate-user-profile:
+        condition: service_completed_successfully
+  profile-confirmation-recovery:
+    <<: *python-image
+    restart: unless-stopped
+    command: ["python", "-m", "services.user_profile.confirmation_recovery"]
+    environment:
+      PROFILE_AUTHORITY_ENFORCED: ${PROFILE_AUTHORITY_ENFORCED:-0}
+      PROFILE_DEFAULT_OWNER_ID: ${PROFILE_DEFAULT_OWNER_ID:-default}
+      MEMORY_API_URL: http://memory:8000
+      PROFILE_MEMORY_ROUTES_FILE: /run/companion/profile-memory-routes.json
+      PROFILE_DATABASE_ROUTES_FILE: /run/companion/profile-storage/routes.json
+      PGHOST: postgres
+      PGUSER: companion_user_profile
+      PGDATABASE: companion_user_profile
+      PGPASSWORD: ${USER_PROFILE_DB_PASSWORD:?required}
+    volumes:
+      - ${PROFILE_MEMORY_ROUTES_FILE:-./deploy/empty-profile-routes.json}:/run/companion/profile-memory-routes.json:ro
+      - ${PROFILE_DATABASE_ROUTES_DIR:-./deploy/profile-storage-routes}:/run/companion/profile-storage:ro
+    depends_on:
+      migrate-user-profile:
+        condition: service_completed_successfully
+      memory:
+        condition: service_healthy
+  profile-notice-worker:
+    <<: *python-image
+    profiles: [profile-notifier]
+    restart: unless-stopped
+    command: ["python", "-m", "services.user_profile.notice_worker"]
+    environment:
+      PROFILE_AUTHORITY_ENFORCED: ${PROFILE_AUTHORITY_ENFORCED:-0}
+      PROFILE_DEFAULT_OWNER_ID: ${PROFILE_DEFAULT_OWNER_ID:-default}
+      MEMORY_API_URL: http://memory:8000
+      PROFILE_MEMORY_ROUTES_FILE: /run/companion/profile-memory-routes.json
+      PROFILE_DATABASE_ROUTES_FILE: /run/companion/profile-storage/routes.json
+      PGHOST: postgres
+      PGUSER: companion_user_profile
+      PGDATABASE: companion_user_profile
+      PGPASSWORD: ${USER_PROFILE_DB_PASSWORD:?required}
+    volumes:
+      - ${PROFILE_MEMORY_ROUTES_FILE:-./deploy/empty-profile-routes.json}:/run/companion/profile-memory-routes.json:ro
+      - ${PROFILE_DATABASE_ROUTES_DIR:-./deploy/profile-storage-routes}:/run/companion/profile-storage:ro
+    depends_on:
+      migrate-user-profile:
+        condition: service_completed_successfully
+      memory:
+        condition: service_healthy
+  memory-profile-notice-worker:
+    <<: *python-image
+    profiles: [profile-notifier]
+    restart: unless-stopped
+    command: ["python", "-m", "services.memory.profile_notice_worker"]
+    environment:
+      USER_PROFILE_API_URL: http://user-profile:8000
+      MEMORY_PROFILE_ROUTES_FILE: /run/companion/memory-profile-routes.json
+      PGHOST: postgres
+      PGUSER: companion_memory
+      PGDATABASE: companion_memory
+      PGPASSWORD: ${MEMORY_DB_PASSWORD:?required}
+    volumes:
+      - ${MEMORY_PROFILE_ROUTES_FILE:-./deploy/empty-profile-routes.json}:/run/companion/memory-profile-routes.json:ro
+    depends_on:
+      migrate-memory:
+        condition: service_completed_successfully
+      user-profile:
+        condition: service_healthy
+  prepare-agent-profile:
+    image: companion-agent-profile:dev
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.agent
+    environment:
+      PGHOST: postgres
+      PGUSER: companion_agent_profile
+      PGDATABASE: companion_agent_profile
+      PGPASSWORD: ${AGENT_PROFILE_DB_PASSWORD:?required}
+      PAYLOAD_SECRET: ${PAYLOAD_SECRET:?required}
+      AGENT_PROFILE_ADAPTER: ${AGENT_PROFILE_ADAPTER:-payload}
+    command: ["sh", "-c", "node services/agent-profile/dist/switch-adapter.js \"$$AGENT_PROFILE_ADAPTER\" --default"]
+    depends_on:
+      migrate-agent-profile:
+        condition: service_completed_successfully
+  agent-profile:
+    image: companion-agent-profile:dev
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.agent
+    restart: unless-stopped
+    environment:
+      PGHOST: postgres
+      PGUSER: companion_agent_profile
+      PGDATABASE: companion_agent_profile
+      PGPASSWORD: ${AGENT_PROFILE_DB_PASSWORD:?required}
+      PAYLOAD_SECRET: ${PAYLOAD_SECRET:?required}
+      AGENT_PROFILE_ADAPTER: ${AGENT_PROFILE_ADAPTER:-payload}
+    ports: ["127.0.0.1:${AGENT_PROFILE_PORT:-8083}:8000"]
+    depends_on:
+      prepare-agent-profile:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8000/health/ready').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+networks:
+  engine:
+    driver: bridge
+volumes:
+  companion-postgres:

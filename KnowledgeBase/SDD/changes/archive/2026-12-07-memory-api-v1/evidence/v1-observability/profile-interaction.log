@@ -1,0 +1,105 @@
+Locked 18 services to 4 local image IDs: /var/folders/vg/xc3bvfhj1ggbfhwl7yz_mqbw0000gn/T/tmp.x8V2EFhqfY/images.json
+Verified 18 services and 4 local image IDs
+Release image comparison: 5 service images match
+Image lock IDs: {"agent-profile": {"image": "sha256:3f8c8cc79415c77166a922143f767d6bfb8c47814774ab51698bb5631e2ae35b"}, "hindsight": {"image": "sha256:bed4b5e96be88bf438e6e0127b87fc22ebae470d58beb2720919c74fd82391b6"}, "memory": {"image": "sha256:c44c06e2a2c343424efadb08a6e385dcdad2112652c627357c31d095e80162bb"}, "memory-embedding-worker": {"image": "sha256:c44c06e2a2c343424efadb08a6e385dcdad2112652c627357c31d095e80162bb"}, "memory-engine-worker": {"image": "sha256:c44c06e2a2c343424efadb08a6e385dcdad2112652c627357c31d095e80162bb"}, "memory-housekeeping": {"image": "sha256:c44c06e2a2c343424efadb08a6e385dcdad2112652c627357c31d095e80162bb"}, "memory-profile-extraction-worker": {"image": "sha256:c44c06e2a2c343424efadb08a6e385dcdad2112652c627357c31d095e80162bb"}, "memory-profile-notice-worker": {"image": "sha256:c44c06e2a2c343424efadb08a6e385dcdad2112652c627357c31d095e80162bb"}, "migrate-agent-profile": {"image": "sha256:c44c06e2a2c343424efadb08a6e385dcdad2112652c627357c31d095e80162bb"}, "migrate-hindsight-fence": {"image": "sha256:c44c06e2a2c343424efadb08a6e385dcdad2112652c627357c31d095e80162bb"}, "migrate-memory": {"image": "sha256:c44c06e2a2c343424efadb08a6e385dcdad2112652c627357c31d095e80162bb"}, "migrate-user-profile": {"image": "sha256:c44c06e2a2c343424efadb08a6e385dcdad2112652c627357c31d095e80162bb"}, "postgres": {"image": "sha256:ea96e1a928194d1e68177f53a4d05cf972ce6bbf2eeff6d7e94b447b95c6395c"}, "prepare-agent-profile": {"image": "sha256:3f8c8cc79415c77166a922143f767d6bfb8c47814774ab51698bb5631e2ae35b"}, "profile-confirmation-recovery": {"image": "sha256:c44c06e2a2c343424efadb08a6e385dcdad2112652c627357c31d095e80162bb"}, "profile-notice-worker": {"image": "sha256:c44c06e2a2c343424efadb08a6e385dcdad2112652c627357c31d095e80162bb"}, "user-profile": {"image": "sha256:c44c06e2a2c343424efadb08a6e385dcdad2112652c627357c31d095e80162bb"}, "user-profile-housekeeping": {"image": "sha256:c44c06e2a2c343424efadb08a6e385dcdad2112652c627357c31d095e80162bb"}}
+ Network companion-interaction-47068_default Creating 
+ Network companion-interaction-47068_default Created 
+ Network companion-interaction-47068_engine Creating 
+ Network companion-interaction-47068_engine Created 
+ Volume companion-interaction-47068_companion-postgres Creating 
+ Volume companion-interaction-47068_companion-postgres Created 
+ Container companion-interaction-47068-postgres-1 Creating 
+ Container companion-interaction-47068-postgres-1 Created 
+ Container companion-interaction-47068-migrate-user-profile-1 Creating 
+ Container companion-interaction-47068-migrate-agent-profile-1 Creating 
+ Container companion-interaction-47068-migrate-memory-1 Creating 
+ Container companion-interaction-47068-migrate-agent-profile-1 Created 
+ Container companion-interaction-47068-prepare-agent-profile-1 Creating 
+ Container companion-interaction-47068-migrate-memory-1 Created 
+ Container companion-interaction-47068-memory-1 Creating 
+ Container companion-interaction-47068-migrate-user-profile-1 Created 
+ Container companion-interaction-47068-user-profile-1 Creating 
+ Container companion-interaction-47068-memory-1 Created 
+ Container companion-interaction-47068-prepare-agent-profile-1 Created 
+ Container companion-interaction-47068-agent-profile-1 Creating 
+ Container companion-interaction-47068-user-profile-1 Created 
+ Container companion-interaction-47068-agent-profile-1 Created 
+ Container companion-interaction-47068-postgres-1 Starting 
+ Container companion-interaction-47068-postgres-1 Started 
+ Container companion-interaction-47068-postgres-1 Waiting 
+ Container companion-interaction-47068-postgres-1 Waiting 
+ Container companion-interaction-47068-postgres-1 Waiting 
+ Container companion-interaction-47068-postgres-1 Healthy 
+ Container companion-interaction-47068-migrate-agent-profile-1 Starting 
+ Container companion-interaction-47068-postgres-1 Healthy 
+ Container companion-interaction-47068-migrate-user-profile-1 Starting 
+ Container companion-interaction-47068-postgres-1 Healthy 
+ Container companion-interaction-47068-migrate-memory-1 Starting 
+ Container companion-interaction-47068-migrate-memory-1 Started 
+ Container companion-interaction-47068-migrate-memory-1 Waiting 
+ Container companion-interaction-47068-migrate-agent-profile-1 Started 
+ Container companion-interaction-47068-migrate-agent-profile-1 Waiting 
+ Container companion-interaction-47068-migrate-user-profile-1 Started 
+ Container companion-interaction-47068-migrate-user-profile-1 Waiting 
+ Container companion-interaction-47068-migrate-memory-1 Exited 
+ Container companion-interaction-47068-memory-1 Starting 
+ Container companion-interaction-47068-migrate-agent-profile-1 Exited 
+ Container companion-interaction-47068-prepare-agent-profile-1 Starting 
+ Container companion-interaction-47068-migrate-user-profile-1 Exited 
+ Container companion-interaction-47068-user-profile-1 Starting 
+ Container companion-interaction-47068-user-profile-1 Started 
+ Container companion-interaction-47068-prepare-agent-profile-1 Started 
+ Container companion-interaction-47068-prepare-agent-profile-1 Waiting 
+ Container companion-interaction-47068-memory-1 Started 
+ Container companion-interaction-47068-prepare-agent-profile-1 Exited 
+ Container companion-interaction-47068-agent-profile-1 Starting 
+ Container companion-interaction-47068-agent-profile-1 Started 
+ Container companion-interaction-47068-migrate-memory-1 Waiting 
+ Container companion-interaction-47068-agent-profile-1 Waiting 
+ Container companion-interaction-47068-migrate-user-profile-1 Waiting 
+ Container companion-interaction-47068-postgres-1 Waiting 
+ Container companion-interaction-47068-prepare-agent-profile-1 Waiting 
+ Container companion-interaction-47068-memory-1 Waiting 
+ Container companion-interaction-47068-migrate-agent-profile-1 Waiting 
+ Container companion-interaction-47068-user-profile-1 Waiting 
+ Container companion-interaction-47068-prepare-agent-profile-1 Exited 
+ Container companion-interaction-47068-migrate-agent-profile-1 Exited 
+ Container companion-interaction-47068-postgres-1 Healthy 
+ Container companion-interaction-47068-migrate-memory-1 Exited 
+ Container companion-interaction-47068-migrate-user-profile-1 Exited 
+ Container companion-interaction-47068-user-profile-1 Healthy 
+ Container companion-interaction-47068-memory-1 Healthy 
+ Container companion-interaction-47068-agent-profile-1 Healthy 
+ Container companion-interaction-47068-postgres-1 Running 
+ Container companion-interaction-47068-memory-embedding-worker-1 Creating 
+ Container companion-interaction-47068-memory-embedding-worker-1 Created 
+ Container companion-interaction-47068-postgres-1 Waiting 
+ Container companion-interaction-47068-postgres-1 Healthy 
+ Container companion-interaction-47068-migrate-memory-1 Starting 
+ Container companion-interaction-47068-migrate-memory-1 Started 
+ Container companion-interaction-47068-migrate-memory-1 Waiting 
+ Container companion-interaction-47068-migrate-memory-1 Exited 
+ Container companion-interaction-47068-memory-embedding-worker-1 Starting 
+ Container companion-interaction-47068-memory-embedding-worker-1 Started 
+ companion-interaction-47068-memory-1 Copying /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_compact_server.py to companion-interaction-47068-memory-1:/tmp/fake_compact_server.py
+ companion-interaction-47068-memory-1 Copied /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_compact_server.py to companion-interaction-47068-memory-1:/tmp/fake_compact_server.py
+Compose AC-01: pause, transient compact, resume and rejected late event: OK
+Compose AC-01: embedding worker indexed allowed source; paused source was not indexed: OK
+Memory HTTP: same IDs in two tenants, channel windows, relation and exact-reference isolation: OK
+User Profile HTTP: shared preference visible to both personas in each tenant; foreign tenant denied: OK
+Memory HTTP: shared profile enters each permitted persona/channel packet in the correct tenant: OK
+ Container companion-interaction-47068-migrate-agent-profile-run-3f8d4db56290 Creating 
+ Container companion-interaction-47068-migrate-agent-profile-run-3f8d4db56290 Created 
+Partial AC-10 HTTP: cards, profile, relation preference, current request and revocations: OK
+Partial AC-10 HTTP: five length precedence layers and fallback after revocation: OK
+Partial AC-10 HTTP: age and free-form biography do not alter typed reference rules: OK
+ Container companion-interaction-47068-migrate-agent-profile-run-f34a3c8475e3 Creating 
+ Container companion-interaction-47068-migrate-agent-profile-run-f34a3c8475e3 Created 
+Partial AC-15: two apps, semantic isolation, profile erasure and persona retirement: OK
+Partial AC-05 HTTP: concurrent claim, two applications, source revocation and delivered receipt: OK
+Partial AC-05 HTTP: policy pause, moved schedule and late channel receipt: OK
+Partial AC-05 HTTP: unknown outcome blocks redispatch until receipt: OK
+Partial AC-05 HTTP: revocation between poll and claim and application isolation: OK
+Compose AC-12: pinned dictionary pages, initiative restriction and revoked snapshot: OK
+Compose User Profile: HTTP interval alias from accepted and required: OK
+Partial AC-05: real HTTP profile initiative revocation closes claim, preserves receipt: OK

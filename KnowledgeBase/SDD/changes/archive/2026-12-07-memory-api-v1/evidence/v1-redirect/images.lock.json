@@ -1,0 +1,58 @@
+{
+  "services": {
+    "agent-profile": {
+      "image": "sha256:619007e0880d698290c15667eafa96a0ebb200f91e2b5fe91b05593f657dde89"
+    },
+    "hindsight": {
+      "image": "sha256:bed4b5e96be88bf438e6e0127b87fc22ebae470d58beb2720919c74fd82391b6"
+    },
+    "memory": {
+      "image": "sha256:aee9f223d78d561ab899104f6a56767e24f08c16cf95032915a43f4a2d14afa7"
+    },
+    "memory-embedding-worker": {
+      "image": "sha256:aee9f223d78d561ab899104f6a56767e24f08c16cf95032915a43f4a2d14afa7"
+    },
+    "memory-engine-worker": {
+      "image": "sha256:aee9f223d78d561ab899104f6a56767e24f08c16cf95032915a43f4a2d14afa7"
+    },
+    "memory-housekeeping": {
+      "image": "sha256:aee9f223d78d561ab899104f6a56767e24f08c16cf95032915a43f4a2d14afa7"
+    },
+    "memory-profile-extraction-worker": {
+      "image": "sha256:7b1d06e157eb050bcd1af56d2405f94e1a2df1b0549021fa7c6438dd9061b9e5"
+    },
+    "memory-profile-notice-worker": {
+      "image": "sha256:aee9f223d78d561ab899104f6a56767e24f08c16cf95032915a43f4a2d14afa7"
+    },
+    "migrate-agent-profile": {
+      "image": "sha256:aee9f223d78d561ab899104f6a56767e24f08c16cf95032915a43f4a2d14afa7"
+    },
+    "migrate-hindsight-fence": {
+      "image": "sha256:aee9f223d78d561ab899104f6a56767e24f08c16cf95032915a43f4a2d14afa7"
+    },
+    "migrate-memory": {
+      "image": "sha256:aee9f223d78d561ab899104f6a56767e24f08c16cf95032915a43f4a2d14afa7"
+    },
+    "migrate-user-profile": {
+      "image": "sha256:aee9f223d78d561ab899104f6a56767e24f08c16cf95032915a43f4a2d14afa7"
+    },
+    "postgres": {
+      "image": "sha256:ea96e1a928194d1e68177f53a4d05cf972ce6bbf2eeff6d7e94b447b95c6395c"
+    },
+    "prepare-agent-profile": {
+      "image": "sha256:619007e0880d698290c15667eafa96a0ebb200f91e2b5fe91b05593f657dde89"
+    },
+    "profile-confirmation-recovery": {
+      "image": "sha256:aee9f223d78d561ab899104f6a56767e24f08c16cf95032915a43f4a2d14afa7"
+    },
+    "profile-notice-worker": {
+      "image": "sha256:aee9f223d78d561ab899104f6a56767e24f08c16cf95032915a43f4a2d14afa7"
+    },
+    "user-profile": {
+      "image": "sha256:aee9f223d78d561ab899104f6a56767e24f08c16cf95032915a43f4a2d14afa7"
+    },
+    "user-profile-housekeeping": {
+      "image": "sha256:aee9f223d78d561ab899104f6a56767e24f08c16cf95032915a43f4a2d14afa7"
+    }
+  }
+}

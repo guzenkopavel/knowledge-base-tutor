@@ -1,0 +1,30 @@
+FROM python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db AS build
+RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && pip install --no-cache-dir uv==0.11.26
+RUN git init /src && git -C /src remote add origin https://github.com/memodb-io/memobase.git \
+    && git -C /src fetch --depth 1 origin 358c16bbc6d687937d79bc2f984a11c3be8da901 \
+    && git -C /src checkout --detach FETCH_HEAD \
+    && test "$(git -C /src rev-parse HEAD)" = 358c16bbc6d687937d79bc2f984a11c3be8da901
+WORKDIR /src/src/server/api
+ENV UV_PROJECT_ENVIRONMENT=/opt/memobase-venv
+RUN uv sync --frozen --no-dev --no-install-project --no-cache
+RUN mkdir -p /opt/memobase-token-cache && TIKTOKEN_CACHE_DIR=/opt/memobase-token-cache \
+    /opt/memobase-venv/bin/python -c "import tiktoken; tiktoken.get_encoding('cl100k_base'); tiktoken.get_encoding('o200k_base')"
+
+FROM companion-python:dev
+USER root
+# Always package the current source even if the locally tagged base is older.
+COPY services/common /app/services/common
+COPY services/memory /app/services/memory
+COPY services/user-profile /app/services/user-profile
+COPY services/user_profile /app/services/user_profile
+COPY --from=build /opt/memobase-venv /opt/memobase-venv
+COPY --from=build /src/src/server/api/memobase_server /opt/memobase/memobase_server
+COPY --from=build /opt/memobase-token-cache /opt/memobase-token-cache
+RUN chmod -R a+rX /opt/memobase /opt/memobase-venv /opt/memobase-token-cache
+ENV MEMOBASE_CONTROL_PYTHON=/opt/memobase-venv/bin/python \
+    MEMOBASE_CONTROL_PYTHONPATH=/app:/opt/memobase \
+    TIKTOKEN_CACHE_DIR=/opt/memobase-token-cache
+USER 65532:65532
+CMD ["python", "-m", "services.memory.profile_extraction_worker"]

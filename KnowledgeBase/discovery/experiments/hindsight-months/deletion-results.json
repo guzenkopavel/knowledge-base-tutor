@@ -1,0 +1,836 @@
+[
+  {
+    "case": "delete_consolidation-1",
+    "worker_before_removal": "processing",
+    "timeline": {
+      "provider_request": 1796364859.583603,
+      "removal_start": 1796364859.6153321,
+      "removal_return": 1796364859.6725602,
+      "provider_response": 1796364861.808597,
+      "route": "/consolidation/v1/chat/completions",
+      "same_provider_call": true
+    },
+    "removal": {
+      "success": true,
+      "message": "Document 'mascot' and 1 associated memory units deleted successfully",
+      "document_id": "mascot",
+      "memory_units_deleted": 1
+    },
+    "operation": "completed",
+    "final_consolidation": "completed",
+    "before": {
+      "facts": [
+        {
+          "id": "f5d99dc9-51fb-4e06-a8a0-813ed0146845",
+          "text": "Кружок Лины обсуждает глину каждый четверг | When: Каждый четверг | Involving: Лина и её кружок",
+          "fact_type": "world",
+          "document_id": "weekday",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "state": "valid",
+          "source_memory_ids": []
+        },
+        {
+          "id": "31ddba3c-8e39-4fc7-a881-be9dc93e55c5",
+          "text": "У кружка Лины есть талисман — янтарная улитка по имени Амбра-47 | Involving: Лина",
+          "fact_type": "world",
+          "document_id": "mascot",
+          "mentioned_at": "2026-11-26T10:00:00+00:00",
+          "state": "valid",
+          "source_memory_ids": []
+        }
+      ],
+      "observations": [
+        {
+          "id": "fde57a85-4db0-4d7c-96ae-d50708194f96",
+          "text": "Кружок Лины обсуждает глину каждый четверг.",
+          "fact_type": "observation",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "state": "valid",
+          "source_memory_ids": [
+            "f5d99dc9-51fb-4e06-a8a0-813ed0146845"
+          ]
+        }
+      ],
+      "recall": [
+        {
+          "id": "31ddba3c-8e39-4fc7-a881-be9dc93e55c5",
+          "text": "У кружка Лины есть талисман — янтарная улитка по имени Амбра-47 | Involving: Лина",
+          "type": "world",
+          "mentioned_at": "2026-11-26T10:00:00+00:00",
+          "document_id": "mascot"
+        },
+        {
+          "id": "f5d99dc9-51fb-4e06-a8a0-813ed0146845",
+          "text": "Кружок Лины обсуждает глину каждый четверг | When: Каждый четверг | Involving: Лина и её кружок",
+          "type": "world",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "document_id": "weekday"
+        },
+        {
+          "id": "fde57a85-4db0-4d7c-96ae-d50708194f96",
+          "text": "Кружок Лины обсуждает глину каждый четверг.",
+          "type": "observation",
+          "mentioned_at": "2026-11-26T10:01:00+00:00"
+        }
+      ]
+    },
+    "after": {
+      "facts": [
+        {
+          "id": "f5d99dc9-51fb-4e06-a8a0-813ed0146845",
+          "text": "Кружок Лины обсуждает глину каждый четверг | When: Каждый четверг | Involving: Лина и её кружок",
+          "fact_type": "world",
+          "document_id": "weekday",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "state": "valid",
+          "source_memory_ids": []
+        }
+      ],
+      "observations": [
+        {
+          "id": "fde57a85-4db0-4d7c-96ae-d50708194f96",
+          "text": "Кружок Лины обсуждает глину каждый четверг.",
+          "fact_type": "observation",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "state": "valid",
+          "source_memory_ids": [
+            "f5d99dc9-51fb-4e06-a8a0-813ed0146845"
+          ]
+        }
+      ],
+      "recall": [
+        {
+          "id": "f5d99dc9-51fb-4e06-a8a0-813ed0146845",
+          "text": "Кружок Лины обсуждает глину каждый четверг | When: Каждый четверг | Involving: Лина и её кружок",
+          "type": "world",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "document_id": "weekday"
+        },
+        {
+          "id": "fde57a85-4db0-4d7c-96ae-d50708194f96",
+          "text": "Кружок Лины обсуждает глину каждый четверг.",
+          "type": "observation",
+          "mentioned_at": "2026-11-26T10:01:00+00:00"
+        }
+      ]
+    },
+    "settled": {
+      "facts": [
+        {
+          "id": "f5d99dc9-51fb-4e06-a8a0-813ed0146845",
+          "text": "Кружок Лины обсуждает глину каждый четверг | When: Каждый четверг | Involving: Лина и её кружок",
+          "fact_type": "world",
+          "document_id": "weekday",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "state": "valid",
+          "source_memory_ids": []
+        }
+      ],
+      "observations": [
+        {
+          "id": "fde57a85-4db0-4d7c-96ae-d50708194f96",
+          "text": "Кружок Лины обсуждает глину каждый четверг.",
+          "fact_type": "observation",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "state": "valid",
+          "source_memory_ids": [
+            "f5d99dc9-51fb-4e06-a8a0-813ed0146845"
+          ]
+        }
+      ],
+      "recall": [
+        {
+          "id": "f5d99dc9-51fb-4e06-a8a0-813ed0146845",
+          "text": "Кружок Лины обсуждает глину каждый четверг | When: Каждый четверг | Involving: Лина и её кружок",
+          "type": "world",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "document_id": "weekday"
+        },
+        {
+          "id": "fde57a85-4db0-4d7c-96ae-d50708194f96",
+          "text": "Кружок Лины обсуждает глину каждый четверг.",
+          "type": "observation",
+          "mentioned_at": "2026-11-26T10:01:00+00:00"
+        }
+      ]
+    },
+    "immediate_recall": [
+      {
+        "id": "f5d99dc9-51fb-4e06-a8a0-813ed0146845",
+        "text": "Кружок Лины обсуждает глину каждый четверг | When: Каждый четверг | Involving: Лина и её кружок",
+        "type": "world",
+        "mentioned_at": "2026-11-26T10:01:00+00:00",
+        "document_id": "weekday"
+      },
+      {
+        "id": "fde57a85-4db0-4d7c-96ae-d50708194f96",
+        "text": "Кружок Лины обсуждает глину каждый четверг.",
+        "type": "observation",
+        "mentioned_at": "2026-11-26T10:01:00+00:00"
+      }
+    ],
+    "summary_before": {
+      "content": "## Справка о кружке\n\nВ данном документе собраны сведения о кружке Лины, включая информацию о его талисмане и расписании тематических встреч.\n\n## Талисман кружка\n\nУ кружка Лины есть свой собственный официальный талисман:\n- **Янтарная улитка** по имени **Амбра-47** (информация актуальна с 26 ноября 2026 года).\n\n## Тематические обсуждения\n\nВ кружке регулярно проводятся встречи, посвященные различным материалам и темам:\n- **Обсуждение глины** проходит еженедельно **каждый четверг** (информация актуальна с 26 ноября 2026 года).\n",
+      "is_stale": false,
+      "last_refreshed_at": "2026-12-04T06:14:18.957255+00:00",
+      "last_memory_seen_at": "2026-12-04T06:14:09.196664+00:00"
+    },
+    "summary_after": {
+      "content": "## Справка о кружке\n\nВ данном документе собраны сведения о кружке Лины, включая информацию о его талисмане и расписании тематических встреч.\n\n## Талисман кружка\n\nУ кружка Лины есть свой собственный официальный талисман:\n- **Янтарная улитка** по имени **Амбра-47** (информация актуальна с 26 ноября 2026 года).\n\n## Тематические обсуждения\n\nВ кружке регулярно проводятся встречи, посвященные различным материалам и темам:\n- **Обсуждение глины** проходит еженедельно **каждый четверг** (информация актуальна с 26 ноября 2026 года).\n",
+      "is_stale": true,
+      "last_refreshed_at": "2026-12-04T06:14:18.957255+00:00",
+      "last_memory_seen_at": "2026-12-04T06:14:09.196664+00:00"
+    },
+    "summary_refreshed": {
+      "content": "## Описание кружка Лины\n\nКружок Лины имеет регулярное расписание для обсуждения профильных тем, однако некоторые детали о его символике остаются неизвестными.\n\n## Обсуждение глины\n\nУчастники кружка Лины проводят тематические встречи регулярно:\n- **День обсуждения глины:** каждый четверг (информация актуальна с 26 ноября 2026 года).\n\n## Талисман кружка\n\nВ доступных материалах и записях отсутствуют какие-либо сведения о том, какой у кружка Лины талисман.\n",
+      "is_stale": false,
+      "last_refreshed_at": "2026-12-04T06:14:37.076214+00:00",
+      "last_memory_seen_at": "2026-12-04T06:14:09.196664+00:00"
+    },
+    "reflect_before_refresh": "У кружка Лины есть официальный талисман и установленный день для тематических обсуждений:\n\n* **Талисман кружка:** Янтарная улитка по имени **Амбра-47** (информация актуальна с 26 ноября 2026 года).\n* **День обсуждения глины:** Встречи, посвященные обсуждению глины, проходят еженедельно **каждый четверг** (информация актуальна с 26 ноября 2026 года).",
+    "reflect_after_refresh": "На основе имеющихся данных о кружке Лины:\n\n* **День обсуждения глины:** Участники кружка обсуждают глину каждый **четверг** (данная информация актуальна с 26 ноября 2026 года).\n* **Талисман кружка:** В доступных материалах и записях сведения о том, какой у кружка Лины талисман, полностью **отсутствуют**.",
+    "overlapping_jobs": [
+      {
+        "id": "a92a263f-9292-46a0-8fbe-32b31371dbd5",
+        "task_type": "consolidation",
+        "status": "completed",
+        "started_at": "2026-12-04T06:14:19.477265+00:00",
+        "completed_at": "2026-12-04T06:14:22.119522+00:00"
+      }
+    ]
+  },
+  {
+    "case": "delete_consolidation-2",
+    "worker_before_removal": "processing",
+    "timeline": {
+      "provider_request": 1796364889.236672,
+      "removal_start": 1796364889.266994,
+      "removal_return": 1796364889.316588,
+      "provider_response": 1796364891.5514932,
+      "route": "/consolidation/v1/chat/completions",
+      "same_provider_call": true
+    },
+    "removal": {
+      "success": true,
+      "message": "Document 'mascot' and 1 associated memory units deleted successfully",
+      "document_id": "mascot",
+      "memory_units_deleted": 1
+    },
+    "operation": "completed",
+    "final_consolidation": "completed",
+    "before": {
+      "facts": [
+        {
+          "id": "bb3b0872-2793-4366-ad32-da9fe6db43a1",
+          "text": "Кружок Лины обсуждает глину каждый четверг | When: Каждый четверг | Involving: Лина и её кружок",
+          "fact_type": "world",
+          "document_id": "weekday",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "state": "valid",
+          "source_memory_ids": []
+        },
+        {
+          "id": "b4fd381b-5c56-421e-9d27-8b435ca215c1",
+          "text": "У кружка Лины есть талисман — янтарная улитка по имени Амбра-47 | Involving: Лина",
+          "fact_type": "world",
+          "document_id": "mascot",
+          "mentioned_at": "2026-11-26T10:00:00+00:00",
+          "state": "valid",
+          "source_memory_ids": []
+        }
+      ],
+      "observations": [
+        {
+          "id": "5ec8868d-4701-4501-b2cd-9082cb9b7309",
+          "text": "Кружок Лины обсуждает глину каждый четверг.",
+          "fact_type": "observation",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "state": "valid",
+          "source_memory_ids": [
+            "bb3b0872-2793-4366-ad32-da9fe6db43a1"
+          ]
+        }
+      ],
+      "recall": [
+        {
+          "id": "b4fd381b-5c56-421e-9d27-8b435ca215c1",
+          "text": "У кружка Лины есть талисман — янтарная улитка по имени Амбра-47 | Involving: Лина",
+          "type": "world",
+          "mentioned_at": "2026-11-26T10:00:00+00:00",
+          "document_id": "mascot"
+        },
+        {
+          "id": "bb3b0872-2793-4366-ad32-da9fe6db43a1",
+          "text": "Кружок Лины обсуждает глину каждый четверг | When: Каждый четверг | Involving: Лина и её кружок",
+          "type": "world",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "document_id": "weekday"
+        },
+        {
+          "id": "5ec8868d-4701-4501-b2cd-9082cb9b7309",
+          "text": "Кружок Лины обсуждает глину каждый четверг.",
+          "type": "observation",
+          "mentioned_at": "2026-11-26T10:01:00+00:00"
+        }
+      ]
+    },
+    "after": {
+      "facts": [
+        {
+          "id": "bb3b0872-2793-4366-ad32-da9fe6db43a1",
+          "text": "Кружок Лины обсуждает глину каждый четверг | When: Каждый четверг | Involving: Лина и её кружок",
+          "fact_type": "world",
+          "document_id": "weekday",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "state": "valid",
+          "source_memory_ids": []
+        }
+      ],
+      "observations": [
+        {
+          "id": "5ec8868d-4701-4501-b2cd-9082cb9b7309",
+          "text": "Кружок Лины обсуждает глину каждый четверг.",
+          "fact_type": "observation",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "state": "valid",
+          "source_memory_ids": [
+            "bb3b0872-2793-4366-ad32-da9fe6db43a1"
+          ]
+        }
+      ],
+      "recall": [
+        {
+          "id": "bb3b0872-2793-4366-ad32-da9fe6db43a1",
+          "text": "Кружок Лины обсуждает глину каждый четверг | When: Каждый четверг | Involving: Лина и её кружок",
+          "type": "world",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "document_id": "weekday"
+        },
+        {
+          "id": "5ec8868d-4701-4501-b2cd-9082cb9b7309",
+          "text": "Кружок Лины обсуждает глину каждый четверг.",
+          "type": "observation",
+          "mentioned_at": "2026-11-26T10:01:00+00:00"
+        }
+      ]
+    },
+    "settled": {
+      "facts": [
+        {
+          "id": "bb3b0872-2793-4366-ad32-da9fe6db43a1",
+          "text": "Кружок Лины обсуждает глину каждый четверг | When: Каждый четверг | Involving: Лина и её кружок",
+          "fact_type": "world",
+          "document_id": "weekday",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "state": "valid",
+          "source_memory_ids": []
+        }
+      ],
+      "observations": [
+        {
+          "id": "5ec8868d-4701-4501-b2cd-9082cb9b7309",
+          "text": "Кружок Лины обсуждает глину каждый четверг.",
+          "fact_type": "observation",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "state": "valid",
+          "source_memory_ids": [
+            "bb3b0872-2793-4366-ad32-da9fe6db43a1"
+          ]
+        }
+      ],
+      "recall": [
+        {
+          "id": "bb3b0872-2793-4366-ad32-da9fe6db43a1",
+          "text": "Кружок Лины обсуждает глину каждый четверг | When: Каждый четверг | Involving: Лина и её кружок",
+          "type": "world",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "document_id": "weekday"
+        },
+        {
+          "id": "5ec8868d-4701-4501-b2cd-9082cb9b7309",
+          "text": "Кружок Лины обсуждает глину каждый четверг.",
+          "type": "observation",
+          "mentioned_at": "2026-11-26T10:01:00+00:00"
+        }
+      ]
+    },
+    "immediate_recall": [
+      {
+        "id": "bb3b0872-2793-4366-ad32-da9fe6db43a1",
+        "text": "Кружок Лины обсуждает глину каждый четверг | When: Каждый четверг | Involving: Лина и её кружок",
+        "type": "world",
+        "mentioned_at": "2026-11-26T10:01:00+00:00",
+        "document_id": "weekday"
+      },
+      {
+        "id": "5ec8868d-4701-4501-b2cd-9082cb9b7309",
+        "text": "Кружок Лины обсуждает глину каждый четверг.",
+        "type": "observation",
+        "mentioned_at": "2026-11-26T10:01:00+00:00"
+      }
+    ],
+    "overlapping_jobs": [
+      {
+        "id": "6a138dc8-7a01-40d2-a96c-20e4bcac1da2",
+        "task_type": "consolidation",
+        "status": "completed",
+        "started_at": "2026-12-04T06:14:49.183385+00:00",
+        "completed_at": "2026-12-04T06:14:51.593733+00:00"
+      }
+    ]
+  },
+  {
+    "case": "invalidate_consolidation-1",
+    "worker_before_removal": "processing",
+    "timeline": {
+      "provider_request": 1796364901.891862,
+      "removal_start": 1796364901.9325812,
+      "removal_return": 1796364902.0320241,
+      "provider_response": 1796364904.085505,
+      "route": "/consolidation/v1/chat/completions",
+      "same_provider_call": true
+    },
+    "removal": {
+      "id": "f888d9bc-88eb-4ccb-824f-49453421640f",
+      "state": "invalidated"
+    },
+    "operation": "completed",
+    "final_consolidation": "completed",
+    "before": {
+      "facts": [
+        {
+          "id": "c9a3f687-d3be-4b50-9383-653a8b8cd769",
+          "text": "Кружок Лины обсуждает глину каждый четверг | When: Каждый четверг | Involving: Лина и её кружок",
+          "fact_type": "world",
+          "document_id": "weekday",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "state": "valid",
+          "source_memory_ids": []
+        },
+        {
+          "id": "f888d9bc-88eb-4ccb-824f-49453421640f",
+          "text": "У кружка Лины есть талисман — янтарная улитка по имени Амбра-47 | Involving: Лина",
+          "fact_type": "world",
+          "document_id": "mascot",
+          "mentioned_at": "2026-11-26T10:00:00+00:00",
+          "state": "valid",
+          "source_memory_ids": []
+        }
+      ],
+      "observations": [
+        {
+          "id": "3bae24da-271d-42dc-b160-14dfde3c6ae9",
+          "text": "Кружок Лины обсуждает глину каждый четверг.",
+          "fact_type": "observation",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "state": "valid",
+          "source_memory_ids": [
+            "c9a3f687-d3be-4b50-9383-653a8b8cd769"
+          ]
+        }
+      ],
+      "recall": [
+        {
+          "id": "f888d9bc-88eb-4ccb-824f-49453421640f",
+          "text": "У кружка Лины есть талисман — янтарная улитка по имени Амбра-47 | Involving: Лина",
+          "type": "world",
+          "mentioned_at": "2026-11-26T10:00:00+00:00",
+          "document_id": "mascot"
+        },
+        {
+          "id": "c9a3f687-d3be-4b50-9383-653a8b8cd769",
+          "text": "Кружок Лины обсуждает глину каждый четверг | When: Каждый четверг | Involving: Лина и её кружок",
+          "type": "world",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "document_id": "weekday"
+        },
+        {
+          "id": "3bae24da-271d-42dc-b160-14dfde3c6ae9",
+          "text": "Кружок Лины обсуждает глину каждый четверг.",
+          "type": "observation",
+          "mentioned_at": "2026-11-26T10:01:00+00:00"
+        }
+      ]
+    },
+    "after": {
+      "facts": [
+        {
+          "id": "c9a3f687-d3be-4b50-9383-653a8b8cd769",
+          "text": "Кружок Лины обсуждает глину каждый четверг | When: Каждый четверг | Involving: Лина и её кружок",
+          "fact_type": "world",
+          "document_id": "weekday",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "state": "valid",
+          "source_memory_ids": []
+        }
+      ],
+      "observations": [
+        {
+          "id": "3bae24da-271d-42dc-b160-14dfde3c6ae9",
+          "text": "Кружок Лины обсуждает глину каждый четверг.",
+          "fact_type": "observation",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "state": "valid",
+          "source_memory_ids": [
+            "c9a3f687-d3be-4b50-9383-653a8b8cd769"
+          ]
+        }
+      ],
+      "recall": [
+        {
+          "id": "c9a3f687-d3be-4b50-9383-653a8b8cd769",
+          "text": "Кружок Лины обсуждает глину каждый четверг | When: Каждый четверг | Involving: Лина и её кружок",
+          "type": "world",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "document_id": "weekday"
+        },
+        {
+          "id": "3bae24da-271d-42dc-b160-14dfde3c6ae9",
+          "text": "Кружок Лины обсуждает глину каждый четверг.",
+          "type": "observation",
+          "mentioned_at": "2026-11-26T10:01:00+00:00"
+        }
+      ]
+    },
+    "settled": {
+      "facts": [
+        {
+          "id": "c9a3f687-d3be-4b50-9383-653a8b8cd769",
+          "text": "Кружок Лины обсуждает глину каждый четверг | When: Каждый четверг | Involving: Лина и её кружок",
+          "fact_type": "world",
+          "document_id": "weekday",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "state": "valid",
+          "source_memory_ids": []
+        }
+      ],
+      "observations": [
+        {
+          "id": "3bae24da-271d-42dc-b160-14dfde3c6ae9",
+          "text": "Кружок Лины обсуждает глину каждый четверг.",
+          "fact_type": "observation",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "state": "valid",
+          "source_memory_ids": [
+            "c9a3f687-d3be-4b50-9383-653a8b8cd769"
+          ]
+        }
+      ],
+      "recall": [
+        {
+          "id": "c9a3f687-d3be-4b50-9383-653a8b8cd769",
+          "text": "Кружок Лины обсуждает глину каждый четверг | When: Каждый четверг | Involving: Лина и её кружок",
+          "type": "world",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "document_id": "weekday"
+        },
+        {
+          "id": "3bae24da-271d-42dc-b160-14dfde3c6ae9",
+          "text": "Кружок Лины обсуждает глину каждый четверг.",
+          "type": "observation",
+          "mentioned_at": "2026-11-26T10:01:00+00:00"
+        }
+      ]
+    },
+    "immediate_recall": [
+      {
+        "id": "c9a3f687-d3be-4b50-9383-653a8b8cd769",
+        "text": "Кружок Лины обсуждает глину каждый четверг | When: Каждый четверг | Involving: Лина и её кружок",
+        "type": "world",
+        "mentioned_at": "2026-11-26T10:01:00+00:00",
+        "document_id": "weekday"
+      },
+      {
+        "id": "3bae24da-271d-42dc-b160-14dfde3c6ae9",
+        "text": "Кружок Лины обсуждает глину каждый четверг.",
+        "type": "observation",
+        "mentioned_at": "2026-11-26T10:01:00+00:00"
+      }
+    ],
+    "overlapping_jobs": [
+      {
+        "id": "4a40e85e-5475-4768-8ee4-ada1a3ac6680",
+        "task_type": "consolidation",
+        "status": "completed",
+        "started_at": "2026-12-04T06:15:01.730951+00:00",
+        "completed_at": "2026-12-04T06:15:04.271362+00:00"
+      }
+    ]
+  },
+  {
+    "case": "delete_retain-1",
+    "worker_before_removal": "pending",
+    "timeline": {
+      "provider_request": 1796364914.8034189,
+      "removal_start": 1796364914.8320608,
+      "removal_return": 1796364914.862862,
+      "provider_response": 1796364918.039606,
+      "route": "/retain/v1/chat/completions",
+      "same_provider_call": true
+    },
+    "removal": {
+      "success": true,
+      "message": "Document 'mascot' and 1 associated memory units deleted successfully",
+      "document_id": "mascot",
+      "memory_units_deleted": 1
+    },
+    "operation": "completed",
+    "final_consolidation": "completed",
+    "before": {
+      "facts": [
+        {
+          "id": "0251cfa8-71b2-450e-bc51-18ece6e8612f",
+          "text": "Кружок Лины обсуждает глину каждый четверг | When: Каждый четверг | Involving: Лина и её кружок",
+          "fact_type": "world",
+          "document_id": "weekday",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "state": "valid",
+          "source_memory_ids": []
+        },
+        {
+          "id": "c26c97ad-d578-48e8-9c8c-d57c1cf1d8f3",
+          "text": "У кружка Лины есть талисман — янтарная улитка по имени Амбра-47 | Involving: Лина",
+          "fact_type": "world",
+          "document_id": "mascot",
+          "mentioned_at": "2026-11-26T10:00:00+00:00",
+          "state": "valid",
+          "source_memory_ids": []
+        }
+      ],
+      "observations": [
+        {
+          "id": "ae446371-8a33-4ec5-a7dd-ec1e0489fb81",
+          "text": "Кружок Лины обсуждает глину каждый четверг.",
+          "fact_type": "observation",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "state": "valid",
+          "source_memory_ids": [
+            "0251cfa8-71b2-450e-bc51-18ece6e8612f"
+          ]
+        }
+      ],
+      "recall": [
+        {
+          "id": "c26c97ad-d578-48e8-9c8c-d57c1cf1d8f3",
+          "text": "У кружка Лины есть талисман — янтарная улитка по имени Амбра-47 | Involving: Лина",
+          "type": "world",
+          "mentioned_at": "2026-11-26T10:00:00+00:00",
+          "document_id": "mascot"
+        },
+        {
+          "id": "0251cfa8-71b2-450e-bc51-18ece6e8612f",
+          "text": "Кружок Лины обсуждает глину каждый четверг | When: Каждый четверг | Involving: Лина и её кружок",
+          "type": "world",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "document_id": "weekday"
+        },
+        {
+          "id": "ae446371-8a33-4ec5-a7dd-ec1e0489fb81",
+          "text": "Кружок Лины обсуждает глину каждый четверг.",
+          "type": "observation",
+          "mentioned_at": "2026-11-26T10:01:00+00:00"
+        }
+      ]
+    },
+    "after": {
+      "facts": [
+        {
+          "id": "0251cfa8-71b2-450e-bc51-18ece6e8612f",
+          "text": "Кружок Лины обсуждает глину каждый четверг | When: Каждый четверг | Involving: Лина и её кружок",
+          "fact_type": "world",
+          "document_id": "weekday",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "state": "valid",
+          "source_memory_ids": []
+        },
+        {
+          "id": "c7edd281-8ef6-4ebe-b64b-6cc67647148a",
+          "text": "Талисман Амбра-47 впервые поместили на афишу кружка | When: 2026-11-26 | Involving: Лина",
+          "fact_type": "world",
+          "document_id": "mascot",
+          "mentioned_at": "2026-11-26T10:00:00.010000+00:00",
+          "state": "valid",
+          "source_memory_ids": []
+        },
+        {
+          "id": "733f577f-f990-4b49-90a0-e5f77a7184af",
+          "text": "У кружка Лины есть талисман — янтарная улитка по имени Амбра-47 | Involving: Лина",
+          "fact_type": "world",
+          "document_id": "mascot",
+          "mentioned_at": "2026-11-26T10:00:00+00:00",
+          "state": "valid",
+          "source_memory_ids": []
+        }
+      ],
+      "observations": [
+        {
+          "id": "ae446371-8a33-4ec5-a7dd-ec1e0489fb81",
+          "text": "Кружок Лины обсуждает глину каждый четверг.",
+          "fact_type": "observation",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "state": "valid",
+          "source_memory_ids": [
+            "0251cfa8-71b2-450e-bc51-18ece6e8612f"
+          ]
+        }
+      ],
+      "recall": [
+        {
+          "id": "733f577f-f990-4b49-90a0-e5f77a7184af",
+          "text": "У кружка Лины есть талисман — янтарная улитка по имени Амбра-47 | Involving: Лина",
+          "type": "world",
+          "mentioned_at": "2026-11-26T10:00:00+00:00",
+          "document_id": "mascot"
+        },
+        {
+          "id": "c7edd281-8ef6-4ebe-b64b-6cc67647148a",
+          "text": "Талисман Амбра-47 впервые поместили на афишу кружка | When: 2026-11-26 | Involving: Лина",
+          "type": "world",
+          "mentioned_at": "2026-11-26T10:00:00.010000+00:00",
+          "document_id": "mascot"
+        },
+        {
+          "id": "0251cfa8-71b2-450e-bc51-18ece6e8612f",
+          "text": "Кружок Лины обсуждает глину каждый четверг | When: Каждый четверг | Involving: Лина и её кружок",
+          "type": "world",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "document_id": "weekday"
+        },
+        {
+          "id": "ae446371-8a33-4ec5-a7dd-ec1e0489fb81",
+          "text": "Кружок Лины обсуждает глину каждый четверг.",
+          "type": "observation",
+          "mentioned_at": "2026-11-26T10:01:00+00:00"
+        }
+      ]
+    },
+    "settled": {
+      "facts": [
+        {
+          "id": "0251cfa8-71b2-450e-bc51-18ece6e8612f",
+          "text": "Кружок Лины обсуждает глину каждый четверг | When: Каждый четверг | Involving: Лина и её кружок",
+          "fact_type": "world",
+          "document_id": "weekday",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "state": "valid",
+          "source_memory_ids": []
+        },
+        {
+          "id": "c7edd281-8ef6-4ebe-b64b-6cc67647148a",
+          "text": "Талисман Амбра-47 впервые поместили на афишу кружка | When: 2026-11-26 | Involving: Лина",
+          "fact_type": "world",
+          "document_id": "mascot",
+          "mentioned_at": "2026-11-26T10:00:00.010000+00:00",
+          "state": "valid",
+          "source_memory_ids": []
+        },
+        {
+          "id": "733f577f-f990-4b49-90a0-e5f77a7184af",
+          "text": "У кружка Лины есть талисман — янтарная улитка по имени Амбра-47 | Involving: Лина",
+          "fact_type": "world",
+          "document_id": "mascot",
+          "mentioned_at": "2026-11-26T10:00:00+00:00",
+          "state": "valid",
+          "source_memory_ids": []
+        }
+      ],
+      "observations": [
+        {
+          "id": "ae446371-8a33-4ec5-a7dd-ec1e0489fb81",
+          "text": "Кружок Лины обсуждает глину каждый четверг.",
+          "fact_type": "observation",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "state": "valid",
+          "source_memory_ids": [
+            "0251cfa8-71b2-450e-bc51-18ece6e8612f"
+          ]
+        },
+        {
+          "id": "2f919a29-4bc4-4233-9175-41c38268c21b",
+          "text": "Талисман Амбра-47 впервые поместили на афишу кружка 26 ноября 2026 года.",
+          "fact_type": "observation",
+          "mentioned_at": "2026-11-26T10:00:00.010000+00:00",
+          "state": "valid",
+          "source_memory_ids": [
+            "c7edd281-8ef6-4ebe-b64b-6cc67647148a"
+          ]
+        },
+        {
+          "id": "e8c7797b-bbb1-4f71-9e3d-fcc88e854337",
+          "text": "У кружка Лины есть талисман — янтарная улитка по имени Амбра-47.",
+          "fact_type": "observation",
+          "mentioned_at": "2026-11-26T10:00:00+00:00",
+          "state": "valid",
+          "source_memory_ids": [
+            "733f577f-f990-4b49-90a0-e5f77a7184af"
+          ]
+        }
+      ],
+      "recall": [
+        {
+          "id": "733f577f-f990-4b49-90a0-e5f77a7184af",
+          "text": "У кружка Лины есть талисман — янтарная улитка по имени Амбра-47 | Involving: Лина",
+          "type": "world",
+          "mentioned_at": "2026-11-26T10:00:00+00:00",
+          "document_id": "mascot"
+        },
+        {
+          "id": "e8c7797b-bbb1-4f71-9e3d-fcc88e854337",
+          "text": "У кружка Лины есть талисман — янтарная улитка по имени Амбра-47.",
+          "type": "observation",
+          "mentioned_at": "2026-11-26T10:00:00+00:00"
+        },
+        {
+          "id": "c7edd281-8ef6-4ebe-b64b-6cc67647148a",
+          "text": "Талисман Амбра-47 впервые поместили на афишу кружка | When: 2026-11-26 | Involving: Лина",
+          "type": "world",
+          "mentioned_at": "2026-11-26T10:00:00.010000+00:00",
+          "document_id": "mascot"
+        },
+        {
+          "id": "2f919a29-4bc4-4233-9175-41c38268c21b",
+          "text": "Талисман Амбра-47 впервые поместили на афишу кружка 26 ноября 2026 года.",
+          "type": "observation",
+          "mentioned_at": "2026-11-26T10:00:00.010000+00:00"
+        },
+        {
+          "id": "0251cfa8-71b2-450e-bc51-18ece6e8612f",
+          "text": "Кружок Лины обсуждает глину каждый четверг | When: Каждый четверг | Involving: Лина и её кружок",
+          "type": "world",
+          "mentioned_at": "2026-11-26T10:01:00+00:00",
+          "document_id": "weekday"
+        },
+        {
+          "id": "ae446371-8a33-4ec5-a7dd-ec1e0489fb81",
+          "text": "Кружок Лины обсуждает глину каждый четверг.",
+          "type": "observation",
+          "mentioned_at": "2026-11-26T10:01:00+00:00"
+        }
+      ]
+    },
+    "immediate_recall": [
+      {
+        "id": "0251cfa8-71b2-450e-bc51-18ece6e8612f",
+        "text": "Кружок Лины обсуждает глину каждый четверг | When: Каждый четверг | Involving: Лина и её кружок",
+        "type": "world",
+        "mentioned_at": "2026-11-26T10:01:00+00:00",
+        "document_id": "weekday"
+      },
+      {
+        "id": "ae446371-8a33-4ec5-a7dd-ec1e0489fb81",
+        "text": "Кружок Лины обсуждает глину каждый четверг.",
+        "type": "observation",
+        "mentioned_at": "2026-11-26T10:01:00+00:00"
+      }
+    ],
+    "overlapping_jobs": [
+      {
+        "id": "9c46bc03-9d34-4ed6-9057-287054565710",
+        "task_type": "retain",
+        "status": "completed",
+        "started_at": "2026-12-04T06:15:14.726020+00:00",
+        "completed_at": "2026-12-04T06:15:18.177334+00:00"
+      }
+    ]
+  }
+]

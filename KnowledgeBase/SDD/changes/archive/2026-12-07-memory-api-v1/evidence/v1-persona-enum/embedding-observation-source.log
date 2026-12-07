@@ -1,0 +1,8 @@
+test_quota_defer_allows_other_app_and_revoked_window_cleanup (services.common.tests.test_memory_engine_quota_integration.EngineQuotaTest.test_quota_defer_allows_other_app_and_revoked_window_cleanup) ... /tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.483s
+
+OK

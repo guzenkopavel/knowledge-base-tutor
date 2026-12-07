@@ -1,0 +1,18 @@
+
+> companion-agent-profile@0.1.0 test
+> node --import tsx --test src/*.test.ts
+
+﹣ Agent Profile reads its registry and current configuration from PostgreSQL (0.428334ms) # SKIP
+✔ queries a digest and applies permission and tenant checks (2.022959ms)
+✔ unknown or revoked token is rejected (0.088833ms)
+﹣ Payload enforces delegated scope and shares atomic transactions with control tables (0.479125ms) # SKIP
+✔ persona enumerations accept strings and reject JSON arrays (0.666541ms)
+﹣ subject access respects application, principal, permissions and tenant ambiguity (0.430334ms) # SKIP
+ℹ tests 6
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 3
+ℹ todo 0
+ℹ duration_ms 2137.672875

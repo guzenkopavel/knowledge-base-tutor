@@ -1,0 +1,27 @@
+test_boundary_does_not_compact_an_open_tool_after_result_revocation (services.common.tests.test_memory_compact_model.CompactModelTest.test_boundary_does_not_compact_an_open_tool_after_result_revocation) ... ok
+test_compacted_prefix_preserves_new_open_call_in_literal_tail (services.common.tests.test_memory_compact_model.CompactModelTest.test_compacted_prefix_preserves_new_open_call_in_literal_tail) ... ok
+test_redirect_does_not_forward_conversation (services.common.tests.test_memory_compact_model.CompactModelTest.test_redirect_does_not_forward_conversation) ... ok
+test_summary_sees_only_acknowledged_generated_prefix (services.common.tests.test_memory_compact_model.CompactModelTest.test_summary_sees_only_acknowledged_generated_prefix) ... ok
+test_validates_model_citations_and_uses_application_model (services.common.tests.test_memory_compact_model.CompactModelTest.test_validates_model_citations_and_uses_application_model) ... ok
+test_invalid_similarity_never_enables_semantic_candidates (services.common.tests.test_memory_embeddings.EmbeddingTransportTest.test_invalid_similarity_never_enables_semantic_candidates) ... ok
+test_redirect_never_exposes_credentials_or_input (services.common.tests.test_memory_embeddings.EmbeddingTransportTest.test_redirect_never_exposes_credentials_or_input) ... /Users/pavel/.local/share/uv/python/cpython-3.14.6-macos-aarch64-none/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 301: 'Moved Permanently'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+/Users/pavel/.local/share/uv/python/cpython-3.14.6-macos-aarch64-none/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 302: 'Found'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+/Users/pavel/.local/share/uv/python/cpython-3.14.6-macos-aarch64-none/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 303: 'See Other'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+/Users/pavel/.local/share/uv/python/cpython-3.14.6-macos-aarch64-none/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 307: 'Temporary Redirect'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+/Users/pavel/.local/share/uv/python/cpython-3.14.6-macos-aarch64-none/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 308: 'Permanent Redirect'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_request_and_reject_malformed_dimensions (services.common.tests.test_memory_embeddings.EmbeddingTransportTest.test_request_and_reject_malformed_dimensions) ... ok
+test_staged_model_does_not_change_reading_model (services.common.tests.test_memory_embeddings.EmbeddingTransportTest.test_staged_model_does_not_change_reading_model) ... ok
+test_disabled_invalid_and_constrained_requests_fail_closed (services.common.tests.test_fresh_corrections.FreshCorrectionMatchingTest.test_disabled_invalid_and_constrained_requests_fail_closed) ... ok
+test_large_history_is_processed_in_bounded_batches (services.common.tests.test_fresh_corrections.FreshCorrectionMatchingTest.test_large_history_is_processed_in_bounded_batches) ... ok
+test_only_explicit_current_corrections_are_sent_and_ranked (services.common.tests.test_fresh_corrections.FreshCorrectionMatchingTest.test_only_explicit_current_corrections_are_sent_and_ranked) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 2.765s
+
+OK

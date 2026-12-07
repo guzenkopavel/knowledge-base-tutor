@@ -1,0 +1,74 @@
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.memobase-control
+#1 transferring dockerfile: 1.85kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/companion-python:dev
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 122B done
+#4 DONE 0.0s
+
+#5 [build 1/6] FROM docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 17.92kB done
+#6 DONE 0.0s
+
+#7 [stage-1 1/9] FROM docker.io/library/companion-python:dev
+#7 ...
+
+#8 [build 2/6] RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates     && rm -rf /var/lib/apt/lists/*     && pip install --no-cache-dir uv==0.11.26
+#8 CACHED
+
+#9 [build 3/6] RUN git init /src && git -C /src remote add origin https://github.com/memodb-io/memobase.git     && git -C /src fetch --depth 1 origin 358c16bbc6d687937d79bc2f984a11c3be8da901     && git -C /src checkout --detach FETCH_HEAD     && test "$(git -C /src rev-parse HEAD)" = 358c16bbc6d687937d79bc2f984a11c3be8da901
+#9 CACHED
+
+#10 [build 4/6] WORKDIR /src/src/server/api
+#10 CACHED
+
+#11 [build 5/6] RUN uv sync --frozen --no-dev --no-install-project --no-cache
+#11 CACHED
+
+#12 [build 6/6] RUN mkdir -p /opt/memobase-token-cache && TIKTOKEN_CACHE_DIR=/opt/memobase-token-cache     /opt/memobase-venv/bin/python -c "import tiktoken; tiktoken.get_encoding('cl100k_base'); tiktoken.get_encoding('o200k_base')"
+#12 CACHED
+
+#7 [stage-1 1/9] FROM docker.io/library/companion-python:dev
+#7 DONE 0.2s
+
+#13 [stage-1 2/9] COPY services/common /app/services/common
+#13 DONE 0.1s
+
+#14 [stage-1 3/9] COPY services/memory /app/services/memory
+#14 DONE 0.2s
+
+#15 [stage-1 4/9] COPY services/user-profile /app/services/user-profile
+#15 DONE 0.1s
+
+#16 [stage-1 5/9] COPY services/user_profile /app/services/user_profile
+#16 DONE 0.1s
+
+#17 [stage-1 6/9] COPY --from=build /opt/memobase-venv /opt/memobase-venv
+#17 DONE 1.4s
+
+#18 [stage-1 7/9] COPY --from=build /src/src/server/api/memobase_server /opt/memobase/memobase_server
+#18 DONE 0.1s
+
+#19 [stage-1 8/9] COPY --from=build /opt/memobase-token-cache /opt/memobase-token-cache
+#19 DONE 0.1s
+
+#20 [stage-1 9/9] RUN chmod -R a+rX /opt/memobase /opt/memobase-venv /opt/memobase-token-cache
+#20 DONE 0.6s
+
+#21 exporting to image
+#21 exporting layers
+#21 exporting layers 2.2s done
+#21 writing image sha256:62d7ab27c7050fd36e1beedaf9812e9e78a097f6fec4d8cc9095b6e8549748b6 done
+#21 naming to docker.io/library/companion-memobase-control:dev done
+#21 DONE 2.3s

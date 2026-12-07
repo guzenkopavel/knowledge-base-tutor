@@ -1,0 +1,134 @@
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.python
+#1 transferring dockerfile: 966B done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+#2 DONE 10.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 122B done
+#3 DONE 0.0s
+
+#4 [ 1/11] FROM docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+#4 resolve docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db 0.0s done
+#4 sha256:79082fdf411b897d64983893f44e8e1908e21cade2fc5a794d4f46de76c85275 1.75kB / 1.75kB done
+#4 sha256:06001cf262e0684d505218be89ef045e23cc3270af43a127d4ab94a4a78e1344 5.59kB / 5.59kB done
+#4 sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db 9.13kB / 9.13kB done
+#4 DONE 0.2s
+
+#5 [internal] load build context
+#5 transferring context: 1.20MB 0.3s done
+#5 DONE 0.4s
+
+#6 [ 2/11] WORKDIR /app
+#6 DONE 0.7s
+
+#7 [ 3/11] COPY services/common/requirements.txt /tmp/requirements.txt
+#7 DONE 0.1s
+
+#8 [ 4/11] RUN pip install --no-cache-dir -r /tmp/requirements.txt
+#8 1.976 Collecting fastapi==0.115.12 (from -r /tmp/requirements.txt (line 1))
+#8 2.971   Downloading fastapi-0.115.12-py3-none-any.whl.metadata (27 kB)
+#8 3.380 Collecting uvicorn==0.34.2 (from -r /tmp/requirements.txt (line 2))
+#8 3.566   Downloading uvicorn-0.34.2-py3-none-any.whl.metadata (6.5 kB)
+#8 3.767 Collecting psycopg==3.2.13 (from psycopg[binary]==3.2.13->-r /tmp/requirements.txt (line 3))
+#8 3.954   Downloading psycopg-3.2.13-py3-none-any.whl.metadata (4.5 kB)
+#8 4.725 Collecting pydantic==2.14.4 (from -r /tmp/requirements.txt (line 4))
+#8 4.968   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#8 5.339 Collecting requests==2.34.2 (from -r /tmp/requirements.txt (line 5))
+#8 5.523   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+#8 5.809 Collecting tzdata==2026.6 (from -r /tmp/requirements.txt (line 6))
+#8 5.993   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+#8 6.454 Collecting tiktoken==0.12.0 (from -r /tmp/requirements.txt (line 7))
+#8 6.644   Downloading tiktoken-0.12.0-cp312-cp312-manylinux_2_28_aarch64.whl.metadata (6.7 kB)
+#8 6.876 Collecting starlette<0.47.0,>=0.40.0 (from fastapi==0.115.12->-r /tmp/requirements.txt (line 1))
+#8 7.065   Downloading starlette-0.46.2-py3-none-any.whl.metadata (6.2 kB)
+#8 7.282 Collecting typing-extensions>=4.8.0 (from fastapi==0.115.12->-r /tmp/requirements.txt (line 1))
+#8 7.463   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#8 7.663 Collecting click>=7.0 (from uvicorn==0.34.2->-r /tmp/requirements.txt (line 2))
+#8 7.849   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#8 8.134 Collecting h11>=0.8 (from uvicorn==0.34.2->-r /tmp/requirements.txt (line 2))
+#8 8.328   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#8 8.560 Collecting annotated-types>=0.6.0 (from pydantic==2.14.4->-r /tmp/requirements.txt (line 4))
+#8 8.753   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#8 11.09 Collecting pydantic-core==2.50.5 (from pydantic==2.14.4->-r /tmp/requirements.txt (line 4))
+#8 11.27   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (6.6 kB)
+#8 11.62 Collecting typing-inspection>=0.4.4 (from pydantic==2.14.4->-r /tmp/requirements.txt (line 4))
+#8 11.97   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#8 12.65 Collecting charset_normalizer<4,>=2 (from requests==2.34.2->-r /tmp/requirements.txt (line 5))
+#8 13.12   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (43 kB)
+#8 13.37 Collecting idna<4,>=2.5 (from requests==2.34.2->-r /tmp/requirements.txt (line 5))
+#8 13.57   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+#8 13.77 Collecting urllib3<3,>=1.26 (from requests==2.34.2->-r /tmp/requirements.txt (line 5))
+#8 14.04   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+#8 14.35 Collecting certifi>=2023.5.7 (from requests==2.34.2->-r /tmp/requirements.txt (line 5))
+#8 14.56   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#8 15.82 Collecting regex>=2022.1.18 (from tiktoken==0.12.0->-r /tmp/requirements.txt (line 7))
+#8 16.03   Downloading regex-2026.12.6-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (42 kB)
+#8 17.00 Collecting psycopg-binary==3.2.13 (from psycopg[binary]==3.2.13->-r /tmp/requirements.txt (line 3))
+#8 17.38   Downloading psycopg_binary-3.2.13-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (2.9 kB)
+#8 17.60 Collecting anyio<5,>=3.6.2 (from starlette<0.47.0,>=0.40.0->fastapi==0.115.12->-r /tmp/requirements.txt (line 1))
+#8 18.06   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#8 18.73 Downloading fastapi-0.115.12-py3-none-any.whl (95 kB)
+#8 19.52 Downloading uvicorn-0.34.2-py3-none-any.whl (62 kB)
+#8 20.00 Downloading psycopg-3.2.13-py3-none-any.whl (206 kB)
+#8 20.50 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#8 21.00 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#8 21.21 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#8 21.75 Downloading tiktoken-0.12.0-cp312-cp312-manylinux_2_28_aarch64.whl (1.1 MB)
+#8 22.50    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 1.2 MB/s eta 0:00:00
+#8 22.69 Downloading psycopg_binary-3.2.13-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (4.6 MB)
+#8 26.48    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.6/4.6 MB 1.2 MB/s eta 0:00:00
+#8 26.70 Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (2.1 MB)
+#8 28.24    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 1.7 MB/s eta 0:00:00
+#8 28.61 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#8 28.80 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#8 29.17 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (239 kB)
+#8 29.60 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#8 29.88 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#8 30.30 Downloading idna-3.21-py3-none-any.whl (69 kB)
+#8 30.49 Downloading regex-2026.12.6-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (817 kB)
+#8 31.18    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 817.7/817.7 kB 1.0 MB/s eta 0:00:00
+#8 31.50 Downloading starlette-0.46.2-py3-none-any.whl (72 kB)
+#8 31.80 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#8 32.20 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#8 32.46 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#8 32.82 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#8 33.19 Installing collected packages: urllib3, tzdata, typing-extensions, regex, psycopg-binary, idna, h11, click, charset_normalizer, certifi, annotated-types, uvicorn, typing-inspection, requests, pydantic-core, psycopg, anyio, tiktoken, starlette, pydantic, fastapi
+#8 33.87 Successfully installed annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 fastapi-0.115.12 h11-0.16.0 idna-3.21 psycopg-3.2.13 psycopg-binary-3.2.13 pydantic-2.14.4 pydantic-core-2.50.5 regex-2026.12.6 requests-2.34.2 starlette-0.46.2 tiktoken-0.12.0 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.0 uvicorn-0.34.2
+#8 33.87 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#8 34.55 
+#8 34.55 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#8 34.55 [notice] To update, run: pip install --upgrade pip
+#8 DONE 34.9s
+
+#9 [ 5/11] RUN mkdir -p /app/token-cache && TIKTOKEN_CACHE_DIR=/app/token-cache python -c "import tiktoken; tiktoken.get_encoding('o200k_base')" && chmod -R a+rX /app/token-cache
+#9 DONE 3.1s
+
+#10 [ 6/11] COPY services/common ./services/common
+#10 DONE 0.1s
+
+#11 [ 7/11] COPY services/memory ./services/memory
+#11 DONE 0.1s
+
+#12 [ 8/11] COPY services/user-profile ./services/user-profile
+#12 DONE 0.1s
+
+#13 [ 9/11] COPY services/user_profile ./services/user_profile
+#13 DONE 0.1s
+
+#14 [10/11] COPY services/agent-profile/migrations ./services/agent-profile/migrations
+#14 DONE 0.1s
+
+#15 [11/11] COPY deploy/hindsight/fence.sql ./deploy/hindsight/fence.sql
+#15 DONE 0.1s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 0.3s done
+#16 writing image sha256:632b9c28a7d501764d88cc7d4303bfb4d39a5ded0baa656a5d4f30d9254d1a54
+#16 writing image sha256:632b9c28a7d501764d88cc7d4303bfb4d39a5ded0baa656a5d4f30d9254d1a54 done
+#16 naming to docker.io/library/companion-python:dev done
+#16 DONE 0.3s

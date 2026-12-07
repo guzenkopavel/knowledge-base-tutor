@@ -1,0 +1,485 @@
+Locked 18 services to 5 local image IDs: /var/folders/vg/xc3bvfhj1ggbfhwl7yz_mqbw0000gn/T/tmp.TxdgbSRh0p/images.json
+Verified 18 services and 5 local image IDs
+Image lock IDs: {"agent-profile": {"image": "sha256:619007e0880d698290c15667eafa96a0ebb200f91e2b5fe91b05593f657dde89"}, "hindsight": {"image": "sha256:bed4b5e96be88bf438e6e0127b87fc22ebae470d58beb2720919c74fd82391b6"}, "memory": {"image": "sha256:0164c7427d8666ec81f5cdd434f84603b33dacf1186b7a7a6514f015c9a469d0"}, "memory-embedding-worker": {"image": "sha256:0164c7427d8666ec81f5cdd434f84603b33dacf1186b7a7a6514f015c9a469d0"}, "memory-engine-worker": {"image": "sha256:0164c7427d8666ec81f5cdd434f84603b33dacf1186b7a7a6514f015c9a469d0"}, "memory-housekeeping": {"image": "sha256:0164c7427d8666ec81f5cdd434f84603b33dacf1186b7a7a6514f015c9a469d0"}, "memory-profile-extraction-worker": {"image": "sha256:22770759c56495ef5806242e30aa4ccbcbaf5e2fb461d90075be9defa8d57ae5"}, "memory-profile-notice-worker": {"image": "sha256:0164c7427d8666ec81f5cdd434f84603b33dacf1186b7a7a6514f015c9a469d0"}, "migrate-agent-profile": {"image": "sha256:0164c7427d8666ec81f5cdd434f84603b33dacf1186b7a7a6514f015c9a469d0"}, "migrate-hindsight-fence": {"image": "sha256:0164c7427d8666ec81f5cdd434f84603b33dacf1186b7a7a6514f015c9a469d0"}, "migrate-memory": {"image": "sha256:0164c7427d8666ec81f5cdd434f84603b33dacf1186b7a7a6514f015c9a469d0"}, "migrate-user-profile": {"image": "sha256:0164c7427d8666ec81f5cdd434f84603b33dacf1186b7a7a6514f015c9a469d0"}, "postgres": {"image": "sha256:ea96e1a928194d1e68177f53a4d05cf972ce6bbf2eeff6d7e94b447b95c6395c"}, "prepare-agent-profile": {"image": "sha256:619007e0880d698290c15667eafa96a0ebb200f91e2b5fe91b05593f657dde89"}, "profile-confirmation-recovery": {"image": "sha256:0164c7427d8666ec81f5cdd434f84603b33dacf1186b7a7a6514f015c9a469d0"}, "profile-notice-worker": {"image": "sha256:0164c7427d8666ec81f5cdd434f84603b33dacf1186b7a7a6514f015c9a469d0"}, "user-profile": {"image": "sha256:0164c7427d8666ec81f5cdd434f84603b33dacf1186b7a7a6514f015c9a469d0"}, "user-profile-housekeeping": {"image": "sha256:0164c7427d8666ec81f5cdd434f84603b33dacf1186b7a7a6514f015c9a469d0"}}
+ Network companion-lock-test-85120_engine Creating 
+ Network companion-lock-test-85120_engine Created 
+ Network companion-lock-test-85120_default Creating 
+ Network companion-lock-test-85120_default Created 
+ Volume companion-lock-test-85120_companion-postgres Creating 
+ Volume companion-lock-test-85120_companion-postgres Created 
+ Container companion-lock-test-85120-postgres-1 Creating 
+ Container companion-lock-test-85120-postgres-1 Created 
+ Container companion-lock-test-85120-migrate-user-profile-1 Creating 
+ Container companion-lock-test-85120-hindsight-1 Creating 
+ Container companion-lock-test-85120-migrate-agent-profile-1 Creating 
+ Container companion-lock-test-85120-migrate-memory-1 Creating 
+ Container companion-lock-test-85120-migrate-memory-1 Created 
+ Container companion-lock-test-85120-memory-housekeeping-1 Creating 
+ Container companion-lock-test-85120-memory-1 Creating 
+ Container companion-lock-test-85120-migrate-agent-profile-1 Created 
+ Container companion-lock-test-85120-prepare-agent-profile-1 Creating 
+ Container companion-lock-test-85120-migrate-user-profile-1 Created 
+ Container companion-lock-test-85120-user-profile-1 Creating 
+ Container companion-lock-test-85120-user-profile-housekeeping-1 Creating 
+ Container companion-lock-test-85120-hindsight-1 Created 
+ Container companion-lock-test-85120-memory-housekeeping-1 Created 
+ Container companion-lock-test-85120-user-profile-housekeeping-1 Created 
+ Container companion-lock-test-85120-memory-1 Created 
+ Container companion-lock-test-85120-profile-confirmation-recovery-1 Creating 
+ Container companion-lock-test-85120-user-profile-1 Created 
+ Container companion-lock-test-85120-prepare-agent-profile-1 Created 
+ Container companion-lock-test-85120-agent-profile-1 Creating 
+ Container companion-lock-test-85120-profile-confirmation-recovery-1 Created 
+ Container companion-lock-test-85120-agent-profile-1 Created 
+ Container companion-lock-test-85120-postgres-1 Starting 
+ Container companion-lock-test-85120-postgres-1 Started 
+ Container companion-lock-test-85120-postgres-1 Waiting 
+ Container companion-lock-test-85120-postgres-1 Waiting 
+ Container companion-lock-test-85120-postgres-1 Waiting 
+ Container companion-lock-test-85120-postgres-1 Waiting 
+ Container companion-lock-test-85120-postgres-1 Healthy 
+ Container companion-lock-test-85120-migrate-memory-1 Starting 
+ Container companion-lock-test-85120-postgres-1 Healthy 
+ Container companion-lock-test-85120-migrate-user-profile-1 Starting 
+ Container companion-lock-test-85120-postgres-1 Healthy 
+ Container companion-lock-test-85120-migrate-agent-profile-1 Starting 
+ Container companion-lock-test-85120-postgres-1 Healthy 
+ Container companion-lock-test-85120-hindsight-1 Starting 
+ Container companion-lock-test-85120-migrate-agent-profile-1 Started 
+ Container companion-lock-test-85120-migrate-agent-profile-1 Waiting 
+ Container companion-lock-test-85120-migrate-memory-1 Started 
+ Container companion-lock-test-85120-migrate-memory-1 Waiting 
+ Container companion-lock-test-85120-migrate-memory-1 Waiting 
+ Container companion-lock-test-85120-hindsight-1 Started 
+ Container companion-lock-test-85120-migrate-user-profile-1 Started 
+ Container companion-lock-test-85120-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-85120-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-85120-migrate-agent-profile-1 Exited 
+ Container companion-lock-test-85120-prepare-agent-profile-1 Starting 
+ Container companion-lock-test-85120-migrate-memory-1 Exited 
+ Container companion-lock-test-85120-memory-housekeeping-1 Starting 
+ Container companion-lock-test-85120-migrate-memory-1 Exited 
+ Container companion-lock-test-85120-memory-1 Starting 
+ Container companion-lock-test-85120-migrate-user-profile-1 Exited 
+ Container companion-lock-test-85120-user-profile-housekeeping-1 Starting 
+ Container companion-lock-test-85120-migrate-user-profile-1 Exited 
+ Container companion-lock-test-85120-user-profile-1 Starting 
+ Container companion-lock-test-85120-user-profile-housekeeping-1 Started 
+ Container companion-lock-test-85120-prepare-agent-profile-1 Started 
+ Container companion-lock-test-85120-prepare-agent-profile-1 Waiting 
+ Container companion-lock-test-85120-memory-housekeeping-1 Started 
+ Container companion-lock-test-85120-user-profile-1 Started 
+ Container companion-lock-test-85120-memory-1 Started 
+ Container companion-lock-test-85120-memory-1 Waiting 
+ Container companion-lock-test-85120-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-85120-migrate-user-profile-1 Exited 
+ Container companion-lock-test-85120-prepare-agent-profile-1 Exited 
+ Container companion-lock-test-85120-agent-profile-1 Starting 
+ Container companion-lock-test-85120-agent-profile-1 Started 
+ Container companion-lock-test-85120-memory-1 Healthy 
+ Container companion-lock-test-85120-profile-confirmation-recovery-1 Starting 
+ Container companion-lock-test-85120-profile-confirmation-recovery-1 Started 
+ Container companion-lock-test-85120-hindsight-1 Waiting 
+ Container companion-lock-test-85120-user-profile-1 Waiting 
+ Container companion-lock-test-85120-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-85120-memory-housekeeping-1 Waiting 
+ Container companion-lock-test-85120-user-profile-housekeeping-1 Waiting 
+ Container companion-lock-test-85120-migrate-memory-1 Waiting 
+ Container companion-lock-test-85120-memory-1 Waiting 
+ Container companion-lock-test-85120-prepare-agent-profile-1 Waiting 
+ Container companion-lock-test-85120-profile-confirmation-recovery-1 Waiting 
+ Container companion-lock-test-85120-postgres-1 Waiting 
+ Container companion-lock-test-85120-migrate-agent-profile-1 Waiting 
+ Container companion-lock-test-85120-agent-profile-1 Waiting 
+ Container companion-lock-test-85120-migrate-agent-profile-1 Exited 
+ Container companion-lock-test-85120-user-profile-housekeeping-1 Healthy 
+ Container companion-lock-test-85120-prepare-agent-profile-1 Exited 
+ Container companion-lock-test-85120-migrate-memory-1 Exited 
+ Container companion-lock-test-85120-memory-housekeeping-1 Healthy 
+ Container companion-lock-test-85120-postgres-1 Healthy 
+ Container companion-lock-test-85120-memory-1 Healthy 
+ Container companion-lock-test-85120-user-profile-1 Healthy 
+ Container companion-lock-test-85120-migrate-user-profile-1 Exited 
+ Container companion-lock-test-85120-profile-confirmation-recovery-1 Healthy 
+ Container companion-lock-test-85120-hindsight-1 Healthy 
+ Container companion-lock-test-85120-agent-profile-1 Healthy 
+ companion-lock-test-85120-memory-1 Copying /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_compact_server.py to companion-lock-test-85120-memory-1:/tmp/fake_compact_server.py
+ companion-lock-test-85120-memory-1 Copied /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_compact_server.py to companion-lock-test-85120-memory-1:/tmp/fake_compact_server.py
+Compose AC-01: pause, transient compact, resume and rejected late event: OK
+Unbound time: live and historical HTTP search, temporal exclusion and app-isolated forget: OK
+ companion-lock-test-85120-memory-1 Copying /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_gateway_server.py to companion-lock-test-85120-memory-1:/tmp/fake_gateway_server.py
+ companion-lock-test-85120-memory-1 Copied /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_gateway_server.py to companion-lock-test-85120-memory-1:/tmp/fake_gateway_server.py
+Compose AC-02: stale input rolls back the entire batch in HTTP and SSE, with and without a client packet: OK
+Compose AC-02: capture, duplicate, fact, partial delivery and unknown retry: OK
+Compose AC-02: competing output event ID stops the stream: OK
+Compose AC-02: closing the turn stops the stream: OK
+Compose AC-02: closing a turn stops a pending output revision: OK
+Compose AC-02: competing output revision stops the stream: OK
+Compose AC-02: ambiguous provider JSON is not delivered or captured: OK
+Memory HTTP compact: late delivery, confirmed prefix and revocation: OK
+AC-03: closed turn compacted; open tool remains in tail
+ Container companion-lock-test-85120-memory-1 Restarting 
+ Container companion-lock-test-85120-memory-1 Started 
+ Container companion-lock-test-85120-postgres-1 Running 
+ Container companion-lock-test-85120-memory-1 Running 
+ Container companion-lock-test-85120-postgres-1 Waiting 
+ Container companion-lock-test-85120-postgres-1 Healthy 
+ Container companion-lock-test-85120-migrate-memory-1 Starting 
+ Container companion-lock-test-85120-migrate-memory-1 Started 
+ Container companion-lock-test-85120-migrate-memory-1 Waiting 
+ Container companion-lock-test-85120-migrate-memory-1 Exited 
+ Container companion-lock-test-85120-migrate-memory-1 Waiting 
+ Container companion-lock-test-85120-postgres-1 Waiting 
+ Container companion-lock-test-85120-memory-1 Waiting 
+ Container companion-lock-test-85120-postgres-1 Healthy 
+ Container companion-lock-test-85120-migrate-memory-1 Exited 
+ Container companion-lock-test-85120-memory-1 Healthy 
+AC-03: container restarted, checkpoint restored, budget and revocation enforced
+ companion-lock-test-85120-memory-1 Copying /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/compose_drop_profile_response.py to companion-lock-test-85120-memory-1:/tmp/compose_drop_profile_response.py
+ companion-lock-test-85120-memory-1 Copied /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/compose_drop_profile_response.py to companion-lock-test-85120-memory-1:/tmp/compose_drop_profile_response.py
+Compose delegated profile: forgotten source excluded before notice delivery: OK
+Compose Memory ↔ User Profile: delegated fact, correction, stale packet and source revocation: OK
+Compose delegated claim: response lost after owner commit; retry recovered original receipt: OK
+Compose AC-09: one owner claim and receipt after lost response: OK
+ Container companion-lock-test-85120-memory-1 Stopping 
+ Container companion-lock-test-85120-memory-1 Stopped 
+Compose AC-09: missing mandatory Memory evidence fails closed: OK
+ Container companion-lock-test-85120-memory-1 Starting 
+ Container companion-lock-test-85120-memory-1 Started 
+ Container companion-lock-test-85120-memory-1 Waiting 
+ Container companion-lock-test-85120-memory-1 Healthy 
+ companion-lock-test-85120-memory-1 Copying /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/compose_drop_profile_response.py to companion-lock-test-85120-memory-1:/tmp/compose_drop_profile_response.py
+ companion-lock-test-85120-memory-1 Copied /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/compose_drop_profile_response.py to companion-lock-test-85120-memory-1:/tmp/compose_drop_profile_response.py
+Partial AC-14: independent Memory evidence, forgotten claim and profile erasure: OK
+ Container companion-lock-test-85120-migrate-agent-profile-run-5b5dd8604550 Creating 
+ Container companion-lock-test-85120-migrate-agent-profile-run-5b5dd8604550 Created 
+Partial AC-10 HTTP: cards, profile, relation preference, current request and revocations: OK
+Partial AC-10 HTTP: five length precedence layers and fallback after revocation: OK
+Compose scoped applications: before: OK
+Compose Memory network flow: correction, record forget, independent fact, application isolation: OK
+Compose User Profile network flow: claims, correction, forget, erasure, candidate confirmation and isolation: OK
+Compose User Profile: expired snapshot rejected, fresh view available: OK
+Compose User Profile: pinned dictionary pages and revocation: OK
+Compose AC-12: pinned dictionary pages, initiative restriction and revoked snapshot: OK
+Partial AC-05 HTTP: concurrent claim, two applications, source revocation and delivered receipt: OK
+Partial AC-05 HTTP: policy pause, moved schedule and late channel receipt: OK
+Partial AC-05 HTTP: unknown outcome blocks redispatch until receipt: OK
+Partial AC-05 HTTP: revocation between poll and claim and application isolation: OK
+Partial AC-05: controlled time, concurrent claims, profile revocation and receipt: OK
+Compose Agent Profile network flow: pinned variants, retirement and application isolation: OK
+[00:11:39] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
+adapter cutover committed
+ Container companion-lock-test-85120-prepare-agent-profile-run-86f2d1124b7f Creating 
+ Container companion-lock-test-85120-prepare-agent-profile-run-86f2d1124b7f Created 
+[00:11:40] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
+adapter cutover committed
+ Container companion-lock-test-85120-agent-profile-1 Restarting 
+ Container companion-lock-test-85120-agent-profile-1 Started 
+ Container companion-lock-test-85120-agent-profile-1 Running 
+ Container companion-lock-test-85120-agent-profile-1 Waiting 
+ Container companion-lock-test-85120-agent-profile-1 Healthy 
+Compose Agent Profile: per-application cutover preserves isolation and pinned variant: OK
+Compose agent adapter: scoped switch and restart on locked image: OK
+Memory profile notices: network authorization, reordering and idempotency: OK
+Profile commit time: HTTP acknowledgement and background recovery: OK
+ Container companion-lock-test-85120-postgres-1 Running 
+ Container companion-lock-test-85120-memory-1 Running 
+ Container companion-lock-test-85120-profile-notice-worker-1 Creating 
+ Container companion-lock-test-85120-profile-notice-worker-1 Created 
+ Container companion-lock-test-85120-postgres-1 Waiting 
+ Container companion-lock-test-85120-postgres-1 Waiting 
+ Container companion-lock-test-85120-postgres-1 Healthy 
+ Container companion-lock-test-85120-migrate-user-profile-1 Starting 
+ Container companion-lock-test-85120-postgres-1 Healthy 
+ Container companion-lock-test-85120-migrate-memory-1 Starting 
+ Container companion-lock-test-85120-migrate-memory-1 Started 
+ Container companion-lock-test-85120-migrate-memory-1 Waiting 
+ Container companion-lock-test-85120-migrate-user-profile-1 Started 
+ Container companion-lock-test-85120-migrate-memory-1 Exited 
+ Container companion-lock-test-85120-memory-1 Waiting 
+ Container companion-lock-test-85120-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-85120-memory-1 Healthy 
+ Container companion-lock-test-85120-migrate-user-profile-1 Exited 
+ Container companion-lock-test-85120-profile-notice-worker-1 Starting 
+ Container companion-lock-test-85120-profile-notice-worker-1 Started 
+Profile notice worker: real HTTP delivery confirmed
+ Container companion-lock-test-85120-profile-notice-worker-1 Stopping 
+ Container companion-lock-test-85120-profile-notice-worker-1 Stopped 
+Profile source invalidation: real HTTP, durable receipt: OK
+ Container companion-lock-test-85120-postgres-1 Running 
+ Container companion-lock-test-85120-user-profile-1 Running 
+ Container companion-lock-test-85120-memory-profile-notice-worker-1 Creating 
+ Container companion-lock-test-85120-memory-profile-notice-worker-1 Created 
+ Container companion-lock-test-85120-postgres-1 Waiting 
+ Container companion-lock-test-85120-postgres-1 Waiting 
+ Container companion-lock-test-85120-postgres-1 Healthy 
+ Container companion-lock-test-85120-migrate-memory-1 Starting 
+ Container companion-lock-test-85120-postgres-1 Healthy 
+ Container companion-lock-test-85120-migrate-user-profile-1 Starting 
+ Container companion-lock-test-85120-migrate-memory-1 Started 
+ Container companion-lock-test-85120-migrate-user-profile-1 Started 
+ Container companion-lock-test-85120-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-85120-migrate-user-profile-1 Exited 
+ Container companion-lock-test-85120-migrate-memory-1 Waiting 
+ Container companion-lock-test-85120-user-profile-1 Waiting 
+ Container companion-lock-test-85120-migrate-memory-1 Exited 
+ Container companion-lock-test-85120-user-profile-1 Healthy 
+ Container companion-lock-test-85120-memory-profile-notice-worker-1 Starting 
+ Container companion-lock-test-85120-memory-profile-notice-worker-1 Started 
+Memory notice worker: real HTTP delivery confirmed
+ Container companion-lock-test-85120-memory-profile-notice-worker-1 Stopping 
+ Container companion-lock-test-85120-memory-profile-notice-worker-1 Stopped 
+Profile notice queued for replay after simulated lost acknowledgement
+ Container companion-lock-test-85120-postgres-1 Running 
+ Container companion-lock-test-85120-memory-1 Running 
+ Container companion-lock-test-85120-user-profile-1 Running 
+ Container companion-lock-test-85120-postgres-1 Waiting 
+ Container companion-lock-test-85120-postgres-1 Waiting 
+ Container companion-lock-test-85120-postgres-1 Healthy 
+ Container companion-lock-test-85120-postgres-1 Healthy 
+ Container companion-lock-test-85120-migrate-user-profile-1 Starting 
+ Container companion-lock-test-85120-migrate-memory-1 Starting 
+ Container companion-lock-test-85120-migrate-memory-1 Started 
+ Container companion-lock-test-85120-migrate-memory-1 Waiting 
+ Container companion-lock-test-85120-migrate-user-profile-1 Started 
+ Container companion-lock-test-85120-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-85120-migrate-user-profile-1 Exited 
+ Container companion-lock-test-85120-migrate-memory-1 Waiting 
+ Container companion-lock-test-85120-user-profile-1 Waiting 
+ Container companion-lock-test-85120-migrate-memory-1 Exited 
+ Container companion-lock-test-85120-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-85120-memory-1 Waiting 
+ Container companion-lock-test-85120-migrate-memory-1 Exited 
+ Container companion-lock-test-85120-user-profile-1 Healthy 
+ Container companion-lock-test-85120-memory-profile-notice-worker-1 Starting 
+ Container companion-lock-test-85120-memory-1 Healthy 
+ Container companion-lock-test-85120-migrate-user-profile-1 Exited 
+ Container companion-lock-test-85120-profile-notice-worker-1 Starting 
+ Container companion-lock-test-85120-memory-profile-notice-worker-1 Started 
+ Container companion-lock-test-85120-profile-notice-worker-1 Started 
+Both notice workers: replay after lost acknowledgement is idempotent over HTTP
+ Container companion-lock-test-85120-profile-notice-worker-1 Stopping 
+ Container companion-lock-test-85120-memory-profile-notice-worker-1 Stopping 
+ Container companion-lock-test-85120-profile-notice-worker-1 Stopped 
+ Container companion-lock-test-85120-memory-profile-notice-worker-1 Stopped 
+{"scenario": "sequential synthetic Memory HTTP; 20 facts; lexical search", "single_client": true, "result": {"recall": {"samples": 100, "warmup": 10, "p50_ms": 39.04, "p95_ms": 117.29}, "context": {"samples": 100, "warmup": 10, "p50_ms": 217.96, "p95_ms": 523.84}}}
+ Container companion-lock-test-85120-postgres-1 Running 
+ Container companion-lock-test-85120-memory-embedding-worker-1 Creating 
+ Container companion-lock-test-85120-memory-embedding-worker-1 Created 
+ Container companion-lock-test-85120-postgres-1 Waiting 
+ Container companion-lock-test-85120-postgres-1 Healthy 
+ Container companion-lock-test-85120-migrate-memory-1 Starting 
+ Container companion-lock-test-85120-migrate-memory-1 Started 
+ Container companion-lock-test-85120-migrate-memory-1 Waiting 
+ Container companion-lock-test-85120-migrate-memory-1 Exited 
+ Container companion-lock-test-85120-memory-embedding-worker-1 Starting 
+ Container companion-lock-test-85120-memory-embedding-worker-1 Started 
+ Container companion-lock-test-85120-migrate-agent-profile-run-f5ae08e96ea8 Creating 
+ Container companion-lock-test-85120-migrate-agent-profile-run-f5ae08e96ea8 Created 
+Partial AC-15: two apps, semantic isolation, profile erasure and persona retirement: OK
+ Container companion-lock-test-85120-migrate-agent-profile-run-a2cc23b35a61 Creating 
+ Container companion-lock-test-85120-migrate-agent-profile-run-a2cc23b35a61 Created 
+Agent Profile: both applications resolve the card before retirement and cutover: OK
+Agent Profile: retired card, historical version, variant and receipt remain fenced; neighbour survives: OK
+[00:13:45] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
+adapter cutover committed
+Agent Profile: retired card, historical version, variant and receipt remain fenced; neighbour survives: OK
+Same-install semantic adapter cutover and rollback preserve corrections, revocations and isolation: OK
+test_closed_app_copies_to_empty_store_with_portable_history (services.common.tests.test_profile_transfer_copy_integration.ProfileTransferCopyTest.test_closed_app_copies_to_empty_store_with_portable_history) ... /private/tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/private/tmp/companion-implementation-venv/lib/python3.14/site-packages/pydantic/_internal/_generate_schema.py:2422: UnsupportedFieldAttributeWarning: The 'alias' attribute with value 'from' was provided to the `Field()` function, which has no effect in the context it was used. 'alias' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+  warnings.warn(
+/private/tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/private/tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+FAIL
+
+======================================================================
+FAIL: test_closed_app_copies_to_empty_store_with_portable_history (services.common.tests.test_profile_transfer_copy_integration.ProfileTransferCopyTest.test_closed_app_copies_to_empty_store_with_portable_history)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/test_profile_transfer_copy_integration.py", line 1597, in test_closed_app_copies_to_empty_store_with_portable_history
+    self.fail('Memory HTTP process did not start')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Memory HTTP process did not start
+
+----------------------------------------------------------------------
+Ran 1 test in 50.159s
+
+FAILED (failures=1)
+Embedding worker at failure: state=running running=true exit=0 restarts=0
+PID                 USER                TIME                COMMAND
+1217719             65532               0:00                python -m services.memory.embedding_worker
+user-profile-1  | INFO:     Started server process [1]
+user-profile-1  | INFO:     Waiting for application startup.
+user-profile-1  | INFO:     Application startup complete.
+user-profile-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+user-profile-1  | INFO:     127.0.0.1:57372 - "GET /health/ready HTTP/1.1" 200 OK
+user-profile-1  | INFO:     192.168.148.1:51644 - "GET /health/ready HTTP/1.1" 200 OK
+user-profile-1  | INFO:     192.168.148.1:51660 - "GET /v1/users/u/claims HTTP/1.1" 200 OK
+user-profile-1  | INFO:     192.168.148.1:51668 - "GET /v1/users/u/claims HTTP/1.1" 503 Service Unavailable
+user-profile-1  | INFO:     192.168.148.1:34786 - "GET /v1/users/u/claims HTTP/1.1" 503 Service Unavailable
+user-profile-1  | INFO:     192.168.148.1:34790 - "GET /v1/users/u/claims HTTP/1.1" 200 OK
+user-profile-1  | INFO:     127.0.0.1:42810 - "GET /health/ready HTTP/1.1" 200 OK
+user-profile-1  | INFO:     127.0.0.1:35830 - "GET /health/ready HTTP/1.1" 200 OK
+memory-1        | INFO:     192.168.148.1:33862 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:33874 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:33886 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:33890 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:33904 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:33920 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:33926 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:33938 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:33942 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:33958 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:33964 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:33972 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:33978 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:33984 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:33986 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:33996 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34010 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34018 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34034 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34042 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34050 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34060 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34076 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34078 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34086 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34090 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34094 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34108 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34124 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34128 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34134 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34150 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34166 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34168 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34176 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34186 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34194 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34210 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34212 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34216 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34218 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34224 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34232 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34248 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34254 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34270 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34280 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34288 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34298 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34300 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34304 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34320 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34332 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34338 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34346 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34348 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34354 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34364 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34376 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34380 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34392 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34400 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34410 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34424 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34440 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34456 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34460 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34466 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34474 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34484 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34492 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34494 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34496 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34506 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34508 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34510 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34512 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34528 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34540 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+memory-1        | INFO:     192.168.148.1:34544 - "GET /health/ready HTTP/1.1" 503 Service Unavailable
+hindsight-1     | 2026-12-07 00:10:42,575 - INFO - alembic.runtime.migration - Running upgrade e7c3a9f1b2d5 -> a8c1e4f7b0d3, Add indexes for terminal cleanup and newest-first operation listing.
+hindsight-1     | 2026-12-07 00:10:42,579 - INFO - alembic.runtime.migration - Running upgrade a8c1e4f7b0d3 -> b6d2f8a4c1e7, Install the maintenance discovery routines into the configured schema.
+hindsight-1     | 2026-12-07 00:10:42,580 - INFO - alembic.runtime.migration - Running upgrade b6d2f8a4c1e7 -> d7b2f8a1c934, Add the ``schemas_with_expired_operations`` cross-tenant discovery routine.
+hindsight-1     | 2026-12-07 00:10:42,580 - INFO - alembic.runtime.migration - Running upgrade d7b2f8a1c934 -> c7d1e9a4b3f2, Add ``causal_links`` to the curation archive (invalidated_memory_units).
+hindsight-1     | 2026-12-07 00:10:42,580 - INFO - alembic.runtime.migration - Running upgrade c7d1e9a4b3f2 -> a1c9e7f3b2d8, Drop observation_history's FK to memory_units.
+hindsight-1     | 2026-12-07 00:10:42,580 - INFO - alembic.runtime.migration - Running upgrade a1c9e7f3b2d8 -> a9b8c7d6e5f4, Add knowledge_pages table (knowledge-base hierarchy).
+hindsight-1     | 2026-12-07 00:10:42,581 - INFO - alembic.runtime.migration - Running upgrade a9b8c7d6e5f4 -> e4a7c1b9d2f6, Drop the never-written `access_count` column from memory_units (and its archive).
+hindsight-1     | 2026-12-07 00:10:42,582 - INFO - alembic.runtime.migration - Running upgrade e4a7c1b9d2f6 -> f2a6d8c4b1e9, Repair: drop the stale global memory_units vector index on per-bank backends.
+hindsight-1     | 2026-12-07 00:10:42,582 - INFO - alembic.runtime.migration - Running upgrade f2a6d8c4b1e9 -> b3e8d1c6f4a9, Add entities.entity_kind and exclude label entities from the trigram index.
+hindsight-1     | 2026-12-07 00:10:42,586 - INFO - alembic.runtime.migration - Running upgrade b3e8d1c6f4a9 -> d9c1a7b4e2f6, Add async_operations.serialization_key for per-document retain serialization.
+hindsight-1     | 2026-12-07 00:10:42,586 - INFO - alembic.runtime.migration - Running upgrade d9c1a7b4e2f6 -> c4f7a91b2d38, Add entity_maintenance_queue table (+ seed it with every existing entity)
+hindsight-1     | 2026-12-07 00:10:42,587 - INFO - alembic.runtime.migration - Running upgrade c4f7a91b2d38 -> e7c3a91f4b62, Add last_memory_seen_at to mental_models, splitting it from last_refreshed_at.
+hindsight-1     | 2026-12-07 00:10:42,587 - INFO - alembic.runtime.migration - Running upgrade e7c3a91f4b62 -> c8b4e2a71f95, Make the cross-schema maintenance routines skip a schema under concurrent DDL.
+hindsight-1     | 2026-12-07 00:10:42,588 - INFO - alembic.runtime.migration - Running upgrade c8b4e2a71f95 -> f2a7c9d4b168, Add a partial index for the cron-scheduled mental model discovery sweep.
+hindsight-1     | 2026-12-07 00:10:42,588 - INFO - alembic.runtime.migration - Running upgrade f2a7c9d4b168 -> c4e8a1b7d2f6, Index memory_units(bank_id, updated_at) so the scoped staleness check is cheap.
+hindsight-1     | 2026-12-07 00:10:42,591 - INFO - alembic.runtime.migration - Running upgrade c4e8a1b7d2f6 -> d1e2f3a4b5c6, Drop schema-v1 mental model structured_content
+hindsight-1     | 2026-12-07 00:10:42,591 - INFO - alembic.runtime.migration - Running upgrade d1e2f3a4b5c6 -> e2f4a6c8b0d1, Add attachments and document_attachments (inline retain attachments).
+hindsight-1     | 2026-12-07 00:10:42,592 - INFO - alembic.runtime.migration - Running upgrade e2f4a6c8b0d1 -> f3a5b7c9d1e2, Drop the unused memory_units_bm25 materialized view.
+hindsight-1     | 2026-12-07 00:10:42,593 - INFO - alembic.runtime.migration - Running upgrade f3a5b7c9d1e2 -> a7c2e9f41b60, Give every attachment an owning document, and drop document_attachments.
+hindsight-1     | 2026-12-07 00:10:42,594 - INFO - alembic.runtime.migration - Running upgrade a7c2e9f41b60 -> b8d3f1a6c2e4, Add last_refresh_failed_at column to mental_models
+hindsight-1     | 2026-12-07 00:10:42,594 - INFO - alembic.runtime.migration - Running upgrade b8d3f1a6c2e4 -> c8d1e4f7a20b, Add bank_aliases: extra ids a bank also answers to.
+hindsight-1     | 2026-12-07 00:10:42,594 - INFO - alembic.runtime.migration - Running upgrade c8d1e4f7a20b -> d4f8b1c6e903, Let one of a bank's aliases be the id shown in its place.
+hindsight-1     | 2026-12-07 00:10:42,595 - INFO - alembic.runtime.migration - Running upgrade d4f8b1c6e903 -> a6c4e8f1b203, Store per-request reasoning tokens alongside visible output tokens.
+hindsight-1     | 2026-12-07 00:10:42,595 - INFO - alembic.runtime.migration - Running upgrade d4f8b1c6e903 -> 7c2e5a9d1f40, Scope the entities trigram index by bank: GIN (bank_id, LOWER(canonical_name)).
+hindsight-1     | 2026-12-07 00:10:42,602 - INFO - alembic.runtime.migration - Running upgrade 7c2e5a9d1f40, a6c4e8f1b203 -> e5b1c7d3a902, Merge divergent heads from the bank-scoped trigram index and reasoning tokens
+hindsight-1     | 2026-12-07 00:10:42,603 - INFO - alembic.runtime.migration - Running upgrade e5b1c7d3a902 -> c8e2f4a6b1d3, Oracle Text index for knowledge-page search
+hindsight-1     | 2026-12-07 00:10:42,603 - INFO - alembic.runtime.migration - Running upgrade c8e2f4a6b1d3 -> b2429c65cc20, Make ``banks_needing_consolidation()`` probe each bank instead of scanning facts.
+hindsight-1     | 2026-12-07 00:10:42,603 - INFO - alembic.runtime.migration - Running upgrade b2429c65cc20 -> d4f7a2c9e1b5, Scheduled full refresh for mental models
+hindsight-1     | 2026-12-07 00:10:42,604 - INFO - alembic.runtime.migration - Running upgrade d4f7a2c9e1b5 -> e8c1a4f7b2d9, Repair: drop every global memory_units vector index on per-bank backends.
+hindsight-1     | 2026-12-07 00:10:42,604 - INFO - alembic.runtime.migration - Running upgrade e8c1a4f7b2d9 -> f2a9c4e7b1d3, Repair: widen the columns that reference ``mental_models.id``.
+hindsight-1     | 2026-12-07 00:10:42,605 - INFO - alembic.runtime.migration - Running upgrade f2a9c4e7b1d3 -> c7e2f9a4d1b8, Clear year-1 / year-9999 placeholder event_date values from memory_units
+hindsight-1     | 2026-12-07 00:10:42,605 - INFO - alembic.runtime.migration - Running upgrade c7e2f9a4d1b8 -> d3f8a1c6e9b2, Index the Oracle foreign keys no index covers, so deletes stop deadlocking
+hindsight-1     | 2026-12-07 00:10:42,605 - INFO - alembic.runtime.migration - Running upgrade d3f8a1c6e9b2 -> d3e8a1f5c7b2, Add claimed_at to graph_maintenance_queue
+hindsight-1     | 2026-12-07 00:10:42,606 - INFO - alembic.runtime.migration - Running upgrade d3e8a1f5c7b2 -> 05867433a58c, Add the ``banks_with_attachments_in_window`` cross-tenant discovery routine.
+hindsight-1     | 2026-12-07 00:10:42,606 - INFO - alembic.runtime.migration - Running upgrade 05867433a58c -> k7b1c2d3e4f5, Knowledge banks: documents and multimodal passages for search.
+hindsight-1     | 2026-12-07 00:10:42,610 - INFO - alembic.runtime.migration - Running upgrade k7b1c2d3e4f5 -> 300fe58170e9, Knowledge banks: keyword search on plain words, in every language.
+hindsight-1     | 2026-12-07 00:10:42,610 - INFO - alembic.runtime.migration - Running upgrade 300fe58170e9 -> kbtok1a2b3c4, Add content_tokens to kb_documents
+hindsight-1     | 2026-12-07 00:10:42,610 - INFO - alembic.runtime.migration - Running upgrade kbtok1a2b3c4 -> b7e4c1a9d2f6, Mark existing knowledge-ingest parent operations as parents
+hindsight-1     | 2026-12-07 00:10:42,611 - INFO - alembic.runtime.migration - Running upgrade b7e4c1a9d2f6 -> c0a5f7e2d913, Cancel pending consolidations that have no task to run
+hindsight-1     | 2026-12-07 00:10:42,611 - INFO - alembic.runtime.migration - Running upgrade c0a5f7e2d913 -> d4f8b2e6a1c9, Count, per memory, the consolidation runs a provider outage stopped on it
+hindsight-1     | 2026-12-07 00:10:42,612 - INFO - hindsight_api.migrations - Database migrations completed successfully for schema 'public'
+hindsight-1     | 2026-12-07 00:10:42,618 - INFO - hindsight_api.migrations - Using vector extension: pgvector
+hindsight-1     | 2026-12-07 00:10:42,622 - INFO - hindsight_api.migrations - Target vector extension: pgvector
+hindsight-1     | 2026-12-07 00:10:42,630 - INFO - hindsight_api.engine.memory_engine - Schema migrations completed
+hindsight-1     | 2026-12-07 00:10:42,630 - INFO - hindsight_api.engine.memory_engine - Connecting to database at postgresql://***:***@postgres:5432/companion_hindsight
+hindsight-1     | 2026-12-07 00:10:42,637 - INFO - hindsight_api.engine.db.postgresql - PostgreSQL pool created (min=5, max=100, cmd_timeout=60s, acquire_timeout=30s, session_setup_on_acquire=True)
+hindsight-1     | 2026-12-07 00:10:42,646 - INFO - hindsight_api.engine.task_backend - BrokerTaskBackend initialized
+hindsight-1     | 2026-12-07 00:10:42,646 - INFO - hindsight_api.engine.memory_engine - Memory system initialized (pool and task backend started)
+hindsight-1     | 2026-12-07 00:10:42,646 - INFO - root - Memory system initialized
+hindsight-1     | 2026-12-07 00:10:42,691 - INFO - root - DB pool metrics configured
+hindsight-1     | 2026-12-07 00:10:42,692 - INFO - hindsight.loop_watchdog - Loop watchdog started (stall_threshold=1.00s, poll_interval=0.25s)
+hindsight-1     | 2026-12-07 00:10:42,692 - INFO - root - Worker id: companion-hindsight-v1 (source: HINDSIGHT_API_WORKER_ID)
+hindsight-1     | 2026-12-07 00:10:42,692 - INFO - root - Worker poller started (worker_id=companion-hindsight-v1)
+hindsight-1     | 2026-12-07 00:10:42,692 - INFO - root - Tenant extension started
+hindsight-1     | INFO:     Application startup complete.
+hindsight-1     | INFO:     Uvicorn running on http://0.0.0.0:8888 (Press CTRL+C to quit)
+hindsight-1     | 2026-12-07 00:10:42,693 - INFO - hindsight_api.worker.poller - Worker companion-hindsight-v1 starting polling loop (max_slots=10, reservations=[consolidation=2], shared_pool=8)
+hindsight-1     | 2026-12-07 00:10:42,693 - INFO - hindsight_api.worker.poller - Worker companion-hindsight-v1 recovering stale tasks across 1 schemas
+hindsight-1     | 2026-12-07 00:10:42,695 - INFO - hindsight_api.worker.poller - Worker companion-hindsight-v1 recovered 0 stale tasks from previous run (1 schemas in 0.0s)
+hindsight-1     | Control Plane disabled (HINDSIGHT_ENABLE_CP=false)
+hindsight-1     | 
+hindsight-1     | ✅ Hindsight is running!
+hindsight-1     | 
+hindsight-1     | 📍 Access:
+hindsight-1     |    API:           http://localhost:8888
+hindsight-1     | 
+hindsight-1     | 2026-12-07 00:10:43,195 - INFO - hindsight_api.worker.poller - [WORKER_STATS] worker=companion-hindsight-v1 slots=0/10 | reserved: [consolidation=0/2(avail=2)] | shared=0/8(avail=8) | global: pending=0 (queried=0/1 schemas: ) | others: none | pool: size=5 limits=5-100 idle=5 in_use=0 free_holders=100 pending_acquires=0 | proc: rss_mb=295 peak_rss_mb=294 | my_active: none
+hindsight-1     | 2026-12-07 00:11:13,302 - INFO - hindsight_api.worker.poller - [WORKER_STATS] worker=companion-hindsight-v1 slots=0/10 | reserved: [consolidation=0/2(avail=2)] | shared=0/8(avail=8) | global: pending=0 (queried=0/1 schemas: ) | others: none | pool: size=5 limits=5-100 idle=5 in_use=0 free_holders=100 pending_acquires=0 | proc: rss_mb=294 peak_rss_mb=294 | my_active: none
+hindsight-1     | 2026-12-07 00:11:35,647 - INFO - hindsight_api.engine.maintenance - Maintenance: retention took 0.002s
+hindsight-1     | 2026-12-07 00:11:35,649 - INFO - hindsight_api.engine.maintenance - Maintenance: consolidation reconcile took 0.001s
+hindsight-1     | 2026-12-07 00:11:35,650 - INFO - hindsight_api.engine.maintenance - Maintenance: scheduled mental model refresh took 0.002s
+hindsight-1     | 2026-12-07 00:11:35,651 - INFO - hindsight_api.engine.maintenance - Maintenance: attachment sweep took 0.001s
+hindsight-1     | 2026-12-07 00:11:43,391 - INFO - hindsight_api.worker.poller - [WORKER_STATS] worker=companion-hindsight-v1 slots=0/10 | reserved: [consolidation=0/2(avail=2)] | shared=0/8(avail=8) | global: pending=0 (queried=0/1 schemas: ) | others: none | pool: size=5 limits=5-100 idle=5 in_use=0 free_holders=100 pending_acquires=0 | proc: rss_mb=294 peak_rss_mb=294 | my_active: none
+hindsight-1     | 2026-12-07 00:12:13,485 - INFO - hindsight_api.worker.poller - [WORKER_STATS] worker=companion-hindsight-v1 slots=0/10 | reserved: [consolidation=0/2(avail=2)] | shared=0/8(avail=8) | global: pending=0 (queried=0/1 schemas: ) | others: none | pool: size=5 limits=5-100 idle=5 in_use=0 free_holders=100 pending_acquires=0 | proc: rss_mb=278 peak_rss_mb=294 | my_active: none
+hindsight-1     | 2026-12-07 00:12:43,756 - INFO - hindsight_api.worker.poller - [WORKER_STATS] worker=companion-hindsight-v1 slots=0/10 | reserved: [consolidation=0/2(avail=2)] | shared=0/8(avail=8) | global: pending=0 (queried=0/1 schemas: ) | others: none | pool: size=5 limits=5-100 idle=5 in_use=0 free_holders=100 pending_acquires=0 | proc: rss_mb=247 peak_rss_mb=294 | my_active: none
+hindsight-1     | 2026-12-07 00:12:58,817 - WARNING - hindsight.db.pool - slow DB pool acquire: waited 1.024s for a connection (in_use=1 max=100 idle=4 waiting=0). The pool is likely saturated; /health can stall on connection acquisition while the event loop is free.
+hindsight-1     | 2026-12-07 00:13:13,789 - INFO - hindsight_api.worker.poller - [WORKER_STATS] worker=companion-hindsight-v1 slots=0/10 | reserved: [consolidation=0/2(avail=2)] | shared=0/8(avail=8) | global: pending=0 (queried=0/1 schemas: ) | others: none | pool: size=5 limits=5-100 idle=5 in_use=0 free_holders=100 pending_acquires=0 | proc: rss_mb=209 peak_rss_mb=294 | my_active: none
+hindsight-1     | 2026-12-07 00:13:43,826 - INFO - hindsight_api.worker.poller - [WORKER_STATS] worker=companion-hindsight-v1 slots=0/10 | reserved: [consolidation=0/2(avail=2)] | shared=0/8(avail=8) | global: pending=0 (queried=0/1 schemas: ) | others: none | pool: size=5 limits=5-100 idle=5 in_use=0 free_holders=100 pending_acquires=0 | proc: rss_mb=199 peak_rss_mb=294 | my_active: none
+hindsight-1     | 2026-12-07 00:14:14,181 - INFO - hindsight_api.worker.poller - [WORKER_STATS] worker=companion-hindsight-v1 slots=0/10 | reserved: [consolidation=0/2(avail=2)] | shared=0/8(avail=8) | global: pending=0 (queried=0/1 schemas: ) | others: none | pool: size=5 limits=5-100 idle=5 in_use=0 free_holders=100 pending_acquires=0 | proc: rss_mb=199 peak_rss_mb=294 | my_active: none
+hindsight-1     | 2026-12-07 00:14:44,217 - INFO - hindsight_api.worker.poller - [WORKER_STATS] worker=companion-hindsight-v1 slots=0/10 | reserved: [consolidation=0/2(avail=2)] | shared=0/8(avail=8) | global: pending=0 (queried=0/1 schemas: ) | others: none | pool: size=5 limits=5-100 idle=5 in_use=0 free_holders=100 pending_acquires=0 | proc: rss_mb=199 peak_rss_mb=294 | my_active: none

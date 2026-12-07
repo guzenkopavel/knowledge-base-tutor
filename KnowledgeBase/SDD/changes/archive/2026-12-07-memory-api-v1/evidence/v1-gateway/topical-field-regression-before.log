@@ -1,0 +1,17 @@
+test_topical_context_includes_explicit_correction_before_indexing (services.common.tests.test_memory_records_integration.MemoryRecordsTest.test_topical_context_includes_explicit_correction_before_indexing) ... /tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+FAIL
+
+======================================================================
+FAIL: test_topical_context_includes_explicit_correction_before_indexing (services.common.tests.test_memory_records_integration.MemoryRecordsTest.test_topical_context_includes_explicit_correction_before_indexing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/test_memory_records_integration.py", line 67, in test_topical_context_includes_explicit_correction_before_indexing
+    self.assertIn('альт', response.json()['rendered'])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'альт' not found in '[]'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.482s
+
+FAILED (failures=1)

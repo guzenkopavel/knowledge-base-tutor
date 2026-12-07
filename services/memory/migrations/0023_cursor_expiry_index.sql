@@ -1,0 +1,1 @@
+CREATE INDEX memory_record_cursors_expiry ON memory_record_cursors(expires_at);

@@ -1,0 +1,6 @@
+test_contract_operations_have_facade_routes (services.common.tests.test_public_route_surface.PublicRouteSurfaceTest.test_contract_operations_have_facade_routes) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.154s
+
+OK

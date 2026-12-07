@@ -1,0 +1,140 @@
+Locked 18 services to 5 local image IDs: /var/folders/vg/xc3bvfhj1ggbfhwl7yz_mqbw0000gn/T/tmp.YIyPsSoTSQ/images.json
+Verified 18 services and 5 local image IDs
+Release image comparison: 5 service images match
+ Network companion-extraction-copy-55769_engine Creating 
+ Network companion-extraction-copy-55769_engine Created 
+ Network companion-extraction-copy-55769_default Creating 
+ Network companion-extraction-copy-55769_default Created 
+ Volume companion-extraction-copy-55769_companion-postgres Creating 
+ Volume companion-extraction-copy-55769_companion-postgres Created 
+ Container companion-extraction-copy-55769-postgres-1 Creating 
+ Container companion-extraction-copy-55769-postgres-1 Created 
+ Container companion-extraction-copy-55769-postgres-1 Starting 
+ Container companion-extraction-copy-55769-postgres-1 Started 
+ Container companion-extraction-copy-55769-postgres-1 Waiting 
+ Container companion-extraction-copy-55769-postgres-1 Healthy 
+ Container companion-extraction-copy-55769-postgres-1 Running 
+ Container companion-extraction-copy-55769-migrate-memory-1 Creating 
+ Container companion-extraction-copy-55769-hindsight-1 Creating 
+ Container companion-extraction-copy-55769-migrate-user-profile-1 Creating 
+ Container companion-extraction-copy-55769-migrate-user-profile-1 Created 
+ Container companion-extraction-copy-55769-migrate-memory-1 Created 
+ Container companion-extraction-copy-55769-user-profile-1 Creating 
+ Container companion-extraction-copy-55769-memory-1 Creating 
+ Container companion-extraction-copy-55769-hindsight-1 Created 
+ Container companion-extraction-copy-55769-user-profile-1 Created 
+ Container companion-extraction-copy-55769-memory-profile-extraction-worker-1 Creating 
+ Container companion-extraction-copy-55769-memory-1 Created 
+ Container companion-extraction-copy-55769-memory-profile-extraction-worker-1 Created 
+ Container companion-extraction-copy-55769-postgres-1 Waiting 
+ Container companion-extraction-copy-55769-postgres-1 Waiting 
+ Container companion-extraction-copy-55769-postgres-1 Waiting 
+ Container companion-extraction-copy-55769-postgres-1 Healthy 
+ Container companion-extraction-copy-55769-hindsight-1 Starting 
+ Container companion-extraction-copy-55769-postgres-1 Healthy 
+ Container companion-extraction-copy-55769-migrate-memory-1 Starting 
+ Container companion-extraction-copy-55769-postgres-1 Healthy 
+ Container companion-extraction-copy-55769-migrate-user-profile-1 Starting 
+ Container companion-extraction-copy-55769-hindsight-1 Started 
+ Container companion-extraction-copy-55769-migrate-memory-1 Started 
+ Container companion-extraction-copy-55769-migrate-memory-1 Waiting 
+ Container companion-extraction-copy-55769-migrate-user-profile-1 Started 
+ Container companion-extraction-copy-55769-migrate-user-profile-1 Waiting 
+ Container companion-extraction-copy-55769-migrate-user-profile-1 Exited 
+ Container companion-extraction-copy-55769-user-profile-1 Starting 
+ Container companion-extraction-copy-55769-user-profile-1 Started 
+ Container companion-extraction-copy-55769-migrate-memory-1 Waiting 
+ Container companion-extraction-copy-55769-hindsight-1 Waiting 
+ Container companion-extraction-copy-55769-user-profile-1 Waiting 
+ Container companion-extraction-copy-55769-migrate-memory-1 Exited 
+ Container companion-extraction-copy-55769-memory-1 Starting 
+ Container companion-extraction-copy-55769-memory-1 Started 
+ Container companion-extraction-copy-55769-migrate-memory-1 Exited 
+ Container companion-extraction-copy-55769-hindsight-1 Healthy 
+ Container companion-extraction-copy-55769-user-profile-1 Healthy 
+ Container companion-extraction-copy-55769-memory-profile-extraction-worker-1 Starting 
+ Container companion-extraction-copy-55769-memory-profile-extraction-worker-1 Started 
+ Container companion-extraction-copy-55769-memory-profile-extraction-worker-1 Waiting 
+ Container companion-extraction-copy-55769-memory-1 Waiting 
+ Container companion-extraction-copy-55769-postgres-1 Waiting 
+ Container companion-extraction-copy-55769-migrate-memory-1 Waiting 
+ Container companion-extraction-copy-55769-user-profile-1 Waiting 
+ Container companion-extraction-copy-55769-hindsight-1 Waiting 
+ Container companion-extraction-copy-55769-migrate-user-profile-1 Waiting 
+ Container companion-extraction-copy-55769-hindsight-1 Healthy 
+ Container companion-extraction-copy-55769-migrate-user-profile-1 Exited 
+ Container companion-extraction-copy-55769-user-profile-1 Healthy 
+ Container companion-extraction-copy-55769-migrate-memory-1 Exited 
+ Container companion-extraction-copy-55769-postgres-1 Healthy 
+ Container companion-extraction-copy-55769-memory-1 Healthy 
+ Container companion-extraction-copy-55769-memory-profile-extraction-worker-1 Healthy 
+ Container companion-extraction-copy-55769-memory-profile-extraction-worker-1 Stopping 
+ Container companion-extraction-copy-55769-memory-profile-extraction-worker-1 Stopped 
+ Container companion-extraction-copy-55769-memory-profile-extraction-worker-1 Starting 
+ Container companion-extraction-copy-55769-memory-profile-extraction-worker-1 Started 
+ companion-extraction-copy-55769-memory-profile-extraction-worker-1 Copying services/common/tests/fake_memobase_model.py to companion-extraction-copy-55769-memory-profile-extraction-worker-1:/tmp/fake_memobase_model.py
+ companion-extraction-copy-55769-memory-profile-extraction-worker-1 Copied services/common/tests/fake_memobase_model.py to companion-extraction-copy-55769-memory-profile-extraction-worker-1:/tmp/fake_memobase_model.py
+ companion-extraction-copy-55769-memory-profile-extraction-worker-1 Copying services/common/tests/fake_profile_reflect.py to companion-extraction-copy-55769-memory-profile-extraction-worker-1:/tmp/fake_profile_reflect.py
+ companion-extraction-copy-55769-memory-profile-extraction-worker-1 Copied services/common/tests/fake_profile_reflect.py to companion-extraction-copy-55769-memory-profile-extraction-worker-1:/tmp/fake_profile_reflect.py
+Extraction entered controlled model call before interruption: OK
+Source revoked while extraction call was held: OK
+ Container companion-extraction-copy-55769-memory-profile-extraction-worker-1 Stopping 
+ Container companion-extraction-copy-55769-memory-profile-extraction-worker-1 Stopped 
+ Container companion-extraction-copy-55769-memory-1 Stopping 
+ Container companion-extraction-copy-55769-memory-profile-extraction-worker-1 Stopping 
+ Container companion-extraction-copy-55769-memory-profile-extraction-worker-1 Stopped 
+ Container companion-extraction-copy-55769-user-profile-1 Stopping 
+ Container companion-extraction-copy-55769-hindsight-1 Stopping 
+ Container companion-extraction-copy-55769-user-profile-1 Stopped 
+ Container companion-extraction-copy-55769-migrate-user-profile-1 Stopping 
+ Container companion-extraction-copy-55769-migrate-user-profile-1 Stopped 
+ Container companion-extraction-copy-55769-memory-1 Stopped 
+ Container companion-extraction-copy-55769-migrate-memory-1 Stopping 
+ Container companion-extraction-copy-55769-migrate-memory-1 Stopped 
+ Container companion-extraction-copy-55769-hindsight-1 Stopped 
+ Container companion-extraction-copy-55769-postgres-1 Stopping 
+ Container companion-extraction-copy-55769-postgres-1 Stopped 
+ Container companion-extraction-copy-55769-postgres-1 Recreate 
+ Container companion-extraction-copy-55769-postgres-1 Recreated 
+ Container companion-extraction-copy-55769-postgres-1 Starting 
+ Container companion-extraction-copy-55769-postgres-1 Started 
+ Container companion-extraction-copy-55769-postgres-1 Waiting 
+ Container companion-extraction-copy-55769-postgres-1 Waiting 
+ Container companion-extraction-copy-55769-postgres-1 Waiting 
+ Container companion-extraction-copy-55769-postgres-1 Healthy 
+ Container companion-extraction-copy-55769-migrate-memory-1 Starting 
+ Container companion-extraction-copy-55769-postgres-1 Healthy 
+ Container companion-extraction-copy-55769-migrate-user-profile-1 Starting 
+ Container companion-extraction-copy-55769-postgres-1 Healthy 
+ Container companion-extraction-copy-55769-hindsight-1 Starting 
+ Container companion-extraction-copy-55769-migrate-memory-1 Started 
+ Container companion-extraction-copy-55769-migrate-memory-1 Waiting 
+ Container companion-extraction-copy-55769-migrate-user-profile-1 Started 
+ Container companion-extraction-copy-55769-migrate-user-profile-1 Waiting 
+ Container companion-extraction-copy-55769-hindsight-1 Started 
+ Container companion-extraction-copy-55769-migrate-memory-1 Exited 
+ Container companion-extraction-copy-55769-memory-1 Starting 
+ Container companion-extraction-copy-55769-migrate-user-profile-1 Exited 
+ Container companion-extraction-copy-55769-user-profile-1 Starting 
+ Container companion-extraction-copy-55769-user-profile-1 Started 
+ Container companion-extraction-copy-55769-memory-1 Started 
+ Container companion-extraction-copy-55769-hindsight-1 Waiting 
+ Container companion-extraction-copy-55769-migrate-user-profile-1 Waiting 
+ Container companion-extraction-copy-55769-user-profile-1 Waiting 
+ Container companion-extraction-copy-55769-postgres-1 Waiting 
+ Container companion-extraction-copy-55769-memory-1 Waiting 
+ Container companion-extraction-copy-55769-migrate-memory-1 Waiting 
+ Container companion-extraction-copy-55769-migrate-memory-1 Exited 
+ Container companion-extraction-copy-55769-migrate-user-profile-1 Exited 
+ Container companion-extraction-copy-55769-postgres-1 Healthy 
+ Container companion-extraction-copy-55769-hindsight-1 Healthy 
+ Container companion-extraction-copy-55769-user-profile-1 Healthy 
+ Container companion-extraction-copy-55769-memory-1 Healthy 
+ Container companion-extraction-copy-55769-memory-profile-extraction-worker-1 Starting 
+ Container companion-extraction-copy-55769-memory-profile-extraction-worker-1 Started 
+Restored services use the pinned image IDs: OK
+ companion-extraction-copy-55769-memory-profile-extraction-worker-1 Copying services/common/tests/fake_memobase_model.py to companion-extraction-copy-55769-memory-profile-extraction-worker-1:/tmp/fake_memobase_model.py
+ companion-extraction-copy-55769-memory-profile-extraction-worker-1 Copied services/common/tests/fake_memobase_model.py to companion-extraction-copy-55769-memory-profile-extraction-worker-1:/tmp/fake_memobase_model.py
+ companion-extraction-copy-55769-memory-profile-extraction-worker-1 Copying services/common/tests/fake_profile_reflect.py to companion-extraction-copy-55769-memory-profile-extraction-worker-1:/tmp/fake_profile_reflect.py
+ companion-extraction-copy-55769-memory-profile-extraction-worker-1 Copied services/common/tests/fake_profile_reflect.py to companion-extraction-copy-55769-memory-profile-extraction-worker-1:/tmp/fake_profile_reflect.py
+Cold restore: revoked in-flight source did not repopulate User Profile: OK

@@ -1,0 +1,13 @@
+test_stream_revocation_and_application_isolation (services.common.tests.test_gateway_sse_integration.GatewaySSETest.test_stream_revocation_and_application_isolation) ... /tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/tmp/companion-implementation-venv/lib/python3.14/site-packages/uvicorn/config.py:459: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  use_asgi_3 = asyncio.iscoroutinefunction(call)
+ok
+test_profile_correction_stops_combined_stream (services.common.tests.test_gateway_profile_sse_integration.GatewayProfileSSETest.test_profile_correction_stops_combined_stream) ... /tmp/companion-implementation-venv/lib/python3.14/site-packages/pydantic/_internal/_generate_schema.py:2422: UnsupportedFieldAttributeWarning: The 'alias' attribute with value 'from' was provided to the `Field()` function, which has no effect in the context it was used. 'alias' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+  warnings.warn(
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 28.746s
+
+OK

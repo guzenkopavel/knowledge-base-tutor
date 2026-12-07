@@ -1,0 +1,511 @@
+Locked 18 services to 5 local image IDs: /var/folders/vg/xc3bvfhj1ggbfhwl7yz_mqbw0000gn/T/tmp.R0tGRaLdOl/images.json
+Verified 18 services and 5 local image IDs
+Release image comparison: 18 service images match
+Image lock IDs: {"agent-profile": {"image": "sha256:619007e0880d698290c15667eafa96a0ebb200f91e2b5fe91b05593f657dde89"}, "hindsight": {"image": "sha256:bed4b5e96be88bf438e6e0127b87fc22ebae470d58beb2720919c74fd82391b6"}, "memory": {"image": "sha256:e6a23f6f1435f5c3f78441fe1dd75c58ab5d95688161c123596df4e53c692598"}, "memory-embedding-worker": {"image": "sha256:e6a23f6f1435f5c3f78441fe1dd75c58ab5d95688161c123596df4e53c692598"}, "memory-engine-worker": {"image": "sha256:e6a23f6f1435f5c3f78441fe1dd75c58ab5d95688161c123596df4e53c692598"}, "memory-housekeeping": {"image": "sha256:e6a23f6f1435f5c3f78441fe1dd75c58ab5d95688161c123596df4e53c692598"}, "memory-profile-extraction-worker": {"image": "sha256:5729d40d4044d131886453fa5b8ae3de993d1638b7ebf2782c0505b9662c3885"}, "memory-profile-notice-worker": {"image": "sha256:e6a23f6f1435f5c3f78441fe1dd75c58ab5d95688161c123596df4e53c692598"}, "migrate-agent-profile": {"image": "sha256:e6a23f6f1435f5c3f78441fe1dd75c58ab5d95688161c123596df4e53c692598"}, "migrate-hindsight-fence": {"image": "sha256:e6a23f6f1435f5c3f78441fe1dd75c58ab5d95688161c123596df4e53c692598"}, "migrate-memory": {"image": "sha256:e6a23f6f1435f5c3f78441fe1dd75c58ab5d95688161c123596df4e53c692598"}, "migrate-user-profile": {"image": "sha256:e6a23f6f1435f5c3f78441fe1dd75c58ab5d95688161c123596df4e53c692598"}, "postgres": {"image": "sha256:ea96e1a928194d1e68177f53a4d05cf972ce6bbf2eeff6d7e94b447b95c6395c"}, "prepare-agent-profile": {"image": "sha256:619007e0880d698290c15667eafa96a0ebb200f91e2b5fe91b05593f657dde89"}, "profile-confirmation-recovery": {"image": "sha256:e6a23f6f1435f5c3f78441fe1dd75c58ab5d95688161c123596df4e53c692598"}, "profile-notice-worker": {"image": "sha256:e6a23f6f1435f5c3f78441fe1dd75c58ab5d95688161c123596df4e53c692598"}, "user-profile": {"image": "sha256:e6a23f6f1435f5c3f78441fe1dd75c58ab5d95688161c123596df4e53c692598"}, "user-profile-housekeeping": {"image": "sha256:e6a23f6f1435f5c3f78441fe1dd75c58ab5d95688161c123596df4e53c692598"}}
+ Network companion-lock-test-68621_engine Creating 
+ Network companion-lock-test-68621_engine Created 
+ Network companion-lock-test-68621_default Creating 
+ Network companion-lock-test-68621_default Created 
+ Volume companion-lock-test-68621_companion-postgres Creating 
+ Volume companion-lock-test-68621_companion-postgres Created 
+ Container companion-lock-test-68621-postgres-1 Creating 
+ Container companion-lock-test-68621-postgres-1 Created 
+ Container companion-lock-test-68621-hindsight-1 Creating 
+ Container companion-lock-test-68621-migrate-memory-1 Creating 
+ Container companion-lock-test-68621-migrate-agent-profile-1 Creating 
+ Container companion-lock-test-68621-migrate-user-profile-1 Creating 
+ Container companion-lock-test-68621-hindsight-1 Created 
+ Container companion-lock-test-68621-migrate-user-profile-1 Created 
+ Container companion-lock-test-68621-user-profile-1 Creating 
+ Container companion-lock-test-68621-user-profile-housekeeping-1 Creating 
+ Container companion-lock-test-68621-migrate-agent-profile-1 Created 
+ Container companion-lock-test-68621-prepare-agent-profile-1 Creating 
+ Container companion-lock-test-68621-migrate-memory-1 Created 
+ Container companion-lock-test-68621-memory-1 Creating 
+ Container companion-lock-test-68621-memory-housekeeping-1 Creating 
+ Container companion-lock-test-68621-user-profile-1 Created 
+ Container companion-lock-test-68621-prepare-agent-profile-1 Created 
+ Container companion-lock-test-68621-agent-profile-1 Creating 
+ Container companion-lock-test-68621-user-profile-housekeeping-1 Created 
+ Container companion-lock-test-68621-memory-housekeeping-1 Created 
+ Container companion-lock-test-68621-memory-1 Created 
+ Container companion-lock-test-68621-profile-confirmation-recovery-1 Creating 
+ Container companion-lock-test-68621-agent-profile-1 Created 
+ Container companion-lock-test-68621-profile-confirmation-recovery-1 Created 
+ Container companion-lock-test-68621-postgres-1 Starting 
+ Container companion-lock-test-68621-postgres-1 Started 
+ Container companion-lock-test-68621-postgres-1 Waiting 
+ Container companion-lock-test-68621-postgres-1 Waiting 
+ Container companion-lock-test-68621-postgres-1 Waiting 
+ Container companion-lock-test-68621-postgres-1 Waiting 
+ Container companion-lock-test-68621-postgres-1 Healthy 
+ Container companion-lock-test-68621-postgres-1 Healthy 
+ Container companion-lock-test-68621-migrate-agent-profile-1 Starting 
+ Container companion-lock-test-68621-hindsight-1 Starting 
+ Container companion-lock-test-68621-postgres-1 Healthy 
+ Container companion-lock-test-68621-migrate-user-profile-1 Starting 
+ Container companion-lock-test-68621-postgres-1 Healthy 
+ Container companion-lock-test-68621-migrate-memory-1 Starting 
+ Container companion-lock-test-68621-migrate-memory-1 Started 
+ Container companion-lock-test-68621-migrate-memory-1 Waiting 
+ Container companion-lock-test-68621-migrate-memory-1 Waiting 
+ Container companion-lock-test-68621-hindsight-1 Started 
+ Container companion-lock-test-68621-migrate-agent-profile-1 Started 
+ Container companion-lock-test-68621-migrate-agent-profile-1 Waiting 
+ Container companion-lock-test-68621-migrate-user-profile-1 Started 
+ Container companion-lock-test-68621-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-68621-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-68621-migrate-agent-profile-1 Exited 
+ Container companion-lock-test-68621-prepare-agent-profile-1 Starting 
+ Container companion-lock-test-68621-migrate-user-profile-1 Exited 
+ Container companion-lock-test-68621-migrate-user-profile-1 Exited 
+ Container companion-lock-test-68621-user-profile-housekeeping-1 Starting 
+ Container companion-lock-test-68621-user-profile-1 Starting 
+ Container companion-lock-test-68621-migrate-memory-1 Exited 
+ Container companion-lock-test-68621-memory-1 Starting 
+ Container companion-lock-test-68621-migrate-memory-1 Exited 
+ Container companion-lock-test-68621-memory-housekeeping-1 Starting 
+ Container companion-lock-test-68621-user-profile-housekeeping-1 Started 
+ Container companion-lock-test-68621-prepare-agent-profile-1 Started 
+ Container companion-lock-test-68621-prepare-agent-profile-1 Waiting 
+ Container companion-lock-test-68621-memory-1 Started 
+ Container companion-lock-test-68621-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-68621-memory-1 Waiting 
+ Container companion-lock-test-68621-user-profile-1 Started 
+ Container companion-lock-test-68621-memory-housekeeping-1 Started 
+ Container companion-lock-test-68621-migrate-user-profile-1 Exited 
+ Container companion-lock-test-68621-prepare-agent-profile-1 Exited 
+ Container companion-lock-test-68621-agent-profile-1 Starting 
+ Container companion-lock-test-68621-agent-profile-1 Started 
+ Container companion-lock-test-68621-memory-1 Healthy 
+ Container companion-lock-test-68621-profile-confirmation-recovery-1 Starting 
+ Container companion-lock-test-68621-profile-confirmation-recovery-1 Started 
+ Container companion-lock-test-68621-hindsight-1 Waiting 
+ Container companion-lock-test-68621-agent-profile-1 Waiting 
+ Container companion-lock-test-68621-memory-1 Waiting 
+ Container companion-lock-test-68621-profile-confirmation-recovery-1 Waiting 
+ Container companion-lock-test-68621-user-profile-1 Waiting 
+ Container companion-lock-test-68621-migrate-agent-profile-1 Waiting 
+ Container companion-lock-test-68621-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-68621-prepare-agent-profile-1 Waiting 
+ Container companion-lock-test-68621-user-profile-housekeeping-1 Waiting 
+ Container companion-lock-test-68621-migrate-memory-1 Waiting 
+ Container companion-lock-test-68621-memory-housekeeping-1 Waiting 
+ Container companion-lock-test-68621-postgres-1 Waiting 
+ Container companion-lock-test-68621-postgres-1 Healthy 
+ Container companion-lock-test-68621-prepare-agent-profile-1 Exited 
+ Container companion-lock-test-68621-user-profile-housekeeping-1 Healthy 
+ Container companion-lock-test-68621-memory-1 Healthy 
+ Container companion-lock-test-68621-migrate-memory-1 Exited 
+ Container companion-lock-test-68621-migrate-user-profile-1 Exited 
+ Container companion-lock-test-68621-user-profile-1 Healthy 
+ Container companion-lock-test-68621-memory-housekeeping-1 Healthy 
+ Container companion-lock-test-68621-profile-confirmation-recovery-1 Healthy 
+ Container companion-lock-test-68621-migrate-agent-profile-1 Exited 
+ Container companion-lock-test-68621-hindsight-1 Healthy 
+ Container companion-lock-test-68621-agent-profile-1 Healthy 
+ companion-lock-test-68621-memory-1 Copying /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_compact_server.py to companion-lock-test-68621-memory-1:/tmp/fake_compact_server.py
+ companion-lock-test-68621-memory-1 Copied /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_compact_server.py to companion-lock-test-68621-memory-1:/tmp/fake_compact_server.py
+Compose AC-01: pause, transient compact, resume and rejected late event: OK
+Unbound time: live and historical HTTP search, temporal exclusion and app-isolated forget: OK
+ companion-lock-test-68621-memory-1 Copying /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_gateway_server.py to companion-lock-test-68621-memory-1:/tmp/fake_gateway_server.py
+ companion-lock-test-68621-memory-1 Copied /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_gateway_server.py to companion-lock-test-68621-memory-1:/tmp/fake_gateway_server.py
+Compose AC-02: stale input rolls back the entire batch in HTTP and SSE, with and without a client packet: OK
+Compose AC-02: capture, duplicate, fact, partial delivery and unknown retry: OK
+Compose AC-02: competing output event ID stops the stream: OK
+Compose AC-02: closing the turn stops the stream: OK
+Compose AC-02: closing a turn stops a pending output revision: OK
+Compose AC-02: competing output revision stops the stream: OK
+Compose AC-02: ambiguous provider JSON is not delivered or captured: OK
+Memory HTTP compact: late delivery, confirmed prefix and revocation: OK
+AC-03: closed turn compacted; open tool remains in tail
+ Container companion-lock-test-68621-memory-1 Restarting 
+ Container companion-lock-test-68621-memory-1 Started 
+ Container companion-lock-test-68621-postgres-1 Running 
+ Container companion-lock-test-68621-memory-1 Running 
+ Container companion-lock-test-68621-postgres-1 Waiting 
+ Container companion-lock-test-68621-postgres-1 Healthy 
+ Container companion-lock-test-68621-migrate-memory-1 Starting 
+ Container companion-lock-test-68621-migrate-memory-1 Started 
+ Container companion-lock-test-68621-migrate-memory-1 Waiting 
+ Container companion-lock-test-68621-migrate-memory-1 Exited 
+ Container companion-lock-test-68621-migrate-memory-1 Waiting 
+ Container companion-lock-test-68621-memory-1 Waiting 
+ Container companion-lock-test-68621-postgres-1 Waiting 
+ Container companion-lock-test-68621-migrate-memory-1 Exited 
+ Container companion-lock-test-68621-postgres-1 Healthy 
+ Container companion-lock-test-68621-memory-1 Healthy 
+AC-03: container restarted, checkpoint restored, budget and revocation enforced
+ companion-lock-test-68621-memory-1 Copying /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/compose_drop_profile_response.py to companion-lock-test-68621-memory-1:/tmp/compose_drop_profile_response.py
+ companion-lock-test-68621-memory-1 Copied /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/compose_drop_profile_response.py to companion-lock-test-68621-memory-1:/tmp/compose_drop_profile_response.py
+Compose delegated profile: forgotten source excluded before notice delivery: OK
+Compose Memory ↔ User Profile: delegated fact, correction, stale packet and source revocation: OK
+Compose delegated claim: response lost after owner commit; retry recovered original receipt: OK
+Compose AC-09: one owner claim and receipt after lost response: OK
+ Container companion-lock-test-68621-memory-1 Stopping 
+ Container companion-lock-test-68621-memory-1 Stopped 
+Compose AC-09: missing mandatory Memory evidence fails closed: OK
+ Container companion-lock-test-68621-memory-1 Starting 
+ Container companion-lock-test-68621-memory-1 Started 
+ Container companion-lock-test-68621-memory-1 Waiting 
+ Container companion-lock-test-68621-memory-1 Healthy 
+ companion-lock-test-68621-memory-1 Copying /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/compose_drop_profile_response.py to companion-lock-test-68621-memory-1:/tmp/compose_drop_profile_response.py
+ companion-lock-test-68621-memory-1 Copied /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/compose_drop_profile_response.py to companion-lock-test-68621-memory-1:/tmp/compose_drop_profile_response.py
+Partial AC-14: independent Memory evidence, forgotten claim and profile erasure: OK
+ Container companion-lock-test-68621-migrate-agent-profile-run-bc9097f775f6 Creating 
+ Container companion-lock-test-68621-migrate-agent-profile-run-bc9097f775f6 Created 
+Partial AC-10 HTTP: cards, profile, relation preference, current request and revocations: OK
+Partial AC-10 HTTP: five length precedence layers and fallback after revocation: OK
+Compose scoped applications: before: OK
+Compose Memory network flow: correction, record forget, independent fact, application isolation: OK
+Compose User Profile network flow: claims, correction, forget, erasure, candidate confirmation and isolation: OK
+Compose User Profile: expired snapshot rejected, fresh view available: OK
+Compose User Profile: pinned dictionary pages and revocation: OK
+Compose AC-12: pinned dictionary pages, initiative restriction and revoked snapshot: OK
+Partial AC-05 HTTP: concurrent claim, two applications, source revocation and delivered receipt: OK
+Partial AC-05 HTTP: policy pause, moved schedule and late channel receipt: OK
+Partial AC-05 HTTP: unknown outcome blocks redispatch until receipt: OK
+Partial AC-05 HTTP: revocation between poll and claim and application isolation: OK
+Partial AC-05: controlled time, concurrent claims, profile revocation and receipt: OK
+Compose Agent Profile network flow: pinned variants, retirement and application isolation: OK
+[03:45:26] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
+adapter cutover committed
+ Container companion-lock-test-68621-prepare-agent-profile-run-7c905b32d759 Creating 
+ Container companion-lock-test-68621-prepare-agent-profile-run-7c905b32d759 Created 
+[03:45:27] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
+adapter cutover committed
+ Container companion-lock-test-68621-agent-profile-1 Restarting 
+ Container companion-lock-test-68621-agent-profile-1 Started 
+ Container companion-lock-test-68621-agent-profile-1 Running 
+ Container companion-lock-test-68621-agent-profile-1 Waiting 
+ Container companion-lock-test-68621-agent-profile-1 Healthy 
+Compose Agent Profile: per-application cutover preserves isolation and pinned variant: OK
+Compose agent adapter: scoped switch and restart on locked image: OK
+Memory profile notices: network authorization, reordering and idempotency: OK
+Profile commit time: HTTP acknowledgement and background recovery: OK
+ Container companion-lock-test-68621-postgres-1 Running 
+ Container companion-lock-test-68621-memory-1 Running 
+ Container companion-lock-test-68621-profile-notice-worker-1 Creating 
+ Container companion-lock-test-68621-profile-notice-worker-1 Created 
+ Container companion-lock-test-68621-postgres-1 Waiting 
+ Container companion-lock-test-68621-postgres-1 Waiting 
+ Container companion-lock-test-68621-postgres-1 Healthy 
+ Container companion-lock-test-68621-migrate-memory-1 Starting 
+ Container companion-lock-test-68621-postgres-1 Healthy 
+ Container companion-lock-test-68621-migrate-user-profile-1 Starting 
+ Container companion-lock-test-68621-migrate-memory-1 Started 
+ Container companion-lock-test-68621-migrate-memory-1 Waiting 
+ Container companion-lock-test-68621-migrate-user-profile-1 Started 
+ Container companion-lock-test-68621-migrate-memory-1 Exited 
+ Container companion-lock-test-68621-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-68621-memory-1 Waiting 
+ Container companion-lock-test-68621-memory-1 Healthy 
+ Container companion-lock-test-68621-migrate-user-profile-1 Exited 
+ Container companion-lock-test-68621-profile-notice-worker-1 Starting 
+ Container companion-lock-test-68621-profile-notice-worker-1 Started 
+Profile notice worker: real HTTP delivery confirmed
+ Container companion-lock-test-68621-profile-notice-worker-1 Stopping 
+ Container companion-lock-test-68621-profile-notice-worker-1 Stopped 
+Profile source invalidation: real HTTP, durable receipt: OK
+ Container companion-lock-test-68621-postgres-1 Running 
+ Container companion-lock-test-68621-user-profile-1 Running 
+ Container companion-lock-test-68621-memory-profile-notice-worker-1 Creating 
+ Container companion-lock-test-68621-memory-profile-notice-worker-1 Created 
+ Container companion-lock-test-68621-postgres-1 Waiting 
+ Container companion-lock-test-68621-postgres-1 Waiting 
+ Container companion-lock-test-68621-postgres-1 Healthy 
+ Container companion-lock-test-68621-migrate-memory-1 Starting 
+ Container companion-lock-test-68621-postgres-1 Healthy 
+ Container companion-lock-test-68621-migrate-user-profile-1 Starting 
+ Container companion-lock-test-68621-migrate-memory-1 Started 
+ Container companion-lock-test-68621-migrate-user-profile-1 Started 
+ Container companion-lock-test-68621-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-68621-migrate-user-profile-1 Exited 
+ Container companion-lock-test-68621-migrate-memory-1 Waiting 
+ Container companion-lock-test-68621-user-profile-1 Waiting 
+ Container companion-lock-test-68621-migrate-memory-1 Exited 
+ Container companion-lock-test-68621-user-profile-1 Healthy 
+ Container companion-lock-test-68621-memory-profile-notice-worker-1 Starting 
+ Container companion-lock-test-68621-memory-profile-notice-worker-1 Started 
+Memory notice worker: real HTTP delivery confirmed
+ Container companion-lock-test-68621-memory-profile-notice-worker-1 Stopping 
+ Container companion-lock-test-68621-memory-profile-notice-worker-1 Stopped 
+Profile notice queued for replay after simulated lost acknowledgement
+ Container companion-lock-test-68621-postgres-1 Running 
+ Container companion-lock-test-68621-memory-1 Running 
+ Container companion-lock-test-68621-user-profile-1 Running 
+ Container companion-lock-test-68621-postgres-1 Waiting 
+ Container companion-lock-test-68621-postgres-1 Waiting 
+ Container companion-lock-test-68621-postgres-1 Healthy 
+ Container companion-lock-test-68621-postgres-1 Healthy 
+ Container companion-lock-test-68621-migrate-memory-1 Starting 
+ Container companion-lock-test-68621-migrate-user-profile-1 Starting 
+ Container companion-lock-test-68621-migrate-memory-1 Started 
+ Container companion-lock-test-68621-migrate-memory-1 Waiting 
+ Container companion-lock-test-68621-migrate-user-profile-1 Started 
+ Container companion-lock-test-68621-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-68621-migrate-memory-1 Exited 
+ Container companion-lock-test-68621-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-68621-memory-1 Waiting 
+ Container companion-lock-test-68621-migrate-user-profile-1 Exited 
+ Container companion-lock-test-68621-migrate-memory-1 Waiting 
+ Container companion-lock-test-68621-user-profile-1 Waiting 
+ Container companion-lock-test-68621-migrate-user-profile-1 Exited 
+ Container companion-lock-test-68621-memory-1 Healthy 
+ Container companion-lock-test-68621-profile-notice-worker-1 Starting 
+ Container companion-lock-test-68621-user-profile-1 Healthy 
+ Container companion-lock-test-68621-migrate-memory-1 Exited 
+ Container companion-lock-test-68621-memory-profile-notice-worker-1 Starting 
+ Container companion-lock-test-68621-profile-notice-worker-1 Started 
+ Container companion-lock-test-68621-memory-profile-notice-worker-1 Started 
+Both notice workers: replay after lost acknowledgement is idempotent over HTTP
+ Container companion-lock-test-68621-memory-profile-notice-worker-1 Stopping 
+ Container companion-lock-test-68621-profile-notice-worker-1 Stopping 
+ Container companion-lock-test-68621-memory-profile-notice-worker-1 Stopped 
+ Container companion-lock-test-68621-profile-notice-worker-1 Stopped 
+{"scenario": "sequential synthetic Memory HTTP; 20 facts; lexical search", "single_client": true, "result": {"recall": {"samples": 100, "warmup": 10, "p50_ms": 41.67, "p95_ms": 114.1}, "context": {"samples": 100, "warmup": 10, "p50_ms": 85.2, "p95_ms": 140.6}}}
+ Container companion-lock-test-68621-postgres-1 Running 
+ Container companion-lock-test-68621-memory-embedding-worker-1 Creating 
+ Container companion-lock-test-68621-memory-embedding-worker-1 Created 
+ Container companion-lock-test-68621-postgres-1 Waiting 
+ Container companion-lock-test-68621-postgres-1 Healthy 
+ Container companion-lock-test-68621-migrate-memory-1 Starting 
+ Container companion-lock-test-68621-migrate-memory-1 Started 
+ Container companion-lock-test-68621-migrate-memory-1 Waiting 
+ Container companion-lock-test-68621-migrate-memory-1 Exited 
+ Container companion-lock-test-68621-memory-embedding-worker-1 Starting 
+ Container companion-lock-test-68621-memory-embedding-worker-1 Started 
+ Container companion-lock-test-68621-migrate-agent-profile-run-d2d8d9f0b903 Creating 
+ Container companion-lock-test-68621-migrate-agent-profile-run-d2d8d9f0b903 Created 
+Partial AC-15: two apps, semantic isolation, profile erasure and persona retirement: OK
+ Container companion-lock-test-68621-migrate-agent-profile-run-681fa41ce1bd Creating 
+ Container companion-lock-test-68621-migrate-agent-profile-run-681fa41ce1bd Created 
+Agent Profile: both applications resolve the card before retirement and cutover: OK
+Agent Profile: retired card, historical version, variant and receipt remain fenced; neighbour survives: OK
+[03:46:52] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
+adapter cutover committed
+Agent Profile: retired card, historical version, variant and receipt remain fenced; neighbour survives: OK
+Same-install semantic adapter cutover and rollback preserve corrections, revocations and isolation: OK
+test_closed_app_copies_to_empty_store_with_portable_history (services.common.tests.test_profile_transfer_copy_integration.ProfileTransferCopyTest.test_closed_app_copies_to_empty_store_with_portable_history) ... /tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/tmp/companion-implementation-venv/lib/python3.14/site-packages/pydantic/_internal/_generate_schema.py:2422: UnsupportedFieldAttributeWarning: The 'alias' attribute with value 'from' was provided to the `Field()` function, which has no effect in the context it was used. 'alias' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+  warnings.warn(
+/tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 54.972s
+
+OK
+ Container companion-lock-test-68621-profile-confirmation-recovery-1 Recreate 
+ Container companion-lock-test-68621-profile-notice-worker-1 Recreate 
+ Container companion-lock-test-68621-user-profile-housekeeping-1 Recreate 
+ Container companion-lock-test-68621-user-profile-1 Recreate 
+ Container companion-lock-test-68621-profile-notice-worker-1 Recreated 
+ Container companion-lock-test-68621-user-profile-1 Recreated 
+ Container companion-lock-test-68621-profile-confirmation-recovery-1 Recreated 
+ Container companion-lock-test-68621-user-profile-housekeeping-1 Recreated 
+ Container companion-lock-test-68621-user-profile-housekeeping-1 Starting 
+ Container companion-lock-test-68621-user-profile-1 Starting 
+ Container companion-lock-test-68621-profile-notice-worker-1 Starting 
+ Container companion-lock-test-68621-profile-confirmation-recovery-1 Starting 
+ Container companion-lock-test-68621-profile-confirmation-recovery-1 Started 
+ Container companion-lock-test-68621-user-profile-1 Started 
+ Container companion-lock-test-68621-user-profile-housekeeping-1 Started 
+ Container companion-lock-test-68621-profile-notice-worker-1 Started 
+ Container companion-lock-test-68621-profile-confirmation-recovery-1 Waiting 
+ Container companion-lock-test-68621-user-profile-housekeeping-1 Waiting 
+ Container companion-lock-test-68621-user-profile-1 Waiting 
+ Container companion-lock-test-68621-profile-notice-worker-1 Waiting 
+ Container companion-lock-test-68621-profile-confirmation-recovery-1 Healthy 
+ Container companion-lock-test-68621-profile-notice-worker-1 Healthy 
+ Container companion-lock-test-68621-user-profile-housekeeping-1 Healthy 
+ Container companion-lock-test-68621-user-profile-1 Healthy 
+ Container companion-lock-test-68621-profile-notice-worker-1 Stopping 
+ Container companion-lock-test-68621-profile-notice-worker-1 Stopped 
+Memory HTTP after Profile transfer: correction, historical view, forgotten and foreign sources: OK
+Agent Profile: retired card, historical version, variant and receipt remain fenced; neighbour survives: OK
+[03:48:32] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
+adapter cutover committed
+Memory HTTP after Profile transfer: correction, historical view, forgotten and foreign sources: OK
+Agent Profile: retired card, historical version, variant and receipt remain fenced; neighbour survives: OK
+Shared applications: Agent and Memory cutovers and rollback preserve scoped data: OK
+Compose Agent Profile: per-application cutover preserves isolation and pinned variant: OK
+[03:48:36] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
+adapter cutover committed
+Compose Agent Profile: per-application cutover preserves isolation and pinned variant: OK
+Compose agent and Memory adapters: overlapping switches and Agent rollback: OK
+ Container companion-lock-test-68621-postgres-1 Running 
+ Container companion-lock-test-68621-hindsight-1 Running 
+ Container companion-lock-test-68621-user-profile-1 Running 
+ Container companion-lock-test-68621-memory-profile-extraction-worker-1 Creating 
+ Container companion-lock-test-68621-memory-profile-extraction-worker-1 Created 
+ Container companion-lock-test-68621-postgres-1 Waiting 
+ Container companion-lock-test-68621-postgres-1 Waiting 
+ Container companion-lock-test-68621-postgres-1 Waiting 
+ Container companion-lock-test-68621-postgres-1 Healthy 
+ Container companion-lock-test-68621-migrate-memory-1 Starting 
+ Container companion-lock-test-68621-postgres-1 Healthy 
+ Container companion-lock-test-68621-migrate-user-profile-1 Starting 
+ Container companion-lock-test-68621-postgres-1 Healthy 
+ Container companion-lock-test-68621-migrate-memory-1 Started 
+ Container companion-lock-test-68621-migrate-user-profile-1 Started 
+ Container companion-lock-test-68621-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-68621-migrate-user-profile-1 Exited 
+ Container companion-lock-test-68621-user-profile-1 Waiting 
+ Container companion-lock-test-68621-migrate-memory-1 Waiting 
+ Container companion-lock-test-68621-hindsight-1 Waiting 
+ Container companion-lock-test-68621-migrate-memory-1 Exited 
+ Container companion-lock-test-68621-hindsight-1 Healthy 
+ Container companion-lock-test-68621-user-profile-1 Healthy 
+ Container companion-lock-test-68621-memory-profile-extraction-worker-1 Starting 
+ Container companion-lock-test-68621-memory-profile-extraction-worker-1 Started 
+ Container companion-lock-test-68621-memory-profile-extraction-worker-1 Waiting 
+ Container companion-lock-test-68621-migrate-memory-1 Waiting 
+ Container companion-lock-test-68621-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-68621-hindsight-1 Waiting 
+ Container companion-lock-test-68621-user-profile-1 Waiting 
+ Container companion-lock-test-68621-postgres-1 Waiting 
+ Container companion-lock-test-68621-user-profile-1 Healthy 
+ Container companion-lock-test-68621-migrate-memory-1 Exited 
+ Container companion-lock-test-68621-migrate-user-profile-1 Exited 
+ Container companion-lock-test-68621-postgres-1 Healthy 
+ Container companion-lock-test-68621-hindsight-1 Healthy 
+ Container companion-lock-test-68621-memory-profile-extraction-worker-1 Healthy 
+ companion-lock-test-68621-memory-profile-extraction-worker-1 Copying /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_memobase_model.py to companion-lock-test-68621-memory-profile-extraction-worker-1:/tmp/fake_memobase_model.py
+ companion-lock-test-68621-memory-profile-extraction-worker-1 Copied /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_memobase_model.py to companion-lock-test-68621-memory-profile-extraction-worker-1:/tmp/fake_memobase_model.py
+ companion-lock-test-68621-memory-profile-extraction-worker-1 Copying /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_profile_reflect.py to companion-lock-test-68621-memory-profile-extraction-worker-1:/tmp/fake_profile_reflect.py
+ companion-lock-test-68621-memory-profile-extraction-worker-1 Copied /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_profile_reflect.py to companion-lock-test-68621-memory-profile-extraction-worker-1:/tmp/fake_profile_reflect.py
+ Container companion-lock-test-68621-migrate-hindsight-fence-run-b6baff33347d Creating 
+ Container companion-lock-test-68621-migrate-hindsight-fence-run-b6baff33347d Created 
+ companion-lock-test-68621-hindsight-1 Copying /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/forward_hindsight_embeddings.py to companion-lock-test-68621-hindsight-1:/tmp/forward_hindsight_embeddings.py
+ companion-lock-test-68621-hindsight-1 Copied /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/forward_hindsight_embeddings.py to companion-lock-test-68621-hindsight-1:/tmp/forward_hindsight_embeddings.py
+Partial AC-08: scene source is excluded from profile extraction and existing claim is unchanged: OK
+Partial AC-08: adversarial quotation, paraphrase and reported repeat cannot change user profile: OK
+Distinct source texts created separate profile proofs; independence is not established: OK
+Compose worker: old staged intent fenced and rebased through owner HTTP; neighbour unchanged: OK
+Compose worker: retained document recalled, bank retired, switch and rollback after rebased receipt: OK
+Proof mechanics: another extracted source remains after one revocation; independence unproven: OK
+Partial AC-14: forgotten claim invalidates prior projection and fresh view: OK
+Partial AC-14: real queued extraction cannot restore a profile erased during model call: OK
+Partial AC-14: replayed old delivery intent stays conflicted after erasure: OK
+Partial AC-14: profile erasure preserves the separately owned Memory episode: OK
+Partial AC-08: paused input cannot be replayed into Memory or profile extraction: OK
+Partial AC-16: accumulation and evidence disabled during held extraction; retry fenced, B continues and rotates credential: OK
+Partial AC-08: extracted candidate is hidden until owner confirmation: OK
+Compose worker: two apps, committed extractor cutover and rollback, same owner assertions: OK
+Partial AC-08: confirmed extracted claim reaches Memory turn inputs: OK
+Partial AC-08: MiniLM finds the confirmed profile fact and respects owner deletion: OK
+Embedding worker before cutover: state=running running=true exit=0 restarts=0 image=sha256:e6a23f6f1435f5c3f78441fe1dd75c58ab5d95688161c123596df4e53c692598
+Partial AC-13: Hindsight to pgvector and back preserve correction, deletion and app isolation: OK
+Semantic rank: actual MiniLM embeddings return the relevant source first with a distractor indexed in both engines: OK
+ Container companion-lock-test-68621-migrate-hindsight-fence-run-f4f46cf3d6cc Creating 
+ Container companion-lock-test-68621-migrate-hindsight-fence-run-f4f46cf3d6cc Created 
+ Container companion-lock-test-68621-postgres-1 Running 
+ Container companion-lock-test-68621-hindsight-1 Running 
+ Container companion-lock-test-68621-memory-1 Running 
+ Container companion-lock-test-68621-user-profile-1 Running 
+ Container companion-lock-test-68621-memory-profile-extraction-worker-1 Running 
+ Container companion-lock-test-68621-postgres-1 Waiting 
+ Container companion-lock-test-68621-postgres-1 Waiting 
+ Container companion-lock-test-68621-postgres-1 Waiting 
+ Container companion-lock-test-68621-postgres-1 Healthy 
+ Container companion-lock-test-68621-postgres-1 Healthy 
+ Container companion-lock-test-68621-postgres-1 Healthy 
+ Container companion-lock-test-68621-migrate-user-profile-1 Starting 
+ Container companion-lock-test-68621-migrate-memory-1 Starting 
+ Container companion-lock-test-68621-migrate-memory-1 Started 
+ Container companion-lock-test-68621-migrate-memory-1 Waiting 
+ Container companion-lock-test-68621-migrate-user-profile-1 Started 
+ Container companion-lock-test-68621-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-68621-migrate-memory-1 Exited 
+ Container companion-lock-test-68621-memory-1 Waiting 
+ Container companion-lock-test-68621-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-68621-migrate-user-profile-1 Exited 
+ Container companion-lock-test-68621-hindsight-1 Waiting 
+ Container companion-lock-test-68621-user-profile-1 Waiting 
+ Container companion-lock-test-68621-migrate-memory-1 Waiting 
+ Container companion-lock-test-68621-migrate-user-profile-1 Exited 
+ Container companion-lock-test-68621-memory-1 Healthy 
+ Container companion-lock-test-68621-profile-notice-worker-1 Starting 
+ Container companion-lock-test-68621-hindsight-1 Healthy 
+ Container companion-lock-test-68621-user-profile-1 Healthy 
+ Container companion-lock-test-68621-migrate-memory-1 Exited 
+ Container companion-lock-test-68621-profile-notice-worker-1 Started 
+ Container companion-lock-test-68621-profile-notice-worker-1 Waiting 
+ Container companion-lock-test-68621-memory-profile-extraction-worker-1 Waiting 
+ Container companion-lock-test-68621-migrate-memory-1 Waiting 
+ Container companion-lock-test-68621-memory-1 Waiting 
+ Container companion-lock-test-68621-user-profile-1 Waiting 
+ Container companion-lock-test-68621-hindsight-1 Waiting 
+ Container companion-lock-test-68621-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-68621-postgres-1 Waiting 
+ Container companion-lock-test-68621-migrate-user-profile-1 Exited 
+ Container companion-lock-test-68621-profile-notice-worker-1 Healthy 
+ Container companion-lock-test-68621-postgres-1 Healthy 
+ Container companion-lock-test-68621-migrate-memory-1 Exited 
+ Container companion-lock-test-68621-memory-profile-extraction-worker-1 Healthy 
+ Container companion-lock-test-68621-hindsight-1 Healthy 
+ Container companion-lock-test-68621-user-profile-1 Healthy 
+ Container companion-lock-test-68621-memory-1 Healthy 
+Real Hindsight: old job and erasure notice replay, B rotation during held retains; A cleaned and B readable
+Profile isolation: B extraction and owner delivery completed while A extraction and both retains were held
+Profile worker: deployed background process extracted and delivered a fresh subject claim
+ Container companion-lock-test-68621-memory-profile-extraction-worker-1 Stopping 
+ Container companion-lock-test-68621-profile-notice-worker-1 Stopping 
+ Container companion-lock-test-68621-profile-notice-worker-1 Stopped 
+ Container companion-lock-test-68621-memory-profile-extraction-worker-1 Stopped 
+test_walkthrough (services.common.tests.test_time_walkthrough_integration.TimeWalkthroughIntegrationTest.test_walkthrough) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 111.375s
+
+OK
+Memory HTTP: separate channel windows, shared relation and persona isolation: OK
+Memory HTTP: same IDs in two tenants, channel windows, relation and exact-reference isolation: OK
+User Profile HTTP: shared preference visible to both personas in each tenant; foreign tenant denied: OK
+Memory HTTP: shared profile enters each permitted persona/channel packet in the correct tenant: OK
+ Container companion-lock-test-68621-memory-profile-notice-worker-1 Stopping 
+ Container companion-lock-test-68621-agent-profile-1 Stopping 
+ Container companion-lock-test-68621-profile-notice-worker-1 Stopping 
+ Container companion-lock-test-68621-memory-profile-extraction-worker-1 Stopping 
+ Container companion-lock-test-68621-memory-housekeeping-1 Stopping 
+ Container companion-lock-test-68621-memory-embedding-worker-1 Stopping 
+ Container companion-lock-test-68621-profile-notice-worker-1 Stopped 
+ Container companion-lock-test-68621-memory-profile-extraction-worker-1 Stopped 
+ Container companion-lock-test-68621-memory-1 Stopping 
+ Container companion-lock-test-68621-hindsight-1 Stopping 
+ Container companion-lock-test-68621-memory-profile-notice-worker-1 Stopped 
+ Container companion-lock-test-68621-agent-profile-1 Stopped 
+ Container companion-lock-test-68621-memory-embedding-worker-1 Stopped 
+ Container companion-lock-test-68621-memory-housekeeping-1 Stopped 
+ Container companion-lock-test-68621-memory-1 Stopped 
+ Container companion-lock-test-68621-hindsight-1 Stopped 
+Compose User Profile: standalone HTTP write and projection: OK
+ Container companion-lock-test-68621-profile-confirmation-recovery-1 Stopping 
+ Container companion-lock-test-68621-user-profile-1 Stopping 
+ Container companion-lock-test-68621-user-profile-housekeeping-1 Stopping 
+ Container companion-lock-test-68621-profile-confirmation-recovery-1 Stopped 
+ Container companion-lock-test-68621-user-profile-1 Stopped 
+ Container companion-lock-test-68621-user-profile-housekeeping-1 Stopped 
+ Container companion-lock-test-68621-memory-1 Starting 
+ Container companion-lock-test-68621-memory-1 Started 
+ Container companion-lock-test-68621-memory-1 Waiting 
+ Container companion-lock-test-68621-memory-1 Healthy 
+Compose Memory: standalone HTTP write, recall and typed packet: OK
+ Container companion-lock-test-68621-memory-1 Stopping 
+ Container companion-lock-test-68621-memory-1 Stopped 
+ Container companion-lock-test-68621-agent-profile-1 Starting 
+ Container companion-lock-test-68621-agent-profile-1 Started 
+ Container companion-lock-test-68621-agent-profile-1 Waiting 
+ Container companion-lock-test-68621-agent-profile-1 Healthy 
+Compose Agent Profile: standalone pinned variant: OK
+All 11 time walkthrough alternatives ran on the same locked three-service installation.
+Image lock: three APIs and engine start from fixed images without build/pull; two app scopes work: OK

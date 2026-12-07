@@ -1,0 +1,204 @@
+Locked 18 services to 5 local image IDs: /var/folders/vg/xc3bvfhj1ggbfhwl7yz_mqbw0000gn/T/tmp.qOq3c5N8DQ/images.json
+Verified 18 services and 5 local image IDs
+Release image comparison: 18 service images match
+ Network companion-lock-test-46654_default Creating 
+ Network companion-lock-test-46654_default Created 
+ Network companion-lock-test-46654_engine Creating 
+ Network companion-lock-test-46654_engine Created 
+ Volume companion-lock-test-46654_companion-postgres Creating 
+ Volume companion-lock-test-46654_companion-postgres Created 
+ Container companion-lock-test-46654-postgres-1 Creating 
+ Container companion-lock-test-46654-postgres-1 Created 
+ Container companion-lock-test-46654-migrate-memory-1 Creating 
+ Container companion-lock-test-46654-migrate-user-profile-1 Creating 
+ Container companion-lock-test-46654-hindsight-1 Creating 
+ Container companion-lock-test-46654-migrate-agent-profile-1 Creating 
+ Container companion-lock-test-46654-migrate-agent-profile-1 Created 
+ Container companion-lock-test-46654-migrate-memory-1 Created 
+ Container companion-lock-test-46654-migrate-user-profile-1 Created 
+ Container companion-lock-test-46654-hindsight-1 Created 
+ Container companion-lock-test-46654-memory-1 Creating 
+ Container companion-lock-test-46654-user-profile-1 Creating 
+ Container companion-lock-test-46654-memory-housekeeping-1 Creating 
+ Container companion-lock-test-46654-prepare-agent-profile-1 Creating 
+ Container companion-lock-test-46654-user-profile-housekeeping-1 Creating 
+ Container companion-lock-test-46654-user-profile-1 Created 
+ Container companion-lock-test-46654-memory-housekeeping-1 Created 
+ Container companion-lock-test-46654-prepare-agent-profile-1 Created 
+ Container companion-lock-test-46654-user-profile-housekeeping-1 Created 
+ Container companion-lock-test-46654-agent-profile-1 Creating 
+ Container companion-lock-test-46654-memory-1 Created 
+ Container companion-lock-test-46654-profile-confirmation-recovery-1 Creating 
+ Container companion-lock-test-46654-agent-profile-1 Created 
+ Container companion-lock-test-46654-profile-confirmation-recovery-1 Created 
+ Container companion-lock-test-46654-postgres-1 Starting 
+ Container companion-lock-test-46654-postgres-1 Started 
+ Container companion-lock-test-46654-postgres-1 Waiting 
+ Container companion-lock-test-46654-postgres-1 Waiting 
+ Container companion-lock-test-46654-postgres-1 Waiting 
+ Container companion-lock-test-46654-postgres-1 Waiting 
+ Container companion-lock-test-46654-postgres-1 Healthy 
+ Container companion-lock-test-46654-postgres-1 Healthy 
+ Container companion-lock-test-46654-migrate-agent-profile-1 Starting 
+ Container companion-lock-test-46654-migrate-user-profile-1 Starting 
+ Container companion-lock-test-46654-postgres-1 Healthy 
+ Container companion-lock-test-46654-postgres-1 Healthy 
+ Container companion-lock-test-46654-migrate-memory-1 Starting 
+ Container companion-lock-test-46654-hindsight-1 Starting 
+ Container companion-lock-test-46654-migrate-agent-profile-1 Started 
+ Container companion-lock-test-46654-migrate-agent-profile-1 Waiting 
+ Container companion-lock-test-46654-migrate-user-profile-1 Started 
+ Container companion-lock-test-46654-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-46654-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-46654-hindsight-1 Started 
+ Container companion-lock-test-46654-migrate-memory-1 Started 
+ Container companion-lock-test-46654-migrate-memory-1 Waiting 
+ Container companion-lock-test-46654-migrate-memory-1 Waiting 
+ Container companion-lock-test-46654-migrate-agent-profile-1 Exited 
+ Container companion-lock-test-46654-prepare-agent-profile-1 Starting 
+ Container companion-lock-test-46654-migrate-user-profile-1 Exited 
+ Container companion-lock-test-46654-user-profile-housekeeping-1 Starting 
+ Container companion-lock-test-46654-migrate-user-profile-1 Exited 
+ Container companion-lock-test-46654-user-profile-1 Starting 
+ Container companion-lock-test-46654-migrate-memory-1 Exited 
+ Container companion-lock-test-46654-migrate-memory-1 Exited 
+ Container companion-lock-test-46654-memory-housekeeping-1 Starting 
+ Container companion-lock-test-46654-memory-1 Starting 
+ Container companion-lock-test-46654-prepare-agent-profile-1 Started 
+ Container companion-lock-test-46654-prepare-agent-profile-1 Waiting 
+ Container companion-lock-test-46654-user-profile-1 Started 
+ Container companion-lock-test-46654-user-profile-housekeeping-1 Started 
+ Container companion-lock-test-46654-memory-housekeeping-1 Started 
+ Container companion-lock-test-46654-memory-1 Started 
+ Container companion-lock-test-46654-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-46654-memory-1 Waiting 
+ Container companion-lock-test-46654-migrate-user-profile-1 Exited 
+ Container companion-lock-test-46654-prepare-agent-profile-1 Exited 
+ Container companion-lock-test-46654-agent-profile-1 Starting 
+ Container companion-lock-test-46654-agent-profile-1 Started 
+ Container companion-lock-test-46654-memory-1 Healthy 
+ Container companion-lock-test-46654-profile-confirmation-recovery-1 Starting 
+ Container companion-lock-test-46654-profile-confirmation-recovery-1 Started 
+ Container companion-lock-test-46654-profile-confirmation-recovery-1 Waiting 
+ Container companion-lock-test-46654-memory-1 Waiting 
+ Container companion-lock-test-46654-prepare-agent-profile-1 Waiting 
+ Container companion-lock-test-46654-migrate-memory-1 Waiting 
+ Container companion-lock-test-46654-user-profile-1 Waiting 
+ Container companion-lock-test-46654-agent-profile-1 Waiting 
+ Container companion-lock-test-46654-migrate-agent-profile-1 Waiting 
+ Container companion-lock-test-46654-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-46654-memory-housekeeping-1 Waiting 
+ Container companion-lock-test-46654-hindsight-1 Waiting 
+ Container companion-lock-test-46654-user-profile-housekeeping-1 Waiting 
+ Container companion-lock-test-46654-postgres-1 Waiting 
+ Container companion-lock-test-46654-user-profile-housekeeping-1 Healthy 
+ Container companion-lock-test-46654-memory-housekeeping-1 Healthy 
+ Container companion-lock-test-46654-profile-confirmation-recovery-1 Healthy 
+ Container companion-lock-test-46654-migrate-user-profile-1 Exited 
+ Container companion-lock-test-46654-migrate-agent-profile-1 Exited 
+ Container companion-lock-test-46654-prepare-agent-profile-1 Exited 
+ Container companion-lock-test-46654-memory-1 Healthy 
+ Container companion-lock-test-46654-user-profile-1 Healthy 
+ Container companion-lock-test-46654-agent-profile-1 Healthy 
+ Container companion-lock-test-46654-postgres-1 Healthy 
+ Container companion-lock-test-46654-hindsight-1 Healthy 
+ Container companion-lock-test-46654-migrate-memory-1 Exited 
+ Container companion-lock-test-46654-migrate-agent-profile-run-b51e6e5748cc Creating 
+ Container companion-lock-test-46654-migrate-agent-profile-run-b51e6e5748cc Created 
+Compose Agent Profile network flow: pinned variants, retirement and application isolation: OK
+Agent Profile: explicit rebase validates the new base editable fields: OK
+Agent Profile: public catalog, versions and own variants returned through HTTP: OK
+OPENAPI_LIVE createPersona 201 2
+OPENAPI_LIVE createPersona 400 4
+OPENAPI_LIVE getPersonaVersion 404 2
+OPENAPI_LIVE listPersonaVariants 200 2
+OPENAPI_LIVE listPersonaVersions 200 2
+OPENAPI_LIVE listPersonas 200 2
+OPENAPI_LIVE publishPersona 201 2
+OPENAPI_LIVE resolvePersona 200 7
+OPENAPI_LIVE resolvePersona 404 3
+OPENAPI_LIVE retirePersona 200 1
+OPENAPI_LIVE savePersonaVariant 200 7
+OPENAPI_LIVE savePersonaVariant 409 2
+OPENAPI_LIVE savePersonaVariant 422 3
+OPENAPI_LIVE appendEvent 200 2
+OPENAPI_LIVE appendEvent 403 1
+OPENAPI_LIVE applyCommand 200 2
+OPENAPI_LIVE listRecords 200 1
+OPENAPI_LIVE openSession 200 2
+OPENAPI_LIVE prepareContext 200 5
+OPENAPI_LIVE readTurnInputs 200 2
+OPENAPI_LIVE recallSources 200 6
+Traceback (most recent call last):
+  File "/tmp/companion-openapi-live-driver.py", line 38, in checked
+    try:Draft202012Validator({'$ref':schema_ref},registry=registry,format_checker=FormatChecker()).validate(value)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/pavel/.cache/uv/archive-v0/euAUsyqj2rLDzoAY/lib/python3.14/site-packages/jsonschema/validators.py", line 450, in validate
+    raise error
+jsonschema.exceptions.ValidationError: Additional properties are not allowed ('request_id' was unexpected)
+
+Failed validating 'additionalProperties' in schema['allOf'][0]:
+    {'type': 'object',
+     'additionalProperties': False,
+     'properties': {'code': {'type': 'string',
+                             'enum': ['invalid_request',
+                                      'unauthenticated',
+                                      'forbidden',
+                                      'not_found',
+                                      'version_conflict',
+                                      'idempotency_conflict',
+                                      'stale_context',
+                                      'invalid_value',
+                                      'unavailable']},
+                    'message': {'type': 'string',
+                                'minLength': 1,
+                                'maxLength': 2000}},
+     'required': ['code', 'message']}
+
+On instance:
+    {'code': 'stale_context',
+     'message': 'Context packet is no longer current',
+     'request_id': '7e7eed6a-6f96-462f-ad5f-85d197d2230e'}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/companion-openapi-live-driver.py", line 52, in <module>
+    try:runpy.run_path(script,run_name='__main__')
+        ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/check_bootstrap_memory_flow.py", line 109, in <module>
+    status,foreign=request('b','/sessions/'+other+'/turn-inputs',{'turn_id':'turn-network','packet_id':anchor})
+                   ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/check_bootstrap_memory_flow.py", line 23, in request
+    return error.code, json.load(error)
+                       ~~~~~~~~~^^^^^^^
+  File "/tmp/companion-openapi-live-driver.py", line 39, in checked
+    except Exception as exc:raise AssertionError(f'{op["operationId"]} HTTP {status}: {exc}') from exc
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: readTurnInputs HTTP 409: Additional properties are not allowed ('request_id' was unexpected)
+
+Failed validating 'additionalProperties' in schema['allOf'][0]:
+    {'type': 'object',
+     'additionalProperties': False,
+     'properties': {'code': {'type': 'string',
+                             'enum': ['invalid_request',
+                                      'unauthenticated',
+                                      'forbidden',
+                                      'not_found',
+                                      'version_conflict',
+                                      'idempotency_conflict',
+                                      'stale_context',
+                                      'invalid_value',
+                                      'unavailable']},
+                    'message': {'type': 'string',
+                                'minLength': 1,
+                                'maxLength': 2000}},
+     'required': ['code', 'message']}
+
+On instance:
+    {'code': 'stale_context',
+     'message': 'Context packet is no longer current',
+     'request_id': '7e7eed6a-6f96-462f-ad5f-85d197d2230e'}

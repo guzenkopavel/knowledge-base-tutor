@@ -1,0 +1,6 @@
+test_personas (services.common.tests.test_personas_integration.PersonaIntegrationTest.test_personas) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.614s
+
+OK

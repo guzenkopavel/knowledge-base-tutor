@@ -1,0 +1,10 @@
+test_old_scheduled_window_does_not_repopulate_erased_profile (services.common.tests.test_profile_erasure_before_extraction_integration.ErasureBeforeExtractionTest.test_old_scheduled_window_does_not_repopulate_erased_profile) ... /tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/tmp/companion-implementation-venv/lib/python3.14/site-packages/uvicorn/config.py:459: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  use_asgi_3 = asyncio.iscoroutinefunction(call)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.812s
+
+OK

@@ -1,0 +1,83 @@
+Locked 18 services to 5 local image IDs: /var/folders/vg/xc3bvfhj1ggbfhwl7yz_mqbw0000gn/T/tmp.S9xOH5Ygux/images.json
+Verified 18 services and 5 local image IDs
+Release image comparison: 5 service images match
+Image lock IDs: {"agent-profile": {"image": "sha256:619007e0880d698290c15667eafa96a0ebb200f91e2b5fe91b05593f657dde89"}, "hindsight": {"image": "sha256:bed4b5e96be88bf438e6e0127b87fc22ebae470d58beb2720919c74fd82391b6"}, "memory": {"image": "sha256:aee9f223d78d561ab899104f6a56767e24f08c16cf95032915a43f4a2d14afa7"}, "memory-embedding-worker": {"image": "sha256:aee9f223d78d561ab899104f6a56767e24f08c16cf95032915a43f4a2d14afa7"}, "memory-engine-worker": {"image": "sha256:aee9f223d78d561ab899104f6a56767e24f08c16cf95032915a43f4a2d14afa7"}, "memory-housekeeping": {"image": "sha256:aee9f223d78d561ab899104f6a56767e24f08c16cf95032915a43f4a2d14afa7"}, "memory-profile-extraction-worker": {"image": "sha256:7b1d06e157eb050bcd1af56d2405f94e1a2df1b0549021fa7c6438dd9061b9e5"}, "memory-profile-notice-worker": {"image": "sha256:aee9f223d78d561ab899104f6a56767e24f08c16cf95032915a43f4a2d14afa7"}, "migrate-agent-profile": {"image": "sha256:aee9f223d78d561ab899104f6a56767e24f08c16cf95032915a43f4a2d14afa7"}, "migrate-hindsight-fence": {"image": "sha256:aee9f223d78d561ab899104f6a56767e24f08c16cf95032915a43f4a2d14afa7"}, "migrate-memory": {"image": "sha256:aee9f223d78d561ab899104f6a56767e24f08c16cf95032915a43f4a2d14afa7"}, "migrate-user-profile": {"image": "sha256:aee9f223d78d561ab899104f6a56767e24f08c16cf95032915a43f4a2d14afa7"}, "postgres": {"image": "sha256:ea96e1a928194d1e68177f53a4d05cf972ce6bbf2eeff6d7e94b447b95c6395c"}, "prepare-agent-profile": {"image": "sha256:619007e0880d698290c15667eafa96a0ebb200f91e2b5fe91b05593f657dde89"}, "profile-confirmation-recovery": {"image": "sha256:aee9f223d78d561ab899104f6a56767e24f08c16cf95032915a43f4a2d14afa7"}, "profile-notice-worker": {"image": "sha256:aee9f223d78d561ab899104f6a56767e24f08c16cf95032915a43f4a2d14afa7"}, "user-profile": {"image": "sha256:aee9f223d78d561ab899104f6a56767e24f08c16cf95032915a43f4a2d14afa7"}, "user-profile-housekeeping": {"image": "sha256:aee9f223d78d561ab899104f6a56767e24f08c16cf95032915a43f4a2d14afa7"}}
+ Network companion-control-worker-7734_engine Creating 
+ Network companion-control-worker-7734_engine Created 
+ Network companion-control-worker-7734_default Creating 
+ Network companion-control-worker-7734_default Created 
+ Volume companion-control-worker-7734_companion-postgres Creating 
+ Volume companion-control-worker-7734_companion-postgres Created 
+ Container companion-control-worker-7734-postgres-1 Creating 
+ Container companion-control-worker-7734-postgres-1 Created 
+ Container companion-control-worker-7734-postgres-1 Starting 
+ Container companion-control-worker-7734-postgres-1 Started 
+ Container companion-control-worker-7734-postgres-1 Waiting 
+ Container companion-control-worker-7734-postgres-1 Healthy 
+ Container companion-control-worker-7734-postgres-1 Running 
+ Container companion-control-worker-7734-migrate-memory-1 Creating 
+ Container companion-control-worker-7734-migrate-user-profile-1 Creating 
+ Container companion-control-worker-7734-hindsight-1 Creating 
+ Container companion-control-worker-7734-migrate-user-profile-1 Created 
+ Container companion-control-worker-7734-user-profile-1 Creating 
+ Container companion-control-worker-7734-hindsight-1 Created 
+ Container companion-control-worker-7734-migrate-memory-1 Created 
+ Container companion-control-worker-7734-memory-1 Creating 
+ Container companion-control-worker-7734-user-profile-1 Created 
+ Container companion-control-worker-7734-memory-profile-extraction-worker-1 Creating 
+ Container companion-control-worker-7734-memory-1 Created 
+ Container companion-control-worker-7734-memory-profile-extraction-worker-1 Created 
+ Container companion-control-worker-7734-postgres-1 Waiting 
+ Container companion-control-worker-7734-postgres-1 Waiting 
+ Container companion-control-worker-7734-postgres-1 Waiting 
+ Container companion-control-worker-7734-postgres-1 Healthy 
+ Container companion-control-worker-7734-migrate-user-profile-1 Starting 
+ Container companion-control-worker-7734-postgres-1 Healthy 
+ Container companion-control-worker-7734-hindsight-1 Starting 
+ Container companion-control-worker-7734-postgres-1 Healthy 
+ Container companion-control-worker-7734-migrate-memory-1 Starting 
+ Container companion-control-worker-7734-migrate-user-profile-1 Started 
+ Container companion-control-worker-7734-migrate-user-profile-1 Waiting 
+ Container companion-control-worker-7734-migrate-memory-1 Started 
+ Container companion-control-worker-7734-migrate-memory-1 Waiting 
+ Container companion-control-worker-7734-hindsight-1 Started 
+ Container companion-control-worker-7734-migrate-user-profile-1 Exited 
+ Container companion-control-worker-7734-user-profile-1 Starting 
+ Container companion-control-worker-7734-migrate-memory-1 Exited 
+ Container companion-control-worker-7734-memory-1 Starting 
+ Container companion-control-worker-7734-user-profile-1 Started 
+ Container companion-control-worker-7734-hindsight-1 Waiting 
+ Container companion-control-worker-7734-user-profile-1 Waiting 
+ Container companion-control-worker-7734-migrate-memory-1 Waiting 
+ Container companion-control-worker-7734-migrate-memory-1 Exited 
+ Container companion-control-worker-7734-memory-1 Started 
+ Container companion-control-worker-7734-user-profile-1 Healthy 
+ Container companion-control-worker-7734-hindsight-1 Healthy 
+ Container companion-control-worker-7734-memory-profile-extraction-worker-1 Starting 
+ Container companion-control-worker-7734-memory-profile-extraction-worker-1 Started 
+ Container companion-control-worker-7734-hindsight-1 Waiting 
+ Container companion-control-worker-7734-migrate-user-profile-1 Waiting 
+ Container companion-control-worker-7734-user-profile-1 Waiting 
+ Container companion-control-worker-7734-memory-1 Waiting 
+ Container companion-control-worker-7734-migrate-memory-1 Waiting 
+ Container companion-control-worker-7734-postgres-1 Waiting 
+ Container companion-control-worker-7734-memory-profile-extraction-worker-1 Waiting 
+ Container companion-control-worker-7734-postgres-1 Healthy 
+ Container companion-control-worker-7734-migrate-user-profile-1 Exited 
+ Container companion-control-worker-7734-migrate-memory-1 Exited 
+ Container companion-control-worker-7734-user-profile-1 Healthy 
+ Container companion-control-worker-7734-memory-1 Healthy 
+ Container companion-control-worker-7734-hindsight-1 Healthy 
+ Container companion-control-worker-7734-memory-profile-extraction-worker-1 Healthy 
+ companion-control-worker-7734-memory-profile-extraction-worker-1 Copying /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_memobase_model.py to companion-control-worker-7734-memory-profile-extraction-worker-1:/tmp/fake_memobase_model.py
+ companion-control-worker-7734-memory-profile-extraction-worker-1 Copied /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_memobase_model.py to companion-control-worker-7734-memory-profile-extraction-worker-1:/tmp/fake_memobase_model.py
+ companion-control-worker-7734-memory-profile-extraction-worker-1 Copying /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_profile_reflect.py to companion-control-worker-7734-memory-profile-extraction-worker-1:/tmp/fake_profile_reflect.py
+ companion-control-worker-7734-memory-profile-extraction-worker-1 Copied /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_profile_reflect.py to companion-control-worker-7734-memory-profile-extraction-worker-1:/tmp/fake_profile_reflect.py
+Compose control worker: native extraction through isolated child and controlled model: OK
+ Container companion-control-worker-7734-migrate-hindsight-fence-run-c2b179b5cdb3 Creating 
+ Container companion-control-worker-7734-migrate-hindsight-fence-run-c2b179b5cdb3 Created 
+ companion-control-worker-7734-hindsight-1 Copying /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_hindsight_fence_embeddings.py to companion-control-worker-7734-hindsight-1:/tmp/fake_hindsight_fence_embeddings.py
+ companion-control-worker-7734-hindsight-1 Copied /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_hindsight_fence_embeddings.py to companion-control-worker-7734-hindsight-1:/tmp/fake_hindsight_fence_embeddings.py
+Partial AC-08: scene source is excluded from profile extraction and existing claim is unchanged: OK
+Partial AC-08: adversarial quotation, paraphrase and reported repeat cannot change user profile: OK
+AC-08: repeated message did not create independent profile evidence: OK

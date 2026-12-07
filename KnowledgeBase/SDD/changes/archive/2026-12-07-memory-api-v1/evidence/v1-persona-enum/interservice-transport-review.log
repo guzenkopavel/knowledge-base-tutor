@@ -1,0 +1,18 @@
+test_acknowledgement_and_route_headers_are_checked (services.common.tests.test_profile_notice_worker.ProfileNoticeWorkerTest.test_acknowledgement_and_route_headers_are_checked) ... ok
+test_memory_source_notice_rejects_redirects_and_invalid_acknowledgements (services.common.tests.test_profile_notice_worker.ProfileNoticeWorkerTest.test_memory_source_notice_rejects_redirects_and_invalid_acknowledgements) ... ok
+test_routes_are_scoped_and_reloaded (services.common.tests.test_profile_notice_worker.ProfileNoticeWorkerTest.test_routes_are_scoped_and_reloaded) ... ok
+test_confirmation_transport_fails_closed_and_preserves_conflict (services.common.tests.test_profile_memory_evidence_client.EvidenceClientTest.test_confirmation_transport_fails_closed_and_preserves_conflict) ... ok
+test_real_http_preserves_scope_and_complete_fact (services.common.tests.test_profile_memory_evidence_client.EvidenceClientTest.test_real_http_preserves_scope_and_complete_fact) ... ok
+test_scoped_credential_and_strict_decisions (services.common.tests.test_profile_memory_evidence_client.EvidenceClientTest.test_scoped_credential_and_strict_decisions) ... ok
+test_scoped_fetch_and_untrusted_responses (services.common.tests.test_profile_dictionary_client.DictionaryClientTest.test_scoped_fetch_and_untrusted_responses) ... ok
+test_extraction_fence_requires_a_strict_owner_receipt (services.common.tests.test_profile_mutation_client.ProfileMutationClientTest.test_extraction_fence_requires_a_strict_owner_receipt) ... ok
+test_lookup_pages_are_scoped_and_bound_to_one_version (services.common.tests.test_profile_mutation_client.ProfileMutationClientTest.test_lookup_pages_are_scoped_and_bound_to_one_version) ... ok
+test_proof_presence_is_scoped_versioned_and_fails_closed (services.common.tests.test_profile_mutation_client.ProfileMutationClientTest.test_proof_presence_is_scoped_versioned_and_fails_closed) ... ok
+test_recovery_version_rejects_wrong_scope_and_inconsistent_baseline (services.common.tests.test_profile_mutation_client.ProfileMutationClientTest.test_recovery_version_rejects_wrong_scope_and_inconsistent_baseline) ... ok
+test_retry_keeps_intention_and_scope_and_rejects_ambiguous_responses (services.common.tests.test_profile_mutation_client.ProfileMutationClientTest.test_retry_keeps_intention_and_scope_and_rejects_ambiguous_responses) ... ok
+test_source_admission_never_falls_back_to_an_older_owner (services.common.tests.test_profile_mutation_client.ProfileMutationClientTest.test_source_admission_never_falls_back_to_an_older_owner) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.547s
+
+OK

@@ -1,0 +1,7 @@
+test_agreed_interaction_cases (services.common.tests.test_profile_rule_client.ProfileRuleClientTest.test_agreed_interaction_cases) ... ok
+test_conflict_is_omitted_and_more_specific_rule_can_resolve_it (services.common.tests.test_profile_rule_client.ProfileRuleClientTest.test_conflict_is_omitted_and_more_specific_rule_can_resolve_it) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.009s
+
+OK

@@ -1,0 +1,79 @@
+Existing relative Markdown links from change to files outside change:
+KnowledgeBase/SDD/changes/memory-api-v1/client.md:169: ../../../discovery/memory-time.md -> KnowledgeBase/discovery/memory-time.md
+KnowledgeBase/SDD/changes/memory-api-v1/design.md:8: ../../../architecture/application-isolation.md -> KnowledgeBase/architecture/application-isolation.md
+KnowledgeBase/SDD/changes/memory-api-v1/design.md:16: ../../../discovery/experiments/memory-services/README.md -> KnowledgeBase/discovery/experiments/memory-services/README.md
+KnowledgeBase/SDD/changes/memory-api-v1/design.md:46: ../../../discovery/experiments/hindsight-months/README.md -> KnowledgeBase/discovery/experiments/hindsight-months/README.md
+KnowledgeBase/SDD/changes/memory-api-v1/design.md:46: ../../../discovery/experiments/adapter-consistency/README.md -> KnowledgeBase/discovery/experiments/adapter-consistency/README.md
+KnowledgeBase/SDD/changes/memory-api-v1/design.md:50: ../../../discovery/experiments/adapter-consistency/profile_replay.sql -> KnowledgeBase/discovery/experiments/adapter-consistency/profile_replay.sql
+KnowledgeBase/SDD/changes/memory-api-v1/services-client.md:9: ../../../discovery/service-api.md -> KnowledgeBase/discovery/service-api.md
+KnowledgeBase/SDD/changes/memory-api-v1/services-client.md:25: ../../../discovery/service-api.postman_collection.json -> KnowledgeBase/discovery/service-api.postman_collection.json
+KnowledgeBase/SDD/changes/memory-api-v1/services-client.md:29: ../../../architecture/application-isolation.md -> KnowledgeBase/architecture/application-isolation.md
+KnowledgeBase/SDD/changes/memory-api-v1/services-client.md:55: ../../../discovery/profile-dimensions.md -> KnowledgeBase/discovery/profile-dimensions.md
+KnowledgeBase/SDD/changes/memory-api-v1/services-client.md:57: ../../../discovery/profile-interaction-cases.yaml -> KnowledgeBase/discovery/profile-interaction-cases.yaml
+KnowledgeBase/SDD/changes/memory-api-v1/services-client.md:131: ../../../discovery/service-api.md -> KnowledgeBase/discovery/service-api.md
+KnowledgeBase/SDD/changes/memory-api-v1/spec.md:15: ../../../discovery/service-api.md -> KnowledgeBase/discovery/service-api.md
+KnowledgeBase/SDD/changes/memory-api-v1/spec.md:15: ../../../discovery/service-api.postman_collection.json -> KnowledgeBase/discovery/service-api.postman_collection.json
+KnowledgeBase/SDD/changes/memory-api-v1/spec.md:29: ../../../discovery/memory-integration.md -> KnowledgeBase/discovery/memory-integration.md
+KnowledgeBase/SDD/changes/memory-api-v1/spec.md:29: ../../../discovery/agent-memory-pipeline.md -> KnowledgeBase/discovery/agent-memory-pipeline.md
+KnowledgeBase/SDD/changes/memory-api-v1/spec.md:29: ../../../discovery/user-memory.md -> KnowledgeBase/discovery/user-memory.md
+KnowledgeBase/SDD/changes/memory-api-v1/spec.md:29: ../../../discovery/companion-memory.md -> KnowledgeBase/discovery/companion-memory.md
+KnowledgeBase/SDD/changes/memory-api-v1/spec.md:37: ../../../discovery/agent-user-profiles.md -> KnowledgeBase/discovery/agent-user-profiles.md
+KnowledgeBase/SDD/changes/memory-api-v1/spec.md:37: ../../../discovery/profile-dimensions.md -> KnowledgeBase/discovery/profile-dimensions.md
+KnowledgeBase/SDD/changes/memory-api-v1/spec.md:37: ../../../discovery/profile-interaction-cases.yaml -> KnowledgeBase/discovery/profile-interaction-cases.yaml
+KnowledgeBase/SDD/changes/memory-api-v1/spec.md:37: ../../../discovery/user-profile.md -> KnowledgeBase/discovery/user-profile.md
+KnowledgeBase/SDD/changes/memory-api-v1/spec.md:37: ../../../discovery/memory-time.md -> KnowledgeBase/discovery/memory-time.md
+KnowledgeBase/SDD/changes/memory-api-v1/spec.md:47: ../../../discovery/three-service-boundaries.md -> KnowledgeBase/discovery/three-service-boundaries.md
+KnowledgeBase/SDD/changes/memory-api-v1/spec.md:47: ../../../discovery/three-service-boundaries.md -> KnowledgeBase/discovery/three-service-boundaries.md
+KnowledgeBase/SDD/changes/memory-api-v1/spec.md:47: ../../../discovery/service-api.md -> KnowledgeBase/discovery/service-api.md
+KnowledgeBase/SDD/changes/memory-api-v1/spec.md:80: ../../../discovery/memory-time.md -> KnowledgeBase/discovery/memory-time.md
+KnowledgeBase/SDD/changes/memory-api-v1/spec.md:94: ../../../architecture/application-isolation.md -> KnowledgeBase/architecture/application-isolation.md
+KnowledgeBase/SDD/changes/memory-api-v1/spec.md:210: ../../../discovery/service-api.postman_collection.json -> KnowledgeBase/discovery/service-api.postman_collection.json
+KnowledgeBase/SDD/changes/memory-api-v1/spec.md:223: ../../../discovery/profile-interaction-cases.yaml -> KnowledgeBase/discovery/profile-interaction-cases.yaml
+KnowledgeBase/SDD/changes/memory-api-v1/tasks.md:703: ../../../architecture/application-isolation.md -> KnowledgeBase/architecture/application-isolation.md
+KnowledgeBase/SDD/changes/memory-api-v1/tasks.md:723: ../../../discovery/experiments/adapter-consistency/README.md -> KnowledgeBase/discovery/experiments/adapter-consistency/README.md
+KnowledgeBase/SDD/changes/memory-api-v1/tasks.md:776: ../../../discovery/memory-time.md -> KnowledgeBase/discovery/memory-time.md
+KnowledgeBase/SDD/changes/memory-api-v1/tasks.md:915: ../../../discovery/experiments/memory-services/corpus.json -> KnowledgeBase/discovery/experiments/memory-services/corpus.json
+KnowledgeBase/SDD/changes/memory-api-v1/tasks.md:975: ../../../discovery/experiments/hindsight-months/README.md -> KnowledgeBase/discovery/experiments/hindsight-months/README.md
+KnowledgeBase/SDD/changes/memory-api-v1/tasks.md:975: ../../../discovery/experiments/adapter-consistency/README.md -> KnowledgeBase/discovery/experiments/adapter-consistency/README.md
+KnowledgeBase/SDD/changes/memory-api-v1/tasks.md:1044: ../../../discovery/experiments/memory-services/README.md -> KnowledgeBase/discovery/experiments/memory-services/README.md
+KnowledgeBase/SDD/changes/memory-api-v1/tasks.md:1086: ../../../discovery/profile-dimensions.md -> KnowledgeBase/discovery/profile-dimensions.md
+KnowledgeBase/SDD/changes/memory-api-v1/tasks.md:1086: ../../../discovery/experiments/adapter-consistency/profile_replay.sql -> KnowledgeBase/discovery/experiments/adapter-consistency/profile_replay.sql
+KnowledgeBase/SDD/changes/memory-api-v1/tasks.md:1182: ../../../discovery/experiments/adapter-consistency/evidence_queries.sql -> KnowledgeBase/discovery/experiments/adapter-consistency/evidence_queries.sql
+KnowledgeBase/SDD/changes/memory-api-v1/tasks.md:1527: ../../../discovery/experiments/adapter-consistency/results.json -> KnowledgeBase/discovery/experiments/adapter-consistency/results.json
+KnowledgeBase/SDD/changes/memory-api-v1/tasks.md:1648: ../../../discovery/service-api.md -> KnowledgeBase/discovery/service-api.md
+KnowledgeBase/SDD/changes/memory-api-v1/tasks.md:1769: ../../../discovery/profile-interaction-cases.yaml -> KnowledgeBase/discovery/profile-interaction-cases.yaml
+KnowledgeBase/SDD/changes/memory-api-v1/tasks.md:1769: ../../../architecture/application-isolation.md -> KnowledgeBase/architecture/application-isolation.md
+
+Files outside the change that reference its current path:
+KnowledgeBase/architecture/application-isolation.md:9
+KnowledgeBase/architecture/application-isolation.md:45
+KnowledgeBase/architecture/companion-services.md:9
+KnowledgeBase/architecture/companion-services.md:15
+KnowledgeBase/discovery/agent-memory-pipeline.md:5
+KnowledgeBase/discovery/agent-memory-pipeline.md:51
+KnowledgeBase/discovery/agent-memory-pipeline.md:79
+KnowledgeBase/discovery/agent-user-profiles.md:101
+KnowledgeBase/discovery/agent-user-profiles.md:104
+KnowledgeBase/discovery/agent-user-profiles.md:136
+KnowledgeBase/discovery/companion-memory.md:5
+KnowledgeBase/discovery/experiments/adapter-consistency/README.md:3
+KnowledgeBase/discovery/experiments/adapter-consistency/README.md:39
+KnowledgeBase/discovery/experiments/adapter-consistency/README.md:67
+KnowledgeBase/discovery/experiments/hindsight-months/README.md:57
+KnowledgeBase/discovery/experiments/memory-services/README.md:84
+KnowledgeBase/discovery/memory-integration.md:5
+KnowledgeBase/discovery/memory-integration.md:56
+KnowledgeBase/discovery/memory-integration.md:64
+KnowledgeBase/discovery/memory-time.md:9
+KnowledgeBase/discovery/service-api.md:9
+KnowledgeBase/discovery/service-api.md:35
+KnowledgeBase/discovery/service-api.md:81
+KnowledgeBase/discovery/service-api.md:93
+KnowledgeBase/discovery/service-api.md:146
+KnowledgeBase/discovery/three-service-boundaries.md:121
+KnowledgeBase/discovery/user-memory.md:5
+KnowledgeBase/discovery/user-memory.md:7
+KnowledgeBase/discovery/user-profile.md:23
+KnowledgeBase/discovery/user-profile.md:90
+KnowledgeBase/index.md:7
+KnowledgeBase/index.md:9

@@ -1,0 +1,27 @@
+ Container companion-clean-migrate-agent-profile-run-4c8b3da51f0a Creating 
+ Container companion-clean-migrate-agent-profile-run-4c8b3da51f0a Created 
+Compose Agent Profile network flow: pinned variants, retirement and application isolation: OK
+Agent Profile: explicit rebase validates the new base editable fields: OK
+Agent Profile: public catalog, versions and own variants returned through HTTP: OK
+ Container companion-clean-hindsight-1 Stopping 
+ Container companion-clean-memory-1 Stopping 
+ Container companion-clean-agent-profile-1 Stopping 
+ Container companion-clean-agent-profile-1 Stopped 
+ Container companion-clean-memory-1 Stopped 
+ Container companion-clean-hindsight-1 Stopped 
+Compose User Profile: standalone HTTP write and projection: OK
+ Container companion-clean-user-profile-1 Stopping 
+ Container companion-clean-user-profile-1 Stopped 
+ Container companion-clean-memory-1 Starting 
+ Container companion-clean-memory-1 Started 
+ Container companion-clean-memory-1 Waiting 
+ Container companion-clean-memory-1 Healthy 
+Compose Memory: standalone HTTP write, recall and typed packet: OK
+ Container companion-clean-memory-1 Stopping 
+ Container companion-clean-memory-1 Stopped 
+ Container companion-clean-agent-profile-1 Starting 
+ Container companion-clean-agent-profile-1 Started 
+ Container companion-clean-agent-profile-1 Waiting 
+ Container companion-clean-agent-profile-1 Healthy 
+Compose Agent Profile: standalone pinned variant: OK
+CLEAN_HOST_HTTP_OK

@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+exec docker run --rm --network "container:$TEST_PG_CONTAINER" --user 0 -w /app \
+  -v "$PWD/services/common/tests:/app/services/common/tests:ro" -e TEST_PG_PORT=5432 -e RUN_REVERSE_WINDOW_REGRESSION -e RUN_CROSS_CHANNEL_REPEAT_REGRESSION \
+  -e RUN_CROSS_PERSONA_REPEAT_REGRESSION -e RUN_CROSS_PRINCIPAL_REPEAT_REGRESSION \
+  -e RUN_CROSS_AUDIENCE_REPEAT_REGRESSION -e RUN_CROSS_BRANCH_REPEAT_REGRESSION \
+  -e RUN_SEMANTIC_REVERSE_REGRESSION -e RUN_LEGACY_REPEAT_MIGRATION -e RUN_SEMANTIC_LEGACY_MIGRATION -e RUN_CROSS_PERSONA_LEGACY_MIGRATION sha256:16bc0894e1868650a394fc8d0e00a38b5f3b8da1a77bad1962fe202befc9e1e6 \
+  sh -c 'pip install --no-cache-dir httpx==0.28.1 >/dev/null && exec python "$@"' -- "$@"

@@ -1,0 +1,35 @@
+test_old_scheduled_window_does_not_repopulate_erased_profile (services.common.tests.test_profile_erasure_before_extraction_integration.ErasureBeforeExtractionTest.test_old_scheduled_window_does_not_repopulate_erased_profile) ... /tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/tmp/companion-implementation-venv/lib/python3.14/site-packages/uvicorn/config.py:459: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  use_asgi_3 = asyncio.iscoroutinefunction(call)
+ERROR
+
+======================================================================
+ERROR: test_old_scheduled_window_does_not_repopulate_erased_profile (services.common.tests.test_profile_erasure_before_extraction_integration.ErasureBeforeExtractionTest.test_old_scheduled_window_does_not_repopulate_erased_profile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/test_profile_erasure_before_extraction_integration.py", line 187, in test_old_scheduled_window_does_not_repopulate_erased_profile
+    register_contact(db, {'app_id': app, 'tenant': 'studio', 'principal': 'backend',
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'user': 'offline-user', 'persona': 'p', 'relation': 'r', 'channel': 'web',
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'audience': 'private', 'speakers': [{'role': 'user', 'id': 'offline-user'}]})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/memory/register_contact.py", line 50, in register_contact
+    connection.execute("""
+    ~~~~~~~~~~~~~~~~~~^^^^
+      INSERT INTO memory_relationships (app_id,tenant_id,user_id,persona_id,relation_id)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      VALUES (%s,%s,%s,%s,%s) ON CONFLICT (app_id,tenant_id,user_id,persona_id) DO NOTHING
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    """, (app, tenant, user, persona, relation))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/companion-implementation-venv/lib/python3.14/site-packages/psycopg/connection.py", line 269, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.UniqueViolation: duplicate key value violates unique constraint "memory_relationships_app_id_tenant_id_relation_id_key"
+DETAIL:  Key (app_id, tenant_id, relation_id)=(erasure-before-extract, studio, r) already exists.
+
+----------------------------------------------------------------------
+Ran 1 test in 1.856s
+
+FAILED (errors=1)

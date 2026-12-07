@@ -1,0 +1,688 @@
+ Image companion-python:dev Building 
+ Image companion-agent-profile:dev Building 
+ Image companion-python:dev Building 
+ Image companion-python:dev Building 
+ Image companion-python:dev Building 
+ Image companion-python:dev Building 
+ Image companion-python:dev Building 
+ Image companion-python:dev Building 
+ Image companion-agent-profile:dev Building 
+ Image companion-python:dev Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 5.64kB done
+#1 DONE 0.0s
+
+#2 [user-profile-housekeeping internal] load build definition from Dockerfile.python
+#2 DONE 0.0s
+
+#2 [migrate-memory internal] load build definition from Dockerfile.python
+#2 transferring dockerfile: 966B done
+#2 DONE 0.0s
+
+#3 [agent-profile internal] load build definition from Dockerfile.agent
+#3 transferring dockerfile: 1.07kB done
+#3 DONE 0.0s
+
+#4 [migrate-memory internal] load metadata for docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+#4 ...
+
+#5 [agent-profile internal] load metadata for public.ecr.aws/docker/library/node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+#5 DONE 1.9s
+
+#6 [prepare-agent-profile internal] load .dockerignore
+#6 transferring context: 122B done
+#6 DONE 0.0s
+
+#7 [prepare-agent-profile build 1/7] FROM public.ecr.aws/docker/library/node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+#7 DONE 0.0s
+
+#8 [agent-profile internal] load build context
+#8 transferring context: 1.88kB 0.0s done
+#8 DONE 0.0s
+
+#9 [agent-profile stage-1 4/7] COPY --from=build /app/services/agent-profile/node_modules ./services/agent-profile/node_modules
+#9 CACHED
+
+#10 [agent-profile build 2/7] WORKDIR /app/services/agent-profile
+#10 CACHED
+
+#11 [agent-profile stage-1 3/7] COPY --from=build /app/services/agent-profile/package.json ./services/agent-profile/package.json
+#11 CACHED
+
+#12 [agent-profile build 7/7] RUN ./node_modules/.bin/tsc && npm prune --omit=dev
+#12 CACHED
+
+#13 [agent-profile build 5/7] COPY services/agent-profile/tsconfig.json ./
+#13 CACHED
+
+#14 [agent-profile stage-1 2/7] WORKDIR /app
+#14 CACHED
+
+#15 [agent-profile stage-1 5/7] COPY --from=build /app/services/agent-profile/dist ./services/agent-profile/dist
+#15 CACHED
+
+#16 [agent-profile build 4/7] RUN npm ci
+#16 CACHED
+
+#17 [agent-profile build 6/7] COPY services/agent-profile/src ./src
+#17 CACHED
+
+#18 [agent-profile stage-1 6/7] COPY services/agent-profile/migrations ./services/agent-profile/migrations
+#18 CACHED
+
+#19 [agent-profile build 3/7] COPY services/agent-profile/package*.json ./
+#19 CACHED
+
+#20 [agent-profile stage-1 7/7] COPY services/common/registry.sql ./services/common/registry.sql
+#20 CACHED
+
+#21 [prepare-agent-profile] exporting to image
+#21 exporting layers done
+#21 writing image sha256:3f8c8cc79415c77166a922143f767d6bfb8c47814774ab51698bb5631e2ae35b done
+#21 naming to docker.io/library/companion-agent-profile:dev done
+#21 DONE 0.0s
+
+#22 [agent-profile] exporting to image
+#22 exporting layers done
+#22 writing image sha256:83972a7c89bc403cdc33b69d6b9f80bcffdb237226a9ec0e55b004c68ef169bb done
+#22 naming to docker.io/library/companion-agent-profile:dev 0.0s done
+#22 DONE 0.0s
+
+#4 [migrate-memory internal] load metadata for docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+#4 ...
+
+#23 [prepare-agent-profile] resolving provenance for metadata file
+#23 DONE 0.0s
+
+#24 [agent-profile] resolving provenance for metadata file
+#24 DONE 0.0s
+
+#4 [memory internal] load metadata for docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+#4 DONE 2.4s
+
+#6 [memory internal] load .dockerignore
+#6 CACHED
+
+#25 [user-profile  1/11] FROM docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+#25 DONE 0.0s
+
+#26 [user-profile-housekeeping internal] load build context
+#26 transferring context: 1.19MB 0.0s done
+#26 DONE 0.1s
+
+#27 [profile-confirmation-recovery  2/11] WORKDIR /app
+#27 CACHED
+
+#28 [profile-confirmation-recovery  3/11] COPY services/common/requirements.txt /tmp/requirements.txt
+#28 CACHED
+
+#29 [profile-confirmation-recovery  5/11] RUN mkdir -p /app/token-cache && TIKTOKEN_CACHE_DIR=/app/token-cache python -c "import tiktoken; tiktoken.get_encoding('o200k_base')" && chmod -R a+rX /app/token-cache
+#29 CACHED
+
+#30 [profile-confirmation-recovery  4/11] RUN pip install --no-cache-dir -r /tmp/requirements.txt
+#30 CACHED
+
+#31 [profile-confirmation-recovery  6/11] COPY services/common ./services/common
+#31 CACHED
+
+#29 [migrate-memory  5/11] RUN mkdir -p /app/token-cache && TIKTOKEN_CACHE_DIR=/app/token-cache python -c "import tiktoken; tiktoken.get_encoding('o200k_base')" && chmod -R a+rX /app/token-cache
+#29 CACHED
+
+#28 [migrate-memory  3/11] COPY services/common/requirements.txt /tmp/requirements.txt
+#28 CACHED
+
+#27 [migrate-memory  2/11] WORKDIR /app
+#27 CACHED
+
+#30 [migrate-memory  4/11] RUN pip install --no-cache-dir -r /tmp/requirements.txt
+#30 CACHED
+
+#32 [memory-housekeeping  7/11] COPY services/memory ./services/memory
+#32 DONE 0.2s
+
+#33 [migrate-user-profile  8/11] COPY services/user-profile ./services/user-profile
+#33 DONE 0.1s
+
+#34 [migrate-user-profile  9/11] COPY services/user_profile ./services/user_profile
+#34 DONE 0.1s
+
+#35 [memory 10/11] COPY services/agent-profile/migrations ./services/agent-profile/migrations
+#35 DONE 0.1s
+
+#36 [migrate-memory 11/11] COPY deploy/hindsight/fence.sql ./deploy/hindsight/fence.sql
+#36 DONE 0.1s
+
+#37 [memory-housekeeping] exporting to image
+#37 exporting layers 0.1s done
+#37 writing image sha256:f5bb194bd469073dead902034fa69a70efdbf88af700b47f16ddbf302cb5b7eb
+#37 ...
+
+#38 [migrate-agent-profile] exporting to image
+#38 exporting layers 0.1s done
+#38 writing image sha256:ba5b11bccec8c010d1cad86251f6d86ccfc8ed1660ec08937dd4f2f7612dc34c 0.0s done
+#38 naming to docker.io/library/companion-python:dev 0.0s done
+#38 DONE 0.2s
+
+#39 [migrate-user-profile] exporting to image
+#39 exporting layers 0.1s done
+#39 writing image sha256:41912a3185f1c59a842bee868d9a65c9bea5a1b78ed2279ca4f975b0bac13f9f done
+#39 naming to docker.io/library/companion-python:dev 0.0s done
+#39 DONE 0.2s
+
+#40 [migrate-memory] exporting to image
+#40 exporting layers 0.1s done
+#40 writing image sha256:00d92d62efe6ee5fd70242772faec855fabdd6cbf305b332d14978c7678826df done
+#40 naming to docker.io/library/companion-python:dev 0.0s done
+#40 DONE 0.3s
+
+#37 [memory-housekeeping] exporting to image
+#37 writing image sha256:f5bb194bd469073dead902034fa69a70efdbf88af700b47f16ddbf302cb5b7eb done
+#37 naming to docker.io/library/companion-python:dev 0.0s done
+#37 DONE 0.3s
+
+#41 [user-profile] exporting to image
+#41 exporting layers 0.1s done
+#41 writing image sha256:334e71a05da3e840037566e0dc3b946de251fc4b1f7be2b500f3a1bf11e3aef8 0.0s done
+#41 naming to docker.io/library/companion-python:dev 0.0s done
+#41 DONE 0.3s
+
+#42 [profile-confirmation-recovery] exporting to image
+#42 exporting layers 0.1s done
+#42 writing image sha256:e2a05536950ae7ca7887f75d60e0fb82f660934195d99274f43719c8dedb18cd 0.0s done
+#42 naming to docker.io/library/companion-python:dev 0.0s done
+#42 DONE 0.3s
+
+#43 [user-profile-housekeeping] exporting to image
+#43 exporting layers 0.1s done
+#43 writing image sha256:111fa506030e6102c224b5414265500b497346e2437a631fd10c700b4f53a8ae 0.0s done
+#43 naming to docker.io/library/companion-python:dev 0.0s done
+#43 DONE 0.3s
+
+#44 [memory] exporting to image
+#44 exporting layers 0.1s done
+#44 writing image sha256:249a6a7ab45005fc15e66c7e5330060a469e1236532a4e92cfb32b8524489514 0.0s done
+#44 naming to docker.io/library/companion-python:dev 0.0s done
+#44 DONE 0.3s
+
+#45 [migrate-agent-profile] resolving provenance for metadata file
+#45 DONE 0.0s
+
+#46 [profile-confirmation-recovery] resolving provenance for metadata file
+#46 DONE 0.1s
+
+#47 [migrate-user-profile] resolving provenance for metadata file
+#47 DONE 0.2s
+
+#48 [memory] resolving provenance for metadata file
+#48 DONE 0.0s
+
+#49 [memory-housekeeping] resolving provenance for metadata file
+#49 DONE 0.0s
+
+#50 [migrate-memory] resolving provenance for metadata file
+#50 DONE 0.1s
+
+#51 [user-profile-housekeeping] resolving provenance for metadata file
+#51 DONE 0.1s
+
+#52 [user-profile] resolving provenance for metadata file
+#52 DONE 0.0s
+ Image companion-python:dev Built 
+ Image companion-python:dev Built 
+ Image companion-agent-profile:dev Built 
+ Image companion-python:dev Built 
+ Image companion-python:dev Built 
+ Image companion-python:dev Built 
+ Image companion-python:dev Built 
+ Image companion-agent-profile:dev Built 
+ Image companion-python:dev Built 
+ Image companion-python:dev Built 
+ Network companion-bootstrap-test-47324_engine Creating 
+ Network companion-bootstrap-test-47324_engine Created 
+ Network companion-bootstrap-test-47324_default Creating 
+ Network companion-bootstrap-test-47324_default Created 
+ Volume companion-bootstrap-test-47324_companion-postgres Creating 
+ Volume companion-bootstrap-test-47324_companion-postgres Created 
+ Container companion-bootstrap-test-47324-postgres-1 Creating 
+ Container companion-bootstrap-test-47324-postgres-1 Created 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Creating 
+ Container companion-bootstrap-test-47324-hindsight-1 Creating 
+ Container companion-bootstrap-test-47324-migrate-agent-profile-1 Creating 
+ Container companion-bootstrap-test-47324-migrate-user-profile-1 Creating 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Created 
+ Container companion-bootstrap-test-47324-memory-housekeeping-1 Creating 
+ Container companion-bootstrap-test-47324-memory-1 Creating 
+ Container companion-bootstrap-test-47324-hindsight-1 Created 
+ Container companion-bootstrap-test-47324-migrate-agent-profile-1 Created 
+ Container companion-bootstrap-test-47324-prepare-agent-profile-1 Creating 
+ Container companion-bootstrap-test-47324-migrate-user-profile-1 Created 
+ Container companion-bootstrap-test-47324-user-profile-housekeeping-1 Creating 
+ Container companion-bootstrap-test-47324-user-profile-1 Creating 
+ Container companion-bootstrap-test-47324-memory-1 Created 
+ Container companion-bootstrap-test-47324-profile-confirmation-recovery-1 Creating 
+ Container companion-bootstrap-test-47324-user-profile-1 Created 
+ Container companion-bootstrap-test-47324-memory-housekeeping-1 Created 
+ Container companion-bootstrap-test-47324-user-profile-housekeeping-1 Created 
+ Container companion-bootstrap-test-47324-prepare-agent-profile-1 Created 
+ Container companion-bootstrap-test-47324-agent-profile-1 Creating 
+ Container companion-bootstrap-test-47324-profile-confirmation-recovery-1 Created 
+ Container companion-bootstrap-test-47324-agent-profile-1 Created 
+ Container companion-bootstrap-test-47324-postgres-1 Starting 
+ Container companion-bootstrap-test-47324-postgres-1 Started 
+ Container companion-bootstrap-test-47324-postgres-1 Waiting 
+ Container companion-bootstrap-test-47324-postgres-1 Waiting 
+ Container companion-bootstrap-test-47324-postgres-1 Waiting 
+ Container companion-bootstrap-test-47324-postgres-1 Waiting 
+ Container companion-bootstrap-test-47324-postgres-1 Healthy 
+ Container companion-bootstrap-test-47324-postgres-1 Healthy 
+ Container companion-bootstrap-test-47324-migrate-user-profile-1 Starting 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Starting 
+ Container companion-bootstrap-test-47324-postgres-1 Healthy 
+ Container companion-bootstrap-test-47324-hindsight-1 Starting 
+ Container companion-bootstrap-test-47324-postgres-1 Healthy 
+ Container companion-bootstrap-test-47324-migrate-agent-profile-1 Starting 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Started 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Waiting 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Waiting 
+ Container companion-bootstrap-test-47324-migrate-user-profile-1 Started 
+ Container companion-bootstrap-test-47324-migrate-user-profile-1 Waiting 
+ Container companion-bootstrap-test-47324-migrate-user-profile-1 Waiting 
+ Container companion-bootstrap-test-47324-hindsight-1 Started 
+ Container companion-bootstrap-test-47324-migrate-agent-profile-1 Started 
+ Container companion-bootstrap-test-47324-migrate-agent-profile-1 Waiting 
+ Container companion-bootstrap-test-47324-migrate-user-profile-1 Exited 
+ Container companion-bootstrap-test-47324-migrate-user-profile-1 Exited 
+ Container companion-bootstrap-test-47324-user-profile-housekeeping-1 Starting 
+ Container companion-bootstrap-test-47324-user-profile-1 Starting 
+ Container companion-bootstrap-test-47324-migrate-agent-profile-1 Exited 
+ Container companion-bootstrap-test-47324-prepare-agent-profile-1 Starting 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Exited 
+ Container companion-bootstrap-test-47324-memory-1 Starting 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Exited 
+ Container companion-bootstrap-test-47324-memory-housekeeping-1 Starting 
+ Container companion-bootstrap-test-47324-prepare-agent-profile-1 Started 
+ Container companion-bootstrap-test-47324-prepare-agent-profile-1 Waiting 
+ Container companion-bootstrap-test-47324-user-profile-housekeeping-1 Started 
+ Container companion-bootstrap-test-47324-memory-housekeeping-1 Started 
+ Container companion-bootstrap-test-47324-user-profile-1 Started 
+ Container companion-bootstrap-test-47324-memory-1 Started 
+ Container companion-bootstrap-test-47324-migrate-user-profile-1 Waiting 
+ Container companion-bootstrap-test-47324-memory-1 Waiting 
+ Container companion-bootstrap-test-47324-migrate-user-profile-1 Exited 
+ Container companion-bootstrap-test-47324-prepare-agent-profile-1 Exited 
+ Container companion-bootstrap-test-47324-agent-profile-1 Starting 
+ Container companion-bootstrap-test-47324-agent-profile-1 Started 
+ Container companion-bootstrap-test-47324-memory-1 Healthy 
+ Container companion-bootstrap-test-47324-profile-confirmation-recovery-1 Starting 
+ Container companion-bootstrap-test-47324-profile-confirmation-recovery-1 Started 
+ Container companion-bootstrap-test-47324-user-profile-1 Waiting 
+ Container companion-bootstrap-test-47324-user-profile-housekeeping-1 Waiting 
+ Container companion-bootstrap-test-47324-migrate-agent-profile-1 Waiting 
+ Container companion-bootstrap-test-47324-profile-confirmation-recovery-1 Waiting 
+ Container companion-bootstrap-test-47324-prepare-agent-profile-1 Waiting 
+ Container companion-bootstrap-test-47324-migrate-user-profile-1 Waiting 
+ Container companion-bootstrap-test-47324-postgres-1 Waiting 
+ Container companion-bootstrap-test-47324-memory-housekeeping-1 Waiting 
+ Container companion-bootstrap-test-47324-hindsight-1 Waiting 
+ Container companion-bootstrap-test-47324-agent-profile-1 Waiting 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Waiting 
+ Container companion-bootstrap-test-47324-memory-1 Waiting 
+ Container companion-bootstrap-test-47324-migrate-user-profile-1 Exited 
+ Container companion-bootstrap-test-47324-user-profile-housekeeping-1 Healthy 
+ Container companion-bootstrap-test-47324-postgres-1 Healthy 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Exited 
+ Container companion-bootstrap-test-47324-hindsight-1 Healthy 
+ Container companion-bootstrap-test-47324-migrate-agent-profile-1 Exited 
+ Container companion-bootstrap-test-47324-profile-confirmation-recovery-1 Healthy 
+ Container companion-bootstrap-test-47324-prepare-agent-profile-1 Exited 
+ Container companion-bootstrap-test-47324-agent-profile-1 Healthy 
+ Container companion-bootstrap-test-47324-memory-1 Healthy 
+ Container companion-bootstrap-test-47324-memory-housekeeping-1 Healthy 
+ Container companion-bootstrap-test-47324-user-profile-1 Healthy 
+{"unknown_publication_times": {"event_revisions": 0, "record_revisions": 0, "checkpoints": 0}}
+ companion-bootstrap-test-47324-memory-1 Copying /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_compact_server.py to companion-bootstrap-test-47324-memory-1:/tmp/fake_compact_server.py
+ companion-bootstrap-test-47324-memory-1 Copied /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_compact_server.py to companion-bootstrap-test-47324-memory-1:/tmp/fake_compact_server.py
+Hindsight transport: create - async operation receipt accepted
+ Container companion-bootstrap-test-47324-hindsight-1 Restarting 
+ Container companion-bootstrap-test-47324-hindsight-1 Started 
+ Container companion-bootstrap-test-47324-hindsight-1 Running 
+ Container companion-bootstrap-test-47324-hindsight-1 Waiting 
+ Container companion-bootstrap-test-47324-hindsight-1 Healthy 
+Hindsight transport: verify - async operation receipt accepted
+registration applied
+registration applied
+contact binding registered
+profile notifier grant registered
+credential revoked
+Compose operator registration, contact, notifier and revocation: OK
+ Container companion-bootstrap-test-47324-migrate-agent-profile-run-8bc4f6274ffa Creating 
+ Container companion-bootstrap-test-47324-migrate-agent-profile-run-8bc4f6274ffa Created 
+Partial AC-06: two tenants, combined profile and separate relation context: OK
+Partial AC-10 HTTP: cards, profile, relation preference, current request and revocations: OK
+Partial AC-10 HTTP: five length precedence layers and fallback after revocation: OK
+Partial AC-10 HTTP: age and free-form biography do not alter typed reference rules: OK
+ Container companion-bootstrap-test-47324-memory-1 Recreate 
+ Container companion-bootstrap-test-47324-memory-1 Recreated 
+ Container companion-bootstrap-test-47324-memory-1 Starting 
+ Container companion-bootstrap-test-47324-memory-1 Started 
+ Container companion-bootstrap-test-47324-memory-1 Waiting 
+ Container companion-bootstrap-test-47324-memory-1 Healthy 
+ companion-bootstrap-test-47324-memory-1 Copying /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/compose_drop_profile_response.py to companion-bootstrap-test-47324-memory-1:/tmp/compose_drop_profile_response.py
+ companion-bootstrap-test-47324-memory-1 Copied /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/compose_drop_profile_response.py to companion-bootstrap-test-47324-memory-1:/tmp/compose_drop_profile_response.py
+Compose delegated profile: forgotten source excluded before notice delivery: OK
+Compose Memory ↔ User Profile: delegated fact, correction, stale packet and source revocation: OK
+Compose delegated claim: response lost after owner commit; retry recovered original receipt: OK
+Compose delegated claim: one owner claim and receipt after lost response: OK
+ Container companion-bootstrap-test-47324-memory-1 Stopping 
+ Container companion-bootstrap-test-47324-memory-1 Stopped 
+Compose User Profile: unavailable mandatory Memory evidence fails closed: OK
+ Container companion-bootstrap-test-47324-memory-1 Recreate 
+ Container companion-bootstrap-test-47324-memory-1 Recreated 
+ Container companion-bootstrap-test-47324-memory-1 Starting 
+ Container companion-bootstrap-test-47324-memory-1 Started 
+ Container companion-bootstrap-test-47324-memory-1 Waiting 
+ Container companion-bootstrap-test-47324-memory-1 Healthy 
+Partial AC-14: independent Memory evidence, forgotten claim and profile erasure: OK
+ companion-bootstrap-test-47324-memory-1 Copying /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_compact_server.py to companion-bootstrap-test-47324-memory-1:/tmp/fake_compact_server.py
+ companion-bootstrap-test-47324-memory-1 Copied /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_compact_server.py to companion-bootstrap-test-47324-memory-1:/tmp/fake_compact_server.py
+ Container companion-bootstrap-test-47324-profile-confirmation-recovery-1 Stopping 
+ Container companion-bootstrap-test-47324-profile-confirmation-recovery-1 Stopped 
+ Container companion-bootstrap-test-47324-profile-confirmation-recovery-1 Recreate 
+ Container companion-bootstrap-test-47324-profile-confirmation-recovery-1 Recreated 
+ Container companion-bootstrap-test-47324-profile-confirmation-recovery-1 Starting 
+ Container companion-bootstrap-test-47324-profile-confirmation-recovery-1 Started 
+Compose confirmation recovery: prepared operation aborted through Memory HTTP after worker restart: OK
+ Container companion-bootstrap-test-47324-profile-confirmation-recovery-1 Stopping 
+ Container companion-bootstrap-test-47324-profile-confirmation-recovery-1 Stopped 
+committed Profile revision with unresolved Memory participant
+ Container companion-bootstrap-test-47324-user-profile-1 Restarting 
+ Container companion-bootstrap-test-47324-memory-1 Restarting 
+ Container companion-bootstrap-test-47324-user-profile-1 Started 
+ Container companion-bootstrap-test-47324-memory-1 Started 
+ Container companion-bootstrap-test-47324-profile-confirmation-recovery-1 Starting 
+ Container companion-bootstrap-test-47324-profile-confirmation-recovery-1 Started 
+Compose confirmation recovery: commit resolved after Memory and Profile restart: OK
+Compose bootstrap: three services, two application identities, unknown credential rejection: OK
+Compose scoped applications: before: OK
+Memory HTTP sessions: before: OK
+ Container companion-bootstrap-test-47324-memory-housekeeping-1 Restarting 
+ Container companion-bootstrap-test-47324-memory-housekeeping-1 Started 
+Compose housekeeping: expired cursor removed by worker: OK
+Compose Memory network flow: correction, record forget, independent fact, application isolation: OK
+Memory operations status: Compose CLI returns per-app aggregate counters: OK
+Compose memory: uncommitted fact excluded from historical network reads: OK
+ Container companion-bootstrap-test-47324-memory-housekeeping-1 Stopping 
+ Container companion-bootstrap-test-47324-memory-housekeeping-1 Stopped 
+ Container companion-bootstrap-test-47324-postgres-1 Waiting 
+ Container companion-bootstrap-test-47324-postgres-1 Healthy 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Starting 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Started 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Waiting 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Exited 
+ Container companion-bootstrap-test-47324-memory-housekeeping-1 Starting 
+ Container companion-bootstrap-test-47324-memory-housekeeping-1 Started 
+Compose housekeeping: unresolved transaction quarantined; subsequent timestamp captured: OK
+Memory HTTP: two writable applications, independent corrections, CAS and revocation: OK
+Compose User Profile network flow: claims, correction, forget, erasure, candidate confirmation and isolation: OK
+Compose User Profile: independent evidence, revocation and erasure barriers: OK
+Compose User Profile: pinned dictionary pages and revocation: OK
+Compose Agent Profile network flow: pinned variants, retirement and application isolation: OK
+Agent Profile: explicit rebase validates the new base editable fields: OK
+[07:53:15] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
+adapter cutover committed
+ Container companion-bootstrap-test-47324-prepare-agent-profile-run-a0215abcf09c Creating 
+ Container companion-bootstrap-test-47324-prepare-agent-profile-run-a0215abcf09c Created 
+[07:53:16] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
+adapter cutover committed
+ Container companion-bootstrap-test-47324-agent-profile-1 Restarting 
+ Container companion-bootstrap-test-47324-agent-profile-1 Started 
+Compose Agent Profile: per-application cutover preserves isolation and pinned variant: OK
+[07:53:18] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
+adapter cutover committed
+Compose Agent Profile: per-application cutover preserves isolation and pinned variant: OK
+Memory HTTP compact: late delivery, confirmed prefix and revocation: OK
+ Container companion-bootstrap-test-47324-memory-1 Restarting 
+ Container companion-bootstrap-test-47324-memory-1 Started 
+Memory HTTP restart: committed receipt replay and current record: OK
+Memory HTTP restart: checkpoint, closed prefix and open tool call: OK
+Memory restart: one committed revision, outbox event and receipt: OK
+Memory HTTP live kind filter: revision, exact source, isolation and forgetting: OK
+Memory HTTP temporal expiry: packet invalidated without a write: OK
+Memory HTTP: previous contact precedes current turn in live and known views: OK
+Memory HTTP: separate channel windows, shared relation and persona isolation: OK
+Memory HTTP context: authorized tail after undelivered messages in live and known views: OK
+Memory profile notices: network authorization, reordering and idempotency: OK
+Profile commit time: HTTP acknowledgement and background recovery: OK
+ Container companion-bootstrap-test-47324-postgres-1 Running 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Recreate 
+ Container companion-bootstrap-test-47324-migrate-user-profile-1 Recreate 
+ Container companion-bootstrap-test-47324-migrate-user-profile-1 Recreated 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Recreated 
+ Container companion-bootstrap-test-47324-memory-1 Running 
+ Container companion-bootstrap-test-47324-profile-notice-worker-1 Creating 
+ Container companion-bootstrap-test-47324-profile-notice-worker-1 Created 
+ Container companion-bootstrap-test-47324-postgres-1 Waiting 
+ Container companion-bootstrap-test-47324-postgres-1 Waiting 
+ Container companion-bootstrap-test-47324-postgres-1 Healthy 
+ Container companion-bootstrap-test-47324-migrate-user-profile-1 Starting 
+ Container companion-bootstrap-test-47324-postgres-1 Healthy 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Starting 
+ Container companion-bootstrap-test-47324-migrate-user-profile-1 Started 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Started 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Waiting 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Exited 
+ Container companion-bootstrap-test-47324-migrate-user-profile-1 Waiting 
+ Container companion-bootstrap-test-47324-memory-1 Waiting 
+ Container companion-bootstrap-test-47324-migrate-user-profile-1 Exited 
+ Container companion-bootstrap-test-47324-memory-1 Healthy 
+ Container companion-bootstrap-test-47324-profile-notice-worker-1 Starting 
+ Container companion-bootstrap-test-47324-profile-notice-worker-1 Started 
+Profile notice worker: real HTTP delivery confirmed
+ Container companion-bootstrap-test-47324-profile-notice-worker-1 Stopping 
+ Container companion-bootstrap-test-47324-profile-notice-worker-1 Stopped 
+Profile source invalidation: real HTTP, durable receipt: OK
+ Container companion-bootstrap-test-47324-postgres-1 Running 
+ Container companion-bootstrap-test-47324-user-profile-1 Recreate 
+ Container companion-bootstrap-test-47324-user-profile-1 Recreated 
+ Container companion-bootstrap-test-47324-memory-profile-notice-worker-1 Creating 
+ Container companion-bootstrap-test-47324-memory-profile-notice-worker-1 Created 
+ Container companion-bootstrap-test-47324-postgres-1 Waiting 
+ Container companion-bootstrap-test-47324-postgres-1 Waiting 
+ Container companion-bootstrap-test-47324-postgres-1 Healthy 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Starting 
+ Container companion-bootstrap-test-47324-postgres-1 Healthy 
+ Container companion-bootstrap-test-47324-migrate-user-profile-1 Starting 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Started 
+ Container companion-bootstrap-test-47324-migrate-user-profile-1 Started 
+ Container companion-bootstrap-test-47324-migrate-user-profile-1 Waiting 
+ Container companion-bootstrap-test-47324-migrate-user-profile-1 Exited 
+ Container companion-bootstrap-test-47324-user-profile-1 Starting 
+ Container companion-bootstrap-test-47324-user-profile-1 Started 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Waiting 
+ Container companion-bootstrap-test-47324-user-profile-1 Waiting 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Exited 
+ Container companion-bootstrap-test-47324-user-profile-1 Healthy 
+ Container companion-bootstrap-test-47324-memory-profile-notice-worker-1 Starting 
+ Container companion-bootstrap-test-47324-memory-profile-notice-worker-1 Started 
+Memory notice worker: real HTTP delivery confirmed
+ Container companion-bootstrap-test-47324-memory-profile-notice-worker-1 Stopping 
+ Container companion-bootstrap-test-47324-memory-profile-notice-worker-1 Stopped 
+Profile notice queued for replay after simulated lost acknowledgement
+ Container companion-bootstrap-test-47324-postgres-1 Running 
+ Container companion-bootstrap-test-47324-user-profile-1 Running 
+ Container companion-bootstrap-test-47324-memory-1 Running 
+ Container companion-bootstrap-test-47324-postgres-1 Waiting 
+ Container companion-bootstrap-test-47324-postgres-1 Waiting 
+ Container companion-bootstrap-test-47324-postgres-1 Healthy 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Starting 
+ Container companion-bootstrap-test-47324-postgres-1 Healthy 
+ Container companion-bootstrap-test-47324-migrate-user-profile-1 Starting 
+ Container companion-bootstrap-test-47324-migrate-user-profile-1 Started 
+ Container companion-bootstrap-test-47324-migrate-user-profile-1 Waiting 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Started 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Waiting 
+ Container companion-bootstrap-test-47324-migrate-user-profile-1 Exited 
+ Container companion-bootstrap-test-47324-user-profile-1 Waiting 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Waiting 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Exited 
+ Container companion-bootstrap-test-47324-migrate-user-profile-1 Waiting 
+ Container companion-bootstrap-test-47324-memory-1 Waiting 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Exited 
+ Container companion-bootstrap-test-47324-user-profile-1 Healthy 
+ Container companion-bootstrap-test-47324-memory-profile-notice-worker-1 Starting 
+ Container companion-bootstrap-test-47324-migrate-user-profile-1 Exited 
+ Container companion-bootstrap-test-47324-memory-1 Healthy 
+ Container companion-bootstrap-test-47324-profile-notice-worker-1 Starting 
+ Container companion-bootstrap-test-47324-memory-profile-notice-worker-1 Started 
+ Container companion-bootstrap-test-47324-profile-notice-worker-1 Started 
+Both notice workers: replay after lost acknowledgement is idempotent over HTTP
+ Container companion-bootstrap-test-47324-profile-notice-worker-1 Stopping 
+ Container companion-bootstrap-test-47324-memory-profile-notice-worker-1 Stopping 
+ Container companion-bootstrap-test-47324-memory-profile-notice-worker-1 Stopped 
+ Container companion-bootstrap-test-47324-profile-notice-worker-1 Stopped 
+ Container companion-bootstrap-test-47324-migrate-agent-profile-run-c7b44b53c449 Creating 
+ Container companion-bootstrap-test-47324-migrate-agent-profile-run-c7b44b53c449 Created 
+Compose scoped applications: after: OK
+Memory HTTP sessions: after: OK
+ Image companion-python:dev Building 
+ Image companion-python:dev Building 
+ Image companion-python:dev Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.76kB done
+#1 DONE 0.0s
+
+#2 [migrate-memory internal] load build definition from Dockerfile.python
+#2 transferring dockerfile: 966B done
+#2 DONE 0.0s
+
+#3 [migrate-hindsight-fence internal] load metadata for docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+#3 DONE 0.0s
+
+#4 [memory-engine-worker internal] load .dockerignore
+#4 transferring context: 122B done
+#4 DONE 0.0s
+
+#5 [memory-engine-worker  1/11] FROM docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+#5 DONE 0.0s
+
+#6 [memory-engine-worker internal] load build context
+#6 transferring context: 18.72kB 0.0s done
+#6 DONE 0.0s
+
+#7 [memory-engine-worker  5/11] RUN mkdir -p /app/token-cache && TIKTOKEN_CACHE_DIR=/app/token-cache python -c "import tiktoken; tiktoken.get_encoding('o200k_base')" && chmod -R a+rX /app/token-cache
+#7 CACHED
+
+#8 [memory-engine-worker  6/11] COPY services/common ./services/common
+#8 CACHED
+
+#9 [memory-engine-worker 10/11] COPY services/agent-profile/migrations ./services/agent-profile/migrations
+#9 CACHED
+
+#10 [memory-engine-worker  7/11] COPY services/memory ./services/memory
+#10 CACHED
+
+#11 [memory-engine-worker  8/11] COPY services/user-profile ./services/user-profile
+#11 CACHED
+
+#12 [memory-engine-worker  3/11] COPY services/common/requirements.txt /tmp/requirements.txt
+#12 CACHED
+
+#13 [memory-engine-worker  4/11] RUN pip install --no-cache-dir -r /tmp/requirements.txt
+#13 CACHED
+
+#14 [memory-engine-worker  9/11] COPY services/user_profile ./services/user_profile
+#14 CACHED
+
+#15 [memory-engine-worker  2/11] WORKDIR /app
+#15 CACHED
+
+#16 [memory-engine-worker 11/11] COPY deploy/hindsight/fence.sql ./deploy/hindsight/fence.sql
+#16 CACHED
+
+#17 [migrate-memory] exporting to image
+#17 exporting layers done
+#17 writing image sha256:00d92d62efe6ee5fd70242772faec855fabdd6cbf305b332d14978c7678826df done
+#17 naming to docker.io/library/companion-python:dev done
+#17 DONE 0.0s
+
+#18 [migrate-hindsight-fence] exporting to image
+#18 exporting layers done
+#18 writing image sha256:c44c06e2a2c343424efadb08a6e385dcdad2112652c627357c31d095e80162bb 0.0s done
+#18 naming to docker.io/library/companion-python:dev done
+#18 DONE 0.1s
+
+#19 [memory-engine-worker] exporting to image
+#19 exporting layers done
+#19 writing image sha256:1d9b8361719290143fd9ba46ee96bac894941c79e5c8f16d22c16d9653b4e648 done
+#19 naming to docker.io/library/companion-python:dev done
+#19 DONE 0.0s
+
+#20 [memory-engine-worker] resolving provenance for metadata file
+#20 DONE 0.0s
+
+#21 [migrate-memory] resolving provenance for metadata file
+#21 DONE 0.0s
+
+#22 [migrate-hindsight-fence] resolving provenance for metadata file
+#22 DONE 0.0s
+ Image companion-python:dev Built 
+ Image companion-python:dev Built 
+ Image companion-python:dev Built 
+ Container companion-bootstrap-test-47324-postgres-1 Running 
+ Container companion-bootstrap-test-47324-hindsight-1 Running 
+ Container companion-bootstrap-test-47324-migrate-hindsight-fence-1 Creating 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Recreate 
+ Container companion-bootstrap-test-47324-migrate-hindsight-fence-1 Created 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Recreated 
+ Container companion-bootstrap-test-47324-memory-engine-worker-1 Creating 
+ Container companion-bootstrap-test-47324-memory-engine-worker-1 Created 
+ Container companion-bootstrap-test-47324-postgres-1 Waiting 
+ Container companion-bootstrap-test-47324-postgres-1 Waiting 
+ Container companion-bootstrap-test-47324-postgres-1 Healthy 
+ Container companion-bootstrap-test-47324-postgres-1 Healthy 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Starting 
+ Container companion-bootstrap-test-47324-hindsight-1 Waiting 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Started 
+ Container companion-bootstrap-test-47324-hindsight-1 Healthy 
+ Container companion-bootstrap-test-47324-migrate-hindsight-fence-1 Starting 
+ Container companion-bootstrap-test-47324-migrate-hindsight-fence-1 Started 
+ Container companion-bootstrap-test-47324-hindsight-1 Waiting 
+ Container companion-bootstrap-test-47324-migrate-hindsight-fence-1 Waiting 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Waiting 
+ Container companion-bootstrap-test-47324-migrate-hindsight-fence-1 Exited 
+ Container companion-bootstrap-test-47324-hindsight-1 Healthy 
+ Container companion-bootstrap-test-47324-migrate-memory-1 Exited 
+ Container companion-bootstrap-test-47324-memory-engine-worker-1 Starting 
+ Container companion-bootstrap-test-47324-memory-engine-worker-1 Started 
+Compose engine worker: registered and submitted: 314 5
+ Container companion-bootstrap-test-47324-memory-housekeeping-1 Stopping 
+ Container companion-bootstrap-test-47324-memory-engine-worker-1 Stopping 
+ Container companion-bootstrap-test-47324-memory-1 Stopping 
+ Container companion-bootstrap-test-47324-agent-profile-1 Stopping 
+ Container companion-bootstrap-test-47324-agent-profile-1 Stopped 
+ Container companion-bootstrap-test-47324-memory-engine-worker-1 Stopped 
+ Container companion-bootstrap-test-47324-hindsight-1 Stopping 
+ Container companion-bootstrap-test-47324-memory-1 Stopped 
+ Container companion-bootstrap-test-47324-memory-housekeeping-1 Stopped 
+ Container companion-bootstrap-test-47324-hindsight-1 Stopped 
+Compose User Profile: standalone HTTP read/write with other services stopped: OK
+ Container companion-bootstrap-test-47324-user-profile-1 Stopping 
+ Container companion-bootstrap-test-47324-user-profile-housekeeping-1 Stopping 
+ Container companion-bootstrap-test-47324-profile-confirmation-recovery-1 Stopping 
+ Container companion-bootstrap-test-47324-user-profile-1 Stopped 
+ Container companion-bootstrap-test-47324-profile-confirmation-recovery-1 Stopped 
+ Container companion-bootstrap-test-47324-user-profile-housekeeping-1 Stopped 
+ Container companion-bootstrap-test-47324-memory-1 Recreate 
+ Container companion-bootstrap-test-47324-memory-1 Recreated 
+ Container companion-bootstrap-test-47324-memory-1 Starting 
+ Container companion-bootstrap-test-47324-memory-1 Started 
+ Container companion-bootstrap-test-47324-memory-1 Waiting 
+ Container companion-bootstrap-test-47324-memory-1 Healthy 
+Compose Memory: standalone HTTP write, recall and typed packet: OK
+ Container companion-bootstrap-test-47324-memory-1 Stopping 
+ Container companion-bootstrap-test-47324-memory-1 Stopped 
+ Container companion-bootstrap-test-47324-agent-profile-1 Starting 
+ Container companion-bootstrap-test-47324-agent-profile-1 Started 
+ Container companion-bootstrap-test-47324-agent-profile-1 Waiting 
+ Container companion-bootstrap-test-47324-agent-profile-1 Healthy 
+Compose Agent Profile: standalone pinned variant: OK

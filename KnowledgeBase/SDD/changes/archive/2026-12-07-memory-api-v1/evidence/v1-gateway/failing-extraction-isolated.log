@@ -1,0 +1,20 @@
+test_recovered_profile_inherits_owner_version_and_detects_edits (services.common.tests.test_memory_engine_quota_integration.EngineQuotaTest.test_recovered_profile_inherits_owner_version_and_detects_edits) ... /tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+FAIL
+
+======================================================================
+FAIL: test_recovered_profile_inherits_owner_version_and_detects_edits (services.common.tests.test_memory_engine_quota_integration.EngineQuotaTest.test_recovered_profile_inherits_owner_version_and_detects_edits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/test_memory_engine_quota_integration.py", line 507, in test_recovered_profile_inherits_owner_version_and_detects_edits
+    self.assertEqual(db.execute('SELECT status FROM memory_profile_extraction_jobs WHERE window_id=%s',(window,)).fetchone()[0],expected_status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'extracting' != 'delivering'
+- extracting
++ delivering
+
+
+----------------------------------------------------------------------
+Ran 1 test in 1.743s
+
+FAILED (failures=1)

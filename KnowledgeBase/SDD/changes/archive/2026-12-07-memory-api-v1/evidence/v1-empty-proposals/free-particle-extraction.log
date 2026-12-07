@@ -1,0 +1,10 @@
+{"provider": "openrouter-free", "model": "particle-ai/particle-1:free", "pricing": "zero at probe start", "max_calls": 24, "embeddings": "synthetic-384", "scope": "attribution-only"}
+{"request_fields": ["max_tokens", "messages", "model", "provider", "stream"], "response_format_type": null, "tool_choice_type": "NoneType"}
+{"upstream_http_status": 429, "request_fields": ["max_tokens", "messages", "model", "provider", "response_format", "stream", "temperature"]}
+{"upstream_http_status": 429, "request_fields": ["max_tokens", "messages", "model", "provider", "response_format", "stream", "temperature"]}
+{"reflect_text_type": "str", "reflect_text_length": 144, "reflect_json_valid": false, "reflect_fenced": true}
+{"synthetic_reflect_text": "```json\n{\"proposals\":[{\"source\":\"direct\",\"field\":\"music.instrument\",\"value\":\"на альте\",\"kind\":\"stated_fact\",\"evidence\":\"Я играю на альте\"}]}\n```"}
+{"reflect_text_type": "str", "reflect_text_length": 16, "reflect_json_valid": true, "reflect_fenced": false}
+{"synthetic_reflect_text": "{\"approved\":[0]}"}
+{"case": "end-to-end-extraction", "actual": ["direct"], "expected": ["direct"], "passed": true, "seconds": 74.67}
+{"successful_calls": 7, "usage": {"prompt_tokens": 24178, "completion_tokens": 1419, "cost": 0}, "usage_counts": {"prompt_tokens": 7, "completion_tokens": 7, "cost": 7}}

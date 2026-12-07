@@ -1,0 +1,26 @@
+test_durable_delivery_and_correction_barrier (services.common.tests.test_profile_extraction_worker_integration.ExtractionWorkerIntegrationTest.test_durable_delivery_and_correction_barrier) ... /private/tmp/companion-review-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/private/tmp/companion-review-venv/lib/python3.14/site-packages/uvicorn/config.py:459: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  use_asgi_3 = asyncio.iscoroutinefunction(call)
+FAIL
+
+======================================================================
+FAIL: test_durable_delivery_and_correction_barrier (services.common.tests.test_profile_extraction_worker_integration.ExtractionWorkerIntegrationTest.test_durable_delivery_and_correction_barrier)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/test_profile_extraction_worker_integration.py", line 588, in test_durable_delivery_and_correction_barrier
+    self.assertEqual(extracted_windows, [claimed[0]])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['window-dc9e94684048b0a8d0ebf477e64c0d38422b199a631a0c158a4f8cb869baf680'] != ['window-53a65cc4ceddd358ac3729f84e95ab9723a0a58b1ff9f19e26cbaf31c5fe5d10']
+
+First differing element 0:
+'window-dc9e94684048b0a8d0ebf477e64c0d38422b199a631a0c158a4f8cb869baf680'
+'window-53a65cc4ceddd358ac3729f84e95ab9723a0a58b1ff9f19e26cbaf31c5fe5d10'
+
+- ['window-dc9e94684048b0a8d0ebf477e64c0d38422b199a631a0c158a4f8cb869baf680']
++ ['window-53a65cc4ceddd358ac3729f84e95ab9723a0a58b1ff9f19e26cbaf31c5fe5d10']
+
+----------------------------------------------------------------------
+Ran 1 test in 1.122s
+
+FAILED (failures=1)

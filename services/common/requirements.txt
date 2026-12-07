@@ -1,0 +1,7 @@
+fastapi==0.115.12
+uvicorn==0.34.2
+psycopg[binary]==3.2.13
+pydantic==2.14.4
+requests==2.34.2
+tzdata==2026.6
+tiktoken==0.12.0
