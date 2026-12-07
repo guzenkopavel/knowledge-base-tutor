@@ -1,0 +1,2 @@
+{"added": [], "changed": [], "count_new": 2540, "count_old": 2540, "removed": [], "roots_new": ["/usr/local/lib/python3.12/site-packages"], "roots_old": ["/usr/local/lib/python3.12/site-packages"], "service": "memory"}
+{"added": [], "changed": [], "count_new": 2540, "count_old": 2540, "removed": [], "roots_new": ["/usr/local/lib/python3.12/site-packages"], "roots_old": ["/usr/local/lib/python3.12/site-packages"], "service": "memory-profile-extraction-worker"}

@@ -28,6 +28,11 @@ def _candidate_refs(connection, query, parameters):
                 yield {'id': row[0], 'rev': row[1]}
 
 
+def _check_anchor_expiry(connection, anchor):
+    if anchor and connection.execute('SELECT clock_timestamp()').fetchone()[0] >= anchor[1]:
+        raise StaleContext()
+
+
 def recall_sources(connection, identity, session_id, body, semantic_documents=(), vector_refs=()):
     with connection.transaction():
         lock_current_identity(connection, identity)
@@ -85,6 +90,7 @@ def recall_sources(connection, identity, session_id, body, semantic_documents=()
         if change_page is not None:
             clock = {'as_of':now.isoformat(),'known_at':now.isoformat(),'zone':zone_name,
                      'local_date':local_date,'view':requested_view,'previous_contact_at':contact,'precision':'second'}
+            _check_anchor_expiry(connection, anchor)
             return {'stamp':stamp,'hits':change_page[0],'next_cursor':change_page[1],
                     'coverage':{'observation':'unknown_gaps','facts':'partial','pending':True},'clock':clock}
         if requested_view['mode'] in ('at','between'):
@@ -94,6 +100,7 @@ def recall_sources(connection, identity, session_id, body, semantic_documents=()
                     for key,value in requested_view.items()}
             clock = {'as_of':now.isoformat(),'known_at':known_at.isoformat(),'zone':zone_name,
                      'local_date':local_date,'view':view,'previous_contact_at':contact,'precision':'second'}
+            _check_anchor_expiry(connection, anchor)
             return {'stamp':stamp,'hits':hits,'coverage':{'observation':'unknown_gaps',
                     'facts':'partial','pending':True},'clock':clock}
         if requested_view['mode'] == 'live' and filters.get('kinds'):
@@ -133,6 +140,7 @@ def recall_sources(connection, identity, session_id, body, semantic_documents=()
                         break
             clock = {'as_of':now.isoformat(),'known_at':known_at.isoformat(),'zone':zone_name,
                      'local_date':local_date,'view':requested_view,'previous_contact_at':contact,'precision':'second'}
+            _check_anchor_expiry(connection, anchor)
             return {'stamp':stamp,'hits':hits,'coverage':{'observation':'unknown_gaps',
                     'facts':'partial','pending':True},'clock':clock}
         hits, seen = [], set()
@@ -303,8 +311,7 @@ def recall_sources(connection, identity, session_id, body, semantic_documents=()
                 break
         if candidate_refs is not None:
             candidate_refs.close()
-        if anchor and connection.execute('SELECT clock_timestamp()').fetchone()[0] >= anchor[1]:
-            raise StaleContext()
+        _check_anchor_expiry(connection, anchor)
         clock = {'as_of': now.isoformat(), 'known_at': known_at.isoformat(), 'zone': zone_name,
                  'local_date': local_date, 'view': ({'mode': 'known', 'known_at': known_at.isoformat()}
                                                     if requested_view['mode'] == 'known' else {'mode': 'live'}), 'previous_contact_at': contact,

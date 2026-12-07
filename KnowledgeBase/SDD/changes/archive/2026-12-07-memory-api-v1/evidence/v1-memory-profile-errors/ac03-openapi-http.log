@@ -1,0 +1,146 @@
+Locked 18 services to 5 local image IDs: /var/folders/vg/xc3bvfhj1ggbfhwl7yz_mqbw0000gn/T/tmp.RUjnJ0HpIm/images.json
+Verified 18 services and 5 local image IDs
+Release image comparison: 18 service images match
+Image lock IDs: {"agent-profile": {"image": "sha256:3f8c8cc79415c77166a922143f767d6bfb8c47814774ab51698bb5631e2ae35b"}, "hindsight": {"image": "sha256:bed4b5e96be88bf438e6e0127b87fc22ebae470d58beb2720919c74fd82391b6"}, "memory": {"image": "sha256:ac6ce65c89dbb7cddf4ae85180edc459e52d7b78500c25baaa7370c64c1900a3"}, "memory-embedding-worker": {"image": "sha256:ac6ce65c89dbb7cddf4ae85180edc459e52d7b78500c25baaa7370c64c1900a3"}, "memory-engine-worker": {"image": "sha256:ac6ce65c89dbb7cddf4ae85180edc459e52d7b78500c25baaa7370c64c1900a3"}, "memory-housekeeping": {"image": "sha256:ac6ce65c89dbb7cddf4ae85180edc459e52d7b78500c25baaa7370c64c1900a3"}, "memory-profile-extraction-worker": {"image": "sha256:3648eb0bd878d8ea5310e3454d2cc46e9f531f29b75b016be6dcd173637e8a9b"}, "memory-profile-notice-worker": {"image": "sha256:ac6ce65c89dbb7cddf4ae85180edc459e52d7b78500c25baaa7370c64c1900a3"}, "migrate-agent-profile": {"image": "sha256:ac6ce65c89dbb7cddf4ae85180edc459e52d7b78500c25baaa7370c64c1900a3"}, "migrate-hindsight-fence": {"image": "sha256:ac6ce65c89dbb7cddf4ae85180edc459e52d7b78500c25baaa7370c64c1900a3"}, "migrate-memory": {"image": "sha256:ac6ce65c89dbb7cddf4ae85180edc459e52d7b78500c25baaa7370c64c1900a3"}, "migrate-user-profile": {"image": "sha256:ac6ce65c89dbb7cddf4ae85180edc459e52d7b78500c25baaa7370c64c1900a3"}, "postgres": {"image": "sha256:ea96e1a928194d1e68177f53a4d05cf972ce6bbf2eeff6d7e94b447b95c6395c"}, "prepare-agent-profile": {"image": "sha256:3f8c8cc79415c77166a922143f767d6bfb8c47814774ab51698bb5631e2ae35b"}, "profile-confirmation-recovery": {"image": "sha256:ac6ce65c89dbb7cddf4ae85180edc459e52d7b78500c25baaa7370c64c1900a3"}, "profile-notice-worker": {"image": "sha256:ac6ce65c89dbb7cddf4ae85180edc459e52d7b78500c25baaa7370c64c1900a3"}, "user-profile": {"image": "sha256:ac6ce65c89dbb7cddf4ae85180edc459e52d7b78500c25baaa7370c64c1900a3"}, "user-profile-housekeeping": {"image": "sha256:ac6ce65c89dbb7cddf4ae85180edc459e52d7b78500c25baaa7370c64c1900a3"}}
+ Network companion-lock-test-64778_default Creating 
+ Network companion-lock-test-64778_default Created 
+ Network companion-lock-test-64778_engine Creating 
+ Network companion-lock-test-64778_engine Created 
+ Volume companion-lock-test-64778_companion-postgres Creating 
+ Volume companion-lock-test-64778_companion-postgres Created 
+ Container companion-lock-test-64778-postgres-1 Creating 
+ Container companion-lock-test-64778-postgres-1 Created 
+ Container companion-lock-test-64778-migrate-agent-profile-1 Creating 
+ Container companion-lock-test-64778-hindsight-1 Creating 
+ Container companion-lock-test-64778-migrate-user-profile-1 Creating 
+ Container companion-lock-test-64778-migrate-memory-1 Creating 
+ Container companion-lock-test-64778-migrate-user-profile-1 Created 
+ Container companion-lock-test-64778-user-profile-1 Creating 
+ Container companion-lock-test-64778-user-profile-housekeeping-1 Creating 
+ Container companion-lock-test-64778-hindsight-1 Created 
+ Container companion-lock-test-64778-migrate-agent-profile-1 Created 
+ Container companion-lock-test-64778-prepare-agent-profile-1 Creating 
+ Container companion-lock-test-64778-migrate-memory-1 Created 
+ Container companion-lock-test-64778-memory-1 Creating 
+ Container companion-lock-test-64778-memory-housekeeping-1 Creating 
+ Container companion-lock-test-64778-user-profile-1 Created 
+ Container companion-lock-test-64778-user-profile-housekeeping-1 Created 
+ Container companion-lock-test-64778-memory-1 Created 
+ Container companion-lock-test-64778-profile-confirmation-recovery-1 Creating 
+ Container companion-lock-test-64778-prepare-agent-profile-1 Created 
+ Container companion-lock-test-64778-agent-profile-1 Creating 
+ Container companion-lock-test-64778-memory-housekeeping-1 Created 
+ Container companion-lock-test-64778-profile-confirmation-recovery-1 Created 
+ Container companion-lock-test-64778-agent-profile-1 Created 
+ Container companion-lock-test-64778-postgres-1 Starting 
+ Container companion-lock-test-64778-postgres-1 Started 
+ Container companion-lock-test-64778-postgres-1 Waiting 
+ Container companion-lock-test-64778-postgres-1 Waiting 
+ Container companion-lock-test-64778-postgres-1 Waiting 
+ Container companion-lock-test-64778-postgres-1 Waiting 
+ Container companion-lock-test-64778-postgres-1 Healthy 
+ Container companion-lock-test-64778-migrate-user-profile-1 Starting 
+ Container companion-lock-test-64778-postgres-1 Healthy 
+ Container companion-lock-test-64778-hindsight-1 Starting 
+ Container companion-lock-test-64778-postgres-1 Healthy 
+ Container companion-lock-test-64778-migrate-memory-1 Starting 
+ Container companion-lock-test-64778-postgres-1 Healthy 
+ Container companion-lock-test-64778-migrate-agent-profile-1 Starting 
+ Container companion-lock-test-64778-migrate-user-profile-1 Started 
+ Container companion-lock-test-64778-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-64778-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-64778-hindsight-1 Started 
+ Container companion-lock-test-64778-migrate-memory-1 Started 
+ Container companion-lock-test-64778-migrate-memory-1 Waiting 
+ Container companion-lock-test-64778-migrate-memory-1 Waiting 
+ Container companion-lock-test-64778-migrate-agent-profile-1 Started 
+ Container companion-lock-test-64778-migrate-agent-profile-1 Waiting 
+ Container companion-lock-test-64778-migrate-user-profile-1 Exited 
+ Container companion-lock-test-64778-user-profile-housekeeping-1 Starting 
+ Container companion-lock-test-64778-migrate-user-profile-1 Exited 
+ Container companion-lock-test-64778-user-profile-1 Starting 
+ Container companion-lock-test-64778-migrate-agent-profile-1 Exited 
+ Container companion-lock-test-64778-migrate-memory-1 Exited 
+ Container companion-lock-test-64778-memory-1 Starting 
+ Container companion-lock-test-64778-prepare-agent-profile-1 Starting 
+ Container companion-lock-test-64778-migrate-memory-1 Exited 
+ Container companion-lock-test-64778-memory-housekeeping-1 Starting 
+ Container companion-lock-test-64778-user-profile-housekeeping-1 Started 
+ Container companion-lock-test-64778-user-profile-1 Started 
+ Container companion-lock-test-64778-memory-housekeeping-1 Started 
+ Container companion-lock-test-64778-prepare-agent-profile-1 Started 
+ Container companion-lock-test-64778-prepare-agent-profile-1 Waiting 
+ Container companion-lock-test-64778-memory-1 Started 
+ Container companion-lock-test-64778-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-64778-memory-1 Waiting 
+ Container companion-lock-test-64778-migrate-user-profile-1 Exited 
+ Container companion-lock-test-64778-prepare-agent-profile-1 Exited 
+ Container companion-lock-test-64778-agent-profile-1 Starting 
+ Container companion-lock-test-64778-agent-profile-1 Started 
+ Container companion-lock-test-64778-memory-1 Healthy 
+ Container companion-lock-test-64778-profile-confirmation-recovery-1 Starting 
+ Container companion-lock-test-64778-profile-confirmation-recovery-1 Started 
+ Container companion-lock-test-64778-migrate-agent-profile-1 Waiting 
+ Container companion-lock-test-64778-migrate-memory-1 Waiting 
+ Container companion-lock-test-64778-user-profile-1 Waiting 
+ Container companion-lock-test-64778-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-64778-user-profile-housekeeping-1 Waiting 
+ Container companion-lock-test-64778-postgres-1 Waiting 
+ Container companion-lock-test-64778-memory-housekeeping-1 Waiting 
+ Container companion-lock-test-64778-profile-confirmation-recovery-1 Waiting 
+ Container companion-lock-test-64778-memory-1 Waiting 
+ Container companion-lock-test-64778-hindsight-1 Waiting 
+ Container companion-lock-test-64778-prepare-agent-profile-1 Waiting 
+ Container companion-lock-test-64778-agent-profile-1 Waiting 
+ Container companion-lock-test-64778-user-profile-housekeeping-1 Healthy 
+ Container companion-lock-test-64778-prepare-agent-profile-1 Exited 
+ Container companion-lock-test-64778-postgres-1 Healthy 
+ Container companion-lock-test-64778-user-profile-1 Healthy 
+ Container companion-lock-test-64778-hindsight-1 Healthy 
+ Container companion-lock-test-64778-profile-confirmation-recovery-1 Healthy 
+ Container companion-lock-test-64778-migrate-agent-profile-1 Exited 
+ Container companion-lock-test-64778-memory-1 Healthy 
+ Container companion-lock-test-64778-memory-housekeeping-1 Healthy 
+ Container companion-lock-test-64778-migrate-user-profile-1 Exited 
+ Container companion-lock-test-64778-migrate-memory-1 Exited 
+ Container companion-lock-test-64778-agent-profile-1 Healthy 
+ companion-lock-test-64778-memory-1 Copying /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_compact_server.py to companion-lock-test-64778-memory-1:/tmp/fake_compact_server.py
+ companion-lock-test-64778-memory-1 Copied /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_compact_server.py to companion-lock-test-64778-memory-1:/tmp/fake_compact_server.py
+Compose AC-01: pause, transient compact, resume and rejected late event: OK
+Unbound time: live and historical HTTP search, temporal exclusion and app-isolated forget: OK
+ companion-lock-test-64778-memory-1 Copying /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_gateway_server.py to companion-lock-test-64778-memory-1:/tmp/fake_gateway_server.py
+ companion-lock-test-64778-memory-1 Copied /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_gateway_server.py to companion-lock-test-64778-memory-1:/tmp/fake_gateway_server.py
+Compose AC-02: stale input rolls back the entire batch in HTTP and SSE, with and without a client packet: OK
+Compose AC-02: capture, duplicate, fact, partial delivery and unknown retry: OK
+Compose AC-02: competing output event ID stops the stream: OK
+Compose AC-02: closing the turn stops the stream: OK
+Compose AC-02: closing a turn stops a pending output revision: OK
+Compose AC-02: competing output revision stops the stream: OK
+Compose AC-02: ambiguous provider JSON is not delivered or captured: OK
+Memory HTTP compact: late delivery, confirmed prefix and revocation: OK
+AC-03: closed turn compacted; parallel open tools remain in tail
+OPENAPI_LIVE appendEvent 200 5
+OPENAPI_LIVE compactSession 200 1
+OPENAPI_LIVE openSession 200 1
+ Container companion-lock-test-64778-memory-1 Restarting 
+ Container companion-lock-test-64778-memory-1 Started 
+ Container companion-lock-test-64778-postgres-1 Running 
+ Container companion-lock-test-64778-memory-1 Running 
+ Container companion-lock-test-64778-postgres-1 Waiting 
+ Container companion-lock-test-64778-postgres-1 Healthy 
+ Container companion-lock-test-64778-migrate-memory-1 Starting 
+ Container companion-lock-test-64778-migrate-memory-1 Started 
+ Container companion-lock-test-64778-migrate-memory-1 Waiting 
+ Container companion-lock-test-64778-migrate-memory-1 Exited 
+ Container companion-lock-test-64778-postgres-1 Waiting 
+ Container companion-lock-test-64778-memory-1 Waiting 
+ Container companion-lock-test-64778-migrate-memory-1 Waiting 
+ Container companion-lock-test-64778-migrate-memory-1 Exited 
+ Container companion-lock-test-64778-postgres-1 Healthy 
+ Container companion-lock-test-64778-memory-1 Healthy 
+AC-03: container restarted, checkpoint restored, budget and revocation enforced
+OPENAPI_LIVE applyCommand 200 1
+OPENAPI_LIVE getWorkingState 200 2
+OPENAPI_LIVE getWorkingState 409 1
+OPENAPI_LIVE getWorkingState 422 1
+Targeted AC-03 OpenAPI validation completed

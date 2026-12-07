@@ -1,0 +1,3 @@
+memory sha256:a680d230594905145d3d398fe51dd3bc7f0c00a3e6a5094236995e85d4360f40: host=275, image=275, missing=0, extra=0, mismatch=0
+memory-profile-extraction-worker sha256:62d7ab27c7050fd36e1beedaf9812e9e78a097f6fec4d8cc9095b6e8549748b6: host=275, image=275, missing=0, extra=0, mismatch=0
+Bidirectional file byte comparison passed; dependency packages and image metadata not compared.

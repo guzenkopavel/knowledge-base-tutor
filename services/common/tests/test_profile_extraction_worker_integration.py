@@ -548,6 +548,49 @@ class ExtractionWorkerIntegrationTest(unittest.TestCase):
                                     self.assertEqual(db.execute('SELECT status,config_revision FROM memory_profile_extraction_jobs WHERE window_id=%s',
                                                                 (claimed[0],)).fetchone(),('done',3))
                                 raise RuntimeError('rollback race')
+                        # A model can return non-JSON after a successful HTTP
+                        # response. No proposal may be delivered; the job
+                        # must remain visible and eligible for a later retry.
+                        with self.assertRaisesRegex(RuntimeError, 'rollback malformed model'), db.transaction():
+                            worker._release(db, claimed[0], claimed[1], 'ready')
+                            db.execute("UPDATE memory_profile_extraction_jobs SET next_attempt=clock_timestamp()+interval '1 day' WHERE window_id<>%s", (claimed[0],))
+                            db.execute('UPDATE memory_profile_extraction_jobs SET next_attempt=clock_timestamp() WHERE window_id=%s', (claimed[0],))
+                            with patch.object(worker, 'schedule', return_value=None), \
+                                 patch.object(worker, 'dictionary', return_value=(2, [definition])), \
+                                 patch.object(worker, 'version', return_value=0), \
+                                 patch.object(worker, '_proposals', side_effect=json.JSONDecodeError('invalid', 'x', 0)) as malformed:
+                                self.assertTrue(worker.run_once(db, Engine()))
+                                malformed.assert_called_once()
+                            status, lease, delayed = db.execute('''SELECT status,lease_id,
+                              next_attempt>clock_timestamp() FROM memory_profile_extraction_jobs WHERE window_id=%s''',
+                              (claimed[0],)).fetchone()
+                            self.assertEqual((status, lease, delayed), ('extracting', None, True))
+                            self.assertEqual(db.execute('SELECT count(*) FROM memory_profile_extraction_items WHERE window_id=%s',
+                                                        (claimed[0],)).fetchone()[0], 0)
+                            db.execute('UPDATE memory_profile_extraction_jobs SET next_attempt=clock_timestamp() WHERE window_id=%s',
+                                       (claimed[0],))
+                            errors = []
+                            extracted_windows = []
+                            extract_original = worker._extract
+                            def capture_extract_error(*args):
+                                extracted_windows.append(args[2])
+                                try:
+                                    return extract_original(*args)
+                                except Exception as error:
+                                    errors.append(error)
+                                    raise
+                            with patch.object(worker, 'schedule', return_value=None), \
+                                 patch.object(worker, 'dictionary', return_value=(2, [definition])), \
+                                 patch.object(worker, 'recovery_version', return_value=0), \
+                                 patch.object(worker, '_extract', side_effect=capture_extract_error), \
+                                 patch.object(worker, '_proposals', return_value={}) as recovered:
+                                self.assertTrue(worker.run_once(db, Engine()))
+                                recovered.assert_called_once()
+                            self.assertEqual(errors, [])
+                            self.assertEqual(extracted_windows, [claimed[0]])
+                            self.assertEqual(db.execute('SELECT status FROM memory_profile_extraction_jobs WHERE window_id=%s',
+                                                        (claimed[0],)).fetchone()[0], 'done')
+                            raise RuntimeError('rollback malformed model')
                         worker._release(db, claimed[0], claimed[1], 'ready')
                         bad = requests.get(env['USER_PROFILE_API_URL'] + '/v1/internal/users/u/delegation-version',
                             headers={'Authorization': 'Bearer ' + apps[1], 'X-Expected-App': apps[0],

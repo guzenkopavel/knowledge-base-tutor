@@ -166,6 +166,12 @@ with psycopg.connect('', autocommit=True) as db:
         'value': 'красная шляпа'}, 'basis': {'inline': {'id': 'hat-source', 'rev': 1,
         'speaker': 'u', 'origin': 'form', 'at': now, 'modality': 'text',
         'text': 'Мне нравятся красные шляпы'}}}, 'hat')
+    before_forget = db.execute('SELECT clock_timestamp()').fetchone()[0].isoformat()
+    historical_lookup = {'purpose': 'direct_answer', 'lookup': {'by_refs': [removed['source']]},
+                         'view': {'mode': 'known', 'known_at': before_forget}}
+    visible_before_forget = post(app, path + '/recall', historical_lookup)
+    assert any(hit['evidence']['ref']['id'] == removed['source']['id']
+               for hit in visible_before_forget['hits']), visible_before_forget
     register(db, registration(app, 2, staging_config))
     deadline = time.monotonic() + 180
     while time.monotonic() < deadline:
@@ -241,6 +247,12 @@ with psycopg.connect('', autocommit=True) as db:
         forgotten = post(app, path + '/recall', {'purpose': 'direct_answer',
             'lookup': {'by_refs': [removed['source']]}})
         assert not old['hits'] and not forgotten['hits'], (old, forgotten)
+        historical_forgotten = post(app, path + '/recall', historical_lookup)
+        assert not historical_forgotten['hits'], historical_forgotten
+        historical_search = post(app, path + '/recall', {'purpose': 'direct_answer',
+            'lookup': {'query': 'красные шляпы'}, 'view': {'mode': 'known', 'known_at': before_forget}})
+        assert all(hit['evidence']['ref']['id'] != removed['source']['id']
+                   for hit in historical_search['hits']), historical_search
         hits = post(app, path + '/recall', {'purpose': 'direct_answer',
             'lookup': {'query': 'Какие шляпы мне нравятся?'}})['hits']
         assert all(hit['evidence']['ref']['id'] != removed['source']['id'] for hit in hits), hits
@@ -319,5 +331,6 @@ with psycopg.connect('', autocommit=True) as db:
     print('Partial AC-13: Hindsight to pgvector and back preserve correction, deletion and app isolation: OK')
     print('AC-13: existing checkpoint preserves continuation after cutover and rollback: OK')
     print('AC-13: paused input stays absent after cutover and rollback: OK')
+    print('AC-13: a previously visible forgotten source stays absent in historical lookup and search across cutover and rollback: OK')
     if real_semantics:
         print('Semantic rank: actual MiniLM embeddings return the relevant source first with a distractor indexed in both engines: OK')

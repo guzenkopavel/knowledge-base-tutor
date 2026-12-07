@@ -65,12 +65,25 @@ fi
 uv run --offline --script "$root/KnowledgeBase/discovery/experiments/memory-services/pilot_gateway.py" --port "$embedding_port" > "$encoder_log" 2>&1 &
 encoder_pid=$!
 python3 - "$embedding_port" <<'PY'
-import socket,sys,time
-for _ in range(120):
- try:
-  with socket.create_connection(('127.0.0.1',int(sys.argv[1])),timeout=.5): break
- except OSError: time.sleep(1)
-else: raise RuntimeError('local encoder did not start')
+import json, os, sys, time, urllib.error, urllib.request
+url = 'http://127.0.0.1:' + sys.argv[1] + '/v1/embeddings'
+deadline = time.monotonic() + 180
+while time.monotonic() < deadline:
+    request = urllib.request.Request(url, data=json.dumps({'input':['проверка готовности']}).encode(),
+        headers={'Authorization':'Bearer ' + os.environ['PILOT_GATEWAY_TOKEN'],
+                 'Content-Type':'application/json'})
+    try:
+        with urllib.request.urlopen(request, timeout=min(10, max(0.1, deadline-time.monotonic()))) as response:
+            data = json.load(response)
+        vector = data['data'][0]['embedding']
+        if len(vector) != 384 or any(type(value) not in (int,float) for value in vector):
+            raise ValueError('unexpected embedding dimensions or values')
+        print('Local MiniLM provider returned a 384-dimensional readiness embedding', flush=True)
+        break
+    except (OSError, ValueError, KeyError, IndexError, TypeError):
+        time.sleep(1)
+else:
+    raise RuntimeError('local encoder did not return a valid embedding within 180 seconds')
 PY
 if [ -n "$lockdir" ]; then
   compose up -d --no-build --pull never --wait --wait-timeout 180 memory user-profile agent-profile

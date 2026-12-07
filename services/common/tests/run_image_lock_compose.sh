@@ -254,6 +254,7 @@ compose exec -T user-profile python - profile < "$root/services/common/tests/che
 compose run --pull never --rm --no-deps -T migrate-agent-profile python - agent < "$root/services/common/tests/check_multiapp_erasure_compose.py"
 compose exec -T memory python - run < "$root/services/common/tests/check_multiapp_erasure_compose.py"
 export CUTOVER_APP_A=copy-a CUTOVER_APP_B=copy-b
+export CUTOVER_SNAPSHOT_DIR="$lockdir"
 compose run --pull never --rm --no-deps -T migrate-agent-profile python - <<'PY'
 import hashlib
 import psycopg

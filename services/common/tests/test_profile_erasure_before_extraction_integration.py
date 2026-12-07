@@ -181,6 +181,54 @@ class ErasureBeforeExtractionTest(unittest.TestCase):
                         with psycopg.connect(profile_dsn) as owner:
                             count = owner.execute('SELECT count(*) FROM user_profile_claims WHERE app_id=%s', (app,)).fetchone()[0]
                         self.assertEqual(count, 1, 'new post-erasure source was not extracted')
+                        # A different user has no cached owner version. An outage
+                        # at capture must preserve the message but never infer a
+                        # causal baseline from the owner's later recovery.
+                        register_contact(db, {'app_id': app, 'tenant': 'studio', 'principal': 'backend',
+                            'user': 'offline-user', 'persona': 'p', 'relation': 'offline-r', 'channel': 'web',
+                            'audience': 'private', 'speakers': [{'role': 'user', 'id': 'offline-user'}]})
+                        with psycopg.connect(profile_dsn) as owner:
+                            register_subject(owner, {'app_id': app, 'tenant': 'studio',
+                                'principal': 'backend', 'user': 'offline-user'})
+                        offline_session = requests.post(memory_url + '/v1/sessions',
+                            headers=headers | {'Idempotency-Key': 'offline-open'}, json={
+                                'client_session': 'offline', 'select': {'user': 'offline-user',
+                                'persona': 'p', 'channel': 'web', 'audience': 'private'}}, timeout=10)
+                        self.assertEqual(offline_session.status_code, 200, offline_session.text)
+                        osession = offline_session.json()
+                        with patch('services.memory.profile_source_baseline.version', side_effect=MutationUnavailable()):
+                            missing = requests.post(memory_url + '/v1/sessions/' + osession['session_id'] + '/events',
+                                headers=headers | {'Idempotency-Key': 'no-baseline'}, json={
+                                    'write_ref': osession['write_ref'], 'policy_epoch': osession['stamp']['policy_epoch'],
+                                    'branch_rev': osession['stamp']['branch_rev'], 'event': {'meta': {
+                                    'event_id': 'no-baseline', 'turn_id': 'no-baseline', 'source_id': 'no-baseline',
+                                    'source_rev': 1, 'role': 'user', 'speaker': 'offline-user',
+                                    'origin': 'conversation', 'at': '2026-01-03T00:00:00Z', 'modality': 'text'},
+                                    'data': {'kind': 'message', 'stage': 'final_input', 'text': 'Я играю на альте'}}}, timeout=10)
+                        self.assertEqual(missing.status_code, 200, missing.text)
+                        missing_source = missing.json()['source']['id']
+                        self.assertIsNone(db.execute('SELECT 1 FROM memory_source_profile_baselines WHERE source_id=%s',
+                                                     (missing_source,)).fetchone())
+                        while register_outbox(db): pass
+                        db.execute("UPDATE memory_engine_jobs SET status='published' WHERE source_id=%s", (missing_source,))
+                        pin_published(db)
+                        offline_bank = db.execute('SELECT bank_id FROM memory_engine_jobs WHERE source_id=%s',
+                                                  (missing_source,)).fetchone()[0]
+                        with db.transaction():
+                            missing_window = capture_window(db, (app, 'studio', 'offline-user', 'p'), offline_bank,
+                                                            limit=1, minimum=1, unassigned=True)
+                            self.assertTrue(enqueue_window(db, missing_window))
+                            db.execute("UPDATE memory_engine_window_runs SET status='summarized' WHERE window_id=%s", (missing_window,))
+                        for _ in range(5): worker.run_once(db, Engine())
+                        self.assertEqual(db.execute('''SELECT reason FROM memory_profile_extraction_exclusions
+                          WHERE window_id=%s AND source_id=%s''', (missing_window, missing_source)).fetchone(),
+                          ('missing_baseline',))
+                        self.assertTrue(any(item['kind'] == 'profile_extraction_exclusion'
+                            and item['status'] == 'missing_baseline' and item['count'] == 1
+                            for item in observe(db, app)['queues']))
+                        with psycopg.connect(profile_dsn) as owner:
+                            self.assertEqual(owner.execute('''SELECT count(*) FROM user_profile_claims
+                              WHERE app_id=%s AND user_id=%s''', (app, 'offline-user')).fetchone()[0], 0)
         finally:
             for server, thread, sock in servers:
                 server.should_exit = True; thread.join(timeout=5); sock.close()

@@ -7,6 +7,7 @@ import urllib.request
 
 base = 'http://127.0.0.1:' + os.environ['AGENT_PROFILE_PORT'] + '/v1'
 phase = sys.argv[1]
+snapshot_dir = os.environ['CUTOVER_SNAPSHOT_DIR']
 
 
 def call(app, method, path, body, key=None):
@@ -41,6 +42,12 @@ for app, name in [(os.getenv('CUTOVER_APP_A', 'cutover-one'), 'Первая'),
                          'retired-variant')
         assert status == 200, status
     elif phase == 'snapshot':
+        status, original = call(app, 'POST', '/personas/p/resolve', {'variant_id': 'mine'})
+        assert status == 200 and original['base_revision'] == 1 and original['variant_revision'] == 1, (status, original)
+        status, published = call(app, 'GET', '/personas/p/versions/1', {})
+        assert status == 200, (status, published)
+        with open(os.path.join(snapshot_dir, app + '.json'), 'x', encoding='utf-8') as output:
+            json.dump({'resolved': original, 'published': published}, output, ensure_ascii=False, sort_keys=True)
         status, result = call(app, 'POST', '/personas/retired/resolve', {'variant_id': 'mine'})
         assert (status == 200 and result['card']['name'] == name
                 and result['card']['tone']['length'] == 'compact'), (status, result)
@@ -49,9 +56,14 @@ for app, name in [(os.getenv('CUTOVER_APP_A', 'cutover-one'), 'Первая'),
             status, _ = call(app, 'POST', '/personas/retired/retirement', {'expected_revision': 1}, 'retire')
             assert status == 200, status
     elif phase == 'check':
+        with open(os.path.join(snapshot_dir, app + '.json'), encoding='utf-8') as input_file:
+            baseline = json.load(input_file)
         status, result = call(app, 'POST', '/personas/p/resolve', {'variant_id': 'mine'})
         assert status == 200 and result['card']['name'] == name, (status, result)
         assert result['card']['tone']['length'] == 'compact', result
+        assert result == baseline['resolved'], (app, result, baseline['resolved'])
+        status, published = call(app, 'GET', '/personas/p/versions/1', {})
+        assert status == 200 and published == baseline['published'], (app, status, published, baseline['published'])
         status, result = call(app, 'POST', '/personas/retired/resolve', {})
         assert status == (404 if app == os.getenv('CUTOVER_APP_A', 'cutover-one') else 200), (app, status, result)
         status, result = call(app, 'POST', '/personas/retired/resolve', {'variant_id': 'mine'})
@@ -71,4 +83,4 @@ for app, name in [(os.getenv('CUTOVER_APP_A', 'cutover-one'), 'Первая'),
 if phase == 'snapshot':
     print('Agent Profile: both applications resolve the card before retirement and cutover: OK')
 elif phase == 'check':
-    print('Agent Profile: retired card, historical version, variant and receipt remain fenced; neighbour survives: OK')
+    print('Agent Profile: complete pinned card and published revision survive; retirement and neighbour remain fenced: OK')

@@ -67,15 +67,33 @@ def install_error_handler(app, *, include_request_id=True):
     from fastapi.responses import JSONResponse
     from fastapi.exceptions import RequestValidationError
 
+    def memory_profile_error(request):
+        route = request.scope.get('route')
+        return include_request_id and getattr(route, 'path', None) in {
+            '/v1/sessions/{session_id}/turn-inputs',
+            '/v1/internal/evidence/check', '/v1/internal/evidence/check-ingest',
+            '/v1/internal/evidence/check-origin', '/v1/internal/evidence/confirm',
+            '/v1/internal/profile-changes',
+        }
+
     @app.exception_handler(RequestValidationError)
     async def handle_validation_error(request, exc):
         result = {"code": "invalid_request", "message": "Invalid request"}
-        if include_request_id:
+        if include_request_id and not memory_profile_error(request):
             result['request_id'] = str(uuid4())
         return JSONResponse(status_code=400, content=result)
 
     @app.exception_handler(HTTPException)
     async def handle_http_error(request, exc):
+        if memory_profile_error(request):
+            detail = exc.detail if isinstance(exc.detail, dict) else {}
+            code = detail.get('code', 'invalid_request' if exc.status_code < 500 else 'unavailable')
+            if exc.status_code == 403 and code == 'memory_disabled':
+                code = 'forbidden'
+            if exc.status_code == 422 and code == 'invalid_request':
+                code = 'invalid_value'
+            return JSONResponse(status_code=exc.status_code, content={
+                'code': code, 'message': detail.get('message', 'Request could not be processed')}, headers=exc.headers)
         if not include_request_id:
             if isinstance(exc.detail, dict) and {'code', 'message'}.issubset(exc.detail):
                 result = {'code': exc.detail['code'], 'message': exc.detail['message']}

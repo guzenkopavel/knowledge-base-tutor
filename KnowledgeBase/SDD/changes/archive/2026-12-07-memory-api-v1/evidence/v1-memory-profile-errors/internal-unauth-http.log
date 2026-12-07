@@ -1,0 +1,5 @@
+OPENAPI_LIVE checkMemoryEvidence 401 1
+OPENAPI_LIVE checkMemoryIngestEvidence 401 1
+OPENAPI_LIVE checkMemoryOriginEvidence 401 1
+OPENAPI_LIVE invalidateProfile 401 1
+OPENAPI_LIVE orderProfileConfirmation 401 1

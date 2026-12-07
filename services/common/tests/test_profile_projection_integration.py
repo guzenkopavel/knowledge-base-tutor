@@ -18,6 +18,48 @@ PORT = os.environ.get('TEST_PG_PORT')
 
 @unittest.skipUnless(PORT, 'requires disposable PostgreSQL')
 class ProfileProjectionTest(unittest.TestCase):
+    def test_independent_requested_field_without_memory_authority(self):
+        import psycopg
+        from psycopg.types.json import Jsonb
+        from services.user_profile.memory_evidence_client import EvidenceUnavailable
+        dsn = f'postgresql://companion_user_profile:test-user@127.0.0.1:{PORT}/companion_user_profile'
+        app = 'profile-independent-field'
+        with psycopg.connect(dsn) as db:
+            migrate(db, 'user-profile')
+            register(db, {'app_id': app, 'config_revision': 1, 'config': {}, 'tenants': ['studio'],
+                'credential': {'sha256': hashlib.sha256(app.encode()).hexdigest(), 'principal': 'backend',
+                    'permissions': ['profile.project'], 'tenants': ['studio']}})
+            register_subject(db, {'app_id': app, 'tenant': 'studio', 'principal': 'backend', 'user': 'u7'})
+            register_projection(db, {'app_id': app, 'tenant': 'studio', 'principal': 'backend', 'user': 'u7',
+                'persona': 'mira', 'relation': 'r1', 'channel': 'web', 'audience': 'private', 'scene': None,
+                'branch': 'main', 'allow_initiative': False})
+            db.execute("INSERT INTO user_profile_state(app_id,tenant_id,user_id,profile_version) VALUES (%s,'studio','u7',2)", (app,))
+            for claim, fact, basis in (
+                ('independent-form', {'field':'human.name','value':'Лина','kind':'stated_fact'},
+                 {'type':'setting','form_id':'name'}),
+                ('memory-other-field', {'field':'music.instrument','value':'альт','kind':'stated_fact'},
+                 {'type':'memory','proofs':['proof-unavailable']}),
+            ):
+                db.execute("INSERT INTO user_profile_claims(claim_id,app_id,tenant_id,user_id,current_revision) VALUES (%s,%s,'studio','u7',1)", (claim,app))
+                db.execute('''INSERT INTO user_profile_claim_revisions
+                    (claim_id,revision,profile_version,state,fact,qualifier,basis,initiative)
+                    VALUES (%s,1,2,'active',%s,%s,%s,'deny')''', (claim,Jsonb(fact),Jsonb({}),Jsonb(basis)))
+        with patch.dict(os.environ, {'COMPANION_SERVICE':'user-profile','DATABASE_URL':dsn}):
+            client = TestClient(create_app())
+        with psycopg.connect(dsn) as db:
+            now = db.execute('SELECT clock_timestamp()').fetchone()[0].isoformat()
+        request = {'read_id':'independent-only','scope':{'tenant':'studio','user':'u7','persona':'mira',
+            'relation':'r1','channel':'web','audience':'private','scene':None,'branch':'main'},
+            'as_of':now,'known_at':now,'mode':'live','fields':['human.name']}
+        with patch('services.user_profile.memory_admission.check_evidence', side_effect=EvidenceUnavailable()):
+            response = client.post('/v1/users/u7/views',headers={'Authorization':'Bearer '+app},json=request)
+        self.assertEqual(response.status_code,200,response.text)
+        self.assertEqual([item['value'] for item in response.json()['features']],['Лина'])
+        with patch('services.user_profile.memory_admission.check_evidence', side_effect=EvidenceUnavailable()):
+            required = client.post('/v1/users/u7/views',headers={'Authorization':'Bearer '+app},
+                json=request | {'read_id':'memory-required','fields':['music.instrument']})
+        self.assertEqual(required.status_code,503,required.text)
+
     def test_uncommitted_profile_fact_is_not_known_before_commit(self):
         import psycopg
         from psycopg.types.json import Jsonb

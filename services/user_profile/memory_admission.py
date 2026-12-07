@@ -115,12 +115,15 @@ def admit_read(connection, identity, user, recipient=None, request=None, only_cl
                     raise StaleProjection()
                 raise ProjectionDenied()
         now = connection.execute('SELECT clock_timestamp()').fetchone()[0].isoformat()
+        requested_fields = request.fields if recipient is not None and request is not None else None
         rows = connection.execute('''SELECT c.claim_id,r.revision,r.fact,r.qualifier,r.basis
           FROM user_profile_claims c JOIN user_profile_claim_revisions r
           ON (r.claim_id,r.revision)=(c.claim_id,c.current_revision)
           WHERE (c.app_id,c.tenant_id,c.user_id)=(%s,%s,%s)
             AND r.state IN ('active','candidate','disputed') AND r.basis->>'type'='memory'
-            AND (%s::text IS NULL OR c.claim_id=%s)''', scope + (only_claim, only_claim)).fetchall()
+            AND (%s::text IS NULL OR c.claim_id=%s)
+            AND (%s::text[] IS NULL OR r.fact->>'field'=ANY(%s::text[]))''',
+            scope + (only_claim, only_claim, requested_fields, requested_fields)).fetchall()
     allowed = {}
     for claim_id, revision, fact, qualifier, basis in rows:
         eligible = []

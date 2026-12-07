@@ -23,6 +23,7 @@ if [ "$#" -gt 0 ]; then
 fi
 TEST_PG_PORT="$port" TEST_PG_CONTAINER="$container" "$PYTHON" -m unittest services.common.tests.test_memory_session_integration \
     services.common.tests.test_memory_events_integration services.common.tests.test_memory_records_integration \
+    services.common.tests.test_recall_anchor_expiry_integration \
     services.common.tests.test_occurrence_attempts_integration services.common.tests.test_occurrence_time \
     services.common.tests.test_occurrence_dispatch services.common.tests.test_occurrence_identity \
     services.common.tests.test_occurrence_models \

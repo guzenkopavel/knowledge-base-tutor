@@ -1,0 +1,58 @@
+{
+  "services": {
+    "agent-profile": {
+      "image": "sha256:3f8c8cc79415c77166a922143f767d6bfb8c47814774ab51698bb5631e2ae35b"
+    },
+    "hindsight": {
+      "image": "sha256:bed4b5e96be88bf438e6e0127b87fc22ebae470d58beb2720919c74fd82391b6"
+    },
+    "memory": {
+      "image": "sha256:a680d230594905145d3d398fe51dd3bc7f0c00a3e6a5094236995e85d4360f40"
+    },
+    "memory-embedding-worker": {
+      "image": "sha256:a680d230594905145d3d398fe51dd3bc7f0c00a3e6a5094236995e85d4360f40"
+    },
+    "memory-engine-worker": {
+      "image": "sha256:a680d230594905145d3d398fe51dd3bc7f0c00a3e6a5094236995e85d4360f40"
+    },
+    "memory-housekeeping": {
+      "image": "sha256:a680d230594905145d3d398fe51dd3bc7f0c00a3e6a5094236995e85d4360f40"
+    },
+    "memory-profile-extraction-worker": {
+      "image": "sha256:62d7ab27c7050fd36e1beedaf9812e9e78a097f6fec4d8cc9095b6e8549748b6"
+    },
+    "memory-profile-notice-worker": {
+      "image": "sha256:a680d230594905145d3d398fe51dd3bc7f0c00a3e6a5094236995e85d4360f40"
+    },
+    "migrate-agent-profile": {
+      "image": "sha256:a680d230594905145d3d398fe51dd3bc7f0c00a3e6a5094236995e85d4360f40"
+    },
+    "migrate-hindsight-fence": {
+      "image": "sha256:a680d230594905145d3d398fe51dd3bc7f0c00a3e6a5094236995e85d4360f40"
+    },
+    "migrate-memory": {
+      "image": "sha256:a680d230594905145d3d398fe51dd3bc7f0c00a3e6a5094236995e85d4360f40"
+    },
+    "migrate-user-profile": {
+      "image": "sha256:a680d230594905145d3d398fe51dd3bc7f0c00a3e6a5094236995e85d4360f40"
+    },
+    "postgres": {
+      "image": "sha256:ea96e1a928194d1e68177f53a4d05cf972ce6bbf2eeff6d7e94b447b95c6395c"
+    },
+    "prepare-agent-profile": {
+      "image": "sha256:3f8c8cc79415c77166a922143f767d6bfb8c47814774ab51698bb5631e2ae35b"
+    },
+    "profile-confirmation-recovery": {
+      "image": "sha256:a680d230594905145d3d398fe51dd3bc7f0c00a3e6a5094236995e85d4360f40"
+    },
+    "profile-notice-worker": {
+      "image": "sha256:a680d230594905145d3d398fe51dd3bc7f0c00a3e6a5094236995e85d4360f40"
+    },
+    "user-profile": {
+      "image": "sha256:a680d230594905145d3d398fe51dd3bc7f0c00a3e6a5094236995e85d4360f40"
+    },
+    "user-profile-housekeeping": {
+      "image": "sha256:a680d230594905145d3d398fe51dd3bc7f0c00a3e6a5094236995e85d4360f40"
+    }
+  }
+}

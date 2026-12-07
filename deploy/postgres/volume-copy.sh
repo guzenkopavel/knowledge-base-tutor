@@ -8,7 +8,7 @@ fi
 action=$1
 volume=$2
 archive=$3
-image='pgvector/pgvector@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd'
+image=${POSTGRES_COPY_IMAGE:-pgvector/pgvector@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd}
 case "$action" in backup|restore) ;; *) echo 'invalid action' >&2; exit 2;; esac
 valid_archive() {
     # Scan the complete stream before touching a restore target. A marker at
@@ -27,7 +27,7 @@ if [ "$action" = backup ]; then
     umask 077
     temporary=$(mktemp "${archive}.tmp.XXXXXXXX")
     trap 'rm -f "$temporary"' EXIT HUP INT TERM
-    docker run --rm --network none --mount "type=volume,src=$volume,dst=/data,readonly" \
+    docker run --pull never --rm --network none --mount "type=volume,src=$volume,dst=/data,readonly" \
         --entrypoint tar "$image" --numeric-owner -C /data -cf - . > "$temporary"
     # A cluster marker catches accidental copies of an empty or wrong volume.
     valid_archive "$temporary" || { echo 'not a PostgreSQL cluster' >&2; exit 1; }
@@ -38,10 +38,10 @@ if [ "$action" = backup ]; then
 else
     [ -f "$archive" ] || { echo 'archive not found' >&2; exit 1; }
     valid_archive "$archive" || { echo 'not a PostgreSQL cluster archive' >&2; exit 1; }
-    docker run --rm --network none --mount "type=volume,src=$volume,dst=/data" \
+    docker run --pull never --rm --network none --mount "type=volume,src=$volume,dst=/data" \
         --entrypoint sh "$image" -c 'test -z "$(ls -A /data)"' || {
             echo 'restore requires an empty volume' >&2; exit 1;
         }
-    docker run --rm -i --network none --mount "type=volume,src=$volume,dst=/data" \
+    docker run --pull never --rm -i --network none --mount "type=volume,src=$volume,dst=/data" \
         --entrypoint tar "$image" --numeric-owner -C /data -xf - < "$archive"
 fi

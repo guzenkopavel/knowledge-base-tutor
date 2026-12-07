@@ -951,19 +951,28 @@ class MemoryRecordsTest(unittest.TestCase):
             fresh=capture_window(db,('records-a','studio','u7','mira'),bank)
             self.assertTrue(enqueue_window(db,fresh))
             db.execute("UPDATE memory_engine_window_runs SET status='summarized' WHERE window_id=%s",(fresh,))
+        old_summary = 'Пользователь попросил: Теперь подробнее'
+        with patch.dict(os.environ,{'HINDSIGHT_API_URL':'http://unused'}), \
+             patch('services.memory.hindsight.Hindsight.summary',return_value=old_summary):
+            before_race = context(query='подробнее')
+            self.assertEqual(before_race.status_code,200,before_race.text)
+            self.assertIn(old_summary,before_race.json()['rendered'])
         def withdraw_during_fetch(_bank):
             nonlocal forget
             forget = client.post('/v1/sessions/' + first['session_id'] + '/commands',
                 headers={'Authorization': 'Bearer records-a', 'Idempotency-Key': 'forget'},
                 json={'op':'forget','if_version':allowed.json()['stamp']['version'],'area':'relation',
                       'target':{'source':revised['source']}})
-            return 'Отозванная проверочная сводка'
+            return old_summary
         forget=None
         with patch.dict(os.environ,{'HINDSIGHT_API_URL':'http://unused'}), \
              patch('services.memory.hindsight.Hindsight.summary',side_effect=withdraw_during_fetch):
             after_race=context(query='подробнее')
             self.assertEqual(after_race.status_code,200,after_race.text)
-            self.assertNotIn('Отозванная проверочная сводка',after_race.json()['rendered'])
+            self.assertNotIn(old_summary,after_race.json()['rendered'])
+        with patch.dict(os.environ,{'HINDSIGHT_API_URL':'http://unused'}), \
+             patch('services.memory.hindsight.Hindsight.summary',return_value=old_summary):
+            self.assertNotIn(old_summary,context(query='подробнее').json()['rendered'])
         self.assertEqual(forget.status_code, 200, forget.text)
         self.assertEqual(context(turn_id='turn-delete',anchor_packet_id=pre_forget).json()['code'],'stale_context')
         self.assertEqual(turn_inputs(pre_forget,'turn-delete').json()['code'],'stale_context')

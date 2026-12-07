@@ -1,0 +1,14 @@
+Locked 18 services to 5 local image IDs: /var/folders/vg/xc3bvfhj1ggbfhwl7yz_mqbw0000gn/T/tmp.UQy4T9Ogmn/images.json
+Verified 18 services and 5 local image IDs
+Release image comparison: 5 service images match
+ Network companion-extraction-copy-26158_engine Creating
+ Network companion-extraction-copy-26158_engine Created
+ Network companion-extraction-copy-26158_default Creating
+ Network companion-extraction-copy-26158_default Created
+ Volume companion-extraction-copy-26158_companion-postgres Creating
+ Volume companion-extraction-copy-26158_companion-postgres Created
+ Container companion-extraction-copy-26158-postgres-1 Creating
+ Container companion-extraction-copy-26158-postgres-1 Created
+ Container companion-extraction-copy-26158-postgres-1 Starting
+ Container companion-extraction-copy-26158-postgres-1 Started
+ Container companion-extraction-copy-26158-postgres-1 Waiting

@@ -53,6 +53,14 @@ for app,name in [('a','Мира'),('b','Вера')]:
     next_card=card | {'name':name+' 2', 'editable': [] if app=='a' else ['length']}
     status,published=call(app,'/mira/versions',{'expected_revision':1,'card':next_card},'publish')
     assert status==201 and published['revision']==2,published
+    status,catalog=call(app,'')
+    assert status==200 and any(item['persona_id']=='mira' and item['name']==name+' 2'
+                               for item in catalog['items']),(status,catalog)
+    status,versions=call(app,'/mira/versions')
+    assert status==200 and [item['revision'] for item in versions['items']]==[1,2],(status,versions)
+    status,variants=call(app,'/mira/variants')
+    assert status==200 and any(item['variant_id']=='mine' and item['base_revision']==1
+                               for item in variants['items']),(status,variants)
     status,effective=call(app,'/mira/resolve',{'variant_id':'mine'})
     assert status==200 and effective['card']['name']==name and effective['card']['tone']['length']=='compact',effective
     if app=='a':
@@ -78,3 +86,4 @@ assert call('a','/mira/versions/2')[0]==404
 assert call('b','/mira/resolve',{'variant_id':'mine'})[1]['card']['name']=='Вера'
 print('Compose Agent Profile network flow: pinned variants, retirement and application isolation: OK')
 print('Agent Profile: explicit rebase validates the new base editable fields: OK')
+print('Agent Profile: public catalog, versions and own variants returned through HTTP: OK')

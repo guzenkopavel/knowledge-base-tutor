@@ -1,0 +1,4 @@
+The image companion-memobase-control:dev already exists, renaming the old one with ID sha256:3648eb0bd878d8ea5310e3454d2cc46e9f531f29b75b016be6dcd173637e8a9b to empty string
+Loaded image: companion-memobase-control:dev
+The image companion-python:dev already exists, renaming the old one with ID sha256:ac6ce65c89dbb7cddf4ae85180edc459e52d7b78500c25baaa7370c64c1900a3 to empty string
+Loaded image: companion-python:dev

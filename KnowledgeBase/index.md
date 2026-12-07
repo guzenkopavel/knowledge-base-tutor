@@ -4,9 +4,9 @@
 
 ## Контракты сервисов
 
-- [Состав релиза v1 трёх сервисов](SDD/changes/memory-api-v1/spec.md#состав-релиза-v1), [установка на одной VPS](SDD/changes/memory-api-v1/design.md#развёртывание-на-одной-vps) и [план реализации](SDD/changes/memory-api-v1/tasks.md).
+- [Состав релиза v1 трёх сервисов](SDD/changes/archive/2026-12-07-memory-api-v1/spec.md#состав-релиза-v1), [установка на одной VPS](SDD/changes/archive/2026-12-07-memory-api-v1/design.md#развёртывание-на-одной-vps) и [план реализации](SDD/changes/archive/2026-12-07-memory-api-v1/tasks.md).
 - [Три внешних API — выбор компонентов, методы и примеры](discovery/service-api.md) и [коллекция Postman](discovery/service-api.postman_collection.json).
-- [Память v1 — руководство клиента](SDD/changes/memory-api-v1/client.md) и [OpenAPI](SDD/changes/memory-api-v1/openapi.yaml). Требования трёх владельцев собраны в [принятой дельте v1](SDD/changes/memory-api-v1/spec.md).
+- [Память v1 — руководство клиента](SDD/changes/archive/2026-12-07-memory-api-v1/client.md) и [OpenAPI](SDD/changes/archive/2026-12-07-memory-api-v1/openapi.yaml). Действующие требования: [Memory](SDD/specs/memory-api/spec.md), [User Profile](SDD/specs/user-profile/spec.md), [Agent Profile](SDD/specs/agent-profile/spec.md); [принятая дельта v1](SDD/changes/archive/2026-12-07-memory-api-v1/spec.md) сохранена в архиве.
 
 ## Исследования
 

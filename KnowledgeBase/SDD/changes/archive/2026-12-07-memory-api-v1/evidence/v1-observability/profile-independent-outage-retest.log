@@ -1,0 +1,37 @@
+test_independent_requested_field_without_memory_authority (services.common.tests.test_profile_projection_integration.ProfileProjectionTest.test_independent_requested_field_without_memory_authority) ... /tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/tmp/companion-implementation-venv/lib/python3.14/site-packages/pydantic/_internal/_generate_schema.py:2422: UnsupportedFieldAttributeWarning: The 'alias' attribute with value 'from' was provided to the `Field()` function, which has no effect in the context it was used. 'alias' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+  warnings.warn(
+ok
+test_configured_candidate_requires_explicit_correction_before_projection (services.common.tests.test_profile_projection_integration.ProfileProjectionTest.test_configured_candidate_requires_explicit_correction_before_projection) ... ok
+test_confirm_configured_goal_and_explanation_without_promoting_arbitrary_text (services.common.tests.test_profile_projection_integration.ProfileProjectionTest.test_confirm_configured_goal_and_explanation_without_promoting_arbitrary_text) ... ok
+test_conflict_resolves_when_one_preference_expires_without_new_version (services.common.tests.test_profile_projection_integration.ProfileProjectionTest.test_conflict_resolves_when_one_preference_expires_without_new_version) ... ok
+test_dictionary_extensions_cannot_create_automatic_instructions (services.common.tests.test_profile_projection_integration.ProfileProjectionTest.test_dictionary_extensions_cannot_create_automatic_instructions) ... ok
+test_dictionary_revision_remains_pinned_across_projection_pages (services.common.tests.test_profile_projection_integration.ProfileProjectionTest.test_dictionary_revision_remains_pinned_across_projection_pages) ... ok
+test_independent_requested_field_without_memory_authority (services.common.tests.test_profile_projection_integration.ProfileProjectionTest.test_independent_requested_field_without_memory_authority) ... ERROR
+test_instant_preference_invalidates_snapshot_after_one_microsecond (services.common.tests.test_profile_projection_integration.ProfileProjectionTest.test_instant_preference_invalidates_snapshot_after_one_microsecond) ... ok
+test_recipient_isolation_correction_and_revocation (services.common.tests.test_profile_projection_integration.ProfileProjectionTest.test_recipient_isolation_correction_and_revocation) ... ok
+test_structured_explanation_preference_requires_explicit_setting (services.common.tests.test_profile_projection_integration.ProfileProjectionTest.test_structured_explanation_preference_requires_explicit_setting) ... ok
+test_timed_preferences_are_never_applied_outside_their_window (services.common.tests.test_profile_projection_integration.ProfileProjectionTest.test_timed_preferences_are_never_applied_outside_their_window) ... ok
+test_uncommitted_profile_fact_is_not_known_before_commit (services.common.tests.test_profile_projection_integration.ProfileProjectionTest.test_uncommitted_profile_fact_is_not_known_before_commit) ... ok
+test_weekly_interval_checks_occurrences_after_effective_start (services.common.tests.test_profile_projection_integration.ProfileProjectionTest.test_weekly_interval_checks_occurrences_after_effective_start) ... ok
+test_admission_read_and_revocation_without_notice (services.common.tests.test_profile_memory_http_integration.MemoryProfileHttpTest.test_admission_read_and_revocation_without_notice) ... /tmp/companion-implementation-venv/lib/python3.14/site-packages/uvicorn/config.py:459: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  use_asgi_3 = asyncio.iscoroutinefunction(call)
+ok
+
+======================================================================
+ERROR: test_independent_requested_field_without_memory_authority (services.common.tests.test_profile_projection_integration.ProfileProjectionTest.test_independent_requested_field_without_memory_authority)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/test_profile_projection_integration.py", line 36, in test_independent_requested_field_without_memory_authority
+    db.execute("INSERT INTO user_profile_state(app_id,tenant_id,user_id,profile_version) VALUES (%s,'studio','u7',2)", (app,))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/companion-implementation-venv/lib/python3.14/site-packages/psycopg/connection.py", line 269, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.UniqueViolation: duplicate key value violates unique constraint "user_profile_state_pkey"
+DETAIL:  Key (app_id, tenant_id, user_id)=(profile-independent-field, studio, u7) already exists.
+
+----------------------------------------------------------------------
+Ran 14 tests in 21.374s
+
+FAILED (errors=1)

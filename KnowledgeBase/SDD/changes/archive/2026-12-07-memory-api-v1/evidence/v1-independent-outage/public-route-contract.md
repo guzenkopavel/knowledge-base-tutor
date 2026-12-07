@@ -1,0 +1,11 @@
+# Проверка маршрутной поверхности и примеров
+
+Текущая ветка `codex/research-user-memory`, HEAD `3ba3f86` и рабочее дерево; Python-исходники ранее сопоставлены с закреплёнными образами в `source-image-match.log`. Статическая проверка прочитала AST `services/memory/http.py` и `services/user_profile/http.py`: декораторы `router.get/post/...` с литеральным путём сопоставлены с методами `paths` OpenAPI без префикса `/v1`. При сравнении внешний маршрут определялся отсутствием префикса `/internal/`.
+
+- Memory: 11 публичных пар метод/путь в коде и 11 в `openapi.yaml` и `memory-profile.openapi.yaml`; отсутствующих с любой стороны нет.
+- User Profile: 8 публичных пар в коде и 8 в `user-profile.openapi.yaml`; отсутствующих с любой стороны нет.
+- Каждый маршрут, присутствующий в сопоставленных трёх документах, найден в коде. Дополнительные маршруты только в коде: Memory `POST /internal/evidence/prepare-confirmation`, `POST /internal/evidence/resolve-confirmation`; User Profile `GET /internal/dictionary`, `GET /internal/users/{user_id}/delegation-version`, `GET /internal/users/{user_id}/extraction-proof-presence`, `GET /internal/users/{user_id}/recovery-version`, `GET /internal/users/{user_id}/source-admission-version`, `POST /internal/users/{user_id}/extraction-fence`. Они являются служебными и не должны открываться внешним приложениям через прокси.
+- Agent Profile: отдельное сопоставление девяти маршрутов и HTTP-проверка закреплены в `tasks.md`, записи T-FINAL / поверхность Agent Profile и маршруты Agent Profile.
+- `uv run --offline --script KnowledgeBase/discovery/check_service_api_examples.py` — exit 0: проверено 28 методов и 56 пар запрос/ответ по схемам. Сначала системный `python3` не смог импортировать `jsonschema`; выполненный offline uv-прогон использовал зависимости, объявленные в скрипте.
+
+Это сравнение имён путей и методов и валидация примеров коллекции по документам. Они не подтверждают совместимость всех реальных ответов с JSON Schema, заголовков, кодов ошибок, ограничений полномочий или защиту прокси. AST-проверка не ищет динамически зарегистрированные маршруты; приложения намеренно имеют служебные и диагностические маршруты помимо договорной публичной поверхности.

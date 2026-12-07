@@ -1,0 +1,9 @@
+test_ambiguous_event_interval_never_becomes_an_exact_event (services.common.tests.test_memory_context.ContextTimeTest.test_ambiguous_event_interval_never_becomes_an_exact_event) ... ok
+test_boundaries_include_midnight_offset_change_and_applicability (services.common.tests.test_memory_context.ContextTimeTest.test_boundaries_include_midnight_offset_change_and_applicability) ... ok
+test_instructions_contain_no_user_text_and_budget_counts_separate_strings (services.common.tests.test_memory_context.ContextTimeTest.test_instructions_contain_no_user_text_and_budget_counts_separate_strings) ... ok
+test_lexical_question_preserves_websearch_operators (services.common.tests.test_memory_context.ContextTimeTest.test_lexical_question_preserves_websearch_operators) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.087s
+
+OK

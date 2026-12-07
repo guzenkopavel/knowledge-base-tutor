@@ -1,0 +1,7 @@
+Error response from daemon: No such image: sha256:23000eb6907d59b0211c759ec60598df554286a69e77bdc41f1f969bebb5dcae
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+  File "/home/pavel.guest/.local/share/uv/python/cpython-3.13.18-linux-aarch64-gnu/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['docker', 'tag', 'sha256:23000eb6907d59b0211c759ec60598df554286a69e77bdc41f1f969bebb5dcae', 'companion-python:dev']' returned non-zero exit status 1.
