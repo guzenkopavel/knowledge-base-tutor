@@ -77,7 +77,7 @@ def gateway_chat(body: dict, request: Request,
             scope = existing(connection, identity, session_id, key, body)
             check(connection, identity, session_id, scope, memory)
             routing = route(identity.app_id, scope[0], body.model)
-            url, token, model, injection_allowed = routing
+            url, token, model, injection_allowed, max_output_tokens, disable_reasoning = routing
             if memory is not None and memory.inject == 'gateway' and not injection_allowed:
                 raise GatewayUnavailable()
             with connection.transaction():
@@ -119,14 +119,14 @@ def gateway_chat(body: dict, request: Request,
             if route(identity.app_id, scope[0], body.model) != routing:
                 raise GatewayUnavailable()
             if body.stream:
-                upstream = open_stream(url, token, model, body, messages)
+                upstream = open_stream(url, token, model, body, messages, max_output_tokens, disable_reasoning)
                 iterator = stream(upstream, request.app.state.memory_connect, identity,
                     session_id, scope, memory, request_id, routing, body.model, body, receipts, defer_output)
                 return StreamingResponse(cancellable_stream(iterator, upstream,
                     request.app.state.memory_connect, request_id),
                     media_type='text/event-stream', headers={'X-Memory-Request-Id': request_id,
                     'Cache-Control': 'no-cache', 'X-Accel-Buffering': 'no'})
-            result = invoke(url, token, model, body, messages)
+            result = invoke(url, token, model, body, messages, max_output_tokens, disable_reasoning)
             if route(identity.app_id, scope[0], body.model) != routing:
                 raise GatewayUnavailable()
             revalidate_inputs(connection, identity, session_id, body, receipts)

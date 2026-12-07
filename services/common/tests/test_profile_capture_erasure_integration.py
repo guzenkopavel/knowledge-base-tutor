@@ -182,6 +182,10 @@ class CaptureErasureTest(unittest.TestCase):
                                     def profile_proposals(self, bank, sources, fields):
                                         return [{'source': sources[0]['id'], 'field': 'music.instrument', 'value': 'альт'}]
                                     def verify_profile_hypotheses(self, bank, sources, proposals): return {0}
+                                    def independent_profile_sources(self, bank, comparisons):
+                                        # The distinct activities below are independent
+                                        # synthetic attestations, not copied messages.
+                                        return set(range(len(comparisons)))
                                 for _ in range(4): worker.run_once(db, Engine())
                                 excluded = db.execute('''SELECT reason FROM memory_profile_extraction_exclusions
                                     WHERE window_id=%s AND source_id=%s''', (window, source)).fetchone()
@@ -205,8 +209,10 @@ class CaptureErasureTest(unittest.TestCase):
                             if user == 'gateway':
                                 later_body['memory']['inputs'][0]['meta'].update(
                                     {'event_id': 'event-later', 'turn_id': 'turn-later', 'source_id': 'source-later'})
+                                later_body['messages'][0]['content'] = 'В оркестре я играю на альте'
                             else:
                                 later_body['basis']['inline']['id'] = 'source-later'
+                                later_body['basis']['inline']['text'] = 'В оркестре я играю на альте'
                             later = requests.post(memory + path, headers=request_headers | {'Idempotency-Key': 'later'},
                                                   json=later_body, timeout=15)
                             self.assertEqual(later.status_code, 200, later.text)
@@ -214,8 +220,10 @@ class CaptureErasureTest(unittest.TestCase):
                             if user == 'gateway':
                                 pinned_body['memory']['inputs'][0]['meta'].update(
                                     {'event_id': 'event-pinned', 'turn_id': 'turn-pinned', 'source_id': 'source-pinned'})
+                                pinned_body['messages'][0]['content'] = 'На концерте я играю на альте'
                             else:
                                 pinned_body['basis']['inline']['id'] = 'source-pinned'
+                                pinned_body['basis']['inline']['text'] = 'На концерте я играю на альте'
                             pinned = requests.post(memory + path, headers=request_headers | {'Idempotency-Key': 'pinned'},
                                                    json=pinned_body, timeout=15)
                             self.assertEqual(pinned.status_code, 200, pinned.text)
@@ -223,8 +231,10 @@ class CaptureErasureTest(unittest.TestCase):
                             if user == 'gateway':
                                 stale_body['memory']['inputs'][0]['meta'].update(
                                     {'event_id': 'event-stale', 'turn_id': 'turn-stale', 'source_id': 'source-stale'})
+                                stale_body['messages'][0]['content'] = 'В ансамбле я играю на альте'
                             else:
                                 stale_body['basis']['inline']['id'] = 'source-stale'
+                                stale_body['basis']['inline']['text'] = 'В ансамбле я играю на альте'
                             stale = requests.post(memory + path, headers=request_headers | {'Idempotency-Key': 'stale'},
                                                   json=stale_body, timeout=15)
                             self.assertEqual(stale.status_code, 200, stale.text)
@@ -337,7 +347,10 @@ class CaptureErasureTest(unittest.TestCase):
                                   WHERE window_id=%s''', (stale_bank,dictionary_revision,stale_window))
                                 claim = worker._claim(db)
                                 self.assertEqual(claim[0], stale_window)
-                                with patch.object(worker,'source_admission_version',return_value=1):
+                                # Model the legacy worker, before it checked
+                                # owner proof membership at extraction time.
+                                with patch.object(worker,'source_admission_version',return_value=1), \
+                                     patch.object(worker,'extraction_proof_present',return_value=False):
                                     worker._extract(db, Engine(), stale_window, claim[1])
                                 self.assertEqual(db.execute('SELECT status FROM memory_profile_extraction_jobs WHERE window_id=%s',
                                                             (stale_window,)).fetchone(),('delivering',))

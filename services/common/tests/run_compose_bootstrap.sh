@@ -290,8 +290,9 @@ python3 "$root/services/common/tests/check_bootstrap_memory_flow.py"
 compose exec -T memory python -m services.memory.operations_status a | python3 -c '
 import json,sys
 result=json.load(sys.stdin)
-assert result["app_id"]=="a" and set(result)=={"app_id","queues","cleanup","window_retries"},result
+assert result["app_id"]=="a" and set(result)=={"app_id","queues","cleanup","window_retries","embedding_work"},result
 assert set(result["window_retries"])=={"waiting","max_retry_count","max_wait_seconds"},result
+assert set(result["embedding_work"])=={"ready_attempted","active_leases","max_attempts"},result
 assert all(set(item)=={"kind","status","count","oldest_age_seconds"} for item in result["queues"]),result
 assert set(result["cleanup"])=={"pending","pending_unknown_start","oldest_pending_seconds","completed_samples","max_last_duration_seconds"},result
 print("Memory operations status: Compose CLI returns per-app aggregate counters: OK")

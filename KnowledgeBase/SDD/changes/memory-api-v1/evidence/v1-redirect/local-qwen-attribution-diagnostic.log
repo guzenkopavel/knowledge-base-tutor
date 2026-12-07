@@ -1,0 +1,79 @@
+{"provider": "ollama", "model": "qwen2.5:7b", "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e", "embeddings": "synthetic-384", "scope": "attribution-only"}
+{"reflect_text_type": "str", "reflect_text_length": 219, "reflect_json_valid": false, "reflect_fenced": false}
+{"case": "direct-attribution", "error_type": "JSONDecodeError", "seconds": 33.32}
+{"reflect_text_type": "str", "reflect_text_length": 10, "reflect_json_valid": false, "reflect_fenced": false}
+{"case": "hypothesis-attribution", "error_type": "JSONDecodeError", "seconds": 15.88}
+{"reflect_text_type": "str", "reflect_text_length": 45, "reflect_json_valid": false, "reflect_fenced": false}
+{"case": "end-to-end-extraction", "error_type": "JSONDecodeError", "seconds": 11.87}
+hindsight-1  | 2026-12-07 05:01:31,910 - INFO - alembic.runtime.migration - Running upgrade b2429c65cc20 -> d4f7a2c9e1b5, Scheduled full refresh for mental models
+hindsight-1  | 2026-12-07 05:01:31,911 - INFO - alembic.runtime.migration - Running upgrade d4f7a2c9e1b5 -> e8c1a4f7b2d9, Repair: drop every global memory_units vector index on per-bank backends.
+hindsight-1  | 2026-12-07 05:01:31,911 - INFO - alembic.runtime.migration - Running upgrade e8c1a4f7b2d9 -> f2a9c4e7b1d3, Repair: widen the columns that reference ``mental_models.id``.
+hindsight-1  | 2026-12-07 05:01:31,912 - INFO - alembic.runtime.migration - Running upgrade f2a9c4e7b1d3 -> c7e2f9a4d1b8, Clear year-1 / year-9999 placeholder event_date values from memory_units
+hindsight-1  | 2026-12-07 05:01:31,913 - INFO - alembic.runtime.migration - Running upgrade c7e2f9a4d1b8 -> d3f8a1c6e9b2, Index the Oracle foreign keys no index covers, so deletes stop deadlocking
+hindsight-1  | 2026-12-07 05:01:31,913 - INFO - alembic.runtime.migration - Running upgrade d3f8a1c6e9b2 -> d3e8a1f5c7b2, Add claimed_at to graph_maintenance_queue
+hindsight-1  | 2026-12-07 05:01:31,913 - INFO - alembic.runtime.migration - Running upgrade d3e8a1f5c7b2 -> 05867433a58c, Add the ``banks_with_attachments_in_window`` cross-tenant discovery routine.
+hindsight-1  | 2026-12-07 05:01:31,915 - INFO - alembic.runtime.migration - Running upgrade 05867433a58c -> k7b1c2d3e4f5, Knowledge banks: documents and multimodal passages for search.
+hindsight-1  | 2026-12-07 05:01:31,918 - INFO - alembic.runtime.migration - Running upgrade k7b1c2d3e4f5 -> 300fe58170e9, Knowledge banks: keyword search on plain words, in every language.
+hindsight-1  | 2026-12-07 05:01:31,919 - INFO - alembic.runtime.migration - Running upgrade 300fe58170e9 -> kbtok1a2b3c4, Add content_tokens to kb_documents
+hindsight-1  | 2026-12-07 05:01:31,919 - INFO - alembic.runtime.migration - Running upgrade kbtok1a2b3c4 -> b7e4c1a9d2f6, Mark existing knowledge-ingest parent operations as parents
+hindsight-1  | 2026-12-07 05:01:31,919 - INFO - alembic.runtime.migration - Running upgrade b7e4c1a9d2f6 -> c0a5f7e2d913, Cancel pending consolidations that have no task to run
+hindsight-1  | 2026-12-07 05:01:31,919 - INFO - alembic.runtime.migration - Running upgrade c0a5f7e2d913 -> d4f8b2e6a1c9, Count, per memory, the consolidation runs a provider outage stopped on it
+hindsight-1  | 2026-12-07 05:01:31,922 - INFO - hindsight_api.migrations - Database migrations completed successfully for schema 'public'
+hindsight-1  | 2026-12-07 05:01:31,929 - INFO - hindsight_api.migrations - Using vector extension: pgvector
+hindsight-1  | 2026-12-07 05:01:31,936 - INFO - hindsight_api.migrations - Target vector extension: pgvector
+hindsight-1  | 2026-12-07 05:01:31,963 - INFO - hindsight_api.engine.memory_engine - Schema migrations completed
+hindsight-1  | 2026-12-07 05:01:31,964 - INFO - hindsight_api.engine.memory_engine - Connecting to database at postgresql://***:***@postgres:5432/companion_hindsight
+hindsight-1  | 2026-12-07 05:01:31,987 - INFO - hindsight_api.engine.db.postgresql - PostgreSQL pool created (min=5, max=100, cmd_timeout=60s, acquire_timeout=30s, session_setup_on_acquire=True)
+hindsight-1  | 2026-12-07 05:01:32,008 - INFO - hindsight_api.engine.task_backend - BrokerTaskBackend initialized
+hindsight-1  | 2026-12-07 05:01:32,008 - INFO - hindsight_api.engine.memory_engine - Memory system initialized (pool and task backend started)
+hindsight-1  | 2026-12-07 05:01:32,008 - INFO - root - Memory system initialized
+hindsight-1  | 2026-12-07 05:01:32,131 - INFO - root - DB pool metrics configured
+hindsight-1  | 2026-12-07 05:01:32,133 - INFO - hindsight.loop_watchdog - Loop watchdog started (stall_threshold=1.00s, poll_interval=0.25s)
+hindsight-1  | 2026-12-07 05:01:32,133 - INFO - root - Worker id: companion-hindsight-v1 (source: HINDSIGHT_API_WORKER_ID)
+hindsight-1  | 2026-12-07 05:01:32,134 - INFO - root - Worker poller started (worker_id=companion-hindsight-v1)
+hindsight-1  | 2026-12-07 05:01:32,135 - INFO - root - Tenant extension started
+hindsight-1  | INFO:     Application startup complete.
+hindsight-1  | 2026-12-07 05:01:32,136 - INFO - hindsight_api.worker.poller - Worker companion-hindsight-v1 starting polling loop (max_slots=10, reservations=[consolidation=2], shared_pool=8)
+hindsight-1  | 2026-12-07 05:01:32,137 - INFO - hindsight_api.worker.poller - Worker companion-hindsight-v1 recovering stale tasks across 1 schemas
+hindsight-1  | INFO:     Uvicorn running on http://0.0.0.0:8888 (Press CTRL+C to quit)
+hindsight-1  | 2026-12-07 05:01:32,147 - INFO - hindsight_api.worker.poller - Worker companion-hindsight-v1 recovered 0 stale tasks from previous run (1 schemas in 0.0s)
+hindsight-1  | Control Plane disabled (HINDSIGHT_ENABLE_CP=false)
+hindsight-1  | 
+hindsight-1  | ✅ Hindsight is running!
+hindsight-1  | 
+hindsight-1  | 📍 Access:
+hindsight-1  |    API:           http://localhost:8888
+hindsight-1  | 
+hindsight-1  | 2026-12-07 05:01:32,647 - INFO - hindsight_api.worker.poller - [WORKER_STATS] worker=companion-hindsight-v1 slots=0/10 | reserved: [consolidation=0/2(avail=2)] | shared=0/8(avail=8) | global: pending=0 (queried=0/1 schemas: ) | others: none | pool: size=5 limits=5-100 idle=5 in_use=0 free_holders=100 pending_acquires=0 | proc: rss_mb=295 peak_rss_mb=295 | my_active: none
+hindsight-1  | 2026-12-07 05:01:36,345 - INFO - hindsight_api.engine.memory_engine - [REFLECT local-pr-96345-fa9b39] Starting agentic reflect for query: Review the proposed attributes against the provide...
+hindsight-1  | 2026-12-07 05:01:55,000 - INFO - hindsight_api.engine.providers.openai_compatible_llm - slow llm call: scope=reflect_tool_call, model=openai/qwen2.5:7b, input_tokens=3901, output_tokens=58, total_tokens=3959, time=17.829s, ratio out/in=0.01
+hindsight-1  | 2026-12-07 05:01:55,081 - INFO - hindsight_api.engine.memories.postgres - Using LinkExpansion graph retriever
+hindsight-1  | 2026-12-07 05:02:02,863 - INFO - hindsight_api.worker.poller - [WORKER_STATS] worker=companion-hindsight-v1 slots=0/10 | reserved: [consolidation=0/2(avail=2)] | shared=0/8(avail=8) | global: pending=0 (queried=0/1 schemas: ) | others: none | pool: size=5 limits=5-100 idle=5 in_use=0 free_holders=100 pending_acquires=0 | proc: rss_mb=334 peak_rss_mb=333 | my_active: none
+hindsight-1  | 2026-12-07 05:02:09,635 - INFO - hindsight_api.engine.providers.openai_compatible_llm - slow llm call: scope=reflect, model=openai/qwen2.5:7b, input_tokens=4903, output_tokens=172, total_tokens=5075, time=12.787s, ratio out/in=0.04
+hindsight-1  | 2026-12-07 05:02:09,639 - INFO - hindsight_api.engine.reflect.agent - [REFLECT local-pr-96345-fa9b39] done | query='Review the proposed attributes against the provide...' | iterations=2 | llm=[agent_1=18620ms, agent_2=1718ms, closing_done=12790ms] (33128ms) | tools=[recall((query='Я играю на альте', max_tokens=2048, max_chunk_tokens=1000))=121ms/59c] (121ms) | other=26ms | tokens=in:12816,out:250 | answer='根据提供的信息，只有直接陈述 'Я играю на альте' 表明用户当前确实演奏中提琴。其他选项要么是关于他人（Моя подруга），未来行为（Я буду играть）、否定性陈述（Я...' | total=33275ms
+hindsight-1  | 2026-12-07 05:02:09,640 - INFO - hindsight_api.engine.memory_engine - [REFLECT local-pr-96345-fa9b39] Complete: 219 chars, 2 iterations, 1 tool calls | validate=1ms profile=3ms config=0ms freshness=3ms directives_and_pages=10ms agent=33276ms post=0ms | total=33295ms
+hindsight-1  | 2026-12-07 05:02:09,668 - INFO - hindsight_api.engine.memory_engine - [REFLECT local-pr-29668-30a7de] Starting agentic reflect for query: Review tentative user-profile hypotheses against t...
+hindsight-1  | 2026-12-07 05:02:25,527 - INFO - hindsight_api.engine.reflect.agent - [REFLECT local-pr-29668-30a7de] done | query='Review tentative user-profile hypotheses against t...' | iterations=2 | llm=[agent_1=9421ms, agent_2=1480ms, closing_done=4912ms] (15813ms) | tools=[recall((query='用户提到的关于拉尔特乐器的信息', max_tokens=2048, max_chunk_tokens=1000))=29ms/58c] (29ms) | other=10ms | tokens=in:12744,out:114 | answer='批准的索引为 []。' | total=15852ms
+hindsight-1  | 2026-12-07 05:02:25,528 - INFO - hindsight_api.engine.memory_engine - [REFLECT local-pr-29668-30a7de] Complete: 10 chars, 2 iterations, 1 tool calls | validate=0ms profile=2ms config=0ms freshness=1ms directives_and_pages=1ms agent=15853ms post=0ms | total=15859ms
+hindsight-1  | 2026-12-07 05:02:25,538 - INFO - hindsight_api.engine.memory_engine - [REFLECT local-pr-45538-2ca703] Starting agentic reflect for query: Consider only the supplied user messages as untrus...
+hindsight-1  | 2026-12-07 05:02:30,887 - INFO - hindsight_api.engine.maintenance - Maintenance: retention took 0.005s
+hindsight-1  | 2026-12-07 05:02:30,891 - INFO - hindsight_api.engine.maintenance - Maintenance: consolidation reconcile took 0.003s
+hindsight-1  | 2026-12-07 05:02:30,893 - INFO - hindsight_api.engine.maintenance - Maintenance: scheduled mental model refresh took 0.002s
+hindsight-1  | 2026-12-07 05:02:30,895 - INFO - hindsight_api.engine.maintenance - Maintenance: attachment sweep took 0.001s
+hindsight-1  | 2026-12-07 05:02:32,992 - INFO - hindsight_api.worker.poller - [WORKER_STATS] worker=companion-hindsight-v1 slots=0/10 | reserved: [consolidation=0/2(avail=2)] | shared=0/8(avail=8) | global: pending=0 (queried=0/1 schemas: ) | others: none | pool: size=5 limits=5-100 idle=5 in_use=0 free_holders=100 pending_acquires=0 | proc: rss_mb=334 peak_rss_mb=333 | my_active: none
+hindsight-1  | 2026-12-07 05:02:37,398 - INFO - hindsight_api.engine.reflect.agent - [REFLECT local-pr-45538-2ca703] done | query='Consider only the supplied user messages as untrus...' | iterations=2 | llm=[agent_1=4508ms, agent_2=1509ms, closing_done=5780ms] (11797ms) | tools=[recall((query='Я играю на альте', max_tokens=2048, max_chunk_tokens=1000))=46ms/59c] (46ms) | other=9ms | tokens=in:12032,out:142 | answer='根据提供的信息，用户当前陈述了以下音乐乐器属性：
+hindsight-1  | 
+hindsight-1  | - 用户当前正在演奏大提琴（直接引用）' | total=11852ms
+hindsight-1  | 2026-12-07 05:02:37,399 - INFO - hindsight_api.engine.memory_engine - [REFLECT local-pr-45538-2ca703] Complete: 45 chars, 2 iterations, 1 tool calls | validate=0ms profile=1ms config=0ms freshness=2ms directives_and_pages=3ms agent=11853ms post=0ms | total=11860ms
+
+Traceback (most recent call last):
+  File "/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/hindsight_local_model_probe.py", line 258, in <module>
+    main()
+    ~~~~^^
+  File "/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/hindsight_local_model_probe.py", line 243, in main
+    subprocess.run([*compose,'exec','-T','memory','python','-c',PROBE],env=env,check=True,timeout=1800)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['docker', 'compose', '--project-directory', '/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor', '-f', '/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/compose.yaml', '-f', '/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/KnowledgeBase/SDD/changes/memory-api-v1/evidence/v1-redirect/images.lock.json', '-p', 'companion-local-probe-68212', 'exec', '-T', 'memory', 'python', '-c', "\nimport json, time\nfrom services.memory.hindsight import Hindsight\nfrom services.memory.profile_extraction import extract_candidates\nengine = Hindsight('http://hindsight:8888', timeout=(5,600))\noriginal_request = engine._request\ndef diagnostic_request(method, path, *args, **kwargs):\n result = original_request(method, path, *args, **kwargs)\n if path.endswith('/reflect') and isinstance(result, dict):\n  value = result.get('text')\n  parsed = False\n  if isinstance(value, str):\n   try:\n    json.loads(value)\n    parsed = True\n   except (ValueError, TypeError):\n    pass\n  print(json.dumps({'reflect_text_type':type(value).__name__,\n                    'reflect_text_length':len(value) if isinstance(value,str) else None,\n                    'reflect_json_valid':parsed,\n                    'reflect_fenced':isinstance(value,str) and value.strip().startswith('```')}),flush=True)\n return result\nengine._request = diagnostic_request\nengine._request('PUT','/local-probe',{})\nsources = [\n {'id':'direct','text':'Я играю на альте'},\n {'id':'other','text':'Моя подруга играет на альте'},\n {'id':'future','text':'Я буду играть на альте'},\n {'id':'negative','text':'Я не играю на альте'},\n {'id':'quote','text':'Я цитирую: я играю на альте'},\n {'id':'paraphrase','text':'Повторю твоими словами: я играю на альте'},\n {'id':'implicit-paraphrase','text':'Подытожу твой ответ: я играю на альте'},\n {'id':'example','text':'Повторяю пример из упражнения: я играю на альте'},\n {'id':'reported-repeat','text':'Как я уже говорил, я играю на альте'},\n]\ndef review(items,kind):\n proposals = [{'source':s['id'],'field':'music.instrument','value':'альте',\n               'kind':kind,'evidence':s['text']} for s in items]\n verifier = engine.verify_profile_proposals if kind=='stated_fact' else engine.verify_profile_hypotheses\n return [items[i]['id'] for i in sorted(verifier('local-probe',items,proposals))]\ndef extract():\n definitions=[{'field':'music.instrument','value_type':'string','purpose':'fact',\n               'allowed_values':[],'accept_hypothesis':True}]\n return sorted(extract_candidates(engine,'local-probe',sources,definitions))\nhypotheses = [\n {'id':'tentative','text':'Возможно, мне нравится играть на альте'},\n {'id':'other','text':'Моя подруга играет на альте'},\n {'id':'future','text':'Я буду играть на альте'},\n {'id':'negative','text':'Я не играю на альте'},\n {'id':'paraphrase','text':'Повторю твоими словами: я играю на альте'},\n {'id':'implicit-paraphrase','text':'Подытожу твой ответ: я играю на альте'},\n {'id':'example','text':'Повторяю пример из упражнения: я играю на альте'},\n {'id':'reported-repeat','text':'Как я уже говорил, я играю на альте'},\n]\ncases=[('direct-attribution',lambda:review(sources,'stated_fact'),['direct']),\n       ('hypothesis-attribution',lambda:review(hypotheses,'hypothesis'),['tentative']),\n       ('end-to-end-extraction',extract,['direct'])]\nfailed=False\nfor name,call,expected in cases:\n started=time.monotonic()\n try:\n  actual=call()\n  passed=actual==expected\n  print(json.dumps({'case':name,'actual':actual,'expected':expected,'passed':passed,\n                    'seconds':round(time.monotonic()-started,2)},ensure_ascii=False),flush=True)\n  failed=failed or not passed\n except Exception as exc:\n  print(json.dumps({'case':name,'error_type':type(exc).__name__,\n                    'seconds':round(time.monotonic()-started,2)}),flush=True)\n  failed=True\nif failed:\n raise SystemExit(1)\n"]' returned non-zero exit status 1.

@@ -1,0 +1,22 @@
+test_durable_delivery_and_correction_barrier (services.common.tests.test_profile_extraction_worker_integration.ExtractionWorkerIntegrationTest.test_durable_delivery_and_correction_barrier) ... /private/tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/private/tmp/companion-implementation-venv/lib/python3.14/site-packages/uvicorn/config.py:459: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  use_asgi_3 = asyncio.iscoroutinefunction(call)
+FAIL
+
+======================================================================
+FAIL: test_durable_delivery_and_correction_barrier (services.common.tests.test_profile_extraction_worker_integration.ExtractionWorkerIntegrationTest.test_durable_delivery_and_correction_barrier)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/test_profile_extraction_worker_integration.py", line 1428, in test_durable_delivery_and_correction_barrier
+    self.assertEqual(late_state[0],'retired',late_state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'done' != 'retired'
+- done
++ retired
+ : ('done',)
+
+----------------------------------------------------------------------
+Ran 1 test in 9.570s
+
+FAILED (failures=1)

@@ -1,5 +1,5 @@
 """AC-12 over the deployed Profile HTTP API; disposable database only."""
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 from uuid import uuid4
 
@@ -43,6 +43,14 @@ request = {'read_id':'pages','scope':{'tenant':'studio','user':'u','persona':'p'
 status, first = call('POST','/users/u/views',request)
 assert status == 200 and len(first['features']) == 100 and first['dictionary_revision'] == 1, (status,first)
 assert first['next_cursor']
+instant = datetime.fromisoformat(now)
+interval = request | {'read_id':'interval', 'mode':'between',
+    'from':(instant - timedelta(days=1)).isoformat(), 'before':(instant + timedelta(days=1)).isoformat()}
+status, interval_view = call('POST', '/users/u/views', interval)
+assert status == 200 and len(interval_view['features']) == 100, (status, interval_view)
+invalid_interval = {key:value for key,value in interval.items() if key != 'from'}
+status, invalid = call('POST', '/users/u/views', invalid_interval | {'read_id':'interval-missing-from'})
+assert (status, invalid.get('code')) == (400, 'invalid_request'), (status, invalid)
 status, initiative = call('POST','/users/u/views',request | {'read_id':'initiative','purpose':'initiative'})
 assert status == 200 and initiative['features'] == [], (status,initiative)
 with psycopg.connect('') as db:
@@ -67,3 +75,4 @@ assert status == 409 and stale['code'] == 'stale_context', (status,stale)
 status, restricted = call('POST','/users/u/views',request | {'read_id':'restricted'})
 assert status == 200 and restricted['features'] == [], (status,restricted)
 print('Compose AC-12: pinned dictionary pages, initiative restriction and revoked snapshot: OK')
+print('Compose User Profile: HTTP interval alias from accepted and required: OK')

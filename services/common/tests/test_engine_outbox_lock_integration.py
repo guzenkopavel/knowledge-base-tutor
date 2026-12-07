@@ -52,5 +52,20 @@ class OutboxLockTest(unittest.TestCase):
                                                (source,)).fetchone())
             claimant.rollback()
             register_outbox(observer)
-            self.assertIsNotNone(observer.execute('SELECT job_id FROM memory_engine_jobs WHERE source_id=%s',
-                                                  (source,)).fetchone())
+            job = observer.execute('SELECT job_id FROM memory_engine_jobs WHERE source_id=%s',
+                                   (source,)).fetchone()[0]
+        # The shared Compose cutover holds unrelated jobs to keep retain
+        # workers away. A full UPDATE lock also blocks the foreign-key check
+        # for an embedding task, whereas NO KEY UPDATE does not.
+        with psycopg.connect(dsn) as blocker, psycopg.connect(dsn) as scheduler:
+            blocker.execute('SELECT 1 FROM memory_engine_jobs WHERE job_id=%s FOR UPDATE', (job,))
+            scheduler.execute("SET LOCAL lock_timeout='250ms'")
+            with self.assertRaises(psycopg.errors.LockNotAvailable):
+                scheduler.execute("INSERT INTO memory_embedding_tasks(job_id,model_revision,dimensions) VALUES (%s,'lock-test',3)", (job,))
+            scheduler.rollback()
+            blocker.rollback()
+            blocker.execute('SELECT 1 FROM memory_engine_jobs WHERE job_id=%s FOR NO KEY UPDATE', (job,))
+            scheduler.execute("SET LOCAL lock_timeout='250ms'")
+            self.assertIsNone(scheduler.execute('SELECT job_id FROM memory_engine_jobs WHERE job_id=%s FOR UPDATE SKIP LOCKED', (job,)).fetchone())
+            scheduler.execute("INSERT INTO memory_embedding_tasks(job_id,model_revision,dimensions) VALUES (%s,'lock-test',3)", (job,))
+            scheduler.commit()

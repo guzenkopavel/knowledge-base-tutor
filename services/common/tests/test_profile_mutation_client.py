@@ -8,10 +8,29 @@ from unittest.mock import patch
 import requests
 
 from services.memory.profile_mutation_client import (MutationConflict, MutationRejected, MutationUnavailable,
-    submit, lookup, owner_pages, recovery_version, source_admission_version, fence_extraction)
+    submit, lookup, owner_pages, recovery_version, source_admission_version, fence_extraction,
+    extraction_proof_present)
 
 
 class ProfileMutationClientTest(unittest.TestCase):
+    def test_proof_presence_is_scoped_versioned_and_fails_closed(self):
+        class Response:
+            def __init__(self, code, value): self.status_code,self.value=code,value
+            def json(self): return self.value
+        with tempfile.TemporaryDirectory() as tmp:
+            routes=Path(tmp)/'routes.json'; routes.write_text(json.dumps({'a':{'t':'secret'}}))
+            with patch.dict(os.environ,{'MEMORY_PROFILE_ROUTES_FILE':str(routes),'USER_PROFILE_API_URL':'http://profile'}):
+                valid={'app_id':'a','tenant_id':'t','user_id':'u','profile_version':4,'present':True}
+                self.assertTrue(extraction_proof_present('a','t','u','proof',4,get=lambda *a,**kw:Response(200,valid)))
+                self.assertFalse(extraction_proof_present('a','t','u','proof',4,get=lambda *a,**kw:Response(200,valid | {'present':False})))
+                with self.assertRaises(MutationConflict):
+                    extraction_proof_present('a','t','u','proof',4,get=lambda *a,**kw:Response(200,valid | {'profile_version':5}))
+                for bad in (valid | {'app_id':'b'},valid | {'present':1},valid | {'profile_version':True}):
+                    with self.assertRaises(MutationUnavailable):
+                        extraction_proof_present('a','t','u','proof',4,get=lambda *a,**kw:Response(200,bad))
+                with self.assertRaises(MutationUnavailable):
+                    extraction_proof_present('a','t','u','proof',4,get=lambda *a,**kw:Response(503,{}))
+
     def test_extraction_fence_requires_a_strict_owner_receipt(self):
         class Response:
             def __init__(self,value): self.status_code,self.value=200,value

@@ -20,6 +20,13 @@ export AGENT_PROFILE_PORT=$(python3 -c 'import socket; s=socket.socket(); s.bind
 lock="$tmp/images.json"
 python3 deploy/lock-images.py "$lock"
 python3 deploy/lock-images.py --verify "$lock"
+if [ -n "${RELEASE_IMAGE_LOCK:-}" ]; then
+  python3 "$root/services/common/release_image_lock.py" "$RELEASE_IMAGE_LOCK" "$lock" \
+    --service postgres --service hindsight --service migrate-memory --service migrate-user-profile \
+    --service migrate-agent-profile --service migrate-hindsight-fence --service prepare-agent-profile \
+    --service memory --service user-profile --service agent-profile --service memory-housekeeping \
+    --service user-profile-housekeeping --service profile-confirmation-recovery --service memory-engine-worker
+fi
 python3 - "$lock" <<'PY'
 import json,sys
 print('Image lock IDs:', json.dumps(json.load(open(sys.argv[1]))['services'], sort_keys=True), flush=True)
@@ -53,7 +60,7 @@ sh deploy/postgres/volume-copy.sh backup "${project}_companion-postgres" "$tmp/c
 docker volume create "$volume" >/dev/null
 sh deploy/postgres/volume-copy.sh restore "$volume" "$tmp/cluster.tar"
 restored up -d --no-build --pull never --wait --wait-timeout 180
-verify_images postgres hindsight memory user-profile agent-profile
+verify_images postgres hindsight memory user-profile agent-profile memory-housekeeping user-profile-housekeeping profile-confirmation-recovery
 restored cp services/common/tests/fake_hindsight_restore_embeddings.py hindsight:/tmp/fake-hindsight-embeddings.py
 restored exec -d -T hindsight python /tmp/fake-hindsight-embeddings.py
 restored exec -T -e HINDSIGHT_FENCE_DATABASE_URL="$HINDSIGHT_DATABASE_URL" memory python - verify < services/common/tests/check_hindsight_volume_restore.py

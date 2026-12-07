@@ -22,7 +22,9 @@ from services.memory.occurrence_identity import occurrence_id
 from services.memory.register_contact import register_contact
 
 ROOT = Path(__file__).resolve().parents[3]
-DOC = yaml.safe_load((ROOT / 'KnowledgeBase/SDD/changes/memory-api-v1/openapi.yaml').read_text())
+from services.common.tests.change_paths import memory_api_change
+
+DOC = yaml.safe_load((memory_api_change(ROOT) / 'openapi.yaml').read_text())
 EXAMPLES = {key: value['value'] for key, value in DOC['components']['examples'].items()}
 FLOW = DOC['x-time-walkthrough']
 

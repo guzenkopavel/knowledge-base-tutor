@@ -58,6 +58,34 @@ def source_admission_version(app, tenant, user, since, *, get=requests.get):
     return _certified_version(app, tenant, user, since, 'source-admission-version', get=get)
 
 
+def extraction_proof_present(app, tenant, user, proof, baseline, *, get=requests.get):
+    """Check membership at a pinned owner version; failures never imply absence."""
+    try:
+        if not all(_id(item) for item in (app,tenant,user,proof)) or type(baseline) is not int or baseline < 0:
+            raise ValueError('invalid scope or proof')
+        token=read_routes(os.environ['MEMORY_PROFILE_ROUTES_FILE']).get((app,tenant))
+        if not token:
+            raise ValueError('missing route')
+        url=os.environ['USER_PROFILE_API_URL'].rstrip('/')+'/v1/internal/users/'+user+'/extraction-proof-presence'
+        response=get(url,params={'proof':proof},headers={'Authorization':'Bearer '+token,
+            'X-Expected-App':app,'X-Expected-Tenant':tenant,'X-Profile-Delegation':'durable-v1'},
+            timeout=(5,20),allow_redirects=False)
+        if response.status_code != 200:
+            raise ValueError('owner unavailable')
+        value=response.json()
+        if (not isinstance(value,dict) or set(value)!={'app_id','tenant_id','user_id','profile_version','present'}
+                or (value['app_id'],value['tenant_id'],value['user_id'])!=(app,tenant,user)
+                or type(value['profile_version']) is not int or type(value['present']) is not bool):
+            raise ValueError('invalid owner response')
+        if value['profile_version'] != baseline:
+            raise MutationConflict()
+        return value['present']
+    except MutationConflict:
+        raise
+    except (requests.RequestException,OSError,ValueError,TypeError,AttributeError,KeyError):
+        raise MutationUnavailable() from None
+
+
 def _certified_version(app, tenant, user, since, endpoint, *, get):
     try:
         if not all(_id(item) for item in (app,tenant,user)) or type(since) is not int or since < 0:

@@ -1,0 +1,233 @@
+test_registered_named_policy_is_scoped_and_changes_epoch (services.common.tests.test_memory_session_integration.MemorySessionTest.test_registered_named_policy_is_scoped_and_changes_epoch) ... /tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+ok
+test_scope_idempotency_concurrency_rotation_and_current_policy (services.common.tests.test_memory_session_integration.MemorySessionTest.test_scope_idempotency_concurrency_rotation_and_current_policy) ... ok
+test_anchored_semantic_query_uses_original_index_boundary (services.common.tests.test_memory_events_integration.MemoryEventsTest.test_anchored_semantic_query_uses_original_index_boundary) ... ok
+test_changes_paginates_mixed_sources_and_records (services.common.tests.test_memory_events_integration.MemoryEventsTest.test_changes_paginates_mixed_sources_and_records) ... ok
+test_provenance_revisions_pause_and_tool_ordering (services.common.tests.test_memory_events_integration.MemoryEventsTest.test_provenance_revisions_pause_and_tool_ordering) ... ok
+test_time_filter_finds_source_after_many_filtered_candidates (services.common.tests.test_memory_events_integration.MemoryEventsTest.test_time_filter_finds_source_after_many_filtered_candidates) ... ok
+test_upgrade_quarantines_mismatched_delivery_without_hiding_other_app (services.common.tests.test_memory_events_integration.MemoryEventsTest.test_upgrade_quarantines_mismatched_delivery_without_hiding_other_app) ... ok
+test_profile_recall_distinguishes_disabled_integration (services.common.tests.test_memory_records_integration.MemoryRecordsTest.test_profile_recall_distinguishes_disabled_integration) ... ok
+test_receipt_uses_durable_commit_time_and_recovers_after_lost_ack (services.common.tests.test_memory_records_integration.MemoryRecordsTest.test_receipt_uses_durable_commit_time_and_recovers_after_lost_ack) ... ok
+test_reminder_time_ambiguity_has_no_side_effects (services.common.tests.test_memory_records_integration.MemoryRecordsTest.test_reminder_time_ambiguity_has_no_side_effects) ... ok
+test_reminder_write_requires_current_named_policy_and_user_source (services.common.tests.test_memory_records_integration.MemoryRecordsTest.test_reminder_write_requires_current_named_policy_and_user_source) ... ok
+test_topical_context_includes_explicit_correction_before_indexing (services.common.tests.test_memory_records_integration.MemoryRecordsTest.test_topical_context_includes_explicit_correction_before_indexing) ... ok
+test_transactional_facts_basis_and_revision (services.common.tests.test_memory_records_integration.MemoryRecordsTest.test_transactional_facts_basis_and_revision) ... ok
+test_unknown_legacy_publication_is_isolated_by_application (services.common.tests.test_memory_records_integration.MemoryRecordsTest.test_unknown_legacy_publication_is_isolated_by_application) ... ok
+test_concurrent_claims_uncertain_outcome_and_app_isolation (services.common.tests.test_occurrence_attempts_integration.OccurrenceAttemptsTest.test_concurrent_claims_uncertain_outcome_and_app_isolation) ... ok
+test_dst_gap_and_explicit_repeated_local_time (services.common.tests.test_occurrence_time.OccurrenceTimeTest.test_dst_gap_and_explicit_repeated_local_time) ... ok
+test_exact_window_and_half_open_boundaries (services.common.tests.test_occurrence_time.OccurrenceTimeTest.test_exact_window_and_half_open_boundaries) ... ok
+test_handoff_deadline_never_crosses_quiet_or_dst_boundary (services.common.tests.test_occurrence_time.OccurrenceTimeTest.test_handoff_deadline_never_crosses_quiet_or_dst_boundary) ... ok
+test_quiet_hours_cross_midnight_and_cover_both_folds (services.common.tests.test_occurrence_time.OccurrenceTimeTest.test_quiet_hours_cross_midnight_and_cover_both_folds) ... ok
+test_poll_rechecks_owner_snapshot_and_local_barrier (services.common.tests.test_occurrence_dispatch.OccurrenceDispatchTest.test_poll_rechecks_owner_snapshot_and_local_barrier) ... ok
+test_reminder_end_condition_requires_definite_current_authority (services.common.tests.test_occurrence_dispatch.OccurrenceDispatchTest.test_reminder_end_condition_requires_definite_current_authority) ... ok
+test_scoped_stable_identifier_and_reschedule (services.common.tests.test_occurrence_identity.OccurrenceIdentityTest.test_scoped_stable_identifier_and_reschedule) ... ok
+test_supported_actions_and_invalid_commands (services.common.tests.test_occurrence_models.OccurrenceModelsTest.test_supported_actions_and_invalid_commands) ... ok
+test_checkpoint_invalidates_after_explicit_correction (services.common.tests.test_memory_rewind_integration.MemoryRewindTest.test_checkpoint_invalidates_after_explicit_correction) ... ok
+test_late_delivery_invalidates_checkpoint_and_enters_new_summary (services.common.tests.test_memory_rewind_integration.MemoryRewindTest.test_late_delivery_invalidates_checkpoint_and_enters_new_summary) ... ok
+test_revoked_tool_result_does_not_reopen_completed_call (services.common.tests.test_memory_rewind_integration.MemoryRewindTest.test_revoked_tool_result_does_not_reopen_completed_call) ... ok
+test_tool_boundary_revocation_and_monotone_sequences (services.common.tests.test_memory_rewind_integration.MemoryRewindTest.test_tool_boundary_revocation_and_monotone_sequences) ... ok
+test_controlled_clock_compact_restart_open_tool_and_revocation (services.common.tests.test_memory_temporal_integration.TemporalIntegrationTest.test_controlled_clock_compact_restart_open_tool_and_revocation) ... ok
+test_day_precision_across_dst_via_http (services.common.tests.test_memory_temporal_integration.TemporalIntegrationTest.test_day_precision_across_dst_via_http) ... ok
+test_knowledge_cutoff_does_not_include_uncommitted_write (services.common.tests.test_memory_temporal_integration.TemporalIntegrationTest.test_knowledge_cutoff_does_not_include_uncommitted_write)
+A cutoff before commit cannot include the subsequently published fact. ... ok
+test_live_typed_search_does_not_apply_expired_or_future_preferences (services.common.tests.test_memory_temporal_integration.TemporalIntegrationTest.test_live_typed_search_does_not_apply_expired_or_future_preferences) ... ok
+test_local_midnight_with_controlled_database_clock (services.common.tests.test_memory_temporal_integration.TemporalIntegrationTest.test_local_midnight_with_controlled_database_clock) ... ok
+test_subject_time_and_knowledge_time_respect_current_revocations (services.common.tests.test_memory_temporal_integration.TemporalIntegrationTest.test_subject_time_and_knowledge_time_respect_current_revocations) ... ok
+test_tail_scans_past_undelivered_messages_in_live_and_known_views (services.common.tests.test_memory_temporal_integration.TemporalIntegrationTest.test_tail_scans_past_undelivered_messages_in_live_and_known_views) ... ok
+test_unresolved_after_event_is_stored_but_not_applied (services.common.tests.test_memory_temporal_integration.TemporalIntegrationTest.test_unresolved_after_event_is_stored_but_not_applied) ... ok
+test_walkthrough (services.common.tests.test_time_walkthrough_integration.TimeWalkthroughIntegrationTest.test_walkthrough) ... ok
+test_embedding_worker_rechecks_revocation_after_provider (services.common.tests.test_memory_engine_quota_integration.EngineQuotaTest.test_embedding_worker_rechecks_revocation_after_provider) ... ok
+test_pre_send_timeout_frees_quota_but_unknown_retry_stays_fenced (services.common.tests.test_memory_engine_quota_integration.EngineQuotaTest.test_pre_send_timeout_frees_quota_but_unknown_retry_stays_fenced) ... ok
+test_quota_defer_allows_other_app_and_revoked_window_cleanup (services.common.tests.test_memory_engine_quota_integration.EngineQuotaTest.test_quota_defer_allows_other_app_and_revoked_window_cleanup) ... ok
+test_recovered_profile_inherits_owner_version_and_detects_edits (services.common.tests.test_memory_engine_quota_integration.EngineQuotaTest.test_recovered_profile_inherits_owner_version_and_detects_edits) ... ok
+test_two_apps_quota_and_concurrent_claims (services.common.tests.test_memory_engine_quota_integration.EngineQuotaTest.test_two_apps_quota_and_concurrent_claims) ... ok
+test_window_scans_past_retired_sources_before_applying_limit (services.common.tests.test_memory_engine_quota_integration.EngineQuotaTest.test_window_scans_past_retired_sources_before_applying_limit) ... ok
+test_deferred_jobs_do_not_delay_other_applications (services.common.tests.test_engine_source_authority_integration.EngineSourceAuthorityTest.test_deferred_jobs_do_not_delay_other_applications) ... ok
+test_embedding_binding_migration_preserves_existing_applications (services.common.tests.test_engine_source_authority_integration.EngineSourceAuthorityTest.test_embedding_binding_migration_preserves_existing_applications) ... ok
+test_embedding_retries_after_grant_is_revoked_and_restored (services.common.tests.test_engine_source_authority_integration.EngineSourceAuthorityTest.test_embedding_retries_after_grant_is_revoked_and_restored) ... ok
+test_retention_does_not_publish_after_grant_replacement (services.common.tests.test_engine_source_authority_integration.EngineSourceAuthorityTest.test_retention_does_not_publish_after_grant_replacement) ... ok
+test_speaker_revocation_closes_jobs_and_windows (services.common.tests.test_engine_source_authority_integration.EngineSourceAuthorityTest.test_speaker_revocation_closes_jobs_and_windows) ... ok
+test_locked_outbox_can_appear_empty_before_concurrent_commit (services.common.tests.test_engine_outbox_lock_integration.OutboxLockTest.test_locked_outbox_can_appear_empty_before_concurrent_commit) ... ok
+test_blank_operation_receipts_are_not_accepted (services.common.tests.test_hindsight_submission.HindsightSubmissionTest.test_blank_operation_receipts_are_not_accepted) ... ok
+test_missing_operation_is_distinct_from_malformed_response (services.common.tests.test_hindsight_submission.HindsightSubmissionTest.test_missing_operation_is_distinct_from_malformed_response) ... ok
+test_only_connection_timeout_is_known_not_sent (services.common.tests.test_hindsight_submission.HindsightSubmissionTest.test_only_connection_timeout_is_known_not_sent) ... ok
+test_operation_lists_reject_partial_or_unattributed_results (services.common.tests.test_hindsight_submission.HindsightSubmissionTest.test_operation_lists_reject_partial_or_unattributed_results) ... ok
+test_profile_reflect_accepts_only_a_complete_json_fence (services.common.tests.test_hindsight_submission.HindsightSubmissionTest.test_profile_reflect_accepts_only_a_complete_json_fence) ... ok
+test_redirect_does_not_forward_private_memory (services.common.tests.test_hindsight_submission.HindsightSubmissionTest.test_redirect_does_not_forward_private_memory) ... ok
+test_retain_distinguishes_connection_and_read_timeouts_at_each_step (services.common.tests.test_hindsight_submission.HindsightSubmissionTest.test_retain_distinguishes_connection_and_read_timeouts_at_each_step) ... ok
+test_summary_does_not_truncate_maximum_window (services.common.tests.test_hindsight_submission.HindsightSubmissionTest.test_summary_does_not_truncate_maximum_window) ... ok
+test_summary_must_have_current_nonblank_content (services.common.tests.test_hindsight_submission.HindsightSubmissionTest.test_summary_must_have_current_nonblank_content) ... ok
+test_summary_receives_all_pinned_source_text (services.common.tests.test_hindsight_submission.HindsightSubmissionTest.test_summary_receives_all_pinned_source_text) ... ok
+test_subset_must_match_each_release_service (services.common.tests.test_release_image_lock.ReleaseImageLockTest.test_subset_must_match_each_release_service) ... ok
+test_empty_response_keeps_pending_operation_without_resubmission (services.common.tests.test_engine_malformed_operation.MalformedOperationTest.test_empty_response_keeps_pending_operation_without_resubmission) ... ok
+test_ambiguous_operations_retire_the_snapshot (services.common.tests.test_window_unknown_receipt.UnknownReceiptTest.test_ambiguous_operations_retire_the_snapshot) ... ok
+test_unique_operation_restores_its_receipt (services.common.tests.test_window_unknown_receipt.UnknownReceiptTest.test_unique_operation_restores_its_receipt) ... ok
+test_capture_never_implicitly_includes_the_message_history (services.common.tests.test_gateway_models.GatewayModelsTest.test_capture_never_implicitly_includes_the_message_history) ... ok
+test_contract_examples_and_private_extension_removed (services.common.tests.test_gateway_models.GatewayModelsTest.test_contract_examples_and_private_extension_removed) ... ok
+test_unsupported_or_ambiguous_requests_are_rejected (services.common.tests.test_gateway_models.GatewayModelsTest.test_unsupported_or_ambiguous_requests_are_rejected) ... ok
+test_one_attempt_is_scoped_and_revocation_fences_delivery (services.common.tests.test_gateway_transit_integration.GatewayTransitTest.test_one_attempt_is_scoped_and_revocation_fences_delivery) ... ok
+test_malformed_route_is_unavailable_without_affecting_other_app (services.common.tests.test_gateway_route.GatewayRouteTest.test_malformed_route_is_unavailable_without_affecting_other_app) ... ok
+test_output_limit_is_scoped_and_strict (services.common.tests.test_gateway_route.GatewayRouteTest.test_output_limit_is_scoped_and_strict) ... ok
+test_reasoning_is_requested_only_when_explicit_for_http_and_sse (services.common.tests.test_gateway_route.GatewayRouteTest.test_reasoning_is_requested_only_when_explicit_for_http_and_sse) ... ok
+test_reasoning_setting_is_strict_and_scoped (services.common.tests.test_gateway_route.GatewayRouteTest.test_reasoning_setting_is_strict_and_scoped) ... ok
+test_stream_revocation_and_application_isolation (services.common.tests.test_gateway_sse_integration.GatewaySSETest.test_stream_revocation_and_application_isolation) ... /tmp/companion-implementation-venv/lib/python3.14/site-packages/uvicorn/config.py:459: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  use_asgi_3 = asyncio.iscoroutinefunction(call)
+ok
+test_profile_correction_stops_combined_stream (services.common.tests.test_gateway_profile_sse_integration.GatewayProfileSSETest.test_profile_correction_stops_combined_stream) ... /tmp/companion-implementation-venv/lib/python3.14/site-packages/pydantic/_internal/_generate_schema.py:2422: UnsupportedFieldAttributeWarning: The 'alias' attribute with value 'from' was provided to the `Field()` function, which has no effect in the context it was used. 'alias' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+  warnings.warn(
+ok
+test_buffered_response_rejects_ambiguous_json (services.common.tests.test_gateway_stream_parser.GatewayStreamParserTest.test_buffered_response_rejects_ambiguous_json) ... ok
+test_buffered_response_rejects_non_text_output (services.common.tests.test_gateway_stream_parser.GatewayStreamParserTest.test_buffered_response_rejects_non_text_output) ... ok
+test_compressed_chunked_stream_delivers_complete_events (services.common.tests.test_gateway_stream_parser.GatewayStreamParserTest.test_compressed_chunked_stream_delivers_complete_events) ... ok
+test_duplicate_or_unrecognized_fields_are_rejected (services.common.tests.test_gateway_stream_parser.GatewayStreamParserTest.test_duplicate_or_unrecognized_fields_are_rejected) ... ok
+test_fragmented_events_comments_and_incomplete_tail (services.common.tests.test_gateway_stream_parser.GatewayStreamParserTest.test_fragmented_events_comments_and_incomplete_tail) ... ok
+test_operator_output_limit_is_sent_in_both_modes (services.common.tests.test_gateway_stream_parser.GatewayStreamParserTest.test_operator_output_limit_is_sent_in_both_modes) ... ok
+test_provider_chunk_requires_single_text_choice (services.common.tests.test_gateway_stream_parser.GatewayStreamParserTest.test_provider_chunk_requires_single_text_choice) ... ok
+test_short_event_is_delivered_before_provider_continues (services.common.tests.test_gateway_stream_parser.GatewayStreamParserTest.test_short_event_is_delivered_before_provider_continues) ... ok
+test_unterminated_line_cannot_grow_without_bound (services.common.tests.test_gateway_stream_parser.GatewayStreamParserTest.test_unterminated_line_cannot_grow_without_bound) ... ok
+test_selected_sources_deduplicate_with_direct_api_and_batch_rolls_back (services.common.tests.test_gateway_capture_integration.GatewayCaptureTest.test_selected_sources_deduplicate_with_direct_api_and_batch_rolls_back) ... ok
+test_completed_worker_returns_its_result (services.common.tests.test_hindsight_race_wait.RaceWaitTest.test_completed_worker_returns_its_result) ... ok
+test_embedded_profile_scripts_remain_valid_python (services.common.tests.test_hindsight_race_wait.RaceWaitTest.test_embedded_profile_scripts_remain_valid_python) ... ok
+test_exhausted_model_budget_stops_waiting (services.common.tests.test_hindsight_race_wait.RaceWaitTest.test_exhausted_model_budget_stops_waiting) ... ok
+test_payment_failure_stops_waiting (services.common.tests.test_hindsight_race_wait.RaceWaitTest.test_payment_failure_stops_waiting) ... ok
+test_timeout_is_bounded (services.common.tests.test_hindsight_race_wait.RaceWaitTest.test_timeout_is_bounded) ... ok
+test_out_of_order_duplicate_and_isolation (services.common.tests.test_memory_profile_notices_integration.ProfileNoticeIntegrationTest.test_out_of_order_duplicate_and_isolation) ... ok
+test_lost_ack_expired_lease_and_app_isolation (services.common.tests.test_profile_notice_delivery_integration.ProfileNoticeDeliveryTest.test_lost_ack_expired_lease_and_app_isolation) ... ok
+test_scoped_idempotent_out_of_order_and_independent_sources (services.common.tests.test_profile_source_notices_integration.SourceNoticeTest.test_scoped_idempotent_out_of_order_and_independent_sources) ... ok
+test_acknowledgement_and_route_headers_are_checked (services.common.tests.test_profile_notice_worker.ProfileNoticeWorkerTest.test_acknowledgement_and_route_headers_are_checked) ... ok
+test_routes_are_scoped_and_reloaded (services.common.tests.test_profile_notice_worker.ProfileNoticeWorkerTest.test_routes_are_scoped_and_reloaded) ... ok
+test_confirmation_transport_fails_closed_and_preserves_conflict (services.common.tests.test_profile_memory_evidence_client.EvidenceClientTest.test_confirmation_transport_fails_closed_and_preserves_conflict) ... ok
+test_real_http_preserves_scope_and_complete_fact (services.common.tests.test_profile_memory_evidence_client.EvidenceClientTest.test_real_http_preserves_scope_and_complete_fact) ... ok
+test_scoped_credential_and_strict_decisions (services.common.tests.test_profile_memory_evidence_client.EvidenceClientTest.test_scoped_credential_and_strict_decisions) ... ok
+test_admission_read_and_revocation_without_notice (services.common.tests.test_profile_memory_http_integration.MemoryProfileHttpTest.test_admission_read_and_revocation_without_notice) ... ok
+test_receipt_is_serialized_with_revocation_and_is_idempotent (services.common.tests.test_profile_confirmation_authority_integration.ConfirmationAuthorityTest.test_receipt_is_serialized_with_revocation_and_is_idempotent) ... ok
+test_erasure_aborts_only_pending_for_subject (services.common.tests.test_profile_confirmation_journal_integration.ConfirmationJournalTest.test_erasure_aborts_only_pending_for_subject) ... ok
+test_isolation_atomic_decision_recovery_and_guard (services.common.tests.test_profile_confirmation_journal_integration.ConfirmationJournalTest.test_isolation_atomic_decision_recovery_and_guard) ... ok
+test_recovery_passes_blocked_application_across_pages (services.common.tests.test_profile_confirmation_journal_integration.ConfirmationJournalTest.test_recovery_passes_blocked_application_across_pages) ... ok
+test_recovery_scans_past_a_page_of_live_coordinators (services.common.tests.test_profile_confirmation_journal_integration.ConfirmationJournalTest.test_recovery_scans_past_a_page_of_live_coordinators) ... ok
+test_recovery_skips_live_coordinator_and_retries_uncertain_commit (services.common.tests.test_profile_confirmation_journal_integration.ConfirmationJournalTest.test_recovery_skips_live_coordinator_and_retries_uncertain_commit) ... ok
+test_change_projection_rejects_revision_at_or_before_baseline (services.common.tests.test_profile_projection_client.ProjectionPaginationTest.test_change_projection_rejects_revision_at_or_before_baseline) ... ok
+test_empty_continuation_after_nonempty_page_fails_closed (services.common.tests.test_profile_projection_client.ProjectionPaginationTest.test_empty_continuation_after_nonempty_page_fails_closed) ... ok
+test_missing_or_future_revision_time_is_not_trusted (services.common.tests.test_profile_projection_client.ProjectionPaginationTest.test_missing_or_future_revision_time_is_not_trusted) ... ok
+test_repeated_cursor_fails_closed (services.common.tests.test_profile_projection_client.ProjectionPaginationTest.test_repeated_cursor_fails_closed) ... ok
+test_same_assertion_with_different_revisions_fails_closed (services.common.tests.test_profile_projection_client.ProjectionPaginationTest.test_same_assertion_with_different_revisions_fails_closed) ... ok
+test_valid_pages_are_pinned (services.common.tests.test_profile_projection_client.ProjectionPaginationTest.test_valid_pages_are_pinned) ... ok
+test_valid_legacy_and_corrupt_matches (services.common.tests.test_profile_change_semantic_cursor.ProfileChangeSemanticCursorTest.test_valid_legacy_and_corrupt_matches) ... ok
+test_batch_validates_indices_and_vectors (services.common.tests.test_profile_vector_search.ProfileVectorSearchTest.test_batch_validates_indices_and_vectors) ... ERROR
+test_context_ranks_optional_matches_for_anchored_queries (services.common.tests.test_profile_vector_search.ProfileVectorSearchTest.test_context_ranks_optional_matches_for_anchored_queries) ... ok
+test_opt_in_threshold_and_provider_failure (services.common.tests.test_profile_vector_search.ProfileVectorSearchTest.test_opt_in_threshold_and_provider_failure) ... ok
+test_owner_requires_separate_grant_and_pages_batches (services.common.tests.test_profile_vector_search.ProfileVectorSearchTest.test_owner_requires_separate_grant_and_pages_batches) ... ok
+test_exclusion_and_identifier_against_postgres (services.common.tests.test_profile_text_search.ProfileTextSearchPostgresTest.test_exclusion_and_identifier_against_postgres) ... ok
+test_literal_fallback_does_not_override_websearch_operators (services.common.tests.test_profile_text_search.ProfileTextSearchTest.test_literal_fallback_does_not_override_websearch_operators) ... ok
+test_plain_identifiers_keep_substring_fallback (services.common.tests.test_profile_text_search.ProfileTextSearchTest.test_plain_identifiers_keep_substring_fallback) ... ok
+test_recognizes_explicit_websearch_constraints (services.common.tests.test_profile_text_search.ProfileTextSearchTest.test_recognizes_explicit_websearch_constraints) ... ok
+test_version_range_is_scoped_complete_and_rejects_user_changes (services.common.tests.test_profile_recovery_version_integration.ProfileRecoveryVersionTest.test_version_range_is_scoped_complete_and_rejects_user_changes) ... ok
+test_profile_snapshot_and_revocation_through_network (services.common.tests.test_memory_profile_context_integration.ProfileContextIntegrationTest.test_profile_snapshot_and_revocation_through_network) ... FAIL
+test_remember_recovery_and_revoked_source (services.common.tests.test_memory_profile_remember_integration.ProfileRememberIntegrationTest.test_remember_recovery_and_revoked_source) ... Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/pavel/.local/share/uv/python/cpython-3.14.6-macos-aarch64-none/lib/python3.14/unittest/__main__.py", line 18, in <module>
+    main(module=None)
+    ~~~~^^^^^^^^^^^^^
+  File "/Users/pavel/.local/share/uv/python/cpython-3.14.6-macos-aarch64-none/lib/python3.14/unittest/main.py", line 104, in __init__
+    self.runTests()
+    ~~~~~~~~~~~~~^^
+  File "/Users/pavel/.local/share/uv/python/cpython-3.14.6-macos-aarch64-none/lib/python3.14/unittest/main.py", line 270, in runTests
+    self.result = testRunner.run(self.test)
+                  ~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/Users/pavel/.local/share/uv/python/cpython-3.14.6-macos-aarch64-none/lib/python3.14/unittest/runner.py", line 257, in run
+    test(result)
+    ~~~~^^^^^^^^
+  File "/Users/pavel/.local/share/uv/python/cpython-3.14.6-macos-aarch64-none/lib/python3.14/unittest/suite.py", line 84, in __call__
+    return self.run(*args, **kwds)
+           ~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/pavel/.local/share/uv/python/cpython-3.14.6-macos-aarch64-none/lib/python3.14/unittest/suite.py", line 122, in run
+    test(result)
+    ~~~~^^^^^^^^
+  File "/Users/pavel/.local/share/uv/python/cpython-3.14.6-macos-aarch64-none/lib/python3.14/unittest/suite.py", line 84, in __call__
+    return self.run(*args, **kwds)
+           ~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/pavel/.local/share/uv/python/cpython-3.14.6-macos-aarch64-none/lib/python3.14/unittest/suite.py", line 122, in run
+    test(result)
+    ~~~~^^^^^^^^
+  File "/Users/pavel/.local/share/uv/python/cpython-3.14.6-macos-aarch64-none/lib/python3.14/unittest/suite.py", line 84, in __call__
+    return self.run(*args, **kwds)
+           ~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/pavel/.local/share/uv/python/cpython-3.14.6-macos-aarch64-none/lib/python3.14/unittest/suite.py", line 122, in run
+    test(result)
+    ~~~~^^^^^^^^
+  File "/Users/pavel/.local/share/uv/python/cpython-3.14.6-macos-aarch64-none/lib/python3.14/unittest/case.py", line 725, in __call__
+    return self.run(*args, **kwds)
+           ~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/pavel/.local/share/uv/python/cpython-3.14.6-macos-aarch64-none/lib/python3.14/unittest/case.py", line 669, in run
+    self._callTestMethod(testMethod)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/pavel/.local/share/uv/python/cpython-3.14.6-macos-aarch64-none/lib/python3.14/unittest/case.py", line 615, in _callTestMethod
+    result = method()
+  File "/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/test_memory_profile_remember_integration.py", line 235, in test_remember_recovery_and_revoked_source
+    lost_hidden=client.post(url+'/commands',headers=h | {'Idempotency-Key':'hidden-forget'},json=remove_hidden)
+  File "/tmp/companion-implementation-venv/lib/python3.14/site-packages/starlette/testclient.py", line 538, in post
+    return super().post(
+           ~~~~~~~~~~~~^
+        url,
+        ^^^^
+    ...<10 lines>...
+        extensions=extensions,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/companion-implementation-venv/lib/python3.14/site-packages/httpx/_client.py", line 1144, in post
+    return self.request(
+           ~~~~~~~~~~~~^
+        "POST",
+        ^^^^^^^
+    ...<11 lines>...
+        extensions=extensions,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/companion-implementation-venv/lib/python3.14/site-packages/starlette/testclient.py", line 437, in request
+    return super().request(
+           ~~~~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<11 lines>...
+        extensions=extensions,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/companion-implementation-venv/lib/python3.14/site-packages/httpx/_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/companion-implementation-venv/lib/python3.14/site-packages/httpx/_client.py", line 914, in send
+    response = self._send_handling_auth(
+        request,
+    ...<2 lines>...
+        history=[],
+    )
+  File "/tmp/companion-implementation-venv/lib/python3.14/site-packages/httpx/_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+        request,
+        follow_redirects=follow_redirects,
+        history=history,
+    )
+  File "/tmp/companion-implementation-venv/lib/python3.14/site-packages/httpx/_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "/tmp/companion-implementation-venv/lib/python3.14/site-packages/httpx/_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "/tmp/companion-implementation-venv/lib/python3.14/site-packages/starlette/testclient.py", line 340, in handle_request
+    raise exc
+  File "/tmp/companion-implementation-venv/lib/python3.14/site-packages/starlette/testclient.py", line 337, in handle_request
+    portal.call(self.app, scope, receive, send)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/companion-implementation-venv/lib/python3.14/site-packages/anyio/from_thread.py", line 347, in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/pavel/.local/share/uv/python/cpython-3.14.6-macos-aarch64-none/lib/python3.14/concurrent/futures/_base.py", line 449, in result
+    self._condition.wait(timeout)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/pavel/.local/share/uv/python/cpython-3.14.6-macos-aarch64-none/lib/python3.14/threading.py", line 369, in wait
+    waiter.acquire()
+    ~~~~~~~~~~~~~~^^
+KeyboardInterrupt

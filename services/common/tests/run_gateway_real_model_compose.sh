@@ -5,7 +5,15 @@ root=$(CDPATH= cd -- "$(dirname -- "$0")/../../.." && pwd)
 project="companion-gateway-model-$$"
 secret_dir=$(mktemp -d -t companion-gateway-model.XXXXXX)
 routes="$secret_dir/routes.json"
-cleanup() { docker compose --project-directory "$root" -f "$root/compose.yaml" -p "$project" down --volumes --remove-orphans >/dev/null 2>&1 || true; rm -rf "$secret_dir"; }
+lock_file=''
+compose() {
+  if [ -n "$lock_file" ]; then
+    docker compose --project-directory "$root" -f "$root/compose.yaml" -f "$lock_file" -p "$project" "$@"
+  else
+    docker compose --project-directory "$root" -f "$root/compose.yaml" -p "$project" "$@"
+  fi
+}
+cleanup() { compose down --volumes --remove-orphans >/dev/null 2>&1 || true; rm -rf "$secret_dir"; }
 trap cleanup EXIT HUP INT TERM
 export MODEL_PROBE_ROUTES="$routes"
 python3 - <<'PY'
@@ -21,9 +29,14 @@ if not key:
 if not key:
     raise SystemExit('OpenRouter credential unavailable')
 path=Path(os.environ['MODEL_PROBE_ROUTES'])
-path.write_text(json.dumps({'gateway-model-probe':{'studio':{'chat':{
-    'url':'https://openrouter.ai/api/v1/chat/completions','token':key,
-    'model':'google/gemini-3.5-flash','memory_injection':True}}}}),encoding='utf-8')
+route={
+    'url':os.environ.get('MODEL_PROBE_ROUTE_URL','https://openrouter.ai/api/v1/chat/completions'),
+    'token':os.environ.get('MODEL_PROBE_ROUTE_TOKEN',key),
+    'model':os.environ.get('MODEL_PROBE_MODEL','openai/gpt-4.1-nano'),
+    'memory_injection':True,'max_output_tokens':int(os.environ.get('MODEL_PROBE_MAX_OUTPUT_TOKENS','256'))}
+if os.environ.get('MODEL_PROBE_DISABLE_REASONING')=='1':
+    route['disable_reasoning']=True
+path.write_text(json.dumps({'gateway-model-probe':{'studio':{'chat':route}}}),encoding='utf-8')
 PY
 chmod 644 "$routes"
 export MEMORY_GATEWAY_ROUTES_FILE="$routes" MEMORY_GATEWAY_HASH_KEY=disposable-test-only-hash-key-32bytes
@@ -35,13 +48,35 @@ export HINDSIGHT_LLM_BASE_URL=http://127.0.0.1:1/v1 HINDSIGHT_LLM_MODEL=test HIN
 export HINDSIGHT_EMBEDDINGS_BASE_URL=http://127.0.0.1:1/v1 HINDSIGHT_EMBEDDINGS_MODEL=test
 export HINDSIGHT_EMBEDDINGS_DIMENSIONS=384 HINDSIGHT_EMBEDDINGS_API_KEY=test
 export MEMORY_PORT=0 USER_PROFILE_PORT=0 AGENT_PROFILE_PORT=0
-compose() { docker compose --project-directory "$root" -f "$root/compose.yaml" -p "$project" "$@"; }
-compose up -d --build --wait --wait-timeout 180 memory
+if [ "${LOCKED_IMAGES:-0}" = 1 ]; then
+    lock_file="$secret_dir/images.json"
+    python3 "$root/deploy/lock-images.py" "$lock_file"
+    python3 "$root/deploy/lock-images.py" --verify "$lock_file"
+    if [ -n "${RELEASE_IMAGE_LOCK:-}" ]; then
+        python3 "$root/services/common/release_image_lock.py" "$RELEASE_IMAGE_LOCK" "$lock_file" \
+            --service postgres --service migrate-memory --service memory
+    fi
+    compose up -d --no-build --pull never --wait --wait-timeout 180 memory
+    actual=$(docker inspect -f '{{.Image}}' "$(compose ps -q memory)")
+    expected=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["services"]["memory"]["image"])' "$lock_file")
+    test "$actual" = "$expected"
+    printf 'Memory image: %s\n' "$actual"
+else
+    if [ -n "${RELEASE_IMAGE_LOCK:-}" ]; then
+        echo 'RELEASE_IMAGE_LOCK requires LOCKED_IMAGES=1' >&2
+        exit 1
+    fi
+    compose up -d --build --wait --wait-timeout 180 memory
+fi
 result=$(compose exec -T memory python - < "$root/services/common/tests/check_gateway_real_model.py")
 printf '%s\n' "$result"
 case "$result" in
   *'Real model through Memory gateway: corrected fact used in first answer: OK'*) ;;
   *) echo 'Real model probe did not finish' >&2; exit 1 ;;
+esac
+case "$result" in
+  *'Real model through Memory gateway: independent fact preserved in first answer: OK'*) ;;
+  *) echo 'Real model independent fact probe did not finish' >&2; exit 1 ;;
 esac
 case "$result" in
   *'Real model through Memory gateway: client packet and selected capture after correction: OK'*) ;;

@@ -512,13 +512,35 @@ def prepare_context(connection, identity, session_id, body, semantic_documents=(
             from services.memory.engine_summaries import resolve_summaries
             optional.extend(resolve_summaries(connection,identity,session_id,body,scope,version,summary_candidates,query_sources))
         optional.extend(_checkpoint_blocks(connection, identity, session_id, body, summary))
+        # A typed explicit correction is authoritative before its supporting
+        # utterance reaches either semantic index. Search the already
+        # authorized current facts as well as their source text: a form may
+        # say only "альт" while the requested field is "instrument".
+        matched_records = set()
+        if body.get('query'):
+            from services.memory.profile_text_search import matching_indices
+            matching = matching_indices(connection, body['query'],
+                [item['fact']['field'] + ' ' + json.dumps(item['fact']['value'], ensure_ascii=False)
+                 for item in records])
+            matched_records = {records[index]['record_id'] for index in matching}
+            if body['purpose'] == 'direct_answer':
+                if anchor and cached is not None:
+                    # A continuation with the same query retains its prior
+                    # selection instead of asking a provider for a new rank.
+                    matched_records.update(row[0] for row in connection.execute('''
+                        SELECT record_id FROM memory_context_packet_blocks
+                        WHERE packet_id=%s AND reading='live' ''',
+                        (body['anchor_packet_id'],)).fetchall())
+                else:
+                    from services.memory.fresh_corrections import matching_records
+                    matched_records.update(matching_records(identity.config, body['query'], records))
         for item in records:
             fact = item['fact']
             if body['purpose'] == 'initiative' and item['initiative'] != 'allow':
                 continue
             refs = {(e['ref']['id'], e['ref']['rev']) for e in item['basis']}
             preference = fact['kind'] == 'stated_preference'
-            related = bool(refs & related_sources)
+            related = bool(refs & related_sources) or item['record_id'] in matched_records
             if not preference and not related:
                 continue
             required = body['purpose'] == 'direct_answer' and (preference or related and item['record_rev'] > 1 and item['source_status'] == 'explicit')

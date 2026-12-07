@@ -49,12 +49,13 @@ def accepted(service,app,path,body,key=None,method='POST',status=200):
     assert code==status,(service,app,path,code,result)
     return result
 
-opened={}; refs={}; packets={}
+opened={}; refs={}; packets={}; claims_by_app={}
 now=datetime.now(timezone.utc).isoformat()
 for app,value,name in ((apps[0],'compact','Мира'),(apps[1],'detailed','Вера')):
     claim=accepted('profile',app,'/users/u/claims',{'expected_profile_version':0,'input':{
         'fact':{'field':'human.length','kind':'stated_preference','value':value},
         'basis':{'type':'setting','form_id':'same-form'}}},'same-key',status=201)
+    claims_by_app[app]=claim['claim_id']
     if app==apps[1]:
         changes='/users/u/claims/'+claim['claim_id']+'/changes'
         accepted('profile',app,changes,{'action':'set_mention','expected_profile_version':1,
@@ -83,10 +84,12 @@ for app,value,name in ((apps[0],'compact','Мира'),(apps[1],'detailed','Ве�
             'select':{'user':'u','persona':'mira','channel':channel,'audience':'private'}},'same-key-'+channel)
     session=opened[app,'web']; path='/sessions/'+session['session_id']
     text='Я учусь играть на виолончели' if app==apps[0] else 'Я учусь играть на альте'
-    fact=accepted('memory',app,path+'/commands',{'op':'remember','area':'relation','write_ref':session['write_ref'],
+    fact_body={'op':'remember','area':'relation','write_ref':session['write_ref'],
         'fact':{'field':'topic','kind':'stated_fact','value':text},'basis':{'inline':{
             'id':'same-source','rev':1,'speaker':'u','origin':'form','at':now,'modality':'text',
-            'text':text}}},'same-key')
+            'text':text}}}
+    fact=accepted('memory',app,path+'/commands',fact_body,'same-key')
+    assert accepted('memory',app,path+'/commands',fact_body,'same-key')==fact
     refs[app]=fact['source']
     accepted('memory',app,path+'/commands',{'op':'remember','area':'relation','write_ref':session['write_ref'],
         'fact':{'field':'address','kind':'stated_preference','value':'ты' if app==apps[0] else 'вы'},
@@ -101,6 +104,12 @@ for app,value,name in ((apps[0],'compact','Мира'),(apps[1],'detailed','Ве�
         assert any(x.get('field')=='address' and x.get('value')==('ты' if app==apps[0] else 'вы')
                    for x in typed['inputs']),typed
         packets[app,channel]=packet
+
+assert claims_by_app[apps[0]] != claims_by_app[apps[1]], claims_by_app
+assert refs[apps[0]]['id'] != refs[apps[1]]['id'], refs
+for channel in ('web','telegram'):
+    assert opened[apps[0],channel]['session_id'] != opened[apps[1],channel]['session_id']
+    assert packets[apps[0],channel]['packet_id'] != packets[apps[1],channel]['packet_id']
 
 # Two optional profile fields make the ordering observable. The remaining
 # checks on A use the resulting third profile version for erasure.
@@ -176,6 +185,8 @@ for app in apps:
         history_order=[block for block in history_next['blocks'] if block['area']=='profile' and block['use']!='apply_silently']
         assert len(history_order)==2 and history_order[0]['text']==history_query,(old_optional,history_order)
         assert history_next['clock']['as_of']==historical['clock']['as_of'],history_next
+code, before_other = call('profile',apps[1],'/users/u/claims',None,None,'GET')
+assert code == 200, (code,before_other)
 accepted('profile',apps[0],'/users/u/erasure',{'expected_profile_version':3},'erase')
 path='/sessions/'+opened[apps[0],'web']['session_id']
 code,stale=call('memory',apps[0],path+'/recall',{'purpose':'direct_answer','turn_id':'semantic-anchor',
@@ -187,6 +198,7 @@ code,card=call('agent',apps[1],'/personas/mira/resolve',{},None)
 assert code==200 and card['card']['name']=='Вера',(code,card)
 code,claims=call('profile',apps[1],'/users/u/claims',None,None,'GET')
 assert code==200 and claims['items'][0]['fact']['value']=='detailed',(code,claims)
+assert claims['profile_version']==before_other['profile_version'],(before_other,claims)
 for channel in ('web','telegram'):
     first_path='/sessions/'+opened[apps[0],channel]['session_id']
     first=accepted('memory',apps[0],first_path+'/context',{'purpose':'direct_answer',

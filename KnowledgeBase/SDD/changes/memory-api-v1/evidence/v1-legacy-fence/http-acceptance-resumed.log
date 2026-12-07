@@ -1,0 +1,726 @@
+Locked 18 services to 5 local image IDs: /var/folders/vg/xc3bvfhj1ggbfhwl7yz_mqbw0000gn/T/tmp.jjfJLLua6Q/images.json
+Verified 18 services and 5 local image IDs
+Release image comparison: 18 service images match
+Image lock IDs: {"agent-profile": {"image": "sha256:619007e0880d698290c15667eafa96a0ebb200f91e2b5fe91b05593f657dde89"}, "hindsight": {"image": "sha256:bed4b5e96be88bf438e6e0127b87fc22ebae470d58beb2720919c74fd82391b6"}, "memory": {"image": "sha256:918e947b468d0690933e113c9bbfbb7bf7b975816d1f2fa5276eb5639b88c0ac"}, "memory-embedding-worker": {"image": "sha256:918e947b468d0690933e113c9bbfbb7bf7b975816d1f2fa5276eb5639b88c0ac"}, "memory-engine-worker": {"image": "sha256:918e947b468d0690933e113c9bbfbb7bf7b975816d1f2fa5276eb5639b88c0ac"}, "memory-housekeeping": {"image": "sha256:918e947b468d0690933e113c9bbfbb7bf7b975816d1f2fa5276eb5639b88c0ac"}, "memory-profile-extraction-worker": {"image": "sha256:ba0ca1b0f2572f49f5fca30954289b3619567c91474d3afad94e4927c5619a44"}, "memory-profile-notice-worker": {"image": "sha256:918e947b468d0690933e113c9bbfbb7bf7b975816d1f2fa5276eb5639b88c0ac"}, "migrate-agent-profile": {"image": "sha256:918e947b468d0690933e113c9bbfbb7bf7b975816d1f2fa5276eb5639b88c0ac"}, "migrate-hindsight-fence": {"image": "sha256:918e947b468d0690933e113c9bbfbb7bf7b975816d1f2fa5276eb5639b88c0ac"}, "migrate-memory": {"image": "sha256:918e947b468d0690933e113c9bbfbb7bf7b975816d1f2fa5276eb5639b88c0ac"}, "migrate-user-profile": {"image": "sha256:918e947b468d0690933e113c9bbfbb7bf7b975816d1f2fa5276eb5639b88c0ac"}, "postgres": {"image": "sha256:ea96e1a928194d1e68177f53a4d05cf972ce6bbf2eeff6d7e94b447b95c6395c"}, "prepare-agent-profile": {"image": "sha256:619007e0880d698290c15667eafa96a0ebb200f91e2b5fe91b05593f657dde89"}, "profile-confirmation-recovery": {"image": "sha256:918e947b468d0690933e113c9bbfbb7bf7b975816d1f2fa5276eb5639b88c0ac"}, "profile-notice-worker": {"image": "sha256:918e947b468d0690933e113c9bbfbb7bf7b975816d1f2fa5276eb5639b88c0ac"}, "user-profile": {"image": "sha256:918e947b468d0690933e113c9bbfbb7bf7b975816d1f2fa5276eb5639b88c0ac"}, "user-profile-housekeeping": {"image": "sha256:918e947b468d0690933e113c9bbfbb7bf7b975816d1f2fa5276eb5639b88c0ac"}}
+ Network companion-lock-test-7798_default Creating 
+ Network companion-lock-test-7798_default Created 
+ Network companion-lock-test-7798_engine Creating 
+ Network companion-lock-test-7798_engine Created 
+ Volume companion-lock-test-7798_companion-postgres Creating 
+ Volume companion-lock-test-7798_companion-postgres Created 
+ Container companion-lock-test-7798-postgres-1 Creating 
+ Container companion-lock-test-7798-postgres-1 Created 
+ Container companion-lock-test-7798-migrate-agent-profile-1 Creating 
+ Container companion-lock-test-7798-migrate-user-profile-1 Creating 
+ Container companion-lock-test-7798-migrate-memory-1 Creating 
+ Container companion-lock-test-7798-hindsight-1 Creating 
+ Container companion-lock-test-7798-migrate-memory-1 Created 
+ Container companion-lock-test-7798-memory-housekeeping-1 Creating 
+ Container companion-lock-test-7798-memory-1 Creating 
+ Container companion-lock-test-7798-hindsight-1 Created 
+ Container companion-lock-test-7798-migrate-agent-profile-1 Created 
+ Container companion-lock-test-7798-migrate-user-profile-1 Created 
+ Container companion-lock-test-7798-prepare-agent-profile-1 Creating 
+ Container companion-lock-test-7798-user-profile-1 Creating 
+ Container companion-lock-test-7798-user-profile-housekeeping-1 Creating 
+ Container companion-lock-test-7798-memory-1 Created 
+ Container companion-lock-test-7798-profile-confirmation-recovery-1 Creating 
+ Container companion-lock-test-7798-user-profile-housekeeping-1 Created 
+ Container companion-lock-test-7798-user-profile-1 Created 
+ Container companion-lock-test-7798-prepare-agent-profile-1 Created 
+ Container companion-lock-test-7798-agent-profile-1 Creating 
+ Container companion-lock-test-7798-memory-housekeeping-1 Created 
+ Container companion-lock-test-7798-profile-confirmation-recovery-1 Created 
+ Container companion-lock-test-7798-agent-profile-1 Created 
+ Container companion-lock-test-7798-postgres-1 Starting 
+ Container companion-lock-test-7798-postgres-1 Started 
+ Container companion-lock-test-7798-postgres-1 Waiting 
+ Container companion-lock-test-7798-postgres-1 Waiting 
+ Container companion-lock-test-7798-postgres-1 Waiting 
+ Container companion-lock-test-7798-postgres-1 Waiting 
+ Container companion-lock-test-7798-postgres-1 Healthy 
+ Container companion-lock-test-7798-migrate-agent-profile-1 Starting 
+ Container companion-lock-test-7798-postgres-1 Healthy 
+ Container companion-lock-test-7798-hindsight-1 Starting 
+ Container companion-lock-test-7798-postgres-1 Healthy 
+ Container companion-lock-test-7798-migrate-user-profile-1 Starting 
+ Container companion-lock-test-7798-postgres-1 Healthy 
+ Container companion-lock-test-7798-migrate-memory-1 Starting 
+ Container companion-lock-test-7798-migrate-memory-1 Started 
+ Container companion-lock-test-7798-migrate-memory-1 Waiting 
+ Container companion-lock-test-7798-migrate-memory-1 Waiting 
+ Container companion-lock-test-7798-migrate-agent-profile-1 Started 
+ Container companion-lock-test-7798-migrate-agent-profile-1 Waiting 
+ Container companion-lock-test-7798-migrate-user-profile-1 Started 
+ Container companion-lock-test-7798-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-7798-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-7798-hindsight-1 Started 
+ Container companion-lock-test-7798-migrate-agent-profile-1 Exited 
+ Container companion-lock-test-7798-prepare-agent-profile-1 Starting 
+ Container companion-lock-test-7798-migrate-user-profile-1 Exited 
+ Container companion-lock-test-7798-user-profile-housekeeping-1 Starting 
+ Container companion-lock-test-7798-migrate-user-profile-1 Exited 
+ Container companion-lock-test-7798-user-profile-1 Starting 
+ Container companion-lock-test-7798-migrate-memory-1 Exited 
+ Container companion-lock-test-7798-memory-housekeeping-1 Starting 
+ Container companion-lock-test-7798-migrate-memory-1 Exited 
+ Container companion-lock-test-7798-memory-1 Starting 
+ Container companion-lock-test-7798-user-profile-housekeeping-1 Started 
+ Container companion-lock-test-7798-prepare-agent-profile-1 Started 
+ Container companion-lock-test-7798-prepare-agent-profile-1 Waiting 
+ Container companion-lock-test-7798-user-profile-1 Started 
+ Container companion-lock-test-7798-memory-1 Started 
+ Container companion-lock-test-7798-memory-1 Waiting 
+ Container companion-lock-test-7798-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-7798-memory-housekeeping-1 Started 
+ Container companion-lock-test-7798-migrate-user-profile-1 Exited 
+ Container companion-lock-test-7798-prepare-agent-profile-1 Exited 
+ Container companion-lock-test-7798-agent-profile-1 Starting 
+ Container companion-lock-test-7798-agent-profile-1 Started 
+ Container companion-lock-test-7798-memory-1 Healthy 
+ Container companion-lock-test-7798-profile-confirmation-recovery-1 Starting 
+ Container companion-lock-test-7798-profile-confirmation-recovery-1 Started 
+ Container companion-lock-test-7798-migrate-agent-profile-1 Waiting 
+ Container companion-lock-test-7798-user-profile-1 Waiting 
+ Container companion-lock-test-7798-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-7798-user-profile-housekeeping-1 Waiting 
+ Container companion-lock-test-7798-memory-housekeeping-1 Waiting 
+ Container companion-lock-test-7798-profile-confirmation-recovery-1 Waiting 
+ Container companion-lock-test-7798-agent-profile-1 Waiting 
+ Container companion-lock-test-7798-prepare-agent-profile-1 Waiting 
+ Container companion-lock-test-7798-postgres-1 Waiting 
+ Container companion-lock-test-7798-hindsight-1 Waiting 
+ Container companion-lock-test-7798-memory-1 Waiting 
+ Container companion-lock-test-7798-migrate-memory-1 Waiting 
+ Container companion-lock-test-7798-memory-housekeeping-1 Healthy 
+ Container companion-lock-test-7798-migrate-user-profile-1 Exited 
+ Container companion-lock-test-7798-memory-1 Healthy 
+ Container companion-lock-test-7798-hindsight-1 Healthy 
+ Container companion-lock-test-7798-migrate-agent-profile-1 Exited 
+ Container companion-lock-test-7798-user-profile-1 Healthy 
+ Container companion-lock-test-7798-postgres-1 Healthy 
+ Container companion-lock-test-7798-profile-confirmation-recovery-1 Healthy 
+ Container companion-lock-test-7798-prepare-agent-profile-1 Exited 
+ Container companion-lock-test-7798-migrate-memory-1 Exited 
+ Container companion-lock-test-7798-user-profile-housekeeping-1 Healthy 
+ Container companion-lock-test-7798-agent-profile-1 Healthy 
+ companion-lock-test-7798-memory-1 Copying /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_compact_server.py to companion-lock-test-7798-memory-1:/tmp/fake_compact_server.py
+ companion-lock-test-7798-memory-1 Copied /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_compact_server.py to companion-lock-test-7798-memory-1:/tmp/fake_compact_server.py
+Compose AC-01: pause, transient compact, resume and rejected late event: OK
+Unbound time: live and historical HTTP search, temporal exclusion and app-isolated forget: OK
+ companion-lock-test-7798-memory-1 Copying /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_gateway_server.py to companion-lock-test-7798-memory-1:/tmp/fake_gateway_server.py
+ companion-lock-test-7798-memory-1 Copied /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_gateway_server.py to companion-lock-test-7798-memory-1:/tmp/fake_gateway_server.py
+Compose AC-02: stale input rolls back the entire batch in HTTP and SSE, with and without a client packet: OK
+Compose AC-02: capture, duplicate, fact, partial delivery and unknown retry: OK
+Compose AC-02: competing output event ID stops the stream: OK
+Compose AC-02: closing the turn stops the stream: OK
+Compose AC-02: closing a turn stops a pending output revision: OK
+Compose AC-02: competing output revision stops the stream: OK
+Compose AC-02: ambiguous provider JSON is not delivered or captured: OK
+Memory HTTP compact: late delivery, confirmed prefix and revocation: OK
+AC-03: closed turn compacted; open tool remains in tail
+ Container companion-lock-test-7798-memory-1 Restarting 
+ Container companion-lock-test-7798-memory-1 Started 
+ Container companion-lock-test-7798-postgres-1 Running 
+ Container companion-lock-test-7798-memory-1 Running 
+ Container companion-lock-test-7798-postgres-1 Waiting 
+ Container companion-lock-test-7798-postgres-1 Healthy 
+ Container companion-lock-test-7798-migrate-memory-1 Starting 
+ Container companion-lock-test-7798-migrate-memory-1 Started 
+ Container companion-lock-test-7798-migrate-memory-1 Waiting 
+ Container companion-lock-test-7798-migrate-memory-1 Exited 
+ Container companion-lock-test-7798-migrate-memory-1 Waiting 
+ Container companion-lock-test-7798-postgres-1 Waiting 
+ Container companion-lock-test-7798-memory-1 Waiting 
+ Container companion-lock-test-7798-migrate-memory-1 Exited 
+ Container companion-lock-test-7798-postgres-1 Healthy 
+ Container companion-lock-test-7798-memory-1 Healthy 
+AC-03: container restarted, checkpoint restored, budget and revocation enforced
+ companion-lock-test-7798-memory-1 Copying /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/compose_drop_profile_response.py to companion-lock-test-7798-memory-1:/tmp/compose_drop_profile_response.py
+ companion-lock-test-7798-memory-1 Copied /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/compose_drop_profile_response.py to companion-lock-test-7798-memory-1:/tmp/compose_drop_profile_response.py
+Compose delegated profile: forgotten source excluded before notice delivery: OK
+Compose Memory ↔ User Profile: delegated fact, correction, stale packet and source revocation: OK
+Compose delegated claim: response lost after owner commit; retry recovered original receipt: OK
+Compose AC-09: one owner claim and receipt after lost response: OK
+ Container companion-lock-test-7798-memory-1 Stopping 
+ Container companion-lock-test-7798-memory-1 Stopped 
+Compose AC-09: missing mandatory Memory evidence fails closed: OK
+ Container companion-lock-test-7798-memory-1 Starting 
+ Container companion-lock-test-7798-memory-1 Started 
+ Container companion-lock-test-7798-memory-1 Waiting 
+ Container companion-lock-test-7798-memory-1 Healthy 
+ companion-lock-test-7798-memory-1 Copying /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/compose_drop_profile_response.py to companion-lock-test-7798-memory-1:/tmp/compose_drop_profile_response.py
+ companion-lock-test-7798-memory-1 Copied /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/compose_drop_profile_response.py to companion-lock-test-7798-memory-1:/tmp/compose_drop_profile_response.py
+Partial AC-14: independent Memory evidence, forgotten claim and profile erasure: OK
+ Container companion-lock-test-7798-migrate-agent-profile-run-2d909257da64 Creating 
+ Container companion-lock-test-7798-migrate-agent-profile-run-2d909257da64 Created 
+Partial AC-10 HTTP: cards, profile, relation preference, current request and revocations: OK
+Partial AC-10 HTTP: five length precedence layers and fallback after revocation: OK
+Compose scoped applications: before: OK
+Compose Memory network flow: correction, record forget, independent fact, application isolation: OK
+Compose User Profile network flow: claims, correction, forget, erasure, candidate confirmation and isolation: OK
+Compose User Profile: expired snapshot rejected, fresh view available: OK
+Compose User Profile: pinned dictionary pages and revocation: OK
+Compose AC-12: pinned dictionary pages, initiative restriction and revoked snapshot: OK
+Partial AC-05 HTTP: concurrent claim, two applications, source revocation and delivered receipt: OK
+Partial AC-05 HTTP: policy pause, moved schedule and late channel receipt: OK
+Partial AC-05 HTTP: unknown outcome blocks redispatch until receipt: OK
+Partial AC-05 HTTP: revocation between poll and claim and application isolation: OK
+Partial AC-05: controlled time, concurrent claims, profile revocation and receipt: OK
+Compose Agent Profile network flow: pinned variants, retirement and application isolation: OK
+[01:40:36] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
+adapter cutover committed
+ Container companion-lock-test-7798-prepare-agent-profile-run-0d2c2df544d0 Creating 
+ Container companion-lock-test-7798-prepare-agent-profile-run-0d2c2df544d0 Created 
+[01:40:38] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
+adapter cutover committed
+ Container companion-lock-test-7798-agent-profile-1 Restarting 
+ Container companion-lock-test-7798-agent-profile-1 Started 
+ Container companion-lock-test-7798-agent-profile-1 Running 
+ Container companion-lock-test-7798-agent-profile-1 Waiting 
+ Container companion-lock-test-7798-agent-profile-1 Healthy 
+Compose Agent Profile: per-application cutover preserves isolation and pinned variant: OK
+Compose agent adapter: scoped switch and restart on locked image: OK
+Memory profile notices: network authorization, reordering and idempotency: OK
+Profile commit time: HTTP acknowledgement and background recovery: OK
+ Container companion-lock-test-7798-postgres-1 Running 
+ Container companion-lock-test-7798-memory-1 Running 
+ Container companion-lock-test-7798-profile-notice-worker-1 Creating 
+ Container companion-lock-test-7798-profile-notice-worker-1 Created 
+ Container companion-lock-test-7798-postgres-1 Waiting 
+ Container companion-lock-test-7798-postgres-1 Waiting 
+ Container companion-lock-test-7798-postgres-1 Healthy 
+ Container companion-lock-test-7798-migrate-user-profile-1 Starting 
+ Container companion-lock-test-7798-postgres-1 Healthy 
+ Container companion-lock-test-7798-migrate-memory-1 Starting 
+ Container companion-lock-test-7798-migrate-user-profile-1 Started 
+ Container companion-lock-test-7798-migrate-memory-1 Started 
+ Container companion-lock-test-7798-migrate-memory-1 Waiting 
+ Container companion-lock-test-7798-migrate-memory-1 Exited 
+ Container companion-lock-test-7798-memory-1 Waiting 
+ Container companion-lock-test-7798-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-7798-migrate-user-profile-1 Exited 
+ Container companion-lock-test-7798-memory-1 Healthy 
+ Container companion-lock-test-7798-profile-notice-worker-1 Starting 
+ Container companion-lock-test-7798-profile-notice-worker-1 Started 
+Profile notice worker: real HTTP delivery confirmed
+ Container companion-lock-test-7798-profile-notice-worker-1 Stopping 
+ Container companion-lock-test-7798-profile-notice-worker-1 Stopped 
+Profile source invalidation: real HTTP, durable receipt: OK
+ Container companion-lock-test-7798-postgres-1 Running 
+ Container companion-lock-test-7798-user-profile-1 Running 
+ Container companion-lock-test-7798-memory-profile-notice-worker-1 Creating 
+ Container companion-lock-test-7798-memory-profile-notice-worker-1 Created 
+ Container companion-lock-test-7798-postgres-1 Waiting 
+ Container companion-lock-test-7798-postgres-1 Waiting 
+ Container companion-lock-test-7798-postgres-1 Healthy 
+ Container companion-lock-test-7798-migrate-memory-1 Starting 
+ Container companion-lock-test-7798-postgres-1 Healthy 
+ Container companion-lock-test-7798-migrate-user-profile-1 Starting 
+ Container companion-lock-test-7798-migrate-user-profile-1 Started 
+ Container companion-lock-test-7798-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-7798-migrate-memory-1 Started 
+ Container companion-lock-test-7798-migrate-user-profile-1 Exited 
+ Container companion-lock-test-7798-user-profile-1 Waiting 
+ Container companion-lock-test-7798-migrate-memory-1 Waiting 
+ Container companion-lock-test-7798-user-profile-1 Healthy 
+ Container companion-lock-test-7798-migrate-memory-1 Exited 
+ Container companion-lock-test-7798-memory-profile-notice-worker-1 Starting 
+ Container companion-lock-test-7798-memory-profile-notice-worker-1 Started 
+Memory notice worker: real HTTP delivery confirmed
+ Container companion-lock-test-7798-memory-profile-notice-worker-1 Stopping 
+ Container companion-lock-test-7798-memory-profile-notice-worker-1 Stopped 
+Profile notice queued for replay after simulated lost acknowledgement
+ Container companion-lock-test-7798-postgres-1 Running 
+ Container companion-lock-test-7798-memory-1 Running 
+ Container companion-lock-test-7798-user-profile-1 Running 
+ Container companion-lock-test-7798-postgres-1 Waiting 
+ Container companion-lock-test-7798-postgres-1 Waiting 
+ Container companion-lock-test-7798-postgres-1 Healthy 
+ Container companion-lock-test-7798-postgres-1 Healthy 
+ Container companion-lock-test-7798-migrate-user-profile-1 Starting 
+ Container companion-lock-test-7798-migrate-memory-1 Starting 
+ Container companion-lock-test-7798-migrate-user-profile-1 Started 
+ Container companion-lock-test-7798-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-7798-migrate-memory-1 Started 
+ Container companion-lock-test-7798-migrate-memory-1 Waiting 
+ Container companion-lock-test-7798-migrate-user-profile-1 Exited 
+ Container companion-lock-test-7798-user-profile-1 Waiting 
+ Container companion-lock-test-7798-migrate-memory-1 Waiting 
+ Container companion-lock-test-7798-migrate-memory-1 Exited 
+ Container companion-lock-test-7798-memory-1 Waiting 
+ Container companion-lock-test-7798-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-7798-user-profile-1 Healthy 
+ Container companion-lock-test-7798-migrate-memory-1 Exited 
+ Container companion-lock-test-7798-memory-profile-notice-worker-1 Starting 
+ Container companion-lock-test-7798-memory-1 Healthy 
+ Container companion-lock-test-7798-migrate-user-profile-1 Exited 
+ Container companion-lock-test-7798-profile-notice-worker-1 Starting 
+ Container companion-lock-test-7798-memory-profile-notice-worker-1 Started 
+ Container companion-lock-test-7798-profile-notice-worker-1 Started 
+Both notice workers: replay after lost acknowledgement is idempotent over HTTP
+ Container companion-lock-test-7798-profile-notice-worker-1 Stopping 
+ Container companion-lock-test-7798-memory-profile-notice-worker-1 Stopping 
+ Container companion-lock-test-7798-memory-profile-notice-worker-1 Stopped 
+ Container companion-lock-test-7798-profile-notice-worker-1 Stopped 
+{"scenario": "sequential synthetic Memory HTTP; 20 facts; lexical search", "single_client": true, "result": {"recall": {"samples": 100, "warmup": 10, "p50_ms": 29.68, "p95_ms": 42.84}, "context": {"samples": 100, "warmup": 10, "p50_ms": 146.85, "p95_ms": 343.89}}}
+ Container companion-lock-test-7798-postgres-1 Running 
+ Container companion-lock-test-7798-memory-embedding-worker-1 Creating 
+ Container companion-lock-test-7798-memory-embedding-worker-1 Created 
+ Container companion-lock-test-7798-postgres-1 Waiting 
+ Container companion-lock-test-7798-postgres-1 Healthy 
+ Container companion-lock-test-7798-migrate-memory-1 Starting 
+ Container companion-lock-test-7798-migrate-memory-1 Started 
+ Container companion-lock-test-7798-migrate-memory-1 Waiting 
+ Container companion-lock-test-7798-migrate-memory-1 Exited 
+ Container companion-lock-test-7798-memory-embedding-worker-1 Starting 
+ Container companion-lock-test-7798-memory-embedding-worker-1 Started 
+ Container companion-lock-test-7798-migrate-agent-profile-run-a7298ac4ae50 Creating 
+ Container companion-lock-test-7798-migrate-agent-profile-run-a7298ac4ae50 Created 
+Partial AC-15: two apps, semantic isolation, profile erasure and persona retirement: OK
+ Container companion-lock-test-7798-migrate-agent-profile-run-5daa06d9d291 Creating 
+ Container companion-lock-test-7798-migrate-agent-profile-run-5daa06d9d291 Created 
+Agent Profile: both applications resolve the card before retirement and cutover: OK
+Agent Profile: retired card, historical version, variant and receipt remain fenced; neighbour survives: OK
+[01:42:53] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
+adapter cutover committed
+Agent Profile: retired card, historical version, variant and receipt remain fenced; neighbour survives: OK
+Same-install semantic adapter cutover and rollback preserve corrections, revocations and isolation: OK
+test_closed_app_copies_to_empty_store_with_portable_history (services.common.tests.test_profile_transfer_copy_integration.ProfileTransferCopyTest.test_closed_app_copies_to_empty_store_with_portable_history) ... /tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/tmp/companion-implementation-venv/lib/python3.14/site-packages/pydantic/_internal/_generate_schema.py:2422: UnsupportedFieldAttributeWarning: The 'alias' attribute with value 'from' was provided to the `Field()` function, which has no effect in the context it was used. 'alias' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+  warnings.warn(
+/tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 48.659s
+
+OK
+ Container companion-lock-test-7798-user-profile-1 Recreate 
+ Container companion-lock-test-7798-profile-confirmation-recovery-1 Recreate 
+ Container companion-lock-test-7798-user-profile-housekeeping-1 Recreate 
+ Container companion-lock-test-7798-profile-notice-worker-1 Recreate 
+ Container companion-lock-test-7798-profile-notice-worker-1 Recreated 
+ Container companion-lock-test-7798-user-profile-1 Recreated 
+ Container companion-lock-test-7798-profile-confirmation-recovery-1 Recreated 
+ Container companion-lock-test-7798-user-profile-housekeeping-1 Recreated 
+ Container companion-lock-test-7798-profile-notice-worker-1 Starting 
+ Container companion-lock-test-7798-user-profile-housekeeping-1 Starting 
+ Container companion-lock-test-7798-user-profile-1 Starting 
+ Container companion-lock-test-7798-profile-confirmation-recovery-1 Starting 
+ Container companion-lock-test-7798-profile-notice-worker-1 Started 
+ Container companion-lock-test-7798-profile-confirmation-recovery-1 Started 
+ Container companion-lock-test-7798-user-profile-housekeeping-1 Started 
+ Container companion-lock-test-7798-user-profile-1 Started 
+ Container companion-lock-test-7798-profile-confirmation-recovery-1 Waiting 
+ Container companion-lock-test-7798-profile-notice-worker-1 Waiting 
+ Container companion-lock-test-7798-user-profile-housekeeping-1 Waiting 
+ Container companion-lock-test-7798-user-profile-1 Waiting 
+ Container companion-lock-test-7798-user-profile-housekeeping-1 Healthy 
+ Container companion-lock-test-7798-profile-notice-worker-1 Healthy 
+ Container companion-lock-test-7798-profile-confirmation-recovery-1 Healthy 
+ Container companion-lock-test-7798-user-profile-1 Healthy 
+ Container companion-lock-test-7798-profile-notice-worker-1 Stopping 
+ Container companion-lock-test-7798-profile-notice-worker-1 Stopped 
+Memory HTTP after Profile transfer: correction, historical view, forgotten and foreign sources: OK
+Agent Profile: retired card, historical version, variant and receipt remain fenced; neighbour survives: OK
+[01:44:10] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
+adapter cutover committed
+Memory HTTP after Profile transfer: correction, historical view, forgotten and foreign sources: OK
+Agent Profile: retired card, historical version, variant and receipt remain fenced; neighbour survives: OK
+Shared applications: Agent and Memory cutovers and rollback preserve scoped data: OK
+Compose Agent Profile: per-application cutover preserves isolation and pinned variant: OK
+[01:44:12] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
+adapter cutover committed
+Compose Agent Profile: per-application cutover preserves isolation and pinned variant: OK
+Compose agent and Memory adapters: overlapping switches and Agent rollback: OK
+ Container companion-lock-test-7798-postgres-1 Running 
+ Container companion-lock-test-7798-hindsight-1 Running 
+ Container companion-lock-test-7798-user-profile-1 Running 
+ Container companion-lock-test-7798-memory-profile-extraction-worker-1 Creating 
+ Container companion-lock-test-7798-memory-profile-extraction-worker-1 Created 
+ Container companion-lock-test-7798-postgres-1 Waiting 
+ Container companion-lock-test-7798-postgres-1 Waiting 
+ Container companion-lock-test-7798-postgres-1 Waiting 
+ Container companion-lock-test-7798-postgres-1 Healthy 
+ Container companion-lock-test-7798-postgres-1 Healthy 
+ Container companion-lock-test-7798-migrate-memory-1 Starting 
+ Container companion-lock-test-7798-postgres-1 Healthy 
+ Container companion-lock-test-7798-migrate-user-profile-1 Starting 
+ Container companion-lock-test-7798-migrate-memory-1 Started 
+ Container companion-lock-test-7798-migrate-user-profile-1 Started 
+ Container companion-lock-test-7798-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-7798-migrate-user-profile-1 Exited 
+ Container companion-lock-test-7798-migrate-memory-1 Waiting 
+ Container companion-lock-test-7798-hindsight-1 Waiting 
+ Container companion-lock-test-7798-user-profile-1 Waiting 
+ Container companion-lock-test-7798-user-profile-1 Healthy 
+ Container companion-lock-test-7798-hindsight-1 Healthy 
+ Container companion-lock-test-7798-migrate-memory-1 Exited 
+ Container companion-lock-test-7798-memory-profile-extraction-worker-1 Starting 
+ Container companion-lock-test-7798-memory-profile-extraction-worker-1 Started 
+ Container companion-lock-test-7798-postgres-1 Waiting 
+ Container companion-lock-test-7798-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-7798-memory-profile-extraction-worker-1 Waiting 
+ Container companion-lock-test-7798-hindsight-1 Waiting 
+ Container companion-lock-test-7798-migrate-memory-1 Waiting 
+ Container companion-lock-test-7798-user-profile-1 Waiting 
+ Container companion-lock-test-7798-migrate-memory-1 Exited 
+ Container companion-lock-test-7798-hindsight-1 Healthy 
+ Container companion-lock-test-7798-migrate-user-profile-1 Exited 
+ Container companion-lock-test-7798-user-profile-1 Healthy 
+ Container companion-lock-test-7798-postgres-1 Healthy 
+ Container companion-lock-test-7798-memory-profile-extraction-worker-1 Healthy 
+ companion-lock-test-7798-memory-profile-extraction-worker-1 Copying /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_memobase_model.py to companion-lock-test-7798-memory-profile-extraction-worker-1:/tmp/fake_memobase_model.py
+ companion-lock-test-7798-memory-profile-extraction-worker-1 Copied /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_memobase_model.py to companion-lock-test-7798-memory-profile-extraction-worker-1:/tmp/fake_memobase_model.py
+ companion-lock-test-7798-memory-profile-extraction-worker-1 Copying /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_profile_reflect.py to companion-lock-test-7798-memory-profile-extraction-worker-1:/tmp/fake_profile_reflect.py
+ companion-lock-test-7798-memory-profile-extraction-worker-1 Copied /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_profile_reflect.py to companion-lock-test-7798-memory-profile-extraction-worker-1:/tmp/fake_profile_reflect.py
+ Container companion-lock-test-7798-migrate-hindsight-fence-run-367b97431f55 Creating 
+ Container companion-lock-test-7798-migrate-hindsight-fence-run-367b97431f55 Created 
+ companion-lock-test-7798-hindsight-1 Copying /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/forward_hindsight_embeddings.py to companion-lock-test-7798-hindsight-1:/tmp/forward_hindsight_embeddings.py
+ companion-lock-test-7798-hindsight-1 Copied /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/forward_hindsight_embeddings.py to companion-lock-test-7798-hindsight-1:/tmp/forward_hindsight_embeddings.py
+Partial AC-08: scene source is excluded from profile extraction and existing claim is unchanged: OK
+Partial AC-08: adversarial quotation, paraphrase and reported repeat cannot change user profile: OK
+Distinct source texts created separate profile proofs; independence is not established: OK
+Compose worker: old staged intent fenced and rebased through owner HTTP; neighbour unchanged: OK
+Compose worker: retained document recalled, bank retired, switch and rollback after rebased receipt: OK
+Proof mechanics: another extracted source remains after one revocation; independence unproven: OK
+Partial AC-14: forgotten claim invalidates prior projection and fresh view: OK
+Partial AC-14: real queued extraction cannot restore a profile erased during model call: OK
+Partial AC-14: replayed old delivery intent stays conflicted after erasure: OK
+Partial AC-14: profile erasure preserves the separately owned Memory episode: OK
+Partial AC-08: paused input cannot be replayed into Memory or profile extraction: OK
+Partial AC-16: accumulation and evidence disabled during held extraction; retry fenced, B continues and rotates credential: OK
+Partial AC-08: extracted candidate is hidden until owner confirmation: OK
+Compose worker: two apps, committed extractor cutover and rollback, same owner assertions: OK
+Partial AC-08: confirmed extracted claim reaches Memory turn inputs: OK
+Partial AC-08: MiniLM finds the confirmed profile fact and respects owner deletion: OK
+Embedding worker before cutover: state=running running=true exit=0 restarts=0 image=sha256:918e947b468d0690933e113c9bbfbb7bf7b975816d1f2fa5276eb5639b88c0ac
+Partial AC-13: Hindsight to pgvector and back preserve correction, deletion and app isolation: OK
+Semantic rank: actual MiniLM embeddings return the relevant source first with a distractor indexed in both engines: OK
+ Container companion-lock-test-7798-migrate-hindsight-fence-run-0a8e08680ba9 Creating 
+ Container companion-lock-test-7798-migrate-hindsight-fence-run-0a8e08680ba9 Created 
+ Container companion-lock-test-7798-postgres-1 Running 
+ Container companion-lock-test-7798-user-profile-1 Running 
+ Container companion-lock-test-7798-memory-1 Running 
+ Container companion-lock-test-7798-hindsight-1 Running 
+ Container companion-lock-test-7798-memory-profile-extraction-worker-1 Running 
+ Container companion-lock-test-7798-postgres-1 Waiting 
+ Container companion-lock-test-7798-postgres-1 Waiting 
+ Container companion-lock-test-7798-postgres-1 Waiting 
+ Container companion-lock-test-7798-postgres-1 Healthy 
+ Container companion-lock-test-7798-migrate-user-profile-1 Starting 
+ Container companion-lock-test-7798-postgres-1 Healthy 
+ Container companion-lock-test-7798-migrate-memory-1 Starting 
+ Container companion-lock-test-7798-postgres-1 Healthy 
+ Container companion-lock-test-7798-migrate-user-profile-1 Started 
+ Container companion-lock-test-7798-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-7798-migrate-memory-1 Started 
+ Container companion-lock-test-7798-migrate-memory-1 Waiting 
+ Container companion-lock-test-7798-migrate-user-profile-1 Exited 
+ Container companion-lock-test-7798-user-profile-1 Waiting 
+ Container companion-lock-test-7798-migrate-memory-1 Waiting 
+ Container companion-lock-test-7798-hindsight-1 Waiting 
+ Container companion-lock-test-7798-migrate-memory-1 Exited 
+ Container companion-lock-test-7798-memory-1 Waiting 
+ Container companion-lock-test-7798-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-7798-migrate-memory-1 Exited 
+ Container companion-lock-test-7798-hindsight-1 Healthy 
+ Container companion-lock-test-7798-user-profile-1 Healthy 
+ Container companion-lock-test-7798-migrate-user-profile-1 Exited 
+ Container companion-lock-test-7798-memory-1 Healthy 
+ Container companion-lock-test-7798-profile-notice-worker-1 Starting 
+ Container companion-lock-test-7798-profile-notice-worker-1 Started 
+ Container companion-lock-test-7798-memory-1 Waiting 
+ Container companion-lock-test-7798-migrate-memory-1 Waiting 
+ Container companion-lock-test-7798-migrate-user-profile-1 Waiting 
+ Container companion-lock-test-7798-profile-notice-worker-1 Waiting 
+ Container companion-lock-test-7798-memory-profile-extraction-worker-1 Waiting 
+ Container companion-lock-test-7798-hindsight-1 Waiting 
+ Container companion-lock-test-7798-postgres-1 Waiting 
+ Container companion-lock-test-7798-user-profile-1 Waiting 
+ Container companion-lock-test-7798-user-profile-1 Healthy 
+ Container companion-lock-test-7798-hindsight-1 Healthy 
+ Container companion-lock-test-7798-profile-notice-worker-1 Healthy 
+ Container companion-lock-test-7798-memory-1 Healthy 
+ Container companion-lock-test-7798-memory-profile-extraction-worker-1 Healthy 
+ Container companion-lock-test-7798-postgres-1 Healthy 
+ Container companion-lock-test-7798-migrate-memory-1 Exited 
+ Container companion-lock-test-7798-migrate-user-profile-1 Exited 
+Real Hindsight: old job and erasure notice replay, B rotation during held retains; A cleaned and B readable
+Profile isolation: B extraction and owner delivery completed while A extraction and both retains were held
+Profile worker: deployed background process extracted and delivered a fresh subject claim
+ Container companion-lock-test-7798-profile-notice-worker-1 Stopping 
+ Container companion-lock-test-7798-memory-profile-extraction-worker-1 Stopping 
+ Container companion-lock-test-7798-profile-notice-worker-1 Stopped 
+ Container companion-lock-test-7798-memory-profile-extraction-worker-1 Stopped 
+test_time_walkthrough_integration (unittest.loader._FailedTest.test_time_walkthrough_integration) ... ERROR
+
+======================================================================
+ERROR: test_time_walkthrough_integration (unittest.loader._FailedTest.test_time_walkthrough_integration)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_time_walkthrough_integration
+Traceback (most recent call last):
+  File "/Users/pavel/.local/share/uv/python/cpython-3.14.6-macos-aarch64-none/lib/python3.14/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/test_time_walkthrough_integration.py", line 17, in <module>
+    import yaml
+ModuleNotFoundError: No module named 'yaml'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+Embedding worker at failure: state=running running=true exit=0 restarts=0
+PID                 USER                TIME                COMMAND
+77647               65532               0:00                python -m services.memory.embedding_worker
+hindsight-1  |   Store chunks: 1 chunks in 0.009s
+hindsight-1  |   Insert facts: 1 units in 0.000s
+hindsight-1  |   Insert unit_entities: 0 pairs in 0.000s
+hindsight-1  |   Temporal links: 0 links in 0.001s
+hindsight-1  |   Semantic links: skipped (deferred to final ANN pass)
+hindsight-1  |   Causal links: 0 links in 0.000s
+hindsight-1  | [streaming] Checkpoint: 1 facts committed, ANN pass next
+hindsight-1  | [streaming] Final ANN: loaded 1 units with embeddings in 0.003s
+hindsight-1  |       [8.1] ANN search (Phase 1): 1 units → 1 links in 0.012s
+hindsight-1  | [streaming] Final ANN: 1 total semantic links
+hindsight-1  | [streaming] Final ANN pass: 0.025s for 1 units
+hindsight-1  | ============================================================
+hindsight-1  | STREAMING RETAIN COMPLETE: 1 units across 1 batches in 8.656s
+hindsight-1  | Document: doc-6b7520e899ff39a2ac6301651750fc4fb38a4bfc9e62ffca0416f857f95c4890
+hindsight-1  | ============================================================
+hindsight-1  | 
+hindsight-1  | 2026-12-07 01:46:07,070 - INFO - hindsight_api.engine.retain.timing - [retain-timing] bank=bank-8c53ab454f259694844895569a596ca8d4f67867ff1b12291ce2c34eb9291c33 store=PostgresMemories docs=1 wall=8.692s 0.0KB/s | embed=8.541s/1c/98% pg.acquire=0.02s/19c/0%
+hindsight-1  | 2026-12-07 01:46:07,070 - INFO - hindsight_api.engine.memory_engine - [BATCH_RETAIN_TASK] Completed background batch retain for bank_id=bank-8c53ab454f259694844895569a596ca8d4f67867ff1b12291ce2c34eb9291c33
+hindsight-1  | 2026-12-07 01:46:07,072 - INFO - hindsight_api.engine.memory_engine - Marked async operation as completed: 0265f912-6b9f-4b69-824d-3b3059c8783d
+hindsight-1  | 2026-12-07 01:46:07,075 - INFO - hindsight_api.engine.memory_engine - Updated parent operation f33c578e-97ff-4d45-85ea-007abb67c913 to status 'completed' (all children done)
+hindsight-1  | 2026-12-07 01:46:07,110 - INFO - hindsight_api.engine.retain.timing - [retain-timing] bank=bank-1564f57755df1ba99888787d0d77955ade4497d1ef78fda63d79a064113f2452 store=PostgresMemories docs=1 wall=8.731s 0.0KB/s | embed=8.555s/1c/98% pg.acquire=0.025s/18c/0%
+hindsight-1  | 2026-12-07 01:46:07,110 - INFO - hindsight_api.engine.memory_engine - [BATCH_RETAIN_TASK] Completed background batch retain for bank_id=bank-1564f57755df1ba99888787d0d77955ade4497d1ef78fda63d79a064113f2452
+hindsight-1  | 2026-12-07 01:46:07,112 - INFO - hindsight_api.engine.memory_engine - Marked async operation as completed: ae51665b-d2e1-4d8c-bb8c-4481d3f6a0f5
+hindsight-1  | 2026-12-07 01:46:07,114 - INFO - hindsight_api.engine.memory_engine - Updated parent operation d2d2b49b-c1f2-4d91-aa5a-44dc1c8aaeec to status 'completed' (all children done)
+hindsight-1  | 2026-12-07 01:46:07,956 - INFO - hindsight_api.engine.memory_engine - graph_maintenance task queued for bank_id=bank-8c53ab454f259694844895569a596ca8d4f67867ff1b12291ce2c34eb9291c33, operation_id=a1b964e4-8c07-435c-8ae8-b27f065ee402
+hindsight-1  | 2026-12-07 01:46:07,956 - INFO - hindsight_api.engine.audit - destructive_op action=delete_document bank=bank-8c53ab454f259694844895569a596ca8d4f67867ff1b12291ce2c34eb9291c33 transport=http tenant=None schema=public api_key_id=None status=ok duration_ms=15
+hindsight-1  | 2026-12-07 01:46:07,966 - INFO - hindsight_api.engine.memory_engine - [RECALL bank-8c5-67966-f7beda] Starting recall for query: instrument...
+hindsight-1  | 2026-12-07 01:46:07,994 - INFO - hindsight_api.engine.memory_engine - 
+hindsight-1  | [RECALL bank-8c5-67966-f7beda] Query: 'instrument...' (budget=300, max_tokens=1500)
+hindsight-1  |   [1] Generate query embedding + temporal window: 0.023s
+hindsight-1  |   [2] Parallel retrieval (3 fact_types): semantic=0(0.000s), bm25=0(0.000s), graph=0(0.000s), temporal_extraction=0.000s | store=0.004s in 0.004s
+hindsight-1  |   [3] RRF merge: 0 unique candidates in 0.000s
+hindsight-1  |   [4] Reranking [cross-encoder]: 0 candidates scored in 0.000s
+hindsight-1  |   [5] Truncated to top 0 results
+hindsight-1  |   [6] Token filtering: 0 results, 0/1500 tokens in 0.000s
+hindsight-1  |   [phases] generate_query_embedding=23ms, parallel_retrieval=4ms, reranking=0ms, combined_scoring=0ms, hydrate_results=0ms, rrf_merge=0ms, token_filtering=0ms, result_serialization=0ms, entity_build=0ms, backend_acquisition=0ms | accounted=27ms of 27ms
+hindsight-1  |   [phases:subsets] store_recall=4ms, retrieval_store_recall=4ms, semaphore_wait=0ms, retrieval_temporal_extraction=0ms
+hindsight-1  | [RECALL bank-8c5-67966-f7beda] Complete: 0 facts (0 tok), 0 chunks (0 tok), 0 entities (0 tok) |  | 0.027s
+hindsight-1  | 2026-12-07 01:46:08,004 - INFO - hindsight_api.engine.memory_engine - [RECALL bank-156-68004-29cff8] Starting recall for query: instrument...
+hindsight-1  | 2026-12-07 01:46:08,029 - INFO - hindsight_api.engine.memory_engine - 
+hindsight-1  | [RECALL bank-156-68004-29cff8] Query: 'instrument...' (budget=300, max_tokens=1500)
+hindsight-1  |   [1] Generate query embedding + temporal window: 0.012s
+hindsight-1  |   [2] Parallel retrieval (3 fact_types): semantic=1(0.000s), bm25=1(0.000s), graph=0(0.000s), temporal_extraction=0.000s | store=0.009s in 0.009s
+hindsight-1  |   [3] RRF merge: 1 unique candidates in 0.000s
+hindsight-1  |   [4] Reranking [cross-encoder]: 1 candidates scored in 0.000s
+hindsight-1  |   [4.6] Combined scoring: ce * recency_boost(0.2) * temporal_boost(0.2)
+hindsight-1  |   [5] Truncated to top 1 results
+hindsight-1  |   [6] Token filtering: 1 results, 5/1500 tokens in 0.000s
+hindsight-1  |   [phases] generate_query_embedding=12ms, parallel_retrieval=10ms, entity_build=1ms, reranking=0ms, rrf_merge=0ms, combined_scoring=0ms, token_filtering=0ms, hydrate_results=0ms, result_serialization=0ms, backend_acquisition=0ms | accounted=24ms of 24ms
+hindsight-1  |   [phases:subsets] store_recall=9ms, retrieval_store_recall=9ms, semaphore_wait=0ms, retrieval_temporal_extraction=0ms
+hindsight-1  | [RECALL bank-156-68004-29cff8] Complete: 1 facts (5 tok), 0 chunks (0 tok), 0 entities (0 tok) | world=1 | 0.024s
+hindsight-1  | 2026-12-07 01:46:08,154 - INFO - hindsight_api.worker.poller - Worker companion-hindsight-v1 claimed 1 tasks (0 consolidation): graph_maintenance:1 (schemas: default)
+hindsight-1  | 2026-12-07 01:46:08,164 - INFO - hindsight_api.engine.graph_maintenance - [GRAPH_MAINT] bank=bank-8c53ab454f259694844895569a596ca8d4f67867ff1b12291ce2c34eb9291c33 done: {'relink_units_processed': 0, 'relink_links_added': 0, 'entities_examined': 0, 'orphan_entities_pruned': 0, 'stale_cooccurrences_pruned': 0, 'queues_drained': True}, elapsed=0.00s, operation_id=a1b964e4-8c07-435c-8ae8-b27f065ee402
+hindsight-1  | 2026-12-07 01:46:08,165 - INFO - hindsight_api.engine.memory_engine - Marked async operation as completed: a1b964e4-8c07-435c-8ae8-b27f065ee402
+hindsight-1  | 2026-12-07 01:46:08,329 - INFO - hindsight_api.engine.audit - destructive_op action=delete_document bank=bank-8c53ab454f259694844895569a596ca8d4f67867ff1b12291ce2c34eb9291c33 transport=http tenant=None schema=public api_key_id=None status=error duration_ms=5
+hindsight-1  | 2026-12-07 01:46:08,338 - INFO - hindsight_api.engine.memory_engine - [RECALL bank-8c5-68337-945520] Starting recall for query: instrument...
+hindsight-1  | 2026-12-07 01:46:08,360 - INFO - hindsight_api.engine.memory_engine - 
+hindsight-1  | [RECALL bank-8c5-68337-945520] Query: 'instrument...' (budget=300, max_tokens=1500)
+hindsight-1  |   [1] Generate query embedding + temporal window: 0.015s
+hindsight-1  |   [2] Parallel retrieval (3 fact_types): semantic=0(0.000s), bm25=0(0.000s), graph=0(0.000s), temporal_extraction=0.000s | store=0.006s in 0.006s
+hindsight-1  |   [3] RRF merge: 0 unique candidates in 0.000s
+hindsight-1  |   [4] Reranking [cross-encoder]: 0 candidates scored in 0.000s
+hindsight-1  |   [5] Truncated to top 0 results
+hindsight-1  |   [6] Token filtering: 0 results, 0/1500 tokens in 0.000s
+hindsight-1  |   [phases] generate_query_embedding=15ms, parallel_retrieval=6ms, reranking=0ms, combined_scoring=0ms, hydrate_results=0ms, rrf_merge=0ms, token_filtering=0ms, backend_acquisition=0ms, result_serialization=0ms, entity_build=0ms | accounted=21ms of 22ms
+hindsight-1  |   [phases:subsets] store_recall=6ms, retrieval_store_recall=6ms, semaphore_wait=0ms, retrieval_temporal_extraction=0ms
+hindsight-1  | [RECALL bank-8c5-68337-945520] Complete: 0 facts (0 tok), 0 chunks (0 tok), 0 entities (0 tok) |  | 0.022s
+hindsight-1  | 2026-12-07 01:46:08,366 - INFO - hindsight_api.engine.memory_engine - [RECALL bank-156-68366-86ff4f] Starting recall for query: instrument...
+hindsight-1  | 2026-12-07 01:46:08,388 - INFO - hindsight_api.engine.memory_engine - 
+hindsight-1  | [RECALL bank-156-68366-86ff4f] Query: 'instrument...' (budget=300, max_tokens=1500)
+hindsight-1  |   [1] Generate query embedding + temporal window: 0.015s
+hindsight-1  |   [2] Parallel retrieval (3 fact_types): semantic=1(0.000s), bm25=1(0.000s), graph=0(0.000s), temporal_extraction=0.000s | store=0.005s in 0.005s
+hindsight-1  |   [3] RRF merge: 1 unique candidates in 0.000s
+hindsight-1  |   [4] Reranking [cross-encoder]: 1 candidates scored in 0.000s
+hindsight-1  |   [4.6] Combined scoring: ce * recency_boost(0.2) * temporal_boost(0.2)
+hindsight-1  |   [5] Truncated to top 1 results
+hindsight-1  |   [6] Token filtering: 1 results, 5/1500 tokens in 0.000s
+hindsight-1  |   [phases] generate_query_embedding=15ms, parallel_retrieval=6ms, entity_build=1ms, reranking=0ms, combined_scoring=0ms, rrf_merge=0ms, token_filtering=0ms, hydrate_results=0ms, result_serialization=0ms, backend_acquisition=0ms | accounted=21ms of 22ms
+hindsight-1  |   [phases:subsets] store_recall=5ms, retrieval_store_recall=5ms, semaphore_wait=0ms, retrieval_temporal_extraction=0ms
+hindsight-1  | [RECALL bank-156-68366-86ff4f] Complete: 1 facts (5 tok), 0 chunks (0 tok), 0 entities (0 tok) | world=1 | 0.022s
+memory-embedding-worker-1  | 2026-12-07 01:42:12,781 WARNING Embedding task failed during provider (TimeoutError); retry scheduled
+memory-1                   | INFO:     127.0.0.1:38888 - "POST /v1/sessions/sb78b107f119f44b5ba75370f0bdcfa30/recall HTTP/1.1" 200 OK
+memory-1                   | INFO:     127.0.0.1:38902 - "POST /v1/sessions/sb78b107f119f44b5ba75370f0bdcfa30/recall HTTP/1.1" 200 OK
+memory-1                   | INFO:     127.0.0.1:38912 - "POST /v1/sessions/sb78b107f119f44b5ba75370f0bdcfa30/recall HTTP/1.1" 200 OK
+memory-1                   | INFO:     127.0.0.1:38924 - "POST /v1/sessions/sb78b107f119f44b5ba75370f0bdcfa30/recall HTTP/1.1" 200 OK
+memory-1                   | INFO:     127.0.0.1:38928 - "GET /health/ready HTTP/1.1" 200 OK
+memory-1                   | INFO:     192.168.147.11:53584 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:53590 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:53592 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:53602 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:53616 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:53618 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:53624 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:53626 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:53640 - "POST /v1/internal/profile-changes HTTP/1.1" 401 Unauthorized
+memory-1                   | INFO:     192.168.147.11:53650 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:53652 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:53658 - "POST /v1/internal/profile-changes HTTP/1.1" 401 Unauthorized
+memory-1                   | INFO:     192.168.147.11:53660 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:53662 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:53670 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:53680 - "POST /v1/internal/profile-changes HTTP/1.1" 401 Unauthorized
+memory-1                   | INFO:     192.168.147.11:53692 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:53698 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:53712 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     127.0.0.1:38934 - "POST /v1/sessions HTTP/1.1" 200 OK
+memory-1                   | INFO:     127.0.0.1:38946 - "POST /v1/sessions/seaf31b86db6446f697b1b7e9d3d09a21/commands HTTP/1.1" 200 OK
+memory-1                   | INFO:     127.0.0.1:38952 - "POST /v1/sessions HTTP/1.1" 200 OK
+memory-1                   | INFO:     127.0.0.1:38960 - "POST /v1/sessions/saf6e462080224b98a398ae098878e129/commands HTTP/1.1" 200 OK
+memory-1                   | INFO:     192.168.147.11:53726 - "POST /v1/internal/profile-changes HTTP/1.1" 200 OK
+memory-1                   | INFO:     127.0.0.1:38964 - "POST /v1/sessions/seaf31b86db6446f697b1b7e9d3d09a21/events HTTP/1.1" 200 OK
+memory-1                   | INFO:     127.0.0.1:59676 - "POST /v1/sessions HTTP/1.1" 200 OK
+memory-1                   | INFO:     127.0.0.1:59684 - "POST /v1/sessions/seaf31b86db6446f697b1b7e9d3d09a21/commands HTTP/1.1" 200 OK
+memory-1                   | INFO:     127.0.0.1:59700 - "POST /v1/sessions/saf6e462080224b98a398ae098878e129/events HTTP/1.1" 200 OK
+memory-1                   | INFO:     192.168.147.10:53188 - "POST /v1/internal/evidence/check-ingest HTTP/1.1" 200 OK
+memory-1                   | INFO:     192.168.147.10:53194 - "POST /v1/internal/evidence/check-ingest HTTP/1.1" 200 OK
+memory-1                   | INFO:     192.168.147.10:53196 - "POST /v1/internal/evidence/check-origin HTTP/1.1" 200 OK
+memory-1                   | INFO:     192.168.147.10:53212 - "POST /v1/internal/evidence/check-origin HTTP/1.1" 200 OK
+memory-1                   | INFO:     127.0.0.1:59706 - "POST /v1/sessions HTTP/1.1" 200 OK
+memory-1                   | INFO:     127.0.0.1:59716 - "POST /v1/sessions HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:50604 - "POST /v1/internal/profile-changes HTTP/1.1" 200 OK
+memory-1                   | INFO:     127.0.0.1:59718 - "POST /v1/sessions/seaf31b86db6446f697b1b7e9d3d09a21/context HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     127.0.0.1:59722 - "POST /v1/sessions/saf6e462080224b98a398ae098878e129/context HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:50606 - "POST /v1/internal/profile-changes HTTP/1.1" 200 OK
+memory-1                   | INFO:     127.0.0.1:59726 - "GET /health/ready HTTP/1.1" 200 OK
+memory-1                   | INFO:     192.168.147.11:50622 - "POST /v1/internal/profile-changes HTTP/1.1" 200 OK
+memory-1                   | INFO:     192.168.147.10:53228 - "POST /v1/internal/evidence/check-origin HTTP/1.1" 200 OK
+memory-1                   | INFO:     192.168.147.10:53234 - "POST /v1/internal/evidence/check-origin HTTP/1.1" 200 OK
+memory-1                   | INFO:     192.168.147.11:50632 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:50640 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:50642 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:50646 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:50656 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:50672 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:50686 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:50696 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:50702 - "POST /v1/internal/profile-changes HTTP/1.1" 401 Unauthorized
+memory-1                   | INFO:     192.168.147.11:50712 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:50718 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:50724 - "POST /v1/internal/profile-changes HTTP/1.1" 401 Unauthorized
+memory-1                   | INFO:     192.168.147.11:50738 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:50752 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:50758 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:50760 - "POST /v1/internal/profile-changes HTTP/1.1" 401 Unauthorized
+user-profile-1             | INFO:     192.168.147.7:43518 - "POST /v1/users/u/erasure HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.3:45916 - "GET /v1/internal/users/u/source-admission-version?since=1 HTTP/1.1" 409 Conflict
+user-profile-1             | INFO:     192.168.147.3:45920 - "GET /v1/internal/users/u/source-admission-version?since=2 HTTP/1.1" 409 Conflict
+user-profile-1             | INFO:     192.168.147.3:45934 - "POST /v1/internal/users/u/extracted-claims HTTP/1.1" 409 Conflict
+user-profile-1             | INFO:     192.168.147.3:45938 - "POST /v1/internal/users/u/extraction-fence HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.3:45952 - "GET /v1/internal/users/u/source-admission-version?since=5 HTTP/1.1" 409 Conflict
+user-profile-1             | INFO:     192.168.147.7:43532 - "GET /v1/users/u/claims HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:43538 - "GET /v1/users/u/claims HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.3:45962 - "POST /v1/internal/users/u/extraction-fence HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.3:45966 - "GET /v1/internal/users/u/source-admission-version?since=5 HTTP/1.1" 409 Conflict
+user-profile-1             | INFO:     192.168.147.7:43544 - "GET /v1/users/u/claims HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:43550 - "GET /v1/users/u/claims HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:43552 - "GET /v1/internal/users/u/delegation-version HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.3:45974 - "GET /v1/internal/dictionary HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.3:45986 - "GET /v1/internal/users/u/delegation-version HTTP/1.1" 200 OK
+user-profile-1             | INFO:     127.0.0.1:47940 - "GET /health/ready HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.3:44360 - "GET /v1/internal/users/u/extraction-proof-presence?proof=proof084378d50d094f71ab27bf84f1087046 HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.3:44376 - "GET /v1/internal/users/u/extraction-proof-presence?proof=proof7b91651a0ca54c22bdec5894bea23011 HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.3:44382 - "GET /v1/internal/users/u/source-admission-version?since=1 HTTP/1.1" 409 Conflict
+user-profile-1             | INFO:     192.168.147.3:44386 - "GET /v1/internal/users/u/source-admission-version?since=2 HTTP/1.1" 409 Conflict
+user-profile-1             | INFO:     192.168.147.3:44400 - "GET /v1/internal/users/u/source-admission-version?since=5 HTTP/1.1" 409 Conflict
+user-profile-1             | INFO:     192.168.147.7:48972 - "GET /v1/internal/users/u/delegation-version HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.3:44402 - "GET /v1/internal/dictionary HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.3:44410 - "GET /v1/internal/users/u/delegation-version HTTP/1.1" 200 OK
+user-profile-1             | INFO:     127.0.0.1:51132 - "GET /health/ready HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.3:44426 - "GET /v1/internal/users/u/extraction-proof-presence?proof=proofca8a768fb30b4006947940a66f47ae20 HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.3:42498 - "GET /v1/internal/users/u/extraction-proof-presence?proof=proofc5db932577f64128a2101458ff52653a HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.3:42514 - "GET /v1/internal/users/u/source-admission-version?since=0 HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.3:42530 - "GET /v1/internal/users/u/source-admission-version?since=1 HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.3:42536 - "POST /v1/internal/users/u/extracted-claims HTTP/1.1" 201 Created
+user-profile-1             | INFO:     192.168.147.7:40226 - "GET /v1/users/u/claims HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:40240 - "GET /v1/users/u/claims HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:40250 - "GET /v1/internal/users/u/delegation-version HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:40260 - "GET /v1/internal/users/u/delegation-version HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:40268 - "GET /v1/internal/users/u/delegation-version HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.3:42542 - "GET /v1/internal/dictionary HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.3:42546 - "GET /v1/internal/users/u/delegation-version HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.3:42558 - "POST /v1/internal/users/u/extracted-claims HTTP/1.1" 201 Created
+user-profile-1             | INFO:     192.168.147.7:40280 - "GET /v1/users/u/claims HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:40286 - "POST /v1/users/u/views HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:40298 - "POST /v1/users/u/claims/claim5fa6b0b8f34146ab9c829dade88ac9f0/changes HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:40300 - "POST /v1/users/u/views HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:40302 - "POST /v1/users/u/views HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:40312 - "POST /v1/users/u/views HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:40324 - "POST /v1/users/u/views HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:40336 - "POST /v1/users/u/views HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:40348 - "POST /v1/users/u/views HTTP/1.1" 200 OK
+user-profile-1             | INFO:     127.0.0.1:45564 - "GET /health/ready HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:40356 - "POST /v1/users/u/views HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:50908 - "POST /v1/users/u/views HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:50924 - "GET /v1/users/u/claims HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:50932 - "GET /v1/users/u/access HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:50934 - "POST /v1/users/u/claims/claim5fa6b0b8f34146ab9c829dade88ac9f0/changes HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:50938 - "POST /v1/users/u/views HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:50946 - "POST /v1/users/u/views HTTP/1.1" 200 OK
+user-profile-1             | INFO:     127.0.0.1:48890 - "GET /health/ready HTTP/1.1" 200 OK
+user-profile-1             | INFO:     127.0.0.1:38830 - "GET /health/ready HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:45458 - "GET /v1/internal/users/u/delegation-version HTTP/1.1" 401 Unauthorized
+user-profile-1             | INFO:     192.168.147.7:45472 - "GET /v1/internal/users/u/delegation-version HTTP/1.1" 401 Unauthorized
+user-profile-1             | INFO:     192.168.147.7:45476 - "POST /v1/users/u/claims HTTP/1.1" 201 Created
+user-profile-1             | INFO:     192.168.147.7:45486 - "GET /v1/internal/users/u/delegation-version HTTP/1.1" 200 OK
+user-profile-1             | INFO:     127.0.0.1:59672 - "GET /health/ready HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.3:36300 - "GET /v1/internal/dictionary HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.3:36312 - "GET /v1/internal/users/u/delegation-version HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:33614 - "GET /v1/internal/users/u/delegation-version HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:33620 - "GET /v1/internal/dictionary HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:33636 - "GET /v1/internal/users/u/delegation-version HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:33642 - "POST /v1/internal/users/u/extracted-claims HTTP/1.1" 201 Created
+user-profile-1             | INFO:     192.168.147.7:33646 - "GET /v1/users/u/claims HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:33662 - "POST /v1/users/u/erasure HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:33678 - "GET /v1/users/u/claims HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:33684 - "GET /v1/users/u/claims HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:33700 - "POST /v1/users/u/views HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:36964 - "POST /v1/users/u/views HTTP/1.1" 200 OK
+user-profile-1             | INFO:     127.0.0.1:43750 - "GET /health/ready HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.7:36976 - "GET /v1/internal/users/v/delegation-version HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.3:49312 - "GET /v1/internal/dictionary HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.3:49328 - "GET /v1/internal/users/v/delegation-version HTTP/1.1" 200 OK
+user-profile-1             | INFO:     192.168.147.3:49336 - "POST /v1/internal/users/v/extracted-claims HTTP/1.1" 201 Created
+user-profile-1             | INFO:     192.168.147.7:36986 - "GET /v1/users/v/claims HTTP/1.1" 200 OK
+memory-1                   | INFO:     192.168.147.11:50776 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:50784 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.11:50786 - "POST /v1/internal/profile-changes HTTP/1.1" 403 Forbidden
+memory-1                   | INFO:     192.168.147.10:53246 - "POST /v1/internal/evidence/check HTTP/1.1" 200 OK
+memory-1                   | INFO:     192.168.147.10:53262 - "POST /v1/internal/evidence/check HTTP/1.1" 200 OK
+memory-1                   | INFO:     192.168.147.10:44952 - "POST /v1/internal/evidence/check HTTP/1.1" 200 OK
+memory-1                   | INFO:     192.168.147.10:44960 - "POST /v1/internal/evidence/check HTTP/1.1" 200 OK
+memory-1                   | INFO:     127.0.0.1:59742 - "POST /v1/sessions/saf6e462080224b98a398ae098878e129/context HTTP/1.1" 200 OK
+memory-1                   | INFO:     127.0.0.1:43736 - "POST /v1/sessions/saf6e462080224b98a398ae098878e129/context HTTP/1.1" 401 Unauthorized
+memory-1                   | INFO:     127.0.0.1:43740 - "POST /v1/sessions HTTP/1.1" 200 OK
+memory-1                   | INFO:     127.0.0.1:43744 - "POST /v1/sessions/s8928f81bcb8c4e38a25dcb60940cf41a/events HTTP/1.1" 200 OK
+memory-1                   | INFO:     192.168.147.10:44962 - "POST /v1/internal/evidence/check-ingest HTTP/1.1" 200 OK
+memory-1                   | INFO:     192.168.147.10:44970 - "POST /v1/internal/evidence/check-ingest HTTP/1.1" 200 OK
+memory-1                   | INFO:     192.168.147.11:60252 - "POST /v1/internal/profile-changes HTTP/1.1" 200 OK
+memory-1                   | INFO:     192.168.147.10:44976 - "POST /v1/internal/evidence/check-origin HTTP/1.1" 200 OK
+memory-1                   | INFO:     192.168.147.10:44982 - "POST /v1/internal/evidence/check-origin HTTP/1.1" 200 OK
+memory-1                   | INFO:     127.0.0.1:43752 - "GET /health/ready HTTP/1.1" 200 OK

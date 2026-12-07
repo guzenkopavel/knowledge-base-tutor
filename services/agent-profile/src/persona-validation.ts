@@ -18,7 +18,7 @@ export function style(v: unknown): v is Record<string, string> {
 export function card(v: unknown): v is Obj {
   if (!object(v) || !keys(v, ['name','biography','age_band','profession','domains','knowledge_limits','tone','goals','examples','editable'],
     ['name','age_band','profession','domains','tone','editable'])) return false
-  return str(v.name,120) && ['child','adolescent','adult','older_adult','unspecified'].includes(String(v.age_band)) &&
+  return str(v.name,120) && typeof v.age_band === 'string' && ['child','adolescent','adult','older_adult','unspecified'].includes(v.age_band) &&
     str(v.profession,160) && list(v.domains,24, x => str(x,80),true) && style(v.tone) &&
     list(v.editable,9,x => typeof x === 'string' && Object.hasOwn(styles,x),true) &&
     (!('biography' in v) || str(v.biography,2000)) &&
@@ -28,7 +28,7 @@ export function card(v: unknown): v is Obj {
 }
 export function command(v: unknown, kind: 'create' | 'publish' | 'retire' | 'variant' | 'resolve'): v is Obj {
   if (!object(v)) return false
-  if (kind === 'create') return keys(v,['persona_id','visibility','card'],['persona_id','visibility','card']) && id(v.persona_id) && ['private','tenant'].includes(String(v.visibility)) && card(v.card)
+  if (kind === 'create') return keys(v,['persona_id','visibility','card'],['persona_id','visibility','card']) && id(v.persona_id) && typeof v.visibility === 'string' && ['private','tenant'].includes(v.visibility) && card(v.card)
   if (kind === 'publish') return keys(v,['expected_revision','card'],['expected_revision','card']) && rev(v.expected_revision) && card(v.card)
   if (kind === 'retire') return keys(v,['expected_revision'],['expected_revision']) && rev(v.expected_revision)
   if (kind === 'variant') return keys(v,['expected_revision','base_revision','overrides'],['expected_revision','base_revision','overrides']) && rev(v.expected_revision,0) && rev(v.base_revision) && style(v.overrides)

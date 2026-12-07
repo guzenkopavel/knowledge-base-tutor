@@ -1,6 +1,7 @@
 """Exercise extraction with separate databases and real Memory/Profile HTTP."""
 from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 import hashlib
 import json
 import os
@@ -236,12 +237,38 @@ class ExtractionWorkerIntegrationTest(unittest.TestCase):
                         'tenants': ['studio']}
                 register(db, {'app_id': app, 'config_revision': 1, 'tenants': ['studio'],
                     'config': {'memory_mode': 'standard', 'profile_integration': True, 'max_jobs': 1,
-                               'profile_evidence': {'enabled': True}, 'profile_extraction': {'enabled': True,
+                               'profile_evidence': {'enabled': True} | ({'allow_group_source':True,'allow_group_destination':True}
+                                   if os.environ.get('RUN_CROSS_AUDIENCE_REPEAT_REGRESSION')=='1'
+                                   and os.environ.get('RUN_GROUP_EXCLUDED_REGRESSION')!='1' else {}),
+                               'profile_extraction': {'enabled': True,
                                    'extractor': 'memobase' if use_control and app==apps[0] else 'hindsight'}},
                     'credential': cred | {'permissions': ['session.open', 'event.write', 'owner.manage', 'profile.evidence']}})
                 register_contact(db, {'app_id': app, 'tenant': 'studio', 'principal': 'backend', 'user': 'u',
                     'persona': 'p', 'relation': 'r', 'channel': 'web', 'audience': 'private',
                     'speakers': [{'role': 'user', 'id': 'u'}]})
+                if os.environ.get('RUN_CROSS_CHANNEL_REPEAT_REGRESSION') == '1':
+                    repeat_principal='alternate' if os.environ.get('RUN_CROSS_PRINCIPAL_REPEAT_REGRESSION')=='1' else 'backend'
+                    if repeat_principal=='alternate':
+                        config=db.execute('SELECT config FROM applications WHERE app_id=%s',(app,)).fetchone()[0]
+                        register(db,{'app_id':app,'config_revision':1,'tenants':['studio'],'config':config,
+                          'credential':{'sha256':hashlib.sha256((app+'-alternate').encode()).hexdigest(),
+                          'principal':'alternate','tenants':['studio'],
+                          'permissions':['session.open','event.write','owner.manage','profile.evidence']}})
+                    register_contact(db, {'app_id': app, 'tenant': 'studio', 'principal': repeat_principal, 'user': 'u',
+                        'persona': 'q' if os.environ.get('RUN_CROSS_PERSONA_REPEAT_REGRESSION') == '1' else 'p',
+                        'relation': 'r-q' if os.environ.get('RUN_CROSS_PERSONA_REPEAT_REGRESSION') == '1' else 'r',
+                        'channel': 'telegram', 'audience': 'group' if os.environ.get('RUN_CROSS_AUDIENCE_REPEAT_REGRESSION')=='1' else 'private',
+                        'branch': 'alternate' if os.environ.get('RUN_CROSS_BRANCH_REPEAT_REGRESSION')=='1' else 'main',
+                        'speakers': [{'role': 'user', 'id': 'u'}]})
+                    if repeat_principal=='alternate':
+                        # The profile's service credential must independently
+                        # be authorized to validate the source it will ingest.
+                        register_contact(db, {'app_id': app, 'tenant': 'studio', 'principal': 'backend', 'user': 'u',
+                            'persona': 'q' if os.environ.get('RUN_CROSS_PERSONA_REPEAT_REGRESSION') == '1' else 'p',
+                            'relation': 'r-q' if os.environ.get('RUN_CROSS_PERSONA_REPEAT_REGRESSION') == '1' else 'r',
+                            'channel': 'telegram', 'audience': 'group' if os.environ.get('RUN_CROSS_AUDIENCE_REPEAT_REGRESSION')=='1' else 'private',
+                            'branch': 'alternate' if os.environ.get('RUN_CROSS_BRANCH_REPEAT_REGRESSION')=='1' else 'main',
+                            'speakers': [{'role': 'user', 'id': 'u'}]})
         with psycopg.connect(pd) as db:
             migrate(db, 'user-profile')
             for app in apps:
@@ -303,10 +330,36 @@ class ExtractionWorkerIntegrationTest(unittest.TestCase):
                                 'turn_id': 't-independent', 'source_id': 's-independent', 'source_rev': 1,
                                 'role': 'user', 'speaker': 'u', 'origin': 'conversation',
                                 'at': datetime.now(timezone.utc).isoformat(), 'modality': 'text'},
-                                'data': {'kind': 'message', 'stage': 'final_input', 'text': 'Я играю на альте'}}})
+                                'data': {'kind': 'message', 'stage': 'final_input', 'text': 'Я играю на альте в оркестре'}}})
                             self.assertEqual(duplicate.status_code,200,duplicate.text)
                             initial_sources[app].append(duplicate.json()['source'])
+                        else:
+                            # Two source IDs in the same window contain the
+                            # same utterance. The real worker must issue only
+                            # one proof even if the model proposes both.
+                            from services.memory.sessions import new_id as original_new_id
+                            def repeat_id(prefix):
+                                return 'src0' if prefix == 'src' else original_new_id(prefix)
+                            with patch('services.memory.events.new_id',side_effect=repeat_id):
+                                repeated = client.post('/v1/sessions/' + session['session_id'] + '/events',
+                                headers=h | {'Idempotency-Key': 'event-repeat'}, json={
+                                'write_ref':session['write_ref'], 'policy_epoch':session['stamp']['policy_epoch'],
+                                'branch_rev':session['stamp']['branch_rev'], 'event':{'meta':{
+                                'event_id':'repeat','turn_id':'t-repeat','source_id':'s-repeat','source_rev':1,
+                                'role':'user','speaker':'u','origin':'conversation',
+                                'at':datetime.now(timezone.utc).isoformat(),'modality':'text'},
+                                'data':{'kind':'message','stage':'final_input','text':'Я играю на альте'}}})
+                            self.assertEqual(repeated.status_code,200,repeated.text)
+                            self.assertLess(repeated.json()['source']['id'],initial_sources[app][0]['id'])
                     class Engine:
+                        def independent_profile_sources(self,bank,comparisons):
+                            # Existing fixtures explicitly model different source
+                            # messages as independent; this is not a model test.
+                            return {i for i,pair in enumerate(comparisons)
+                                    if not ((os.environ.get('RUN_SEMANTIC_REVERSE_REGRESSION') == '1'
+                                         and 'музыкант' in pair['later'] and 'оркестре' in pair['earlier'])
+                                        or (os.environ.get('RUN_SEMANTIC_LATE_ORIGIN') == '1'
+                                         and 'музыкант' in pair['later'] and 'ансамбле' in pair['earlier']))}
                         def profile_proposals(self, bank, sources, fields, *, hints=None):
                             return [{'source': source['id'], 'field': 'music.instrument', 'value': 'альте'}
                                     for source in sources]
@@ -539,6 +592,82 @@ class ExtractionWorkerIntegrationTest(unittest.TestCase):
                         if use_control:
                             self.assertEqual(db.execute('SELECT status FROM memory_profile_extraction_jobs WHERE window_id=%s',
                                                         (first,)).fetchone()[0], 'done')
+                        # A literal repeat in a later window must not create
+                        # a new proof when the owner still holds the original.
+                        # Simulate a local lost acknowledgment: owner
+                        # membership, not the local receipt, decides this.
+                        saved_receipt=db.execute('SELECT receipt FROM memory_profile_extraction_items WHERE window_id=%s',(first,)).fetchone()[0]
+                        db.execute('UPDATE memory_profile_extraction_items SET receipt=NULL WHERE window_id=%s',(first,))
+                        app=apps[0]; session=sessions[app]; h={'Authorization':'Bearer '+app}
+                        repeated_later=client.post('/v1/sessions/'+session['session_id']+'/events',
+                            headers=h | {'Idempotency-Key':'cross-window-repeat'},json={
+                            'write_ref':session['write_ref'],'policy_epoch':session['stamp']['policy_epoch'],
+                            'branch_rev':session['stamp']['branch_rev'],'event':{'meta':{
+                            'event_id':'cross-window-repeat','turn_id':'cross-window-repeat',
+                            'source_id':'cross-window-repeat','source_rev':1,'role':'user','speaker':'u',
+                            'origin':'conversation','at':datetime.now(timezone.utc).isoformat(),'modality':'text'},
+                            'data':{'kind':'message','stage':'final_input','text':'Я играю на альте'}}})
+                        self.assertEqual(repeated_later.status_code,200,repeated_later.text)
+                        while register_outbox(db): pass
+                        db.execute("UPDATE memory_engine_jobs SET status='skipped' WHERE app_id=%s",(app,))
+                        repeat_id=repeated_later.json()['source']['id']
+                        db.execute("UPDATE memory_engine_jobs SET status='published' WHERE source_id=%s",(repeat_id,))
+                        pin_published(db)
+                        repeat_bank=db.execute('SELECT bank_id FROM memory_engine_jobs WHERE source_id=%s',(repeat_id,)).fetchone()[0]
+                        with db.transaction():
+                            exact_window=capture_window(db,(app,'studio','u','p'),repeat_bank)
+                            enqueue_window(db,exact_window)
+                            db.execute("UPDATE memory_engine_window_runs SET status='summarized' WHERE window_id=%s",(exact_window,))
+                        db.execute("UPDATE memory_profile_extraction_jobs SET next_attempt=clock_timestamp()+interval '1 hour' WHERE window_id=%s",(windows[apps[1]],))
+                        for _ in range(6):
+                            worker.run_once(db,Engine())
+                            state=db.execute('SELECT status FROM memory_profile_extraction_jobs WHERE window_id=%s',(exact_window,)).fetchone()
+                            if state and state[0]=='done': break
+                        self.assertEqual(state[0],'done')
+                        self.assertEqual(db.execute('SELECT count(*) FROM memory_profile_extraction_items WHERE window_id=%s',
+                                                    (exact_window,)).fetchone()[0],0)
+                        self.assertEqual(db.execute('SELECT count(*) FROM memory_profile_proofs WHERE source_id=%s',
+                                                    (repeat_id,)).fetchone()[0],0)
+                        with psycopg.connect(pd) as owner:
+                            self.assertEqual(owner.execute("SELECT current_revision FROM user_profile_claims WHERE app_id=%s",(app,)).fetchone()[0],1)
+                        from psycopg.types.json import Jsonb
+                        db.execute('UPDATE memory_profile_extraction_items SET receipt=%s WHERE window_id=%s',(Jsonb(saved_receipt),first))
+
+                        # The same user and contact can open another chat. A
+                        # later verbatim message in the same scoped channel
+                        # must still refer to the earlier owner-held evidence.
+                        another=client.post('/v1/sessions',headers=h | {'Idempotency-Key':'another-session'},json={
+                            'client_session':'another','select':{'user':'u','persona':'p','channel':'web','audience':'private'}})
+                        self.assertEqual(another.status_code,200,another.text)
+                        another_session=another.json()
+                        another_event=client.post('/v1/sessions/'+another_session['session_id']+'/events',
+                            headers=h | {'Idempotency-Key':'another-repeat'},json={
+                            'write_ref':another_session['write_ref'],'policy_epoch':another_session['stamp']['policy_epoch'],
+                            'branch_rev':another_session['stamp']['branch_rev'],'event':{'meta':{
+                            'event_id':'another-repeat','turn_id':'another-repeat','source_id':'another-repeat',
+                            'source_rev':1,'role':'user','speaker':'u','origin':'conversation',
+                            'at':datetime.now(timezone.utc).isoformat(),'modality':'text'},
+                            'data':{'kind':'message','stage':'final_input','text':'Я играю на альте'}}})
+                        self.assertEqual(another_event.status_code,200,another_event.text)
+                        another_id=another_event.json()['source']['id']
+                        while register_outbox(db): pass
+                        db.execute("UPDATE memory_engine_jobs SET status='skipped' WHERE app_id=%s",(app,))
+                        db.execute("UPDATE memory_engine_jobs SET status='published' WHERE source_id=%s",(another_id,))
+                        pin_published(db)
+                        another_bank=db.execute('SELECT bank_id FROM memory_engine_jobs WHERE source_id=%s',(another_id,)).fetchone()[0]
+                        with db.transaction():
+                            another_window=capture_window(db,(app,'studio','u','p'),another_bank)
+                            enqueue_window(db,another_window)
+                            db.execute("UPDATE memory_engine_window_runs SET status='summarized' WHERE window_id=%s",(another_window,))
+                        for _ in range(6):
+                            worker.run_once(db,Engine())
+                            another_state=db.execute('SELECT status FROM memory_profile_extraction_jobs WHERE window_id=%s',(another_window,)).fetchone()
+                            if another_state and another_state[0]=='done': break
+                        self.assertEqual(another_state[0],'done')
+                        self.assertEqual(db.execute('SELECT count(*) FROM memory_profile_proofs WHERE source_id=%s',(another_id,)).fetchone()[0],0)
+                        with psycopg.connect(pd) as owner:
+                            self.assertEqual(owner.execute('SELECT current_revision FROM user_profile_claims WHERE app_id=%s',(app,)).fetchone()[0],1)
+
                         # A later extraction window must add evidence to the
                         # same assertion, with durable retry after lost reply.
                         app = apps[0]; session = sessions[app]; h = {'Authorization':'Bearer '+app}
@@ -563,7 +692,7 @@ class ExtractionWorkerIntegrationTest(unittest.TestCase):
                             'branch_rev':session['stamp']['branch_rev'],'event':{'meta':{'event_id':'later-independent',
                             'turn_id':'later-independent','source_id':'later-independent','source_rev':1,'role':'user',
                             'speaker':'u','origin':'conversation','at':datetime.now(timezone.utc).isoformat(),'modality':'text'},
-                            'data':{'kind':'message','stage':'final_input','text':'Я играю на альте'}}})
+                            'data':{'kind':'message','stage':'final_input','text':'Я играю на альте каждую неделю'}}})
                         self.assertEqual(repeat.status_code,200,repeat.text)
                         initial_sources[app].append(repeat.json()['source'])
                         while register_outbox(db): pass
@@ -748,6 +877,12 @@ class ExtractionWorkerIntegrationTest(unittest.TestCase):
                             if state and state[0] == 'delivering': break
                             worker.run_once(db, Engine())
                         self.assertEqual(db.execute('SELECT status FROM memory_profile_extraction_jobs WHERE window_id=%s', (second,)).fetchone()[0], 'delivering')
+                        self.assertEqual(db.execute('''SELECT count(*) FROM memory_profile_extraction_items
+                          WHERE window_id=%s''',(second,)).fetchone()[0],1)
+                        self.assertEqual(db.execute('''SELECT count(*) FROM memory_profile_extraction_item_bases
+                          WHERE window_id=%s''',(second,)).fetchone()[0],0)
+                        self.assertEqual(db.execute('''SELECT source_id FROM memory_profile_extraction_items
+                          WHERE window_id=%s''',(second,)).fetchone()[0],initial_sources[apps[1]][0]['id'])
                         response = requests.post(env['USER_PROFILE_API_URL'] + '/v1/users/u/claims',
                             headers={'Authorization': 'Bearer ' + apps[1], 'Idempotency-Key': 'manual'}, json={
                             'expected_profile_version': 0, 'input': {'fact': {'field': 'music.instrument',
@@ -841,7 +976,9 @@ class ExtractionWorkerIntegrationTest(unittest.TestCase):
                                 'branch_rev':session['stamp']['branch_rev'],'event':{'meta':{'event_id':name,
                                 'turn_id':name,'source_id':name,'source_rev':1,'role':'user','speaker':'u',
                                 'origin':'conversation','at':datetime.now(timezone.utc).isoformat(),'modality':'text'},
-                                'data':{'kind':'message','stage':'final_input','text':'Я играю на альте'}}})
+                                'data':{'kind':'message','stage':'final_input',
+                                        'text':'Я играю на альте дома' if name == 'recovery-forget'
+                                               else 'Я играю на альте на сцене'}}})
                             self.assertEqual(event.status_code,200,event.text)
                             recovery_sources.append(event.json()['source']['id'])
                             recovery_events.append(event.json())
@@ -885,6 +1022,18 @@ class ExtractionWorkerIntegrationTest(unittest.TestCase):
                             json={'expected_profile_version':1,'input':{'fact':lost_fact,
                                   'basis':{'type':'memory','proofs':[lost_proof]}}},timeout=10)
                         self.assertEqual(lost_write.status_code,201,lost_write.text)
+                        # This legacy recovery fixture explicitly represents a
+                        # completed pre-deletion independence review. The
+                        # model decision is controlled; no revoked text is
+                        # passed to a later worker.
+                        from services.memory.profile_evidence import _digest as fact_digest
+                        reviewed_pair={'earlier':'Я играю на альте дома',
+                          'later':'Я играю на альте на сцене','fact':lost_fact}
+                        self.assertEqual(Engine().independent_profile_sources(bank,[reviewed_pair]),{0})
+                        db.execute('''INSERT INTO memory_profile_independence_reviews
+                          (later_source_id,later_revision,earlier_source_id,earlier_revision,fact_hash)
+                          VALUES (%s,1,%s,1,%s) ON CONFLICT DO NOTHING''',
+                          (recovery_sources[1],recovery_sources[0],fact_digest(lost_fact,{})))
                         revoked=requests.post(env['MEMORY_API_URL']+'/v1/sessions/'+session['session_id']+'/commands',
                             headers=h | {'Idempotency-Key':'recovery-forget-source'},json={
                             'op':'forget','area':'relation','if_version':recovery_events[-1]['stamp']['version'],
@@ -981,6 +1130,489 @@ class ExtractionWorkerIntegrationTest(unittest.TestCase):
                         self.assertEqual(db.execute('SELECT status FROM memory_profile_extraction_jobs WHERE window_id=%s',(recovered,)).fetchone()[0],'retired')
                         with psycopg.connect(pd) as owner:
                             self.assertEqual(owner.execute('SELECT count(*) FROM user_profile_claims WHERE app_id=%s',(app,)).fetchone()[0],0)
+                        # A newly authored source after profile erasure is not
+                        # an old replay, even when its text matches an earlier
+                        # extracted proof. The owner no longer retains that
+                        # proof, so normal extraction must be possible again.
+                        fresh=requests.post(env['MEMORY_API_URL']+'/v1/sessions/'+session['session_id']+'/events',
+                            headers=h | {'Idempotency-Key':'fresh-after-erasure'},json={
+                            'write_ref':session['write_ref'],'policy_epoch':session['stamp']['policy_epoch'],
+                            'branch_rev':session['stamp']['branch_rev'],'event':{'meta':{
+                            'event_id':'fresh-after-erasure','turn_id':'fresh-after-erasure',
+                            'source_id':'fresh-after-erasure','source_rev':1,'role':'user','speaker':'u',
+                            'origin':'conversation','at':datetime.now(timezone.utc).isoformat(),'modality':'text'},
+                            'data':{'kind':'message','stage':'final_input','text':'Я играю на альте дома'}}},timeout=10)
+                        self.assertEqual(fresh.status_code,200,fresh.text)
+                        while register_outbox(db): pass
+                        fresh_id=fresh.json()['source']['id']
+                        db.execute("UPDATE memory_engine_jobs SET status='skipped' WHERE app_id=%s",(app,))
+                        db.execute("UPDATE memory_engine_jobs SET status='published' WHERE source_id=%s",(fresh_id,))
+                        pin_published(db)
+                        fresh_bank=db.execute('SELECT bank_id FROM memory_engine_jobs WHERE source_id=%s',(fresh_id,)).fetchone()[0]
+                        with db.transaction():
+                            fresh_window=capture_window(db,(app,'studio','u','p'),fresh_bank)
+                            enqueue_window(db,fresh_window)
+                            db.execute("UPDATE memory_engine_window_runs SET status='summarized' WHERE window_id=%s",(fresh_window,))
+                        for _ in range(8):
+                            worker.run_once(db,Engine())
+                            fresh_state=db.execute('SELECT status FROM memory_profile_extraction_jobs WHERE window_id=%s',(fresh_window,)).fetchone()
+                            if fresh_state and fresh_state[0]=='done': break
+                        self.assertEqual(fresh_state[0],'done')
+                        self.assertEqual(db.execute('''SELECT count(*) FROM memory_profile_extraction_items
+                          WHERE window_id=%s AND receipt IS NOT NULL''',(fresh_window,)).fetchone()[0],1)
+                        with psycopg.connect(pd) as owner:
+                            self.assertEqual(owner.execute('SELECT count(*) FROM user_profile_claims WHERE app_id=%s',(app,)).fetchone()[0],1)
+                        # The owner still holds the old proof when the source
+                        # is forgotten; a subsequent new utterance is not a
+                        # replay and must acquire a new usable proof.
+                        before=requests.post(env['MEMORY_API_URL']+'/v1/sessions/'+session['session_id']+'/events',
+                            headers=h | {'Idempotency-Key':'repeat-before-forget'},json={
+                            'write_ref':session['write_ref'],'policy_epoch':session['stamp']['policy_epoch'],
+                            'branch_rev':session['stamp']['branch_rev'],'event':{'meta':{
+                            'event_id':'repeat-before-forget','turn_id':'repeat-before-forget',
+                            'source_id':'repeat-before-forget','source_rev':1,'role':'user','speaker':'u',
+                            'origin':'conversation','at':datetime.now(timezone.utc).isoformat(),'modality':'text'},
+                            'data':{'kind':'message','stage':'final_input','text':'Я играю на альте дома'}}},timeout=10)
+                        self.assertEqual(before.status_code,200,before.text)
+                        version=db.execute('''SELECT version FROM memory_subject_versions
+                          WHERE (app_id,tenant_id,user_id)=(%s,'studio','u')''',(app,)).fetchone()[0]
+                        forgotten=requests.post(env['MEMORY_API_URL']+'/v1/sessions/'+session['session_id']+'/commands',
+                            headers=h | {'Idempotency-Key':'fresh-source-forget'},json={'op':'forget','area':'relation',
+                            'if_version':version,'target':{'source':fresh.json()['source']}},timeout=10)
+                        self.assertEqual(forgotten.status_code,200,forgotten.text)
+                        # Process an earlier repeat only after forgetting: it
+                        # cannot be made independent by the later deletion.
+                        while register_outbox(db): pass
+                        before_id=before.json()['source']['id']
+                        db.execute("UPDATE memory_engine_jobs SET status='skipped' WHERE app_id=%s",(app,))
+                        db.execute("UPDATE memory_engine_jobs SET status='published' WHERE source_id=%s",(before_id,))
+                        pin_published(db)
+                        bank=db.execute('SELECT bank_id FROM memory_engine_jobs WHERE source_id=%s',(before_id,)).fetchone()[0]
+                        with db.transaction():
+                            before_window=capture_window(db,(app,'studio','u','p'),bank)
+                            enqueue_window(db,before_window)
+                            db.execute("UPDATE memory_engine_window_runs SET status='summarized' WHERE window_id=%s",(before_window,))
+                        for _ in range(8):
+                            worker.run_once(db,Engine())
+                            state=db.execute('SELECT status FROM memory_profile_extraction_jobs WHERE window_id=%s',(before_window,)).fetchone()
+                            if state and state[0]=='done': break
+                        self.assertEqual(state[0],'done')
+                        self.assertEqual(db.execute('''SELECT count(*) FROM memory_profile_extraction_items
+                          WHERE window_id=%s''',(before_window,)).fetchone()[0],0)
+                        # Lifecycle must be recorded even when the original
+                        # has no profile proof: otherwise reverse processing
+                        # cannot determine whether a later message preceded
+                        # or followed revocation.
+                        version=db.execute('''SELECT version FROM memory_subject_versions
+                          WHERE (app_id,tenant_id,user_id)=(%s,'studio','u')''',(app,)).fetchone()[0]
+                        forget_unproved=requests.post(env['MEMORY_API_URL']+'/v1/sessions/'+session['session_id']+'/commands',
+                            headers=h | {'Idempotency-Key':'forget-unproved-repeat'},json={'op':'forget','area':'relation',
+                            'if_version':version,'target':{'source':before.json()['source']}},timeout=10)
+                        self.assertEqual(forget_unproved.status_code,200,forget_unproved.text)
+                        lifecycle=db.execute('''SELECT action,commit_transaction FROM memory_profile_source_lifecycle
+                          WHERE source_id=%s''',(before_id,)).fetchall()
+                        self.assertEqual(len(lifecycle),1,lifecycle)
+                        self.assertEqual(lifecycle[0][0],'forgotten')
+                        self.assertIsNotNone(lifecycle[0][1])
+                        again=requests.post(env['MEMORY_API_URL']+'/v1/sessions/'+session['session_id']+'/events',
+                            headers=h | {'Idempotency-Key':'fresh-after-forget'},json={
+                            'write_ref':session['write_ref'],'policy_epoch':session['stamp']['policy_epoch'],
+                            'branch_rev':session['stamp']['branch_rev'],'event':{'meta':{
+                            'event_id':'fresh-after-forget','turn_id':'fresh-after-forget',
+                            'source_id':'fresh-after-forget','source_rev':1,'role':'user','speaker':'u',
+                            'origin':'conversation','at':datetime.now(timezone.utc).isoformat(),'modality':'text'},
+                            'data':{'kind':'message','stage':'final_input','text':'Я играю на альте дома'}}},timeout=10)
+                        self.assertEqual(again.status_code,200,again.text)
+                        while register_outbox(db): pass
+                        again_id=again.json()['source']['id']
+                        ordering=db.execute('''SELECT memory_knowledge_time(l.commit_transaction) <
+                          memory_knowledge_time(r.commit_transaction)
+                          FROM memory_profile_source_lifecycle l
+                          JOIN memory_event_sources s ON s.service_id=%s
+                          JOIN memory_event_revisions r ON
+                            (r.app_id,r.tenant_id,r.user_id,r.persona_id,r.principal,r.scene_key,r.branch,r.source_id,r.source_rev)=
+                            (s.app_id,s.tenant_id,s.user_id,s.persona_id,s.principal,s.scene_key,s.branch,s.source_id,s.current_rev)
+                          WHERE l.source_id=%s''',(again_id,before_id)).fetchone()[0]
+                        self.assertTrue(ordering)
+                        # A rolled-back source update must not leave a causal
+                        # deletion event that can suppress later extraction.
+                        with self.assertRaisesRegex(RuntimeError,'abort lifecycle probe'):
+                            with db.transaction():
+                                db.execute('UPDATE memory_event_sources SET revoked_at=clock_timestamp() WHERE service_id=%s',
+                                           (again_id,))
+                                self.assertEqual(db.execute('''SELECT count(*) FROM memory_profile_source_lifecycle
+                                  WHERE source_id=%s''',(again_id,)).fetchone()[0],1)
+                                raise RuntimeError('abort lifecycle probe')
+                        self.assertEqual(db.execute('''SELECT count(*) FROM memory_profile_source_lifecycle
+                          WHERE source_id=%s''',(again_id,)).fetchone()[0],0)
+                        self.assertIsNone(db.execute('SELECT revoked_at FROM memory_event_sources WHERE service_id=%s',
+                                                     (again_id,)).fetchone()[0])
+                        db.execute("UPDATE memory_engine_jobs SET status='skipped' WHERE app_id=%s",(app,))
+                        db.execute("UPDATE memory_engine_jobs SET status='published' WHERE source_id=%s",(again_id,))
+                        pin_published(db)
+                        bank=db.execute('SELECT bank_id FROM memory_engine_jobs WHERE source_id=%s',(again_id,)).fetchone()[0]
+                        with db.transaction():
+                            again_window=capture_window(db,(app,'studio','u','p'),bank)
+                            enqueue_window(db,again_window)
+                            db.execute("UPDATE memory_engine_window_runs SET status='summarized' WHERE window_id=%s",(again_window,))
+                        for _ in range(8):
+                            worker.run_once(db,Engine())
+                            state=db.execute('SELECT status FROM memory_profile_extraction_jobs WHERE window_id=%s',(again_window,)).fetchone()
+                            if state and state[0]=='done': break
+                        self.assertEqual(state[0],'done')
+                        self.assertEqual(db.execute('''SELECT count(*) FROM memory_profile_extraction_items
+                          WHERE window_id=%s AND receipt IS NOT NULL''',(again_window,)).fetchone()[0],1)
+                        visible=requests.get(env['USER_PROFILE_API_URL']+'/v1/users/u/claims',headers=h,timeout=10)
+                        self.assertEqual(visible.status_code,200,visible.text)
+                        self.assertEqual(len(visible.json()['items']),1,visible.text)
+                        if os.environ.get('RUN_REVERSE_WINDOW_REGRESSION') == '1':
+                            # Both sources exist before extraction, but the
+                            # later window reaches the owner first. A repeat
+                            # must not become an independent surviving proof.
+                            reversed_sources=[]
+                            repeat_session=session
+                            repeat_headers=({'Authorization':'Bearer '+app+'-alternate'}
+                                if os.environ.get('RUN_CROSS_PRINCIPAL_REPEAT_REGRESSION')=='1' else h)
+                            if os.environ.get('RUN_CROSS_CHANNEL_REPEAT_REGRESSION') == '1':
+                                opened=requests.post(env['MEMORY_API_URL']+'/v1/sessions',
+                                    headers=repeat_headers | {'Idempotency-Key':'open-repeat-channel'},json={
+                                    'client_session':'repeat-channel','select':{'user':'u',
+                                    'persona':'q' if os.environ.get('RUN_CROSS_PERSONA_REPEAT_REGRESSION') == '1' else 'p',
+                                    'channel':'telegram','audience':'group' if os.environ.get('RUN_CROSS_AUDIENCE_REPEAT_REGRESSION')=='1' else 'private',
+                                    'branch':'alternate' if os.environ.get('RUN_CROSS_BRANCH_REPEAT_REGRESSION')=='1' else 'main'}},timeout=10)
+                                self.assertEqual(opened.status_code,200,opened.text)
+                                repeat_session=opened.json()
+                            for name in ('reverse-original','reverse-repeat'):
+                                group_excluded=os.environ.get('RUN_GROUP_EXCLUDED_REGRESSION')=='1'
+                                target_session=repeat_session if (name=='reverse-original' if group_excluded else name=='reverse-repeat') else session
+                                text=('У меня есть диплом альтиста и я играю на альте'
+                                      if name=='reverse-repeat' and os.environ.get('RUN_CROSS_PERSONA_INDEPENDENT')=='1'
+                                      else 'Я музыкант и играю на альте в оркестре'
+                                      if name=='reverse-repeat' and os.environ.get('RUN_SEMANTIC_REVERSE_REGRESSION')=='1'
+                                      else 'В оркестре я играю на альте'
+                                      if name=='reverse-repeat' and os.environ.get('RUN_PARAPHRASE_REGRESSION')=='1'
+                                      else 'Я играю на альте в оркестре')
+                                response=requests.post(env['MEMORY_API_URL']+'/v1/sessions/'+target_session['session_id']+'/events',
+                                    headers=(repeat_headers if name=='reverse-repeat' else h) | {'Idempotency-Key':name},json={
+                                    'write_ref':target_session['write_ref'],'policy_epoch':target_session['stamp']['policy_epoch'],
+                                    'branch_rev':target_session['stamp']['branch_rev'],'event':{'meta':{
+                                    'event_id':name,'turn_id':name,'source_id':name,'source_rev':1,
+                                    'role':'user','speaker':'u','origin':'conversation',
+                                    'at':datetime.now(timezone.utc).isoformat(),'modality':'text'},
+                                    'data':{'kind':'message','stage':'final_input','text':text}}},timeout=10)
+                                self.assertEqual(response.status_code,200,response.text)
+                                reversed_sources.append(response.json()['source'])
+                            while register_outbox(db): pass
+                            reversed_windows=[]
+                            legacy_mode=os.environ.get('RUN_LEGACY_REPEAT_MIGRATION') == '1'
+                            for source in reversed(reversed_sources):
+                                db.execute("UPDATE memory_engine_jobs SET status='skipped' WHERE app_id=%s",(app,))
+                                db.execute("UPDATE memory_engine_jobs SET status='published' WHERE source_id=%s",(source['id'],))
+                                pin_published(db)
+                                bank=db.execute('SELECT bank_id FROM memory_engine_jobs WHERE source_id=%s',(source['id'],)).fetchone()[0]
+                                with db.transaction():
+                                    q_source=reversed_sources[0] if os.environ.get('RUN_GROUP_EXCLUDED_REGRESSION')=='1' else reversed_sources[1]
+                                    persona=('q' if os.environ.get('RUN_CROSS_PERSONA_REPEAT_REGRESSION') == '1'
+                                             and source == q_source else 'p')
+                                    window=capture_window(db,(app,'studio','u',persona),bank)
+                                    enqueue_window(db,window)
+                                    db.execute("UPDATE memory_engine_window_runs SET status='summarized' WHERE window_id=%s",(window,))
+                                for _ in range(8):
+                                    with (patch.object(worker,'_repeat_predecessors',return_value={}) if legacy_mode else nullcontext()):
+                                        with (patch.object(worker,'_remove_same_scope_repeats',side_effect=lambda _db,_s,p,_f,_b,_e:p)
+                                              if os.environ.get('RUN_CROSS_PERSONA_LEGACY_MIGRATION')=='1' else nullcontext()):
+                                            worker.run_once(db,Engine())
+                                    state=db.execute('SELECT status FROM memory_profile_extraction_jobs WHERE window_id=%s',(window,)).fetchone()
+                                    if state and state[0]=='done': break
+                                self.assertEqual(state[0],'done')
+                                reversed_windows.append(window)
+                            proofs=db.execute('''SELECT source_id,proof_id FROM memory_profile_extraction_items
+                              WHERE window_id=ANY(%s) ORDER BY source_id''',(reversed_windows,)).fetchall()
+                            if legacy_mode:
+                                self.assertEqual(len(proofs),2,proofs)
+                                later=next(proof for source,proof in proofs if source==reversed_sources[1]['id'])
+                                version=db.execute('''SELECT version FROM memory_subject_versions
+                                  WHERE (app_id,tenant_id,user_id)=(%s,'studio','u')''',(app,)).fetchone()[0]
+                                forgotten=requests.post(env['MEMORY_API_URL']+'/v1/sessions/'+session['session_id']+'/commands',
+                                    headers=h | {'Idempotency-Key':'legacy-forget-original'},json={'op':'forget','area':'relation',
+                                    'if_version':version,'target':{'source':reversed_sources[0]}},timeout=10)
+                                self.assertEqual(forgotten.status_code,200,forgotten.text)
+                                migration=('0096_profile_reordered_backfill.sql' if os.environ.get('RUN_PARAPHRASE_REGRESSION')=='1'
+                                           else '0094_profile_predecessors_backfill.sql')
+                                if os.environ.get('RUN_SEMANTIC_LEGACY_MIGRATION') == '1':
+                                    migration='0098_legacy_semantic_proofs.sql'
+                                if os.environ.get('RUN_CROSS_PERSONA_LEGACY_MIGRATION') == '1':
+                                    migration='0099_cross_pair_proofs.sql'
+                                sql=(Path('services/memory/migrations')/migration).read_text()
+                                if os.environ.get('RUN_SEMANTIC_LEGACY_MIGRATION') == '1':
+                                    # A pre-existing fact-specific independence review
+                                    # must prevent the conservative legacy link. Roll
+                                    # back the synthetic certificate before testing
+                                    # the genuinely unknown case below.
+                                    class RollbackProbe(Exception): pass
+                                    try:
+                                        with db.transaction():
+                                            db.execute('''INSERT INTO memory_profile_independence_reviews
+                                              (later_source_id,later_revision,earlier_source_id,earlier_revision,fact_hash)
+                                              SELECT source_id,source_revision,%s,%s,value_hash
+                                              FROM memory_profile_proofs WHERE proof_id=%s''',
+                                              (reversed_sources[0]['id'],1,later))
+                                            db.execute(sql,prepare=False)
+                                            self.assertIsNone(db.execute('''SELECT 1 FROM memory_profile_proof_predecessors
+                                              WHERE proof_id=%s AND source_id=%s''',
+                                              (later,reversed_sources[0]['id'])).fetchone())
+                                            raise RollbackProbe()
+                                    except RollbackProbe:
+                                        pass
+                                db.execute(sql,prepare=False)
+                                if os.environ.get('RUN_SEMANTIC_LEGACY_MIGRATION') == '1':
+                                    self.assertIsNotNone(db.execute('''SELECT 1 FROM memory_profile_source_notices n
+                                      JOIN memory_profile_proofs p USING(dependency_id)
+                                      WHERE p.proof_id=%s AND n.action='forgotten' AND n.delivered_at IS NULL''',
+                                      (later,)).fetchone())
+                                    now=datetime.now(timezone.utc).isoformat()
+                                    checked=requests.post(env['MEMORY_API_URL']+'/v1/internal/evidence/check',headers=h,
+                                        json={'user':'u','proof':later,
+                                        'fact':{'field':'music.instrument','value':'альте','kind':'hypothesis'},
+                                        'qualifier':{},'purpose':'read','scope':{'tenant':'studio','user':'u',
+                                        'persona':'p','relation':'r','channel':'web','audience':'private',
+                                        'scene':None,'branch':'main'},'as_of':now,'known_at':now},timeout=10)
+                                    self.assertEqual(checked.status_code,200,checked.text)
+                                    self.assertEqual(checked.json(),{'eligible':False},checked.text)
+                                    # Deliver this migration-generated notice over the real
+                                    # User Profile HTTP boundary and check its barrier.
+                                    event,dependency,revision,epoch,action=db.execute('''SELECT n.event_id,
+                                      n.dependency_id,n.source_revision,n.source_epoch,n.action
+                                      FROM memory_profile_source_notices n JOIN memory_profile_proofs p USING(dependency_id)
+                                      WHERE p.proof_id=%s AND n.action='forgotten' AND n.delivered_at IS NULL
+                                      ORDER BY n.created_at DESC LIMIT 1''',(later,)).fetchone()
+                                    with psycopg.connect(pd) as owner:
+                                        before=owner.execute('''SELECT profile_version FROM user_profile_state
+                                          WHERE (app_id,tenant_id,user_id)=(%s,'studio','u')''',(app,)).fetchone()[0]
+                                    from services.memory.profile_notice_worker import send_notice
+                                    send_notice(env['USER_PROFILE_API_URL'],app,{'event_id':event,'user':'u',
+                                      'source_id':dependency,'source_revision':revision,'source_epoch':epoch,
+                                      'action':action},event,app,'studio')
+                                    with psycopg.connect(pd) as owner:
+                                        after=owner.execute('''SELECT profile_version FROM user_profile_state
+                                          WHERE (app_id,tenant_id,user_id)=(%s,'studio','u')''',(app,)).fetchone()[0]
+                                        barrier=owner.execute('''SELECT source_epoch,source_revision
+                                          FROM user_profile_source_barriers
+                                          WHERE (app_id,tenant_id,user_id,source_id)=(%s,'studio','u',%s)''',
+                                          (app,dependency)).fetchone()
+                                    self.assertGreater(after,before)
+                                    self.assertGreaterEqual(barrier,(epoch,revision))
+                                    return
+                                self.assertIsNotNone(db.execute('''SELECT 1 FROM memory_profile_proof_predecessors
+                                  WHERE proof_id=%s AND source_id=%s''',(later,reversed_sources[0]['id'])).fetchone())
+                                self.assertIsNotNone(db.execute('''SELECT 1 FROM memory_profile_source_notices n
+                                  JOIN memory_profile_proofs p USING(dependency_id)
+                                  WHERE p.proof_id=%s AND n.action='forgotten' AND n.delivered_at IS NULL''',
+                                  (later,)).fetchone())
+                                now=datetime.now(timezone.utc).isoformat()
+                                checked=requests.post(env['MEMORY_API_URL']+'/v1/internal/evidence/check',
+                                    headers=h,json={'user':'u','proof':later,
+                                    'fact':{'field':'music.instrument','value':'альте','kind':'hypothesis'},
+                                    'qualifier':{},'purpose':'read','scope':{'tenant':'studio','user':'u',
+                                    'persona':'p','relation':'r','channel':'web','audience':'private',
+                                    'scene':None,'branch':'main'},'as_of':now,'known_at':now},timeout=10)
+                                self.assertEqual(checked.status_code,200,checked.text)
+                                self.assertEqual(checked.json(),{'eligible':False},checked.text)
+                                return
+                            if os.environ.get('RUN_GROUP_EXCLUDED_REGRESSION') == '1':
+                                self.assertEqual(len(proofs),1,proofs)
+                                self.assertEqual(proofs[0][0],reversed_sources[1]['id'])
+                                if os.environ.get('RUN_GROUP_EXCLUDED_MIGRATION')=='1':
+                                    db.execute(Path('services/memory/migrations/0099_cross_pair_proofs.sql').read_text(),prepare=False)
+                                self.assertIsNone(db.execute('''SELECT 1 FROM memory_profile_proof_predecessors
+                                  WHERE proof_id=%s AND source_id=%s''',(proofs[0][1],reversed_sources[0]['id'])).fetchone())
+                                version=db.execute('''SELECT version FROM memory_subject_versions
+                                  WHERE (app_id,tenant_id,user_id)=(%s,'studio','u')''',(app,)).fetchone()[0]
+                                forgotten=requests.post(env['MEMORY_API_URL']+'/v1/sessions/'+repeat_session['session_id']+'/commands',
+                                    headers=repeat_headers | {'Idempotency-Key':'excluded-group-forget'},json={'op':'forget','area':'relation',
+                                    'if_version':version,'target':{'source':reversed_sources[0]}},timeout=10)
+                                self.assertEqual(forgotten.status_code,200,forgotten.text)
+                                now=datetime.now(timezone.utc).isoformat()
+                                checked=requests.post(env['MEMORY_API_URL']+'/v1/internal/evidence/check',headers=h,
+                                    json={'user':'u','proof':proofs[0][1],
+                                    'fact':{'field':'music.instrument','value':'альте','kind':'hypothesis'},
+                                    'qualifier':{},'purpose':'read','scope':{'tenant':'studio','user':'u',
+                                    'persona':'p','relation':'r','channel':'web','audience':'private',
+                                    'scene':None,'branch':'main'},'as_of':now,'known_at':now},timeout=10)
+                                self.assertEqual(checked.status_code,200,checked.text)
+                                self.assertTrue(checked.json()['eligible'],checked.text)
+                                return
+                            if os.environ.get('RUN_CROSS_PERSONA_INDEPENDENT') == '1':
+                                self.assertEqual(len(proofs),2,proofs)
+                                independent=next(proof for source,proof in proofs if source==reversed_sources[1]['id'])
+                                version=db.execute('''SELECT version FROM memory_subject_versions
+                                  WHERE (app_id,tenant_id,user_id)=(%s,'studio','u')''',(app,)).fetchone()[0]
+                                forgotten=requests.post(env['MEMORY_API_URL']+'/v1/sessions/'+session['session_id']+'/commands',
+                                    headers=h | {'Idempotency-Key':'independent-forget'},json={'op':'forget','area':'relation',
+                                    'if_version':version,'target':{'source':reversed_sources[0]}},timeout=10)
+                                self.assertEqual(forgotten.status_code,200,forgotten.text)
+                                now=datetime.now(timezone.utc).isoformat()
+                                checked=requests.post(env['MEMORY_API_URL']+'/v1/internal/evidence/check',headers=h,
+                                    json={'user':'u','proof':independent,
+                                    'fact':{'field':'music.instrument','value':'альте','kind':'hypothesis'},
+                                    'qualifier':{},'purpose':'read','scope':{'tenant':'studio','user':'u',
+                                    'persona':'p','relation':'r','channel':'web','audience':'private',
+                                    'scene':None,'branch':'main'},'as_of':now,'known_at':now},timeout=10)
+                                self.assertEqual(checked.status_code,200,checked.text)
+                                self.assertTrue(checked.json()['eligible'],checked.text)
+                                visible=requests.get(env['USER_PROFILE_API_URL']+'/v1/users/u/claims',headers=h,timeout=10)
+                                self.assertEqual(visible.status_code,200,visible.text)
+                                self.assertTrue(visible.json()['items'],visible.text)
+                                return
+                            self.assertEqual(len(proofs),1,proofs)
+                            later=proofs[0][1]
+                            if proofs[0][0] != reversed_sources[0]['id']:
+                                self.assertIsNotNone(db.execute('''SELECT 1 FROM memory_profile_proof_predecessors
+                                  WHERE proof_id=%s AND source_id=%s AND source_revision=%s''',
+                                  (later,reversed_sources[0]['id'],reversed_sources[0]['rev'])).fetchone())
+                            if proofs:
+                                version=db.execute('''SELECT version FROM memory_subject_versions
+                                  WHERE (app_id,tenant_id,user_id)=(%s,'studio','u')''',(app,)).fetchone()[0]
+                                response=requests.post(env['MEMORY_API_URL']+'/v1/sessions/'+session['session_id']+'/commands',
+                                    headers=h | {'Idempotency-Key':'reverse-forget-original'},json={'op':'forget','area':'profile',
+                                    'if_version':version,'target':{'source':reversed_sources[0]}},timeout=10)
+                                self.assertEqual(response.status_code,200,response.text)
+                                self.assertEqual(db.execute('''SELECT count(*) FROM memory_profile_source_notices n
+                                  JOIN memory_profile_proofs p USING(dependency_id)
+                                  WHERE p.proof_id=%s AND n.action='forgotten' AND n.delivered_at IS NOT NULL''',
+                                  (later,)).fetchone()[0],1)
+                                now=datetime.now(timezone.utc).isoformat()
+                                checked=requests.post(env['MEMORY_API_URL']+'/v1/internal/evidence/check',
+                                    headers=h,json={'user':'u','proof':later,
+                                    'fact':{'field':'music.instrument','value':'альте','kind':'hypothesis'},
+                                    'qualifier':{},'purpose':'read','scope':{'tenant':'studio','user':'u',
+                                    'persona':'p','relation':'r','channel':'web','audience':'private',
+                                    'scene':None,'branch':'main'},'as_of':now,'known_at':now},timeout=10)
+                                self.assertEqual(checked.status_code,200,checked.text)
+                                self.assertEqual(checked.json(),{'eligible':False},
+                                                 ('repeat survived original revocation',checked.json()))
+                                name='reverse-new-after-forget'
+                                response=requests.post(env['MEMORY_API_URL']+'/v1/sessions/'+session['session_id']+'/events',
+                                    headers=h | {'Idempotency-Key':name},json={
+                                    'write_ref':session['write_ref'],'policy_epoch':session['stamp']['policy_epoch'],
+                                    'branch_rev':session['stamp']['branch_rev'],'event':{'meta':{
+                                    'event_id':name,'turn_id':name,'source_id':name,'source_rev':1,
+                                    'role':'user','speaker':'u','origin':'conversation',
+                                    'at':datetime.now(timezone.utc).isoformat(),'modality':'text'},
+                                    'data':{'kind':'message','stage':'final_input',
+                                            'text':'Я играю на альте в оркестре'}}},timeout=10)
+                                self.assertEqual(response.status_code,200,response.text)
+                                new_source=response.json()['source']
+                                while register_outbox(db): pass
+                                db.execute("UPDATE memory_engine_jobs SET status='skipped' WHERE app_id=%s",(app,))
+                                db.execute("UPDATE memory_engine_jobs SET status='published' WHERE source_id=%s",(new_source['id'],))
+                                pin_published(db)
+                                bank=db.execute('SELECT bank_id FROM memory_engine_jobs WHERE source_id=%s',(new_source['id'],)).fetchone()[0]
+                                with db.transaction():
+                                    window=capture_window(db,(app,'studio','u','p'),bank)
+                                    enqueue_window(db,window)
+                                    db.execute("UPDATE memory_engine_window_runs SET status='summarized' WHERE window_id=%s",(window,))
+                                for _ in range(8):
+                                    worker.run_once(db,Engine())
+                                    state=db.execute('SELECT status FROM memory_profile_extraction_jobs WHERE window_id=%s',(window,)).fetchone()
+                                    if state and state[0]=='done': break
+                                self.assertEqual(state[0],'done')
+                                fresh_proof=db.execute('''SELECT proof_id FROM memory_profile_extraction_items
+                                  WHERE window_id=%s AND receipt IS NOT NULL''',(window,)).fetchone()
+                                self.assertIsNotNone(fresh_proof)
+                                version=db.execute('''SELECT version FROM memory_subject_versions
+                                  WHERE (app_id,tenant_id,user_id)=(%s,'studio','u')''',(app,)).fetchone()[0]
+                                response=requests.post(env['MEMORY_API_URL']+'/v1/sessions/'+repeat_session['session_id']+'/commands',
+                                    headers=repeat_headers | {'Idempotency-Key':'reverse-forget-old-repeat'},json={'op':'forget','area':'relation',
+                                    'if_version':version,'target':{'source':reversed_sources[1]}},timeout=10)
+                                self.assertEqual(response.status_code,200,response.text)
+                                now=datetime.now(timezone.utc).isoformat()
+                                checked=requests.post(env['MEMORY_API_URL']+'/v1/internal/evidence/check',
+                                    headers=h,json={'user':'u','proof':fresh_proof[0],
+                                    'fact':{'field':'music.instrument','value':'альте','kind':'hypothesis'},
+                                    'qualifier':{},'purpose':'read','scope':{'tenant':'studio','user':'u',
+                                    'persona':'p','relation':'r','channel':'web','audience':'private',
+                                    'scene':None,'branch':'main'},'as_of':now,'known_at':now},timeout=10)
+                                self.assertEqual(checked.status_code,200,checked.text)
+                                self.assertTrue(checked.json()['eligible'],checked.text)
+                            if os.environ.get('RUN_LATE_ORIGIN_REGRESSION') == '1':
+                                # Both messages precede deletion; no extraction
+                                # or proof exists when their original is lost.
+                                late_sources=[]
+                                for name in ('late-original','late-repeat'):
+                                    response=requests.post(env['MEMORY_API_URL']+'/v1/sessions/'+session['session_id']+'/events',
+                                        headers=h | {'Idempotency-Key':name},json={
+                                        'write_ref':session['write_ref'],'policy_epoch':session['stamp']['policy_epoch'],
+                                        'branch_rev':session['stamp']['branch_rev'],'event':{'meta':{
+                                        'event_id':name,'turn_id':name,'source_id':name,'source_rev':1,
+                                        'role':'user','speaker':'u','origin':'conversation',
+                                        'at':datetime.now(timezone.utc).isoformat(),'modality':'text'},
+                                        'data':{'kind':'message','stage':'final_input',
+                                                'text':('Я музыкант и играю на альте в ансамбле'
+                                                        if name=='late-repeat' and os.environ.get('RUN_SEMANTIC_LATE_ORIGIN')=='1'
+                                                        else 'Я играю на альте в ансамбле')}}},timeout=10)
+                                    self.assertEqual(response.status_code,200,response.text)
+                                    late_sources.append(response.json()['source'])
+                                version=db.execute('''SELECT version FROM memory_subject_versions
+                                  WHERE (app_id,tenant_id,user_id)=(%s,'studio','u')''',(app,)).fetchone()[0]
+                                race=os.environ.get('RUN_LATE_ORIGIN_RACE') == '1'
+                                def forget_late_original():
+                                    response=requests.post(env['MEMORY_API_URL']+'/v1/sessions/'+session['session_id']+'/commands',
+                                        headers=h | {'Idempotency-Key':'late-forget-original'},json={'op':'forget','area':'relation',
+                                        'if_version':version,'target':{'source':late_sources[0]}},timeout=10)
+                                    self.assertEqual(response.status_code,200,response.text)
+                                if not race:
+                                    forget_late_original()
+                                before_owner=requests.get(env['USER_PROFILE_API_URL']+'/v1/users/u/access',headers=h,timeout=10)
+                                self.assertEqual(before_owner.status_code,200,before_owner.text)
+                                while register_outbox(db): pass
+                                db.execute("UPDATE memory_engine_jobs SET status='skipped' WHERE app_id=%s",(app,))
+                                db.execute("UPDATE memory_engine_jobs SET status='published' WHERE source_id=%s",(late_sources[1]['id'],))
+                                pin_published(db)
+                                bank=db.execute('SELECT bank_id FROM memory_engine_jobs WHERE source_id=%s',(late_sources[1]['id'],)).fetchone()[0]
+                                with db.transaction():
+                                    late_window=capture_window(db,(app,'studio','u','p'),bank)
+                                    enqueue_window(db,late_window)
+                                    db.execute("UPDATE memory_engine_window_runs SET status='summarized' WHERE window_id=%s",(late_window,))
+                                original_predecessors=worker._repeat_predecessors
+                                fired=[]
+                                def forget_after_predecessor_lookup(*args):
+                                    parents=original_predecessors(*args)
+                                    if not fired:
+                                        forget_late_original()
+                                        fired.append(True)
+                                    return parents
+                                for _ in range(8):
+                                    with (patch.object(worker,'_repeat_predecessors',side_effect=forget_after_predecessor_lookup)
+                                          if race else nullcontext()):
+                                        worker.run_once(db,Engine())
+                                    late_state=db.execute('SELECT status FROM memory_profile_extraction_jobs WHERE window_id=%s',(late_window,)).fetchone()
+                                    if late_state and late_state[0] in ('done','retired','conflict'): break
+                                if race:
+                                    self.assertEqual(fired,[True])
+                                self.assertIsNotNone(late_state)
+                                self.assertIn(late_state[0],('done','retired','conflict'),late_state)
+                                self.assertEqual(db.execute('''SELECT count(*) FROM memory_profile_extraction_items
+                                  WHERE window_id=%s AND receipt IS NOT NULL''',(late_window,)).fetchone()[0],0)
+                                late_proofs=db.execute('''SELECT proof_id FROM memory_profile_extraction_items
+                                  WHERE window_id=%s''',(late_window,)).fetchall()
+                                # A prior active proof may suppress the repeat
+                                # before issuance. Otherwise its one issued
+                                # proof must be rejected and the job retired.
+                                self.assertEqual(len(late_proofs),1 if late_state[0]=='retired' else 0,
+                                                 (late_state,late_proofs))
+                                for (proof,) in late_proofs:
+                                    now=datetime.now(timezone.utc).isoformat()
+                                    checked=requests.post(env['MEMORY_API_URL']+'/v1/internal/evidence/check',headers=h,
+                                        json={'user':'u','proof':proof,'fact':{'field':'music.instrument','value':'альте','kind':'hypothesis'},
+                                        'qualifier':{},'purpose':'read','scope':{'tenant':'studio','user':'u','persona':'p',
+                                        'relation':'r','channel':'web','audience':'private','scene':None,'branch':'main'},
+                                        'as_of':now,'known_at':now},timeout=10)
+                                    self.assertEqual(checked.status_code,200,checked.text)
+                                    self.assertEqual(checked.json(),{'eligible':False},checked.text)
+                                after_owner=requests.get(env['USER_PROFILE_API_URL']+'/v1/users/u/access',headers=h,timeout=10)
+                                self.assertEqual(after_owner.status_code,200,after_owner.text)
+                                self.assertEqual(after_owner.json()['profile_version'],before_owner.json()['profile_version'])
                         app = apps[0]
                         session = sessions[app]
                         h = {'Authorization': 'Bearer ' + app}
@@ -1015,6 +1647,8 @@ class ExtractionWorkerIntegrationTest(unittest.TestCase):
                             enqueue_window(db, direct_window)
                             db.execute("UPDATE memory_engine_window_runs SET status='summarized' WHERE window_id=%s", (direct_window,))
                         class DirectEngine:
+                            def independent_profile_sources(self,bank,comparisons):
+                                return set(range(len(comparisons)))
                             def profile_proposals(self, bank, sources, fields, *, hints=None):
                                 return [{'source': source['id'], 'field': 'music.instrument',
                                          'value': 'альте' if 'альте' in source['text'] else 'viola',

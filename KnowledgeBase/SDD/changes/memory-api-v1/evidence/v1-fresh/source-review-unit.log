@@ -1,0 +1,14 @@
+test_exact_repeat_is_suppressed_without_sending_revoked_text (services.common.tests.test_profile_source_repeat_review.RepeatReviewTest.test_exact_repeat_is_suppressed_without_sending_revoked_text) ... ok
+test_predecessors_are_bound_per_fact (services.common.tests.test_profile_source_repeat_review.RepeatReviewTest.test_predecessors_are_bound_per_fact) ... ok
+test_predeletion_review_is_scoped_to_exact_fact_and_revisions (services.common.tests.test_profile_source_repeat_review.RepeatReviewTest.test_predeletion_review_is_scoped_to_exact_fact_and_revisions) ... ok
+test_review_is_scoped_to_the_fact_and_unknown_is_suppressed (services.common.tests.test_profile_source_repeat_review.RepeatReviewTest.test_review_is_scoped_to_the_fact_and_unknown_is_suppressed) ... ok
+test_unavailable_or_revoked_old_source_is_not_exposed_to_model (services.common.tests.test_profile_source_repeat_review.RepeatReviewTest.test_unavailable_or_revoked_old_source_is_not_exposed_to_model) ... ok
+test_unreviewable_prior_source_blocks_issuance_without_model_access (services.common.tests.test_profile_source_repeat_review.RepeatReviewTest.test_unreviewable_prior_source_blocks_issuance_without_model_access) ... ok
+test_disabled_invalid_and_constrained_requests_fail_closed (services.common.tests.test_fresh_corrections.FreshCorrectionMatchingTest.test_disabled_invalid_and_constrained_requests_fail_closed) ... ok
+test_large_history_is_processed_in_bounded_batches (services.common.tests.test_fresh_corrections.FreshCorrectionMatchingTest.test_large_history_is_processed_in_bounded_batches) ... ok
+test_only_explicit_current_corrections_are_sent_and_ranked (services.common.tests.test_fresh_corrections.FreshCorrectionMatchingTest.test_only_explicit_current_corrections_are_sent_and_ranked) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.157s
+
+OK

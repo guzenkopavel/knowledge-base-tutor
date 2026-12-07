@@ -51,7 +51,18 @@ trap cleanup EXIT HUP INT TERM
 lock_images() { python3 deploy/lock-images.py --compose-file "$root/compose.yaml" --compose-file "$root/deploy/compose.memobase-control.yaml" --compose-file "$lockdir/profile-proxy.yaml" "$@"; }
 lock_images "$lock"
 lock_images --verify "$lock"
+if [ -n "${RELEASE_IMAGE_LOCK:-}" ]; then
+    python3 "$root/services/common/release_image_lock.py" "$RELEASE_IMAGE_LOCK" "$lock"
+fi
 compose up --no-build --pull never -d --wait --wait-timeout 180
+for service in postgres hindsight memory user-profile agent-profile; do
+    container=$(compose ps -q "$service")
+    test -n "$container"
+    expected=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["services"][sys.argv[2]]["image"])' "$lock" "$service")
+    actual=$(docker inspect -f '{{.Image}}' "$container")
+    test "$actual" = "$expected"
+    printf 'Cutover image %s: %s\n' "$service" "$actual"
+done
 uv run --offline --script "$root/KnowledgeBase/discovery/experiments/memory-services/pilot_gateway.py" --port "$embedding_port" > "$lockdir/encoder.log" 2>&1 &
 encoder_pid=$!
 python3 - "$embedding_port" <<'PY'
@@ -66,6 +77,20 @@ else:
     raise SystemExit('embedding server did not start')
 PY
 compose --profile embedding-worker up -d --no-build --pull never memory-embedding-worker
+container=$(compose ps -q memory-embedding-worker)
+test -n "$container"
+expected=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["services"]["memory-embedding-worker"]["image"])' "$lock")
+actual=$(docker inspect -f '{{.Image}}' "$container")
+test "$actual" = "$expected"
+printf 'Cutover image memory-embedding-worker: %s\n' "$actual"
+compose cp "$root/services/common/tests/fake_compact_server.py" memory:/tmp/fake_compact_server.py
+compose exec -d -T memory python /tmp/fake_compact_server.py
+compose exec -T memory python -c "import socket,time
+for i in range(50):
+ try:
+  socket.create_connection(('127.0.0.1',19009),timeout=1).close(); break
+ except OSError: time.sleep(.1)
+else: raise SystemExit('fake compact server did not start')"
 compose run --pull never --rm --no-deps -T migrate-hindsight-fence
 compose cp "$root/services/common/tests/forward_hindsight_embeddings.py" hindsight:/tmp/forward_hindsight_embeddings.py
 compose exec -d -T -e TEST_EMBEDDING_URL="$MEMORY_EMBEDDINGS_URL" -e TEST_EMBEDDING_TOKEN="$MEMORY_EMBEDDINGS_KEY" hindsight python /tmp/forward_hindsight_embeddings.py

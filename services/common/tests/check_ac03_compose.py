@@ -51,16 +51,20 @@ if sys.argv[1] == 'prepare':
                   {'kind': 'message', 'stage': 'final_input', 'text': 'Next question'})
     call = append('ac03-call', 't2', 'persona', 'mira',
                   {'kind': 'tool_call', 'call_id': 'lookup', 'name': 'search', 'arguments': '{}'})
+    second_call = append('ac03-call-two', 't2', 'persona', 'mira',
+                  {'kind': 'tool_call', 'call_id': 'lookup-two', 'name': 'search', 'arguments': '{}'})
     compacted = post('/sessions/' + sid + '/compact', {'mode': 'stored',
-        'if_version': call['stamp']['version'], 'max_through_seq': call['seq'], 'keep_recent_turns': 0,
+        'if_version': second_call['stamp']['version'], 'max_through_seq': second_call['seq'], 'keep_recent_turns': 0,
         'budget': {'tokens': 8192, 'encoding': 'o200k_base'}}, 'ac03-compact')
     assert compacted['summary']['through_seq'] == end['seq'], compacted
-    assert [row['seq'] for row in compacted['tail']] == [tail['seq'], call['seq']], compacted
-    assert compacted['open_calls'][0]['source'] == call['source'], compacted
+    assert 'AC03_FORGOTTEN_SOURCE' in json.dumps(compacted['summary']), compacted
+    assert [row['seq'] for row in compacted['tail']] == [tail['seq'], call['seq'], second_call['seq']], compacted
+    assert [row['source'] for row in compacted['open_calls']] == [call['source'], second_call['source']], compacted
     with open(sys.argv[2], 'w') as output:
         json.dump({'sid': sid, 'summary': compacted['summary'], 'checkpoint': compacted['checkpoint_id'],
-                   'call': call['source'], 'first': first['source'], 'version': call['stamp']['version']}, output)
-    print('AC-03: closed turn compacted; open tool remains in tail')
+                   'calls': [call['source'], second_call['source']], 'first': first['source'],
+                   'version': second_call['stamp']['version']}, output)
+    print('AC-03: closed turn compacted; parallel open tools remain in tail')
 elif sys.argv[1] == 'verify':
     with open(sys.argv[2]) as input_file:
         saved = json.load(input_file)
@@ -68,7 +72,7 @@ elif sys.argv[1] == 'verify':
     checkpoint = '?' + urlencode({'checkpoint_id': saved['checkpoint']})
     status, resumed = request(path + checkpoint)
     assert status == 200 and resumed['summary'] == saved['summary'], (status, resumed)
-    assert resumed['open_calls'][0]['source'] == saved['call'], resumed
+    assert [row['source'] for row in resumed['open_calls']] == saved['calls'], resumed
     status, small = request(path + checkpoint + '&budget_tokens=1')
     assert (status, small['code']) == (422, 'budget_too_small'), (status, small)
     post('/sessions/' + saved['sid'] + '/commands', {'op': 'forget', 'area': 'relation',
@@ -77,7 +81,7 @@ elif sys.argv[1] == 'verify':
     assert (status, stale['code']) == (409, 'stale_context'), (status, stale)
     status, fresh = request(path)
     assert status == 200 and 'AC03_FORGOTTEN_SOURCE' not in json.dumps(fresh), (status, fresh)
-    assert fresh['open_calls'][0]['source'] == saved['call'], fresh
+    assert [row['source'] for row in fresh['open_calls']] == saved['calls'], fresh
     print('AC-03: container restarted, checkpoint restored, budget and revocation enforced')
 else:
     raise SystemExit('expected prepare or verify')

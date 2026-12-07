@@ -354,7 +354,7 @@ def run_window_once(connection, engine):
             _summary_receipt(connection,window,lease,submitted)
         elif action == 'summary_submitting':
             operations = engine.summary_operations(bank)
-            if operations:
+            if len(operations) == 1:
                 _summary_receipt(connection,window,lease,operations[0][0])
             else:
                 _retire_unknown(connection,engine,window,lease,bank,'summary_submitting')
@@ -396,7 +396,7 @@ def run_window_once(connection, engine):
                 _release(connection,window,lease,'summary_polling',5)
         elif action == 'consolidation_submitting':
             operations = engine.consolidation_operations(bank)
-            if operations:
+            if len(operations) == 1:
                 _consolidation_receipt(connection,window,lease,operations[0][0])
             else:
                 _retire_unknown(connection,engine,window,lease,bank,'consolidation_submitting')

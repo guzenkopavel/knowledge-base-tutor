@@ -6,10 +6,13 @@ from uuid import uuid4
 from psycopg.types.json import Jsonb
 
 from services.memory.profile_dictionary_client import fetch as dictionary
-from services.memory.profile_extraction import extract_candidates
+from services.memory.profile_extraction import extract_candidates, normalize_candidates
+from services.memory.profile_evidence import _digest, _source, _valid_source
+from services.memory.profile_source_relations import dependent_pairs
+from services.memory.profile_utterance import utterance_words
 from services.memory.profile_extraction_windows import capture, issue_window
 from services.memory.profile_mutation_client import (MutationConflict, MutationRejected, fence_extraction, recovery_version,
-                                                      source_admission_version, submit, version)
+                                                      source_admission_version, submit, version, extraction_proof_present)
 from services.memory.scope import ContactNotAuthorized
 from services.memory.sessions import new_id
 
@@ -189,6 +192,200 @@ def _sources_at_owner_version(connection, snapshot, baseline):
             or certified.get(versions.get((source['id'],source['revision'])), False)]
 
 
+def _remove_same_scope_repeats(connection, snapshot, proposals, fields, baseline, engine):
+    """Suppress dependent restatements only while the owner retains their proof.
+
+    Check owner membership at the pinned version, so a new source after profile
+    erasure is not suppressed by an old receipt. This is an exact-text guard
+    within the same user and scene, across authorized principals, branches,
+    pairs, channels and permitted audiences. The model only sees authorized
+    source text in the private extraction snapshot; an uncertain comparison
+    is not independent.
+    """
+    app,tenant,user,_=snapshot['scope']
+    sources={source['id']:source for source in snapshot['sources']}
+    filtered={}
+    for source_id,items in proposals.items():
+        source=sources[source_id]
+        facts=normalize_candidates(source['text'],items,fields)
+        for item,fact in zip(items,facts):
+            rows=connection.execute('''SELECT p.proof_id,p.source_id,p.source_revision,
+                COALESCE(r.event#>>'{data,text}',r.event#>>'{inline,text}'),
+                (old.session_id=current.session_id AND old.seq<current.seq)
+                OR (old.session_id<>current.session_id AND
+                    memory_knowledge_time(r.commit_transaction)<memory_knowledge_time(new_revision.commit_transaction))
+              FROM memory_profile_proofs p
+              JOIN memory_event_sources old ON old.service_id=p.source_id
+              JOIN memory_event_sources current ON current.service_id=%s
+              JOIN memory_sessions old_session ON old_session.session_id=old.session_id
+              JOIN memory_event_revisions r ON
+                (r.app_id,r.tenant_id,r.user_id,r.persona_id,r.principal,r.scene_key,r.branch,r.source_id,r.source_rev)=
+                (old.app_id,old.tenant_id,old.user_id,old.persona_id,old.principal,old.scene_key,old.branch,old.source_id,p.source_revision)
+              JOIN memory_event_revisions new_revision ON
+                (new_revision.app_id,new_revision.tenant_id,new_revision.user_id,new_revision.persona_id,
+                 new_revision.principal,new_revision.scene_key,new_revision.branch,new_revision.source_id,new_revision.source_rev)=
+                (current.app_id,current.tenant_id,current.user_id,current.persona_id,current.principal,
+                 current.scene_key,current.branch,current.source_id,current.current_rev)
+              WHERE (p.app_id,p.tenant_id,p.user_id)=(%s,%s,%s)
+                AND (old.app_id,old.tenant_id,old.user_id,old.scene_key)=
+                    (current.app_id,current.tenant_id,current.user_id,
+                     current.scene_key)
+                AND (old_session.audience<>'group' OR EXISTS (SELECT 1 FROM applications a
+                  WHERE a.app_id=old.app_id AND a.config->'profile_evidence'->'allow_group_source'='true'::jsonb))
+                AND ((old.session_id=current.session_id AND old.seq<current.seq)
+                  OR (old.session_id<>current.session_id AND
+                      memory_knowledge_time(r.commit_transaction)<memory_knowledge_time(new_revision.commit_transaction))
+                  OR EXISTS (SELECT 1 FROM memory_profile_proof_predecessors parent
+                    WHERE parent.proof_id=p.proof_id AND parent.source_id=current.service_id
+                      AND parent.source_revision=current.current_rev))
+                AND p.value_hash=%s
+                -- An independently authored utterance after a committed
+                -- revocation is new input even if the owner's stale claim
+                -- still mentions the old proof. Unknown historical order and
+                -- equal timestamps remain conservative.
+                AND NOT EXISTS (SELECT 1 FROM memory_profile_source_notices n
+                  WHERE n.dependency_id=p.dependency_id
+                    AND n.action IN ('forgotten','corrected','rewound')
+                    AND n.commit_transaction IS NOT NULL
+                    AND memory_knowledge_time(n.commit_transaction)<
+                        memory_knowledge_time(new_revision.commit_transaction))
+                AND NOT EXISTS (SELECT 1 FROM memory_profile_source_lifecycle l
+                  WHERE (l.source_id,l.source_revision)=(p.source_id,p.source_revision)
+                    AND memory_knowledge_time(l.commit_transaction)<
+                        memory_knowledge_time(new_revision.commit_transaction))
+                AND (EXISTS (SELECT 1 FROM memory_profile_extraction_items i
+                      WHERE i.proof_id=p.proof_id)
+                  OR EXISTS (SELECT 1 FROM memory_profile_extraction_item_bases b
+                      JOIN memory_profile_extraction_items i USING (window_id,ordinal)
+                      WHERE b.proof_id=p.proof_id))
+              ORDER BY p.created_at,p.proof_id LIMIT 65''',
+              (source_id,app,tenant,user,_digest(fact,{}))).fetchall()
+            if len(rows)>64:
+                raise ValueError('too many previous extraction proofs')
+            comparisons=[]
+            duplicate=False
+            for proof,old_id,old_revision,old_text,old_is_earlier in rows:
+                if not extraction_proof_present(app,tenant,user,proof,baseline):
+                    continue
+                if not isinstance(old_text,str):
+                    raise ValueError('invalid previous extraction source')
+                # A mechanically identical earlier utterance is a replay even
+                # if its source was revoked after the new utterance arrived.
+                # This local comparison never sends the old text to a model.
+                if utterance_words(old_text)==utterance_words(source['text']):
+                    duplicate=True
+                    break
+                old_source=_source(connection,app,tenant,user,old_id,old_revision)
+                if not _valid_source(old_source,user,old_revision) or not old_source[4]:
+                    # An owner receipt may outlive the source until its notice
+                    # is processed. Do not send revoked text or suppress a
+                    # surviving source just because that stale receipt exists.
+                    continue
+                earlier,later=(old_text,source['text']) if old_is_earlier else (source['text'],old_text)
+                comparisons.append({'earlier':earlier,'later':later,'fact':fact})
+            if duplicate or (comparisons and dependent_pairs(engine,snapshot['bank'],comparisons)):
+                continue
+            filtered.setdefault(source_id,[]).append(item)
+    return filtered
+
+
+def _repeat_predecessors(connection, snapshot, proposals, baseline, fields, engine):
+    """Find earlier owner-admitted sources relevant to each proposed fact.
+
+    Their source revisions remain dependencies even when their own window has
+    not run yet. A committed invalidation before the new utterance starts a
+    new chain; unknown historical ordering stays conservative.
+    """
+    app,tenant,user,_=snapshot['scope']
+    by_id={source['id']:source for source in snapshot['sources']}
+    result={}
+    reviewed=set()
+    for source_id in proposals:
+        source=by_id[source_id]
+        rows=connection.execute('''SELECT old.service_id,r.source_rev,
+            COALESCE(r.event#>>'{data,text}',r.event#>>'{inline,text}')
+          FROM memory_event_sources old JOIN memory_sessions os ON os.session_id=old.session_id
+          JOIN memory_event_revisions r ON
+            (r.app_id,r.tenant_id,r.user_id,r.persona_id,r.principal,r.scene_key,r.branch,r.source_id)=
+            (old.app_id,old.tenant_id,old.user_id,old.persona_id,old.principal,old.scene_key,old.branch,old.source_id)
+          JOIN memory_event_sources current ON current.service_id=%s
+          JOIN memory_event_revisions nr ON
+            (nr.app_id,nr.tenant_id,nr.user_id,nr.persona_id,nr.principal,nr.scene_key,nr.branch,nr.source_id,nr.source_rev)=
+            (current.app_id,current.tenant_id,current.user_id,current.persona_id,current.principal,
+             current.scene_key,current.branch,current.source_id,current.current_rev)
+          WHERE (old.app_id,old.tenant_id,old.user_id,old.scene_key)=
+                (current.app_id,current.tenant_id,current.user_id,current.scene_key)
+            AND (os.audience<>'group' OR EXISTS (SELECT 1 FROM applications a
+              WHERE a.app_id=old.app_id AND a.config->'profile_evidence'->'allow_group_source'='true'::jsonb))
+            AND old.service_id<>current.service_id
+            AND ((old.session_id=current.session_id AND old.seq<current.seq)
+              OR (old.session_id<>current.session_id AND memory_knowledge_time(r.commit_transaction)<memory_knowledge_time(nr.commit_transaction)))
+            AND memory_knowledge_time(r.commit_transaction)<=memory_knowledge_time(nr.commit_transaction)
+            AND r.event#>>'{meta,role}'='user' AND r.event#>>'{meta,speaker}'=old.user_id
+            AND r.event#>>'{meta,origin}'='conversation' AND r.event#>>'{data,kind}'='message'
+            AND r.event#>>'{data,stage}'='final_input'
+            AND NOT EXISTS (SELECT 1 FROM memory_profile_source_lifecycle l
+              WHERE l.source_id=old.service_id AND l.source_revision=r.source_rev
+                AND memory_knowledge_time(l.commit_transaction)<memory_knowledge_time(nr.commit_transaction))
+            -- An earlier repeat whose own predecessor was already revoked
+            -- cannot pull new input after that revocation back into the old
+            -- chain. Its proof is no longer an independent starting point.
+            AND NOT EXISTS (SELECT 1 FROM memory_profile_proofs prior
+              JOIN memory_profile_proof_predecessors ancestor ON ancestor.proof_id=prior.proof_id
+              JOIN memory_profile_source_lifecycle l ON
+                (l.source_id,l.source_revision)=(ancestor.source_id,ancestor.source_revision)
+              WHERE prior.source_id=old.service_id AND prior.source_revision=r.source_rev
+                AND memory_knowledge_time(l.commit_transaction)<memory_knowledge_time(nr.commit_transaction))
+          ORDER BY memory_knowledge_time(r.commit_transaction),old.service_id,r.source_rev''',
+          (source_id,)).fetchall()
+        candidates=[{'id':sid,'revision':rev} for sid,rev,_ in rows]
+        eligible=_sources_at_owner_version(connection,snapshot | {'sources':candidates},baseline)
+        allowed={(item['id'],item['revision']) for item in eligible}
+        sources=[]
+        for sid,rev,old_text in rows:
+            if (sid,rev) not in allowed:
+                continue
+            if not isinstance(old_text,str):
+                raise ValueError('invalid predecessor text')
+            same=utterance_words(old_text)==utterance_words(source['text'])
+            if same:
+                sources.append((sid,rev,old_text,'same'))
+                continue
+            old_source=_source(connection,app,tenant,user,sid,rev)
+            # Never send revoked text to a model or silently regard an
+            # unreviewable source as independent. The job is held in conflict
+            # until its provenance can be resolved; later user messages made
+            # after the revocation are excluded by the lifecycle query above.
+            state='available' if _valid_source(old_source,user,rev) and old_source[4] else 'unknown'
+            sources.append((sid,rev,old_text,state))
+        facts=normalize_candidates(source['text'],proposals[source_id],fields)
+        for index,fact in enumerate(facts):
+            dependencies=[]
+            comparisons=[]
+            compared=[]
+            for sid,rev,old_text,state in sources:
+                if state=='same':
+                    dependencies.append((sid,rev))
+                    continue
+                if state=='unknown':
+                    review=connection.execute('''SELECT 1 FROM memory_profile_independence_reviews
+                      WHERE (later_source_id,later_revision,earlier_source_id,earlier_revision,fact_hash)=
+                            (%s,%s,%s,%s,%s)''',
+                      (source_id,source['revision'],sid,rev,_digest(fact,{}))).fetchone()
+                    if not review:
+                        raise MutationConflict('source independence cannot be verified')
+                    continue
+                comparisons.append({'earlier':old_text,'later':source['text'],'fact':fact})
+                compared.append((sid,rev))
+            dependent=dependent_pairs(engine,snapshot['bank'],comparisons)
+            dependencies.extend(compared[i] for i in sorted(dependent))
+            reviewed.update((source_id,source['revision'],sid,rev,_digest(fact,{}))
+                            for i,(sid,rev) in enumerate(compared) if i not in dependent)
+            result[(source_id,index)]=dependencies
+    result[('__reviewed__',0)]=list(reviewed)
+    return result
+
+
 def _extract(connection, engine, window, lease):
     snapshot = capture(connection, window)
     app, tenant, user, _ = snapshot['scope']
@@ -264,6 +461,8 @@ def _extract(connection, engine, window, lease):
                 row = (row[0],row[1],advanced[0],row[3])
     eligible = _sources_at_owner_version(connection, snapshot, row[2])
     proposals = _proposals(engine, snapshot | {'sources': eligible}, fields)
+    proposals = _remove_same_scope_repeats(connection,snapshot,proposals,fields,row[2],engine)
+    predecessors = _repeat_predecessors(connection,snapshot,proposals,row[2],fields,engine)
     with connection.transaction():
         current = connection.execute('''SELECT 1 FROM memory_profile_extraction_jobs
           WHERE window_id=%s AND lease_id=%s AND status='extracting' FOR UPDATE''', (window, lease)).fetchone()
@@ -271,8 +470,24 @@ def _extract(connection, engine, window, lease):
             return
         items = [(source, item) for source, group in proposals.items() for item in group]
         proofs = issue_window(connection, snapshot, proposals, fields)
+        for later,later_revision,source_id,revision,fact_hash in predecessors.get(('__reviewed__',0),[]):
+            old_source=_source(connection,app,tenant,user,source_id,revision)
+            if not _valid_source(old_source,user,revision) or not old_source[4]:
+                raise ContactNotAuthorized()
+            connection.execute('''INSERT INTO memory_profile_independence_reviews
+              (later_source_id,later_revision,earlier_source_id,earlier_revision,fact_hash)
+              VALUES (%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING''',
+              (later,later_revision,source_id,revision,fact_hash))
         if len(items) != len(proofs):
             raise ValueError('proof count mismatch')
+        source_indexes={}
+        for (source,_),bound in zip(items,proofs):
+            index=source_indexes.get(source,0)
+            source_indexes[source]=index+1
+            for predecessor,revision in predecessors.get((source,index),[]):
+                connection.execute('''INSERT INTO memory_profile_proof_predecessors
+                  (proof_id,source_id,source_revision) VALUES (%s,%s,%s) ON CONFLICT DO NOTHING''',
+                  (bound['evidence']['proof'],predecessor,revision))
         included = {(source['id'],source['revision']) for source in eligible}
         for source in snapshot['sources']:
             if (source['id'],source['revision']) in included:

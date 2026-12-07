@@ -82,10 +82,12 @@ def main():
         HINDSIGHT_DB_PASSWORD='test-hindsight', MEMORY_PORT=str(memory_port),
         HINDSIGHT_DATABASE_URL='postgresql://companion_hindsight:test-hindsight@postgres:5432/companion_hindsight',
         HINDSIGHT_LLM_BASE_URL=f'http://host.docker.internal:{port}/retain/v1',
-        HINDSIGHT_LLM_MODEL='google/gemini-3.5-flash', HINDSIGHT_LLM_API_KEY=token,
+        HINDSIGHT_LLM_MODEL=env.get('HINDSIGHT_RACE_MODEL', 'google/gemini-3.5-flash'), HINDSIGHT_LLM_API_KEY=token,
         HINDSIGHT_EMBEDDINGS_BASE_URL=f'http://host.docker.internal:{port}/retain/v1',
         HINDSIGHT_EMBEDDINGS_MODEL='minilm', HINDSIGHT_EMBEDDINGS_DIMENSIONS='384',
-        HINDSIGHT_EMBEDDINGS_API_KEY=token, PILOT_GATEWAY_TOKEN=token)
+        HINDSIGHT_EMBEDDINGS_API_KEY=token, PILOT_GATEWAY_TOKEN=token,
+        MEMORY_EMBEDDINGS_URL=f'http://host.docker.internal:{port}/retain/v1/embeddings',
+        MEMORY_EMBEDDINGS_KEY=token)
     compose = ['docker','compose','--project-directory',str(ROOT),'-f',str(ROOT/'compose.yaml'),'-p',PROJECT]
     def call(*args, **kw):
         if args[:3] == ('exec','-T','memory'):
@@ -95,6 +97,18 @@ def main():
     worker = None
     with tempfile.TemporaryDirectory(prefix='companion-race-') as directory:
         control = Path(directory)
+        if env.get('HINDSIGHT_REFLECT_NO_REASONING') == '1':
+            env['HINDSIGHT_REFLECT_LLM_EXTRA_BODY'] = json.dumps({'reasoning': {'enabled': False}})
+            env['PILOT_PRESERVE_REASONING'] = '1'
+        release_lock = env.get('RELEASE_IMAGE_LOCK')
+        if release_lock:
+            lock = control / 'images.json'
+            subprocess.run(['python3', str(ROOT/'deploy/lock-images.py'), str(lock)], env=env, check=True)
+            subprocess.run(['python3', str(ROOT/'deploy/lock-images.py'), '--verify', str(lock)], env=env, check=True)
+            subprocess.run(['python3', str(ROOT/'services/common/release_image_lock.py'), release_lock, str(lock),
+                            '--service', 'postgres', '--service', 'hindsight', '--service', 'memory',
+                            '--service', 'migrate-memory', '--service', 'migrate-hindsight-fence'], env=env, check=True)
+            compose[-2:-2] = ['-f', str(lock)]
         try:
             with open(control/'relay.log','w') as log:
                 relay = subprocess.Popen(['uv','run','--offline','--script',str(ROOT/'services/common/tests/hindsight_gate.py'),
@@ -111,7 +125,8 @@ def main():
                         time.sleep(1)
                 else:
                     raise RuntimeError('test model relay did not start')
-                call('up','-d','--build','--wait','--wait-timeout','180','memory','hindsight',stdout=subprocess.DEVNULL)
+                flags = ('--no-build','--pull','never') if release_lock else ('--build',)
+                call('up','-d',*flags,'--wait','--wait-timeout','180','memory','hindsight',stdout=subprocess.DEVNULL)
                 call('run','--rm','--no-deps','-T','migrate-hindsight-fence',stdout=subprocess.DEVNULL)
                 with open(ROOT/'services/common/tests/seed_bootstrap.py','rb') as fixture:
                     call('exec','-T','memory','python','-',stdin=fixture,stdout=subprocess.DEVNULL)
@@ -119,6 +134,8 @@ def main():
 with psycopg.connect('') as db:
  db.execute("UPDATE applications SET config=jsonb_set(config,'{semantic_search}','true') WHERE app_id='a'")
  db.execute("UPDATE applications SET config=jsonb_set(config,'{consolidation}',jsonb_build_object('enabled',true)) WHERE app_id='a'")
+ db.execute("UPDATE applications SET config=jsonb_set(config,'{embeddings}',%s::jsonb) WHERE app_id='a'",
+  ('{"enabled":true,"model_revision":"minilm","dimensions":384,"fresh_corrections_enabled":true}',))
 '''
                 call('exec','-T','memory','python','-c',configure,stdout=subprocess.DEVNULL)
                 base = f'http://127.0.0.1:{memory_port}/v1/'
@@ -255,7 +272,25 @@ with psycopg.connect('') as db:
  bank=db.execute("SELECT snapshot_bank FROM memory_engine_window_runs WHERE window_id=%s",(WINDOW,)).fetchone()[0]
 fields=[{'field':'music.instrument','value_type':'string','purpose':'fact','allowed_values':[],
          'accept_hypothesis':False,'action_axis':None}]
-result=extract_candidates(Hindsight('http://hindsight:8888'),bank,[
+engine = Hindsight('http://hindsight:8888')
+original_request = engine._request
+def instrumented_request(method, path, body):
+ value = original_request(method, path, body)
+ if path.endswith('/reflect') and isinstance(value, dict) and isinstance(value.get('text'), str):
+  text = value['text'].strip()
+  import json, sys
+  try: json.loads(text); shape = 'valid-json'
+  except json.JSONDecodeError:
+   shape = 'fenced' if text.startswith('```') else ('object-prefix' if text.startswith('{') else 'other')
+  print('DIAGNOSTIC_REFLECT_SHAPE=' + shape, file=sys.stderr, flush=True)
+  if shape == 'fenced':
+   print('DIAGNOSTIC_FENCE=' + json.dumps({'closed':text.endswith('```'),
+         'count':text.count('```'),'header_newline':chr(10) in text[:16],
+         'newline_before_close':text.endswith(chr(10)+'```'),'length':len(text)},sort_keys=True),
+         file=sys.stderr,flush=True)
+ return value
+engine._request = instrumented_request
+result=extract_candidates(engine,bank,[
  {'id':'synthetic-source','text':'Я играю на гитаре.'},
  {'id':'negative','text':'Я не играю на гитаре.'},
  {'id':'quote','text':'Он сказал: «Я играю на гитаре».'},
@@ -271,10 +306,14 @@ print('real profile candidate extracted',flush=True)
                     usage_log=control/'relay.log'
                     offset=usage_log.stat().st_size
                     extraction_started=time.monotonic()
-                    extracted = call('exec','-T','memory','python','-c',extract_probe,timeout=180,
-                                     capture_output=True,text=True).stdout.strip()
+                    extraction_error = None
+                    try:
+                        extracted = call('exec','-T','memory','python','-c',extract_probe,timeout=180,
+                                         capture_output=True,text=True).stdout.strip()
+                    except subprocess.CalledProcessError as error:
+                        extracted = None
+                        extraction_error = error
                     elapsed=time.monotonic()-extraction_started
-                    assert extracted == 'real profile candidate extracted'
                     with usage_log.open('rb') as usage_file:
                         usage_file.seek(offset)
                         events=[json.loads(line) for line in usage_file if line.startswith(b'{')]
@@ -285,13 +324,27 @@ print('real profile candidate extracted',flush=True)
                     complete=(bool(starts) and len(starts)==len(responses)
                               and all(isinstance(cost,(int,float)) and not isinstance(cost,bool) for cost in costs))
                     print(json.dumps({'profile_extraction_measurement':{
-                        'model':'google/gemini-3.5-flash','synthetic_sources':5,'fields':1,
+                        'model':env['HINDSIGHT_LLM_MODEL'],'synthetic_sources':5,'fields':1,
                         'elapsed_seconds':round(elapsed,3),'model_calls_started':len(starts),
                         'model_calls_completed':len(responses),
                         'prompt_tokens':sum(u.get('prompt_tokens',0) for u in usage if isinstance(u,dict)),
                         'completion_tokens':sum(u.get('completion_tokens',0) for u in usage if isinstance(u,dict)),
                         'reported_cost_usd':round(sum(costs),8) if complete else None,
                         'cost_complete':complete}},ensure_ascii=False),flush=True)
+                    if extraction_error is not None:
+                        safe_diagnostics = ('direct fact missing', 'unsupported source promoted')
+                        matched = next((name for name in safe_diagnostics if name in extraction_error.stderr), None)
+                        if matched is None:
+                            import re
+                            names = re.findall(r'^([A-Za-z][A-Za-z0-9_.]*(?:Error|Exception))(?::|$)',
+                                               extraction_error.stderr, flags=re.MULTILINE)
+                            frame = re.findall(r'File "[^"]*/services/memory/hindsight.py", line (\d+), in ([A-Za-z_]+)', extraction_error.stderr)
+                            location = (' at ' + frame[-1][1] + ':' + frame[-1][0]) if frame else ''
+                            shapes = re.findall(r'^DIAGNOSTIC_REFLECT_SHAPE=(valid-json|fenced|object-prefix|other)$', extraction_error.stderr, re.MULTILINE)
+                            fences = re.findall(r'^DIAGNOSTIC_FENCE=(\{[^\n]+\})$', extraction_error.stderr, re.MULTILINE)
+                            matched = 'extraction process failed: ' + (names[-1] if names else 'unknown error') + location + ('; reflect=' + ','.join(shapes) if shapes else '') + ('; fence=' + ','.join(fences) if fences else '')
+                        raise RuntimeError(matched) from None
+                    assert extracted == 'real profile candidate extracted'
                     print('real profile extraction verified', flush=True)
                     if env.get('PROFILE_NORMALIZE_PROBE') == '1':
                         normalized_probe = '''import psycopg
@@ -314,16 +367,54 @@ print('real enum normalization verified',flush=True)
                         assert result == 'real enum normalization verified'
                         print(result, flush=True)
                     if env.get('PROFILE_EXTRACT_PROBE_ONLY') == '1':
+                        if env.get('HINDSIGHT_REFLECT_NO_REASONING') == '1':
+                            if 'PILOT_REFLECT_REASONING_DISABLED' not in (control/'relay.log').read_text():
+                                raise RuntimeError('reflect reasoning setting was not observed at relay')
+                            print('Hindsight reflect disabled reasoning reached provider relay', flush=True)
                         print('real profile candidate extracted', flush=True)
                         return
                 summary_packet = request(base+f'sessions/{session}/context',{'purpose':'direct_answer',
                     'query':'музыкальный инструмент','budget':{'tokens':2048,'encoding':'o200k_base'}},auth)
                 assert any(block['kind']=='summary' for block in summary_packet['blocks']), 'authorized summary missing'
+                current_version = forgotten['stamp']['version']
+                if env.get('HINDSIGHT_RACE_CORRECTION') == '1':
+                    corrected = request(base+f'sessions/{session}/commands',{'op':'revise','area':'relation',
+                        'write_ref':opened['write_ref'],'record_id':independent['record_id'],
+                        'if_version':current_version,'fact':{'field':'instrument','kind':'stated_fact','value':'альт'},
+                        'basis':{'inline':{'id':'synthetic-correction','rev':1,'speaker':'u7','origin':'form',
+                        'at':datetime.now(timezone.utc).isoformat(),'modality':'text',
+                        'text':'Исправляю: я играю на альте.'}}},auth,'correct-instrument')
+                    current_version = corrected['stamp']['version']
+                    revised_packet = request(base+f'sessions/{session}/context',{'purpose':'direct_answer',
+                        'query':'музыкальный инструмент','budget':{'tokens':2048,'encoding':'o200k_base'},
+                        'min_version':current_version},auth)
+                    print('correction_context='+json.dumps(revised_packet,ensure_ascii=False),flush=True)
+                    exact_packet = request(base+f'sessions/{session}/context',{'purpose':'direct_answer',
+                        'query':'альт','budget':{'tokens':2048,'encoding':'o200k_base'},
+                        'min_version':current_version},auth)
+                    print('correction_exact_context='+json.dumps(exact_packet,ensure_ascii=False),flush=True)
+                    changes_packet = request(base+f'sessions/{session}/context',{'purpose':'direct_answer',
+                        'view':{'mode':'changes','since_version':forgotten['stamp']['version']},
+                        'budget':{'tokens':2048,'encoding':'o200k_base'},'min_version':current_version},auth)
+                    print('correction_changes_context='+json.dumps(changes_packet,ensure_ascii=False),flush=True)
+                    assert 'гитар' not in revised_packet['rendered'], 'old summary leaked corrected fact'
+                    assert 'альт' in revised_packet['rendered'], 'correction missing from topical context before indexing'
+                    for packet in (exact_packet, changes_packet):
+                        assert 'альт' in packet['rendered'], 'correction missing in immediate context'
+                        assert 'гитар' not in packet['rendered'], 'old summary leaked corrected fact'
+                    print('immediate exact and changes correction; old summary exclusion verified',flush=True)
                 removed = request(base+f'sessions/{session}/commands',{'op':'forget','area':'relation',
-                    'if_version':forgotten['stamp']['version'],'target':{'record_id':independent['record_id']}},auth,'forget-instrument')
-                assert 'гитар' not in request(base+f'sessions/{session}/context',{'purpose':'direct_answer',
+                    'if_version':current_version,'target':{'record_id':independent['record_id']}},auth,'forget-instrument')
+                after_forget = request(base+f'sessions/{session}/context',{'purpose':'direct_answer',
                     'query':'гитара','budget':{'tokens':512,'encoding':'o200k_base'},
                     'min_version':removed['stamp']['version']},auth)['rendered']
+                assert 'гитар' not in after_forget and 'альт' not in after_forget
+                if env.get('HINDSIGHT_RACE_CORRECTION') == '1':
+                    after_exact = request(base+f'sessions/{session}/context',{'purpose':'direct_answer',
+                        'query':'альт','budget':{'tokens':512,'encoding':'o200k_base'},
+                        'min_version':removed['stamp']['version']},auth)['rendered']
+                    assert 'альт' not in after_exact and 'гитар' not in after_exact
+                    print('forgotten correction excluded from exact context',flush=True)
                 clean_snapshot = '''import psycopg
 from services.memory.engine_window_worker import run_window_once
 from services.memory.hindsight import Hindsight

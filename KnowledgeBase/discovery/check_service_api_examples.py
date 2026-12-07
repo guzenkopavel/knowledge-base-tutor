@@ -6,6 +6,7 @@
 
 import json
 import re
+import sys
 from pathlib import Path
 from urllib.parse import parse_qsl, urlsplit
 
@@ -15,7 +16,10 @@ from referencing import Registry
 from referencing.jsonschema import DRAFT202012
 
 HERE = Path(__file__).resolve().parent
-API_DIR = HERE.parent / "SDD/changes/memory-api-v1"
+sys.path.insert(0, str(HERE.parent.parent))
+from services.common.tests.change_paths import memory_api_change
+
+API_DIR = memory_api_change(HERE.parent.parent)
 COLLECTION = HERE / "service-api.postman_collection.json"
 DOCUMENTS = {
     "agent-profile.openapi.yaml": "agentBase",

@@ -1,0 +1,2 @@
+relay ready
+{"upstream_status": 200, "message_fields": ["content", "reasoning", "reasoning_details", "refusal", "role"], "nonnull_fields": ["content", "reasoning", "reasoning_details", "role"], "content_type": "str"}

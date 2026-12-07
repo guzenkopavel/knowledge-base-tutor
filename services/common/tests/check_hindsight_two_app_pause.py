@@ -26,7 +26,7 @@ permissions = ['session.open', 'event.write', 'memory.context', 'memory.write_ex
 settings = {'memory_mode': 'standard', 'allowed_memory_policies': ['standard', 'read-previous'],
             'profile_integration': True, 'profile_evidence': {'enabled': True}, 'max_jobs': 2,
             'profile_extraction': {'enabled': True, 'extractor': 'hindsight'}}
-neighbor_settings = settings | {'profile_integration': False}
+neighbor_settings = settings | {'max_jobs': 3}
 
 
 def post(app, path, body, key):
@@ -74,23 +74,33 @@ with psycopg.connect('', autocommit=True) as db:
         engine._request('PATCH', '/' + banks[app] + '/config', {'updates': {
             'retain_extraction_mode': 'chunks', 'enable_auto_consolidation': False}})
     assert banks[apps[0]] != banks[apps[1]]
-    notifier = {'sha256': sha256(b'pause-a-notifier').hexdigest(), 'principal': 'profile',
-                'permissions': ['profile.invalidate'], 'tenants': ['studio']}
-    register(db, registration(apps[0], 1, settings) | {'credential': notifier})
-    register_notifier(db, {'app_id': apps[0], 'tenant': 'studio', 'principal': 'profile', 'user': 'u'})
+    for app in apps:
+        notifier = {'sha256': sha256((app + '-notifier').encode()).hexdigest(), 'principal': 'profile',
+                    'permissions': ['profile.invalidate', 'profile.evidence'], 'tenants': ['studio']}
+        register(db, registration(app, 1, settings if app == apps[0] else neighbor_settings) | {'credential': notifier})
+        register_notifier(db, {'app_id': app, 'tenant': 'studio', 'principal': 'profile', 'user': 'u'})
+        register_contact(db, {'app_id': app, 'tenant': 'studio', 'principal': 'profile', 'user': 'u',
+            'persona': 'p', 'relation': 'r', 'channel': 'web', 'audience': 'private',
+            'speakers': [{'role': 'user', 'id': 'u'}]})
     with psycopg.connect('postgresql://companion_user_profile:test-user@postgres:5432/companion_user_profile',
                          autocommit=True) as profile_db:
-        profile_credential = {'sha256': sha256(b'pause-a').hexdigest(), 'principal': 'backend',
-                              'permissions': ['profile.write', 'profile.erase', 'profile.delegate', 'profile.dictionary'], 'tenants': ['studio']}
-        register(profile_db, {'app_id': apps[0], 'config_revision': 1, 'tenants': ['studio'],
-                              'config': {}, 'credential': profile_credential})
-        register_subject(profile_db, {'app_id': apps[0], 'tenant': 'studio', 'principal': 'backend', 'user': 'u'})
         from services.user_profile.publish_dictionary import publish_dictionary
-        publish_dictionary(profile_db, {'app_id': apps[0], 'expected_revision': 1, 'fields': [
-            {'field': 'music.instrument', 'value_type': 'string', 'allowed_values': [],
-             'purpose': 'fact', 'action_axis': None, 'accept_hypothesis': True},
-            {'field': 'human.interest', 'value_type': 'string', 'allowed_values': [],
-             'purpose': 'preference', 'action_axis': None, 'accept_hypothesis': True}]})
+        from services.user_profile.register_projection import register_projection
+        for app in apps:
+            profile_credential = {'sha256': sha256(app.encode()).hexdigest(), 'principal': 'backend',
+                                  'permissions': ['profile.write', 'profile.manage', 'profile.erase', 'profile.delegate', 'profile.dictionary', 'profile.project'],
+                                  'tenants': ['studio']}
+            register(profile_db, {'app_id': app, 'config_revision': 1, 'tenants': ['studio'],
+                                  'config': {}, 'credential': profile_credential})
+            register_subject(profile_db, {'app_id': app, 'tenant': 'studio', 'principal': 'backend', 'user': 'u'})
+            register_projection(profile_db, {'app_id': app, 'tenant': 'studio', 'principal': 'backend', 'user': 'u',
+                'persona': 'p', 'relation': 'r', 'channel': 'web', 'audience': 'private', 'scene': None,
+                'branch': 'main', 'allow_initiative': False})
+            publish_dictionary(profile_db, {'app_id': app, 'expected_revision': 1, 'fields': [
+                {'field': 'music.instrument', 'value_type': 'string', 'allowed_values': [],
+                 'purpose': 'fact', 'action_axis': None, 'accept_hypothesis': True},
+                {'field': 'human.interest', 'value_type': 'string', 'allowed_values': [],
+                 'purpose': 'preference', 'action_axis': None, 'accept_hypothesis': True}]})
         response = requests.post('http://user-profile:8000/v1/users/u/claims', timeout=10,
             headers={'Authorization': 'Bearer pause-a', 'Idempotency-Key': 'profile-before'},
             json={'expected_profile_version': 0, 'input': {'fact': {'field': 'human.interest',
@@ -162,6 +172,46 @@ with psycopg.connect('', autocommit=True) as db:
         assert policy['access']['write'] is False
         register(db, registration(app, 2, settings | {'profile_evidence': {'enabled': False}}))
         assert db.execute('SELECT config_revision,config FROM applications WHERE app_id=%s', (apps[1],)).fetchone() == (1, neighbor_settings)
+        # A separate worker can process B while A is still held in the model
+        # call. Source publication and its summary are explicit fixtures;
+        # the extraction, authorization and owner delivery are real.
+        neighbor = sessions[apps[1]]
+        neighbor_event = post(apps[1], '/sessions/' + neighbor['session_id'] + '/events', {
+            'write_ref': neighbor['write_ref'], 'policy_epoch': neighbor['stamp']['policy_epoch'],
+            'branch_rev': neighbor['stamp']['branch_rev'], 'event': {'meta': {
+                'event_id': 'profile-event', 'turn_id': 'profile-turn', 'source_id': 'profile-source',
+                'source_rev': 1, 'role': 'user', 'speaker': 'u', 'origin': 'conversation',
+                'at': datetime.now(timezone.utc).isoformat(), 'modality': 'text'},
+                'data': {'kind': 'message', 'stage': 'final_input', 'text': 'Я играю на альте'}}}, 'profile-event')
+        neighbor_job, neighbor_bank, _, _ = await_engine_job(db, apps[1], neighbor_event['source']['id'])
+        with db.transaction():
+            state, _, epoch, authority = source_state(db, neighbor_job, with_authority=True)
+            assert state == 'eligible'
+            db.execute('''UPDATE memory_engine_jobs SET status='published',policy_epoch=%s,
+              scope_grant_generation=%s,speaker_grant_generation=%s WHERE job_id=%s''', (epoch, *authority, neighbor_job))
+            neighbor_window = capture_window(db, (apps[1], 'studio', 'u', 'p'), neighbor_bank)
+            assert neighbor_window
+            enqueue_window(db, neighbor_window)
+            db.execute("UPDATE memory_engine_window_runs SET status='summarized' WHERE window_id=%s", (neighbor_window,))
+        from services.memory.profile_extraction_worker import run_once as run_profile_worker
+        reflect_engine = Hindsight(reflect.removesuffix('/test/'))
+        deadline = time.monotonic() + 45
+        while time.monotonic() < deadline:
+            run_profile_worker(db, reflect_engine)
+            state = db.execute('SELECT status FROM memory_profile_extraction_jobs WHERE window_id=%s',
+                               (neighbor_window,)).fetchone()
+            if state and state[0] == 'done':
+                break
+            time.sleep(.1)
+        else:
+            raise AssertionError(('neighbor extraction did not complete while A was held', state))
+        neighbor_claims = requests.get('http://user-profile:8000/v1/users/u/claims', timeout=10,
+                                       headers={'Authorization': 'Bearer pause-b'})
+        neighbor_claims.raise_for_status()
+        assert any(item['fact']['field'] == 'music.instrument' and item['fact']['value'] == 'альте'
+                   for item in neighbor_claims.json()['items']), neighbor_claims.text
+        assert requests.get(reflect + 'held', timeout=3).json()['held']
+        assert all(engine.operation(banks[a], operations[a]) in ('pending', 'processing') for a in apps)
         # Rotate B while both engine operations are still held, not after the
         # isolation race has already finished.
         rotated = apps[1] + '-rotated'
@@ -173,12 +223,17 @@ with psycopg.connect('', autocommit=True) as db:
             'user': 'u', 'persona': 'p', 'channel': 'web', 'audience': 'private'}}, 'open')
         assert reopened['session_id'] == sessions[apps[1]]['session_id']
         unbound = {'sha256': sha256(b'pause-b-unbound').hexdigest(), 'principal': 'unbound',
-                   'permissions': ['session.open'], 'tenants': ['studio']}
+                   'permissions': ['session.open', 'memory.context'], 'tenants': ['studio']}
         register(db, registration(apps[1], 1, neighbor_settings) | {'credential': unbound})
         denied = requests.post(base + '/sessions', json={'client_session': 'same-chat', 'select': {
             'user': 'u', 'persona': 'p', 'channel': 'web', 'audience': 'private'}}, timeout=10,
             headers={'Authorization': 'Bearer pause-b-unbound', 'Idempotency-Key': 'open'})
         assert denied.status_code == 403, denied.text
+        for candidate in apps:
+            denied = requests.post(base + '/sessions/' + sessions[candidate]['session_id'] + '/context',
+                json={'purpose': 'direct_answer', 'budget': {'tokens': 512, 'encoding': 'o200k_base'}},
+                timeout=10, headers={'Authorization': 'Bearer pause-b-unbound'})
+            assert denied.status_code in (403, 404), (candidate, denied.status_code, denied.text)
         with psycopg.connect('postgresql://companion_user_profile:test-user@postgres:5432/companion_user_profile',
                              autocommit=True) as profile_db:
             erased = requests.post('http://user-profile:8000/v1/users/u/erasure', timeout=10,
@@ -219,6 +274,14 @@ with psycopg.connect('', autocommit=True) as db:
         else:
             raise AssertionError(('profile extraction did not release its lease', extraction))
         assert db.execute('SELECT count(*) FROM memory_profile_extraction_items WHERE window_id=%s', (window,)).fetchone() == (0,)
+        erased_claims = requests.get('http://user-profile:8000/v1/users/u/claims', timeout=10,
+                                     headers={'Authorization': 'Bearer pause-a'})
+        erased_claims.raise_for_status()
+        assert erased_claims.json()['items'] == [], erased_claims.text
+        neighbor_claims = requests.get('http://user-profile:8000/v1/users/u/claims', timeout=10,
+                                       headers={'Authorization': 'Bearer pause-b'})
+        neighbor_claims.raise_for_status()
+        assert any(item['fact']['value'] == 'альте' for item in neighbor_claims.json()['items']), neighbor_claims.text
         db.execute('UPDATE memory_profile_extraction_jobs SET next_attempt=clock_timestamp() WHERE window_id=%s', (window,))
         time.sleep(3)
         assert db.execute('SELECT status,attempts,lease_id FROM memory_profile_extraction_jobs WHERE window_id=%s',
@@ -227,6 +290,8 @@ with psycopg.connect('', autocommit=True) as db:
         # window-recovery scenario executed later by the same Compose script.
         db.execute("UPDATE memory_engine_window_runs SET next_attempt=clock_timestamp()+interval '1 day' WHERE window_id=%s",
                    (window,))
+        db.execute("UPDATE memory_engine_window_runs SET next_attempt=clock_timestamp()+interval '1 day' WHERE window_id=%s",
+                   (neighbor_window,))
     finally:
         try:
             requests.post(reflect + 'release', timeout=10)
@@ -276,4 +341,53 @@ with psycopg.connect('', autocommit=True) as db:
     denied = requests.post(base + context_path, json=payload, timeout=10,
                            headers={'Authorization': 'Bearer pause-b'})
     assert denied.status_code == 401, denied.text
+
+    # A fresh subject proves that the deployed background worker itself can
+    # successfully deliver a claim; no in-process run_profile_worker call is
+    # made for this window. The retained and summarized window is a fixture.
+    for principal in ('backend', 'profile'):
+        register_contact(db, {'app_id': apps[1], 'tenant': 'studio', 'principal': principal, 'user': 'v',
+            'persona': 'p', 'relation': 'r-v', 'channel': 'web', 'audience': 'private',
+            'speakers': [{'role': 'user', 'id': 'v'}]})
+    register_notifier(db, {'app_id': apps[1], 'tenant': 'studio', 'principal': 'profile', 'user': 'v'})
+    with psycopg.connect('postgresql://companion_user_profile:test-user@postgres:5432/companion_user_profile',
+                         autocommit=True) as profile_db:
+        register_subject(profile_db, {'app_id': apps[1], 'tenant': 'studio', 'principal': 'backend', 'user': 'v'})
+    fresh_session = post(rotated, '/sessions', {'client_session': 'fresh-chat', 'select': {
+        'user': 'v', 'persona': 'p', 'channel': 'web', 'audience': 'private'}}, 'fresh-open')
+    fresh_event = post(rotated, '/sessions/' + fresh_session['session_id'] + '/events', {
+        'write_ref': fresh_session['write_ref'], 'policy_epoch': fresh_session['stamp']['policy_epoch'],
+        'branch_rev': fresh_session['stamp']['branch_rev'], 'event': {'meta': {
+            'event_id': 'fresh-event', 'turn_id': 'fresh-turn', 'source_id': 'fresh-source',
+            'source_rev': 1, 'role': 'user', 'speaker': 'v', 'origin': 'conversation',
+            'at': datetime.now(timezone.utc).isoformat(), 'modality': 'text'},
+            'data': {'kind': 'message', 'stage': 'final_input', 'text': 'Я играю на альте'}}}, 'fresh-event')
+    fresh_job, fresh_bank, _, _ = await_engine_job(db, apps[1], fresh_event['source']['id'])
+    with db.transaction():
+        state, _, epoch, authority = source_state(db, fresh_job, with_authority=True)
+        assert state == 'eligible'
+        db.execute('''UPDATE memory_engine_jobs SET status='published',policy_epoch=%s,
+          scope_grant_generation=%s,speaker_grant_generation=%s WHERE job_id=%s''', (epoch, *authority, fresh_job))
+        fresh_window = capture_window(db, (apps[1], 'studio', 'v', 'p'), fresh_bank)
+        assert fresh_window
+        enqueue_window(db, fresh_window)
+        db.execute("UPDATE memory_engine_window_runs SET status='summarized' WHERE window_id=%s", (fresh_window,))
+    deadline = time.monotonic() + 90
+    while time.monotonic() < deadline:
+        fresh_status = db.execute('SELECT status,attempts FROM memory_profile_extraction_jobs WHERE window_id=%s',
+                                  (fresh_window,)).fetchone()
+        if fresh_status and fresh_status[0] == 'done':
+            break
+        time.sleep(.2)
+    else:
+        raise AssertionError(('background worker did not deliver fresh claim', fresh_status))
+    fresh_claims = requests.get('http://user-profile:8000/v1/users/v/claims', timeout=10,
+                                headers={'Authorization': 'Bearer pause-b'})
+    fresh_claims.raise_for_status()
+    assert any(item['fact']['field'] == 'music.instrument' and item['fact']['value'] == 'альте'
+               for item in fresh_claims.json()['items']), fresh_claims.text
+    db.execute("UPDATE memory_engine_window_runs SET next_attempt=clock_timestamp()+interval '1 day' WHERE window_id=%s",
+               (fresh_window,))
     print('Real Hindsight: old job and erasure notice replay, B rotation during held retains; A cleaned and B readable')
+    print('Profile isolation: B extraction and owner delivery completed while A extraction and both retains were held')
+    print('Profile worker: deployed background process extracted and delivered a fresh subject claim')

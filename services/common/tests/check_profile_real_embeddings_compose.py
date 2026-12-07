@@ -50,4 +50,21 @@ sid = session('profile-semantic-reopen')
 result = post('/sessions/' + sid + '/recall', query)
 assert len(result['hits']) == 1 and result['hits'][0]['area'] == 'profile', result
 assert result['hits'][0]['evidence']['origin'] == 'profile_view' and 'альт' in result['hits'][0]['text'], result
-print('Partial AC-08: actual MiniLM finds the confirmed profile fact where lexical search found none: OK')
+
+# Remove the owner's claim and repeat the same semantic query immediately.
+# No cached embedding or previously returned profile projection may revive it.
+profile = 'http://user-profile:8000/v1/users/u'
+owner_headers = {'Authorization': 'Bearer worker-c'}
+claims = requests.get(profile + '/claims', headers=owner_headers, timeout=10)
+claims.raise_for_status()
+claim = next(item for item in claims.json()['items'] if item['fact']['value'] == 'альте')
+access = requests.get(profile + '/access', headers=owner_headers, timeout=10)
+access.raise_for_status()
+forgotten = requests.post(profile + '/claims/' + claim['claim_id'] + '/changes',
+    headers=owner_headers | {'Idempotency-Key': 'semantic-forget'}, timeout=10,
+    json={'action': 'forget', 'expected_profile_version': access.json()['profile_version'],
+          'expected_revision': claim['revision']})
+forgotten.raise_for_status()
+after_forget = post('/sessions/' + sid + '/recall', query)
+assert not after_forget['hits'], after_forget
+print('Partial AC-08: MiniLM finds the confirmed profile fact and respects owner deletion: OK')

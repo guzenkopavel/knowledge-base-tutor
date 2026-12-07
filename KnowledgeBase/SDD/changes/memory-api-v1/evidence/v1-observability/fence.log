@@ -1,0 +1,350 @@
+Locked 18 services to 5 local image IDs: /var/folders/vg/xc3bvfhj1ggbfhwl7yz_mqbw0000gn/T/tmp.BnL5VvwKyc/images.json
+Verified 18 services and 5 local image IDs
+Release image comparison: 8 service images match
+Image lock IDs: {"agent-profile": {"image": "sha256:3f8c8cc79415c77166a922143f767d6bfb8c47814774ab51698bb5631e2ae35b"}, "hindsight": {"image": "sha256:bed4b5e96be88bf438e6e0127b87fc22ebae470d58beb2720919c74fd82391b6"}, "memory": {"image": "sha256:c44c06e2a2c343424efadb08a6e385dcdad2112652c627357c31d095e80162bb"}, "memory-embedding-worker": {"image": "sha256:c44c06e2a2c343424efadb08a6e385dcdad2112652c627357c31d095e80162bb"}, "memory-engine-worker": {"image": "sha256:c44c06e2a2c343424efadb08a6e385dcdad2112652c627357c31d095e80162bb"}, "memory-housekeeping": {"image": "sha256:c44c06e2a2c343424efadb08a6e385dcdad2112652c627357c31d095e80162bb"}, "memory-profile-extraction-worker": {"image": "sha256:09bc9749be4d07b1dcd6b32ff85700f4ee91bb384b3ef7ac8696e64dc2e40545"}, "memory-profile-notice-worker": {"image": "sha256:c44c06e2a2c343424efadb08a6e385dcdad2112652c627357c31d095e80162bb"}, "migrate-agent-profile": {"image": "sha256:c44c06e2a2c343424efadb08a6e385dcdad2112652c627357c31d095e80162bb"}, "migrate-hindsight-fence": {"image": "sha256:c44c06e2a2c343424efadb08a6e385dcdad2112652c627357c31d095e80162bb"}, "migrate-memory": {"image": "sha256:c44c06e2a2c343424efadb08a6e385dcdad2112652c627357c31d095e80162bb"}, "migrate-user-profile": {"image": "sha256:c44c06e2a2c343424efadb08a6e385dcdad2112652c627357c31d095e80162bb"}, "postgres": {"image": "sha256:ea96e1a928194d1e68177f53a4d05cf972ce6bbf2eeff6d7e94b447b95c6395c"}, "prepare-agent-profile": {"image": "sha256:3f8c8cc79415c77166a922143f767d6bfb8c47814774ab51698bb5631e2ae35b"}, "profile-confirmation-recovery": {"image": "sha256:c44c06e2a2c343424efadb08a6e385dcdad2112652c627357c31d095e80162bb"}, "profile-notice-worker": {"image": "sha256:c44c06e2a2c343424efadb08a6e385dcdad2112652c627357c31d095e80162bb"}, "user-profile": {"image": "sha256:c44c06e2a2c343424efadb08a6e385dcdad2112652c627357c31d095e80162bb"}, "user-profile-housekeeping": {"image": "sha256:c44c06e2a2c343424efadb08a6e385dcdad2112652c627357c31d095e80162bb"}}
+ Network companion-fence-test-66514_engine Creating 
+ Network companion-fence-test-66514_engine Created 
+ Network companion-fence-test-66514_default Creating 
+ Network companion-fence-test-66514_default Created 
+ Volume companion-fence-test-66514_companion-postgres Creating 
+ Volume companion-fence-test-66514_companion-postgres Created 
+ Container companion-fence-test-66514-postgres-1 Creating 
+ Container companion-fence-test-66514-postgres-1 Created 
+ Container companion-fence-test-66514-hindsight-1 Creating 
+ Container companion-fence-test-66514-hindsight-1 Created 
+ Container companion-fence-test-66514-postgres-1 Starting 
+ Container companion-fence-test-66514-postgres-1 Started 
+ Container companion-fence-test-66514-postgres-1 Waiting 
+ Container companion-fence-test-66514-postgres-1 Healthy 
+ Container companion-fence-test-66514-hindsight-1 Starting 
+ Container companion-fence-test-66514-hindsight-1 Started 
+ Container companion-fence-test-66514-postgres-1 Waiting 
+ Container companion-fence-test-66514-hindsight-1 Waiting 
+ Container companion-fence-test-66514-postgres-1 Healthy 
+ Container companion-fence-test-66514-hindsight-1 Healthy 
+ Container companion-fence-test-66514-migrate-hindsight-fence-run-718e2e2ba16f Creating 
+ Container companion-fence-test-66514-migrate-hindsight-fence-run-718e2e2ba16f Created 
+real Hindsight accepted and stored the maximum synthetic source query
+real Hindsight admitted a consolidation before retirement
+ Container companion-fence-test-66514-migrate-hindsight-fence-run-a3404510d008 Creating 
+ Container companion-fence-test-66514-migrate-hindsight-fence-run-a3404510d008 Created 
+real Hindsight rejected late operations, mental models and recreation; neighbor remained usable
+real retain held while processing
+real Hindsight refused cancellation of an active managed operation
+ Container companion-fence-test-66514-migrate-hindsight-fence-run-26bf5953e9e5 Creating 
+ Container companion-fence-test-66514-migrate-hindsight-fence-run-26bf5953e9e5 Created 
+retirement waited for an admitted real retain
+ Container companion-fence-test-66514-migrate-hindsight-fence-run-8484f6bd9dd4 Creating 
+ Container companion-fence-test-66514-migrate-hindsight-fence-run-8484f6bd9dd4 Created 
+admitted real retain reached terminal state after retirement
+real shared-bank retain held while processing
+shared-bank document fence rejected old document and admitted neighbor
+ Container companion-fence-test-66514-postgres-1 Running 
+ Container companion-fence-test-66514-hindsight-1 Running 
+ Container companion-fence-test-66514-migrate-hindsight-fence-1 Creating 
+ Container companion-fence-test-66514-migrate-memory-1 Creating 
+ Container companion-fence-test-66514-migrate-memory-1 Created 
+ Container companion-fence-test-66514-migrate-hindsight-fence-1 Created 
+ Container companion-fence-test-66514-memory-engine-worker-1 Creating 
+ Container companion-fence-test-66514-memory-engine-worker-1 Created 
+ Container companion-fence-test-66514-postgres-1 Waiting 
+ Container companion-fence-test-66514-postgres-1 Waiting 
+ Container companion-fence-test-66514-postgres-1 Healthy 
+ Container companion-fence-test-66514-hindsight-1 Waiting 
+ Container companion-fence-test-66514-postgres-1 Healthy 
+ Container companion-fence-test-66514-migrate-memory-1 Starting 
+ Container companion-fence-test-66514-migrate-memory-1 Started 
+ Container companion-fence-test-66514-hindsight-1 Healthy 
+ Container companion-fence-test-66514-migrate-hindsight-fence-1 Starting 
+ Container companion-fence-test-66514-migrate-hindsight-fence-1 Started 
+ Container companion-fence-test-66514-migrate-hindsight-fence-1 Waiting 
+ Container companion-fence-test-66514-migrate-memory-1 Waiting 
+ Container companion-fence-test-66514-hindsight-1 Waiting 
+ Container companion-fence-test-66514-migrate-hindsight-fence-1 Exited 
+ Container companion-fence-test-66514-migrate-memory-1 Exited 
+ Container companion-fence-test-66514-hindsight-1 Healthy 
+ Container companion-fence-test-66514-memory-engine-worker-1 Starting 
+ Container companion-fence-test-66514-memory-engine-worker-1 Started 
+ Container companion-fence-test-66514-postgres-1 Waiting 
+ Container companion-fence-test-66514-migrate-hindsight-fence-1 Waiting 
+ Container companion-fence-test-66514-hindsight-1 Waiting 
+ Container companion-fence-test-66514-migrate-memory-1 Waiting 
+ Container companion-fence-test-66514-memory-engine-worker-1 Waiting 
+ Container companion-fence-test-66514-migrate-hindsight-fence-1 Exited 
+ Container companion-fence-test-66514-memory-engine-worker-1 Healthy 
+ Container companion-fence-test-66514-hindsight-1 Healthy 
+ Container companion-fence-test-66514-postgres-1 Healthy 
+ Container companion-fence-test-66514-migrate-memory-1 Exited 
+Compose worker can read the durable engine fence
+ Container companion-fence-test-66514-memory-engine-worker-1 Restarting 
+ Container companion-fence-test-66514-memory-engine-worker-1 Started 
+worker restart preserves fence access
+ Container companion-fence-test-66514-hindsight-1 Restarting 
+ Container companion-fence-test-66514-hindsight-1 Started 
+ Container companion-fence-test-66514-postgres-1 Running 
+ Container companion-fence-test-66514-hindsight-1 Running 
+ Container companion-fence-test-66514-postgres-1 Waiting 
+ Container companion-fence-test-66514-postgres-1 Healthy 
+ Container companion-fence-test-66514-hindsight-1 Waiting 
+ Container companion-fence-test-66514-postgres-1 Waiting 
+ Container companion-fence-test-66514-postgres-1 Healthy 
+ Container companion-fence-test-66514-hindsight-1 Healthy 
+Hindsight restart preserves the fence
+late retain could not recreate a deleted retired bank
+ Container companion-fence-test-66514-memory-engine-worker-1 Stopping 
+ Container companion-fence-test-66514-memory-engine-worker-1 Stopped 
+ Container companion-fence-test-66514-postgres-1 Running 
+ Container companion-fence-test-66514-memory-1 Creating 
+ Container companion-fence-test-66514-memory-1 Created 
+ Container companion-fence-test-66514-postgres-1 Waiting 
+ Container companion-fence-test-66514-postgres-1 Healthy 
+ Container companion-fence-test-66514-migrate-memory-1 Starting 
+ Container companion-fence-test-66514-migrate-memory-1 Started 
+ Container companion-fence-test-66514-migrate-memory-1 Waiting 
+ Container companion-fence-test-66514-migrate-memory-1 Exited 
+ Container companion-fence-test-66514-memory-1 Starting 
+ Container companion-fence-test-66514-memory-1 Started 
+ Container companion-fence-test-66514-postgres-1 Waiting 
+ Container companion-fence-test-66514-migrate-memory-1 Waiting 
+ Container companion-fence-test-66514-memory-1 Waiting 
+ Container companion-fence-test-66514-migrate-memory-1 Exited 
+ Container companion-fence-test-66514-postgres-1 Healthy 
+ Container companion-fence-test-66514-memory-1 Healthy 
+Memory adapter sent a maximum Cyrillic window and listed its real Hindsight summary operation
+Memory HTTP and real Hindsight fenced a late unknown retain after source forgetting
+Memory HTTP and real Hindsight fenced a late unknown retain after record forgetting
+real Hindsight: correction immediate and forgotten source absent during and after in-flight retain
+real Hindsight: correction immediate and forgotten record absent during and after in-flight retain
+ Container companion-fence-test-66514-postgres-1 Running 
+ Container companion-fence-test-66514-migrate-user-profile-1 Creating 
+ Container companion-fence-test-66514-memory-1 Running 
+ Container companion-fence-test-66514-migrate-user-profile-1 Created 
+ Container companion-fence-test-66514-user-profile-1 Creating 
+ Container companion-fence-test-66514-profile-notice-worker-1 Creating 
+ Container companion-fence-test-66514-profile-notice-worker-1 Created 
+ Container companion-fence-test-66514-user-profile-1 Created 
+ Container companion-fence-test-66514-postgres-1 Waiting 
+ Container companion-fence-test-66514-postgres-1 Waiting 
+ Container companion-fence-test-66514-postgres-1 Healthy 
+ Container companion-fence-test-66514-postgres-1 Healthy 
+ Container companion-fence-test-66514-migrate-memory-1 Starting 
+ Container companion-fence-test-66514-migrate-user-profile-1 Starting 
+ Container companion-fence-test-66514-migrate-memory-1 Started 
+ Container companion-fence-test-66514-migrate-memory-1 Waiting 
+ Container companion-fence-test-66514-migrate-user-profile-1 Started 
+ Container companion-fence-test-66514-migrate-user-profile-1 Waiting 
+ Container companion-fence-test-66514-migrate-memory-1 Exited 
+ Container companion-fence-test-66514-migrate-user-profile-1 Waiting 
+ Container companion-fence-test-66514-memory-1 Waiting 
+ Container companion-fence-test-66514-migrate-user-profile-1 Exited 
+ Container companion-fence-test-66514-user-profile-1 Starting 
+ Container companion-fence-test-66514-user-profile-1 Started 
+ Container companion-fence-test-66514-migrate-user-profile-1 Exited 
+ Container companion-fence-test-66514-memory-1 Healthy 
+ Container companion-fence-test-66514-profile-notice-worker-1 Starting 
+ Container companion-fence-test-66514-profile-notice-worker-1 Started 
+ Container companion-fence-test-66514-memory-1 Waiting 
+ Container companion-fence-test-66514-postgres-1 Waiting 
+ Container companion-fence-test-66514-migrate-user-profile-1 Waiting 
+ Container companion-fence-test-66514-profile-notice-worker-1 Waiting 
+ Container companion-fence-test-66514-user-profile-1 Waiting 
+ Container companion-fence-test-66514-migrate-memory-1 Waiting 
+ Container companion-fence-test-66514-migrate-user-profile-1 Exited 
+ Container companion-fence-test-66514-memory-1 Healthy 
+ Container companion-fence-test-66514-profile-notice-worker-1 Healthy 
+ Container companion-fence-test-66514-migrate-memory-1 Exited 
+ Container companion-fence-test-66514-postgres-1 Healthy 
+ Container companion-fence-test-66514-user-profile-1 Healthy 
+ companion-fence-test-66514-memory-1 Copying /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_profile_reflect.py to companion-fence-test-66514-memory-1:/tmp/fake_profile_reflect.py
+ companion-fence-test-66514-memory-1 Copied /Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/fake_profile_reflect.py to companion-fence-test-66514-memory-1:/tmp/fake_profile_reflect.py
+ Container companion-fence-test-66514-postgres-1 Running 
+ Container companion-fence-test-66514-hindsight-1 Running 
+ Container companion-fence-test-66514-user-profile-1 Running 
+ Container companion-fence-test-66514-memory-profile-extraction-worker-1 Creating 
+ Container companion-fence-test-66514-memory-profile-extraction-worker-1 Created 
+ Container companion-fence-test-66514-postgres-1 Waiting 
+ Container companion-fence-test-66514-postgres-1 Waiting 
+ Container companion-fence-test-66514-postgres-1 Waiting 
+ Container companion-fence-test-66514-postgres-1 Healthy 
+ Container companion-fence-test-66514-migrate-memory-1 Starting 
+ Container companion-fence-test-66514-postgres-1 Healthy 
+ Container companion-fence-test-66514-postgres-1 Healthy 
+ Container companion-fence-test-66514-migrate-user-profile-1 Starting 
+ Container companion-fence-test-66514-migrate-memory-1 Started 
+ Container companion-fence-test-66514-migrate-user-profile-1 Started 
+ Container companion-fence-test-66514-migrate-user-profile-1 Waiting 
+ Container companion-fence-test-66514-migrate-user-profile-1 Exited 
+ Container companion-fence-test-66514-migrate-memory-1 Waiting 
+ Container companion-fence-test-66514-hindsight-1 Waiting 
+ Container companion-fence-test-66514-user-profile-1 Waiting 
+ Container companion-fence-test-66514-hindsight-1 Healthy 
+ Container companion-fence-test-66514-migrate-memory-1 Exited 
+ Container companion-fence-test-66514-user-profile-1 Healthy 
+ Container companion-fence-test-66514-memory-profile-extraction-worker-1 Starting 
+ Container companion-fence-test-66514-memory-profile-extraction-worker-1 Started 
+ Container companion-fence-test-66514-memory-profile-extraction-worker-1 Waiting 
+ Container companion-fence-test-66514-migrate-user-profile-1 Waiting 
+ Container companion-fence-test-66514-user-profile-1 Waiting 
+ Container companion-fence-test-66514-migrate-memory-1 Waiting 
+ Container companion-fence-test-66514-postgres-1 Waiting 
+ Container companion-fence-test-66514-hindsight-1 Waiting 
+ Container companion-fence-test-66514-hindsight-1 Healthy 
+ Container companion-fence-test-66514-postgres-1 Healthy 
+ Container companion-fence-test-66514-migrate-user-profile-1 Exited 
+ Container companion-fence-test-66514-migrate-memory-1 Exited 
+ Container companion-fence-test-66514-user-profile-1 Healthy 
+ Container companion-fence-test-66514-memory-profile-extraction-worker-1 Healthy 
+Real Hindsight: old job and erasure notice replay, B rotation during held retains; A cleaned and B readable
+Profile isolation: B extraction and owner delivery completed while A extraction and both retains were held
+Profile worker: deployed background process extracted and delivered a fresh subject claim
+ Container companion-fence-test-66514-memory-profile-extraction-worker-1 Stopping 
+ Container companion-fence-test-66514-memory-profile-extraction-worker-1 Stopped 
+Memory HTTP and worker recovered mira consolidation_submitting retry
+Fence connection refusal preserved retiring state and the old bank
+Memory HTTP and worker recovered literary summary_submitting revoked
+Memory worker recovered a missing polling receipt through a fenced bank
+Memory worker recovered a missing consolidation_polling receipt through a fenced bank
+Memory worker recovered a missing summary_polling receipt through a fenced bank
+Memory worker fenced ordinary snapshot cleanup against late bank recreation
+Memory HTTP and worker fenced a lost retain; neighbor remained writable
+Memory HTTP and real Hindsight fenced a lost retain after source erasure
+Memory worker recovered a missing polling receipt with the same Hindsight operation
+Memory fenced an actual delayed network POST after source erasure and lease recovery
+Memory fenced delayed consolidate after source erasure and lease recovery
+Memory fenced delayed mental-models after source erasure and lease recovery
+real Hindsight: disabling A during retain cleaned A and left B published and readable
+real Hindsight: legacy unproven authorization fenced and reindexed with fresh identifiers
+real Hindsight: revoked speaker authority cleaned the published source
+real Hindsight: restored speaker reindexed with a fresh operation and document
+real Hindsight: replaced in-flight grant fenced old retain and rebuilt under new identifiers
+real Hindsight: replaced in-flight scope fenced old retain and rebuilt under new identifiers
+real Hindsight: deleted and restored scope fenced in-flight retain and rebuilt it
+real Hindsight: B credential rotation preserves authorized history and rejects old and unbound keys
+ Container companion-fence-test-66514-postgres-1 Running 
+ Container companion-fence-test-66514-migrate-agent-profile-1 Creating 
+ Container companion-fence-test-66514-user-profile-1 Running 
+ Container companion-fence-test-66514-migrate-agent-profile-1 Created 
+ Container companion-fence-test-66514-prepare-agent-profile-1 Creating 
+ Container companion-fence-test-66514-prepare-agent-profile-1 Created 
+ Container companion-fence-test-66514-agent-profile-1 Creating 
+ Container companion-fence-test-66514-agent-profile-1 Created 
+ Container companion-fence-test-66514-postgres-1 Waiting 
+ Container companion-fence-test-66514-postgres-1 Waiting 
+ Container companion-fence-test-66514-postgres-1 Healthy 
+ Container companion-fence-test-66514-migrate-agent-profile-1 Starting 
+ Container companion-fence-test-66514-postgres-1 Healthy 
+ Container companion-fence-test-66514-migrate-user-profile-1 Starting 
+ Container companion-fence-test-66514-migrate-agent-profile-1 Started 
+ Container companion-fence-test-66514-migrate-agent-profile-1 Waiting 
+ Container companion-fence-test-66514-migrate-user-profile-1 Started 
+ Container companion-fence-test-66514-migrate-user-profile-1 Waiting 
+ Container companion-fence-test-66514-migrate-agent-profile-1 Exited 
+ Container companion-fence-test-66514-prepare-agent-profile-1 Starting 
+ Container companion-fence-test-66514-migrate-user-profile-1 Exited 
+ Container companion-fence-test-66514-prepare-agent-profile-1 Started 
+ Container companion-fence-test-66514-prepare-agent-profile-1 Waiting 
+ Container companion-fence-test-66514-prepare-agent-profile-1 Exited 
+ Container companion-fence-test-66514-agent-profile-1 Starting 
+ Container companion-fence-test-66514-agent-profile-1 Started 
+ Container companion-fence-test-66514-postgres-1 Waiting 
+ Container companion-fence-test-66514-migrate-agent-profile-1 Waiting 
+ Container companion-fence-test-66514-migrate-user-profile-1 Waiting 
+ Container companion-fence-test-66514-prepare-agent-profile-1 Waiting 
+ Container companion-fence-test-66514-user-profile-1 Waiting 
+ Container companion-fence-test-66514-agent-profile-1 Waiting 
+ Container companion-fence-test-66514-migrate-agent-profile-1 Exited 
+ Container companion-fence-test-66514-migrate-user-profile-1 Exited 
+ Container companion-fence-test-66514-prepare-agent-profile-1 Exited 
+ Container companion-fence-test-66514-postgres-1 Healthy 
+ Container companion-fence-test-66514-user-profile-1 Healthy 
+ Container companion-fence-test-66514-agent-profile-1 Healthy 
+ Container companion-fence-test-66514-migrate-agent-profile-run-13d7a0b38edb Creating 
+ Container companion-fence-test-66514-migrate-agent-profile-run-13d7a0b38edb Created 
+profile fixtures: isolated claims, restrictions, pinned variants and retirement
+ Container companion-fence-test-66514-memory-1 Stopping 
+ Container companion-fence-test-66514-memory-engine-worker-1 Stopping 
+ Container companion-fence-test-66514-agent-profile-1 Stopping 
+ Container companion-fence-test-66514-user-profile-1 Stopping 
+ Container companion-fence-test-66514-memory-engine-worker-1 Stopped 
+ Container companion-fence-test-66514-migrate-hindsight-fence-1 Stopping 
+ Container companion-fence-test-66514-migrate-hindsight-fence-1 Stopped 
+ Container companion-fence-test-66514-hindsight-1 Stopping 
+ Container companion-fence-test-66514-agent-profile-1 Stopped 
+ Container companion-fence-test-66514-prepare-agent-profile-1 Stopping 
+ Container companion-fence-test-66514-prepare-agent-profile-1 Stopped 
+ Container companion-fence-test-66514-migrate-agent-profile-1 Stopping 
+ Container companion-fence-test-66514-migrate-agent-profile-1 Stopped 
+ Container companion-fence-test-66514-user-profile-1 Stopped 
+ Container companion-fence-test-66514-migrate-user-profile-1 Stopping 
+ Container companion-fence-test-66514-migrate-user-profile-1 Stopped 
+ Container companion-fence-test-66514-memory-1 Stopped 
+ Container companion-fence-test-66514-migrate-memory-1 Stopping 
+ Container companion-fence-test-66514-migrate-memory-1 Stopped 
+ Container companion-fence-test-66514-hindsight-1 Stopped 
+ Container companion-fence-test-66514-postgres-1 Stopping 
+ Container companion-fence-test-66514-postgres-1 Stopped 
+ Container companion-fence-test-66514-postgres-1 Recreate 
+ Container companion-fence-test-66514-postgres-1 Recreated 
+ Container companion-fence-test-66514-hindsight-1 Recreate 
+ Container companion-fence-test-66514-user-profile-1 Recreate 
+ Container companion-fence-test-66514-agent-profile-1 Recreate 
+ Container companion-fence-test-66514-memory-1 Recreate 
+ Container companion-fence-test-66514-user-profile-1 Recreated 
+ Container companion-fence-test-66514-memory-1 Recreated 
+ Container companion-fence-test-66514-agent-profile-1 Recreated 
+ Container companion-fence-test-66514-hindsight-1 Recreated 
+ Container companion-fence-test-66514-postgres-1 Starting 
+ Container companion-fence-test-66514-postgres-1 Started 
+ Container companion-fence-test-66514-postgres-1 Waiting 
+ Container companion-fence-test-66514-postgres-1 Waiting 
+ Container companion-fence-test-66514-postgres-1 Waiting 
+ Container companion-fence-test-66514-postgres-1 Waiting 
+ Container companion-fence-test-66514-postgres-1 Healthy 
+ Container companion-fence-test-66514-postgres-1 Healthy 
+ Container companion-fence-test-66514-migrate-user-profile-1 Starting 
+ Container companion-fence-test-66514-hindsight-1 Starting 
+ Container companion-fence-test-66514-postgres-1 Healthy 
+ Container companion-fence-test-66514-migrate-agent-profile-1 Starting 
+ Container companion-fence-test-66514-postgres-1 Healthy 
+ Container companion-fence-test-66514-migrate-memory-1 Starting 
+ Container companion-fence-test-66514-hindsight-1 Started 
+ Container companion-fence-test-66514-migrate-memory-1 Started 
+ Container companion-fence-test-66514-migrate-memory-1 Waiting 
+ Container companion-fence-test-66514-migrate-user-profile-1 Started 
+ Container companion-fence-test-66514-migrate-user-profile-1 Waiting 
+ Container companion-fence-test-66514-migrate-agent-profile-1 Started 
+ Container companion-fence-test-66514-migrate-agent-profile-1 Waiting 
+ Container companion-fence-test-66514-migrate-memory-1 Exited 
+ Container companion-fence-test-66514-memory-1 Starting 
+ Container companion-fence-test-66514-migrate-user-profile-1 Exited 
+ Container companion-fence-test-66514-user-profile-1 Starting 
+ Container companion-fence-test-66514-migrate-agent-profile-1 Exited 
+ Container companion-fence-test-66514-prepare-agent-profile-1 Starting 
+ Container companion-fence-test-66514-user-profile-1 Started 
+ Container companion-fence-test-66514-memory-1 Started 
+ Container companion-fence-test-66514-prepare-agent-profile-1 Started 
+ Container companion-fence-test-66514-prepare-agent-profile-1 Waiting 
+ Container companion-fence-test-66514-prepare-agent-profile-1 Exited 
+ Container companion-fence-test-66514-agent-profile-1 Starting 
+ Container companion-fence-test-66514-agent-profile-1 Started 
+ Container companion-fence-test-66514-prepare-agent-profile-1 Waiting 
+ Container companion-fence-test-66514-migrate-user-profile-1 Waiting 
+ Container companion-fence-test-66514-user-profile-1 Waiting 
+ Container companion-fence-test-66514-postgres-1 Waiting 
+ Container companion-fence-test-66514-hindsight-1 Waiting 
+ Container companion-fence-test-66514-memory-1 Waiting 
+ Container companion-fence-test-66514-migrate-agent-profile-1 Waiting 
+ Container companion-fence-test-66514-agent-profile-1 Waiting 
+ Container companion-fence-test-66514-migrate-memory-1 Waiting 
+ Container companion-fence-test-66514-prepare-agent-profile-1 Exited 
+ Container companion-fence-test-66514-migrate-user-profile-1 Exited 
+ Container companion-fence-test-66514-migrate-agent-profile-1 Exited 
+ Container companion-fence-test-66514-migrate-memory-1 Exited 
+ Container companion-fence-test-66514-postgres-1 Healthy 
+ Container companion-fence-test-66514-hindsight-1 Healthy 
+ Container companion-fence-test-66514-memory-1 Healthy 
+ Container companion-fence-test-66514-user-profile-1 Healthy 
+ Container companion-fence-test-66514-agent-profile-1 Healthy 
+cold-restored Memory and Hindsight preserve revoked source, durable document fence and neighbor
+cold-restored Memory and Hindsight preserve forgotten record and its durable document fence
+cold-restored APIs enforce two-app isolation, profile restriction, persona retirement and variant

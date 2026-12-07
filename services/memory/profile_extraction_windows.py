@@ -1,8 +1,22 @@
 """Capture an authorized Hindsight window and recheck it before binding evidence."""
+import json
+
 from services.memory.engine_windows import window_current
 from services.memory.profile_evidence import _source, _valid_source
-from services.memory.profile_extraction import issue_candidates
+from services.memory.profile_extraction import issue_candidates, normalize_candidates
+from services.memory.profile_utterance import utterance_words
 from services.memory.scope import ContactNotAuthorized
+
+
+def _reject_repeated_window(sources, proposals, definitions):
+    seen = set()
+    for source_id, group in proposals.items():
+        text = sources[source_id]['text']
+        for fact in normalize_candidates(text, group, definitions):
+            key = (utterance_words(text), json.dumps(fact, sort_keys=True, ensure_ascii=False, separators=(',', ':')))
+            if key in seen:
+                raise ValueError('repeated utterance cannot be independent window evidence')
+            seen.add(key)
 
 
 def capture(connection, window_id):
@@ -30,8 +44,18 @@ def capture(connection, window_id):
           (app_id,tenant_id,user_id)=(%s,%s,%s) FOR SHARE''', (app, tenant, user)).fetchone()
         if not window_current(connection, window_id):
             raise ContactNotAuthorized()
+        # Source IDs are opaque random values; sorting by them can attach a
+        # repeated utterance to the later source and let it survive when the
+        # original is forgotten. Use actual committed knowledge order and a
+        # deterministic tie-breaker before the duplicate filter selects one.
         members = connection.execute('''SELECT j.source_id,j.source_rev FROM memory_engine_window_members m
-          JOIN memory_engine_jobs j ON j.job_id=m.job_id WHERE m.window_id=%s ORDER BY j.source_id''',
+          JOIN memory_engine_jobs j ON j.job_id=m.job_id
+          JOIN memory_event_sources s ON s.service_id=j.source_id
+          JOIN memory_event_revisions e ON
+            (e.app_id,e.tenant_id,e.user_id,e.persona_id,e.principal,e.scene_key,e.branch,e.source_id,e.source_rev)=
+            (s.app_id,s.tenant_id,s.user_id,s.persona_id,s.principal,s.scene_key,s.branch,s.source_id,j.source_rev)
+          WHERE m.window_id=%s
+          ORDER BY memory_knowledge_time(e.commit_transaction),s.session_id,s.seq,j.source_id''',
           (window_id,)).fetchall()
         sources = []
         for source_id, revision in members:
@@ -65,6 +89,10 @@ def issue_window(connection, snapshot, proposals, definitions):
         sources = {source['id']: source for source in snapshot['sources']}
         if not isinstance(proposals, dict) or any(source not in sources for source in proposals):
             raise ValueError('proposal references an uncaptured source')
+        # Revalidate at the publication boundary as well as at the model
+        # boundary: a future extractor or a replay must not bypass the rule.
+        # The transaction rolls back all proofs if a batch has duplicate text.
+        _reject_repeated_window(sources, proposals, definitions)
         app, tenant, user, _ = snapshot['scope']
         return [item for source_id, group in proposals.items()
                 for item in issue_candidates(connection, app, tenant, user, source_id,

@@ -81,6 +81,21 @@ class EngineQuotaTest(unittest.TestCase):
         with psycopg.connect(dsn,autocommit=True) as db:
             while register_outbox(db):
                 pass
+            # A failing embeddings provider must be observable per app without
+            # exposing source text or another application's task counts.
+            for app, attempts in ((apps[0], 3), (apps[1], 0)):
+                db.execute('''INSERT INTO memory_embedding_tasks(job_id,model_revision,dimensions,attempts)
+                  SELECT job_id,'observe-model',3,%s FROM memory_engine_jobs WHERE app_id=%s''', (attempts, app))
+            from services.memory.operations_status import observe
+            first, second = (observe(db, app) for app in apps)
+            self.assertEqual(first['embedding_work'], {'ready_attempted': 1, 'active_leases': 0, 'max_attempts': 3})
+            self.assertEqual(second['embedding_work'], {'ready_attempted': 0, 'active_leases': 0, 'max_attempts': 0})
+            self.assertTrue(any(row['kind'] == 'embedding' and row['status'] == 'ready' and row['count'] == 1
+                                and row['oldest_age_seconds'] >= 0 for row in first['queues']))
+            self.assertNotIn('private', str(first))
+            db.execute('''UPDATE memory_embedding_tasks SET lease_id=%s,lease_until=clock_timestamp()+interval '1 minute'
+              WHERE job_id IN (SELECT job_id FROM memory_engine_jobs WHERE app_id=%s)''', (uuid4(), apps[0]))
+            self.assertEqual(observe(db, apps[0])['embedding_work']['active_leases'], 1)
             db.execute("UPDATE memory_engine_window_runs SET next_attempt=clock_timestamp()+interval '1 day'")
             windows={}
             for app in apps:
@@ -485,10 +500,20 @@ class EngineQuotaTest(unittest.TestCase):
                 # A source invalidation advances the owner's version without
                 # changing the surviving user assertion.
                 return since+1 if app==apps[3] else since
+            extraction_errors=[]
+            real_extract=worker._extract
+            def trace_extract(*args):
+                try:
+                    return real_extract(*args)
+                except Exception as error:
+                    extraction_errors.append(type(error).__name__)
+                    raise
             with patch.object(worker,'dictionary',return_value=(3,[definition])), \
+                 patch.object(worker,'_extract',side_effect=trace_extract), \
                  patch.object(worker,'version',side_effect=AssertionError('must not fetch a fresh version')), \
                  patch.object(worker,'recovery_version',side_effect=certify), \
                  patch.object(worker,'source_admission_version',side_effect=certify), \
+                 patch.object(worker,'extraction_proof_present',return_value=True), \
                  patch.object(worker,'fence_extraction',return_value={'state':'fenced','receipt':None}), \
                  patch.object(worker,'submit',side_effect=submit):
                 for app in (apps[0],apps[1],apps[3],apps[4]):
@@ -503,9 +528,13 @@ class EngineQuotaTest(unittest.TestCase):
                     db.execute("UPDATE memory_profile_extraction_jobs SET next_attempt=clock_timestamp()+interval '1 day' WHERE window_id<>%s",(window,))
                     db.execute("UPDATE memory_profile_extraction_jobs SET next_attempt=clock_timestamp() WHERE window_id=%s",(window,))
                     self.assertTrue(worker.run_once(db,Engine()))
-                    expected_status='done' if app==apps[4] else 'delivering'
-                    self.assertEqual(db.execute('SELECT status FROM memory_profile_extraction_jobs WHERE window_id=%s',(window,)).fetchone()[0],expected_status)
-                    if app==apps[4]:
+                    self.assertEqual(extraction_errors, [])
+                    # Both synthetic utterances are verbatim repeats. A
+                    # surviving repeat cannot become independent just because
+                    # the earlier confirmed source was subsequently revoked.
+                    expected_status='done' if app in (apps[3],apps[4]) else 'delivering'
+                    self.assertEqual(db.execute('SELECT status FROM memory_profile_extraction_jobs WHERE window_id=%s',(window,)).fetchone()[0],expected_status, app)
+                    if app in (apps[3],apps[4]):
                         self.assertEqual(db.execute('SELECT count(*) FROM memory_profile_extraction_items WHERE window_id=%s',(window,)).fetchone()[0],0)
                         continue
                     db.execute("UPDATE memory_profile_extraction_jobs SET next_attempt=clock_timestamp()+interval '1 day' WHERE window_id<>%s",(window,))
@@ -516,7 +545,7 @@ class EngineQuotaTest(unittest.TestCase):
                         self.assertTrue(worker.run_once(db,Engine()))
                     status=db.execute('SELECT status FROM memory_profile_extraction_jobs WHERE window_id=%s',(window,)).fetchone()[0]
                     self.assertEqual(status,'conflict' if app==apps[1] else 'delivering')
-                self.assertEqual(calls,[(apps[0],7),(apps[1],7),(apps[3],9)])
+                self.assertEqual(calls,[(apps[0],7),(apps[1],7)])
             from services.memory import profile_recovery_reconcile as reconcile
             # Even without a surviving window, the old request is fenced at
             # its owner before changing extractor or accepting a late retry.
@@ -762,10 +791,25 @@ class EngineQuotaTest(unittest.TestCase):
             def embed(self,text,model,dimensions):
                 self_test.assertEqual((text,model,dimensions),('Привет','model-v2',3))
                 return [0.,1.,0.]
+        class FailingProvider:
+            def embed(self, text, model, dimensions):
+                raise RuntimeError('private-source-and-credential')
         with psycopg.connect(dsn,autocommit=True) as db:
+            with self.assertLogs(level='WARNING') as logs:
+                self.assertTrue(run_once(db,FailingProvider()))
+            self.assertIn('provider (RuntimeError)', '\n'.join(logs.output))
+            self.assertNotIn('private-source-and-credential', '\n'.join(logs.output))
+            self.assertEqual(db.execute("SELECT t.status,t.lease_id,t.next_attempt>clock_timestamp() FROM memory_embedding_tasks t JOIN memory_engine_jobs j ON j.job_id=t.job_id WHERE j.app_id='embedding-b'").fetchone(),('ready',None,True))
+            from services.memory.operations_status import observe
+            failed = observe(db, 'embedding-b')
+            self.assertEqual(failed['embedding_work'], {'ready_attempted': 1, 'active_leases': 0, 'max_attempts': 1})
+            self.assertNotIn('private-source-and-credential', str(failed))
+            self.assertEqual(observe(db, 'embedding-a')['embedding_work']['ready_attempted'], 0)
+            db.execute("UPDATE memory_embedding_tasks SET next_attempt=clock_timestamp() WHERE job_id IN (SELECT job_id FROM memory_engine_jobs WHERE app_id='embedding-b')")
             self.assertTrue(run_once(db,Provider()))
             self.assertEqual(db.execute("SELECT e.model_revision,e.dimensions FROM memory_source_embeddings e JOIN memory_engine_jobs j ON j.job_id=e.job_id WHERE j.app_id='embedding-b'").fetchone(),('model-v2',3))
             self.assertEqual(db.execute("SELECT t.status FROM memory_embedding_tasks t JOIN memory_engine_jobs j ON j.job_id=t.job_id WHERE j.app_id='embedding-b'").fetchone()[0],'done')
+            self.assertEqual(observe(db, 'embedding-b')['embedding_work']['ready_attempted'], 0)
         fact=post('embedding-b','sessions/'+opened['embedding-b']['session_id']+'/commands',
             {'op':'remember','area':'relation','write_ref':opened['embedding-b']['write_ref'],
              'fact':{'field':'greeting','kind':'stated_fact','value':'Привет'},
@@ -1166,6 +1210,39 @@ class EngineQuotaTest(unittest.TestCase):
                 self.assertEqual(db.execute('SELECT status,retry_after_cleanup FROM memory_engine_window_runs WHERE window_id=%s',
                                             (window_a,)).fetchone(),('cleanup',True))
                 engine.fence_quiescent=False
+            # If the lost receipt cannot be attributed to one operation, a
+            # restarted worker must fence the whole bank before any cleanup.
+            for waiting, list_method in (('consolidation_submitting', 'consolidation_operations'),
+                                         ('summary_submitting', 'summary_operations')):
+                db.execute("UPDATE memory_engine_window_runs SET status=%s,lease_id=NULL,lease_until=NULL,next_attempt=clock_timestamp() WHERE window_id=%s", (waiting, window_a))
+                engine.fence_quiescent = False
+                with patch.object(engine, list_method, return_value=[('old', 'completed'), ('new', 'processing')]):
+                    self.assertTrue(run_window_once(db, engine))
+                self.assertEqual(db.execute('SELECT status FROM memory_engine_window_runs WHERE window_id=%s',
+                                            (window_a,)).fetchone()[0], 'retiring')
+                self.assertEqual(engine.fence_status, 'retiring')
+                engine.fence_quiescent = True
+                db.execute("UPDATE memory_engine_window_runs SET next_attempt=clock_timestamp() WHERE window_id=%s", (window_a,))
+                self.assertTrue(run_window_once(db, engine))
+                self.assertEqual(db.execute('SELECT status,retry_after_cleanup FROM memory_engine_window_runs WHERE window_id=%s',
+                                            (window_a,)).fetchone(), ('cleanup', True))
+                # Revocation while admitted work remains prevents a retry.
+                db.execute("UPDATE memory_engine_window_runs SET status=%s,lease_id=NULL,lease_until=NULL,next_attempt=clock_timestamp() WHERE window_id=%s", (waiting, window_a))
+                engine.fence_quiescent = False
+                with patch.object(engine, list_method, return_value=[('old', 'completed'), ('new', 'processing')]):
+                    self.assertTrue(run_window_once(db, engine))
+                db.execute('''UPDATE memory_event_sources SET revoked_at=clock_timestamp() WHERE service_id=(
+                  SELECT j.source_id FROM memory_engine_window_members m JOIN memory_engine_jobs j ON j.job_id=m.job_id
+                  WHERE m.window_id=%s LIMIT 1)''', (window_a,))
+                engine.fence_quiescent = True
+                db.execute("UPDATE memory_engine_window_runs SET next_attempt=clock_timestamp() WHERE window_id=%s", (window_a,))
+                self.assertTrue(run_window_once(db, engine))
+                self.assertEqual(db.execute('SELECT status,retry_after_cleanup FROM memory_engine_window_runs WHERE window_id=%s',
+                                            (window_a,)).fetchone(), ('cleanup', False))
+                # Only the synthetic fixture restores this source for the next case.
+                db.execute('''UPDATE memory_event_sources SET revoked_at=NULL WHERE service_id=(
+                  SELECT j.source_id FROM memory_engine_window_members m JOIN memory_engine_jobs j ON j.job_id=m.job_id
+                  WHERE m.window_id=%s LIMIT 1)''', (window_a,))
             engine.operation_visible=True
             db.execute("UPDATE memory_engine_window_runs SET status='retained',lease_id=NULL,lease_until=NULL,next_attempt=clock_timestamp() WHERE window_id=%s",(window_a,))
             engine.connect_timeout=True

@@ -30,7 +30,8 @@ TEST_PG_PORT="$port" TEST_PG_CONTAINER="$container" "$PYTHON" -m unittest servic
     services.common.tests.test_time_walkthrough_integration \
     services.common.tests.test_memory_engine_quota_integration services.common.tests.test_engine_source_authority_integration \
     services.common.tests.test_engine_outbox_lock_integration \
-    services.common.tests.test_hindsight_submission \
+    services.common.tests.test_hindsight_submission services.common.tests.test_release_image_lock \
+    services.common.tests.test_engine_malformed_operation services.common.tests.test_window_unknown_receipt \
     services.common.tests.test_gateway_models services.common.tests.test_gateway_transit_integration \
     services.common.tests.test_gateway_route \
     services.common.tests.test_gateway_sse_integration services.common.tests.test_gateway_profile_sse_integration \

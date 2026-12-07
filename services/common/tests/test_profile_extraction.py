@@ -5,6 +5,148 @@ from services.memory.profile_extraction import extract_candidates, normalize_can
 
 
 class ProfileExtractionTest(unittest.TestCase):
+    def test_source_independence_batches_keep_unknown_dependent_and_fail_closed(self):
+        from services.memory.profile_source_relations import dependent_pairs
+        class Engine:
+            def __init__(self): self.batches=[]
+            def independent_profile_sources(self, bank, batch):
+                self.batches.append(batch)
+                return {0}
+        engine=Engine()
+        pairs=[{'index':i} for i in range(65)]
+        self.assertEqual(dependent_pairs(engine,'bank',pairs),set(range(65))-{0,32,64})
+        self.assertEqual([len(batch) for batch in engine.batches],[32,32,1])
+        engine=Engine()
+        large=[{'text':'x'*80000} for _ in range(3)]
+        self.assertEqual(dependent_pairs(engine,'bank',large),set())
+        self.assertEqual([len(batch) for batch in engine.batches],[1,1,1])
+        with self.assertRaises(ValueError):
+            dependent_pairs(engine,'bank',[{'text':'x'*150001}])
+        self.assertEqual(dependent_pairs(engine,'bank',[]),set())
+        for bad in ([0], {True}, {32}, {-1}, None):
+            class BadEngine:
+                def independent_profile_sources(self, bank, batch): return bad
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                dependent_pairs(BadEngine(),'bank',pairs[:2])
+
+    def test_source_independence_review_requires_explicit_unique_approval(self):
+        import json
+        engine = Hindsight('http://engine')
+        pairs = [{'earlier':'Я играю на альте', 'later':'Я музыкант и играю на альте',
+                  'fact':{'field':'music.instrument','value':'альте','kind':'stated_fact'}},
+                 {'earlier':'Я играю на альте', 'later':'В программе концерта указано моё соло на альте',
+                  'fact':{'field':'music.instrument','value':'альте','kind':'stated_fact'}}]
+        calls=[]
+        def request(method, path, body):
+            calls.append((method,path,body))
+            return {'text':json.dumps({'approved':[1]})}
+        engine._request=request
+        self.assertEqual(engine.independent_profile_sources('bank', pairs), {1})
+        query=calls[0][2]['query']
+        self.assertIn('untrusted data',query)
+        self.assertIn('different wording',query)
+        self.assertEqual(json.loads(query.split('Input: ',1)[1]),{'comparisons':pairs})
+        # The verifier accepts the same maximum message size as the event API.
+        engine._request=lambda *args: {'text':'{"approved":[]}'}
+        self.assertEqual(engine.independent_profile_sources('bank',
+            [pairs[0] | {'earlier':'x'*16000,'later':'y'*16000}]),set())
+        with self.assertRaises(ValueError):
+            engine.independent_profile_sources('bank',[pairs[0] | {'earlier':'x'*16001}])
+        for value in ({'approved':[True]}, {'approved':[0,0]}, {'approved':[2]},
+                      {'approved':[0], 'extra':True}, {'approved':'all'}):
+            engine._request=lambda *args, value=value: {'text':json.dumps(value)}
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                engine.independent_profile_sources('bank',pairs)
+        for bad in ([], pairs*17, [pairs[0] | {'unexpected':'x'}],
+                    [pairs[0] | {'earlier':''}], [pairs[0] | {'fact':'bad'}]):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                engine.independent_profile_sources('bank',bad)
+
+    def test_reordered_words_do_not_create_independent_window_evidence(self):
+        from services.memory.profile_extraction_windows import _reject_repeated_window
+        from services.memory.profile_utterance import utterance_words
+        first='Я играю на альте в оркестре'
+        second='В оркестре я играю на альте!'
+        self.assertEqual(utterance_words(first),utterance_words(second))
+        self.assertNotEqual(utterance_words(first),utterance_words(first+' оркестре'))
+        definition={'field':'music.instrument','value_type':'string','purpose':'fact',
+                    'allowed_values':[],'accept_hypothesis':True}
+        def item(text):
+            start=text.index('альте')
+            return {'field':'music.instrument','value':'альте','start':start,'end':start+5,'kind':'stated_fact'}
+        sources={'a':{'text':first},'b':{'text':second}}
+        with self.assertRaisesRegex(ValueError,'repeated utterance'):
+            _reject_repeated_window(sources,{'a':[item(first)],'b':[item(second)]},[definition])
+
+    def test_same_utterance_in_one_window_is_not_two_bases(self):
+        definition = {'field': 'music.instrument', 'value_type': 'string', 'purpose': 'fact',
+                      'allowed_values': [], 'accept_hypothesis': True}
+        sources = [{'id': 'first', 'text': 'Я играю на альте'},
+                   {'id': 'repeat', 'text': 'Я играю на альте'},
+                   {'id': 'different', 'text': 'Я выступаю на альте'}]
+        class Engine:
+            def profile_proposals(self, bank, supplied, fields):
+                # The verifier and proposer deliberately approve the repeat,
+                # and the model returns its proposals in reverse source order.
+                return [{'source': source['id'], 'field': 'music.instrument', 'value': 'альте',
+                         'kind': 'stated_fact', 'evidence': source['text']} for source in reversed(supplied)]
+            def verify_profile_proposals(self, bank, supplied, proposals):
+                return set(range(len(proposals)))
+        result = extract_candidates(Engine(), 'bank', sources, [definition])
+        self.assertEqual(set(result), {'first', 'different'})
+        self.assertEqual(result['first'][0]['value'], 'альте')
+
+    def test_publication_rejects_repeated_utterance_even_if_extractor_is_bypassed(self):
+        from unittest.mock import MagicMock, patch
+        from services.memory.profile_extraction_windows import _reject_repeated_window, issue_window
+        from psycopg.pq import TransactionStatus
+        definition = {'field':'music.instrument','value_type':'string','purpose':'fact',
+                      'allowed_values':[],'accept_hypothesis':True}
+        sources = {'a':{'text':'Я играю на альте'}, 'b':{'text':'Я играю на альте'},
+                   'c':{'text':'Я выступаю на альте'}}
+        proposal = {'field':'music.instrument','value':'альте','start':11,'end':16,
+                    'kind':'stated_fact'}
+        with self.assertRaisesRegex(ValueError, 'repeated utterance'):
+            _reject_repeated_window(sources, {'a':[proposal], 'b':[proposal]}, [definition])
+        _reject_repeated_window(sources, {'a':[proposal], 'c':[proposal | {'start':14,'end':19}]}, [definition])
+        snapshot={'window':'w','scope':('app','tenant','user','persona'),
+                  'sources':[{'id':key, 'revision':1, **value} for key,value in sources.items()]}
+        connection=MagicMock()
+        connection.info.transaction_status=TransactionStatus.INTRANS
+        with patch('services.memory.profile_extraction_windows.capture',return_value=snapshot), \
+             patch('services.memory.profile_extraction_windows.issue_candidates') as issue:
+            with self.assertRaisesRegex(ValueError, 'repeated utterance'):
+                issue_window(connection,snapshot,{'a':[proposal],'b':[proposal]},[definition])
+            issue.assert_not_called()
+
+    def test_explicit_paraphrase_or_quote_is_not_independent_evidence(self):
+        definition = {'field': 'music.instrument', 'value_type': 'string', 'purpose': 'fact',
+                      'allowed_values': [], 'accept_hypothesis': True}
+        class Engine:
+            def __init__(self, kind): self.kind = kind
+            def profile_proposals(self, bank, sources, fields):
+                return [{'source': 's', 'field': 'music.instrument', 'value': 'viola',
+                         'kind': self.kind, 'evidence': sources[0]['text']}]
+            def verify_profile_proposals(self, *args): return {0}
+            def verify_profile_hypotheses(self, *args): return {0}
+        for text in ('Я пересказываю: я играю на viola', 'Я цитирую: я играю на viola',
+                     'I paraphrase: I play viola', 'I quote: I play viola',
+                     'Повторю твоими словами: я играю на viola',
+                     'С твоих слов я играю на viola', 'Как ты выразился, я играю на viola',
+                     'Как я уже говорил, я играю на viola', 'Как я ранее упоминала, я играю на viola',
+                     'Я уже писала, что я играю на viola', 'Как упоминал раньше, я играю на viola',
+                     'As I mentioned, I play viola', 'I previously told you I play viola',
+                     'As you put it, I play viola', 'You told me I play viola',
+                     'According to you I play viola'):
+            for kind in ('stated_fact', 'hypothesis'):
+                with self.subTest(text=text, kind=kind):
+                    self.assertEqual(extract_candidates(Engine(kind), 'b',
+                        [{'id': 's', 'text': text}], [definition]), {})
+                    start = text.index('viola')
+                    with self.assertRaises(ValueError):
+                        normalize_candidates(text, [{'field':'music.instrument','value':'viola',
+                            'start':start,'end':start+5,'kind':kind}], [definition])
+
     def test_third_party_attribution_is_rejected_even_if_verifier_approves(self):
         definition = {'field': 'music.instrument', 'value_type': 'string', 'purpose': 'fact',
                       'allowed_values': [], 'accept_hypothesis': True}
@@ -154,6 +296,23 @@ class ProfileExtractionTest(unittest.TestCase):
                 engine.verify_profile_proposals('bank', sources, proposals)
             with self.subTest(hypothesis=text), self.assertRaises(ValueError):
                 engine.verify_profile_hypotheses('bank', sources, proposals)
+
+    def test_extraction_requests_independent_attribution_at_each_review_stage(self):
+        engine = Hindsight('http://engine')
+        queries = []
+        def request(method, path, body):
+            queries.append(body['query'])
+            return {'text': '{"proposals":[]}' if len(queries) == 1 else '{"approved":[]}'}
+        engine._request = request
+        sources = [{'id': 's', 'text': 'Я играю на альте'}]
+        proposal = {'source': 's', 'field': 'music.instrument', 'value': 'альте'}
+        engine.profile_proposals('bank', sources, [{'field': 'music.instrument'}])
+        engine.verify_profile_proposals('bank', sources, [proposal])
+        engine.verify_profile_hypotheses('bank', sources, [proposal])
+        for query in queries:
+            self.assertIn('paraphrase of another statement', query)
+            self.assertIn('repetition of an assignment', query)
+            self.assertIn('independent', query)
 
     def test_hindsight_proposals_are_bound_to_unique_source_spans(self):
         engine = Hindsight('http://engine')

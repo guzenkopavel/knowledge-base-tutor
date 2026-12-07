@@ -1,4 +1,4 @@
-# Bootstrap stack: product methods, engine integration and release hardening are still in development.
+# Single-installation stack; optional workers are enabled by Compose profiles.
 name: companion
 x-python-image: &python-image
   image: companion-python:dev
@@ -52,6 +52,7 @@ services:
       HINDSIGHT_API_LLM_BASE_URL: ${HINDSIGHT_LLM_BASE_URL:?required}
       HINDSIGHT_API_LLM_MODEL: ${HINDSIGHT_LLM_MODEL:?required}
       HINDSIGHT_API_LLM_API_KEY: ${HINDSIGHT_LLM_API_KEY:?required}
+      HINDSIGHT_API_REFLECT_LLM_EXTRA_BODY: ${HINDSIGHT_REFLECT_LLM_EXTRA_BODY:-null}
       HINDSIGHT_API_EMBEDDINGS_PROVIDER: openai
       HINDSIGHT_API_EMBEDDINGS_OPENAI_BASE_URL: ${HINDSIGHT_EMBEDDINGS_BASE_URL:?required}
       HINDSIGHT_API_EMBEDDINGS_OPENAI_MODEL: ${HINDSIGHT_EMBEDDINGS_MODEL:?required}
@@ -150,7 +151,7 @@ services:
 
   memory-engine-worker:
     <<: *python-image
-    # Opt-in while end-to-end engine provenance and cleanup acceptance remain open.
+    # Enable when an application uses the Hindsight-backed memory engine.
     profiles: [engine-worker]
     restart: unless-stopped
     networks: [default, engine]

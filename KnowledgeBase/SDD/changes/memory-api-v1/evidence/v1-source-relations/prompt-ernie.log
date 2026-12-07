@@ -1,0 +1,2 @@
+{"response_sample": "{\"approved\":[2,3]}"}
+{"model": "baidu/ernie-5.5-flash-preview:free", "scope": "direct prompt; not Hindsight or end-to-end", "examples": 5, "expected": [2, 3], "approved": [2, 3], "matched": true}

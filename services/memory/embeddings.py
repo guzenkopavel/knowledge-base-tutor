@@ -5,6 +5,11 @@ import urllib.request
 from services.memory.vector_store import _vector
 
 
+class _RejectRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 class Embeddings:
     def __init__(self, endpoint, api_key, timeout=30):
         if not endpoint.startswith(('https://','http://')) or not api_key:
@@ -15,7 +20,7 @@ class Embeddings:
         body = json.dumps({'model':model,'input':text,'dimensions':dimensions}).encode()
         request = urllib.request.Request(self.endpoint, data=body, headers={
             'Content-Type':'application/json','Authorization':'Bearer '+self.api_key})
-        with urllib.request.urlopen(request,timeout=self.timeout) as response:
+        with urllib.request.build_opener(_RejectRedirect).open(request,timeout=self.timeout) as response:
             raw=response.read(1024*1024+1)
         if len(raw)>1024*1024:
             raise ValueError('embedding response too large')
@@ -36,7 +41,7 @@ class Embeddings:
         body=json.dumps({'model':model,'input':texts,'dimensions':dimensions}).encode()
         request=urllib.request.Request(self.endpoint,data=body,headers={
             'Content-Type':'application/json','Authorization':'Bearer '+self.api_key})
-        with urllib.request.urlopen(request,timeout=self.timeout) as response:
+        with urllib.request.build_opener(_RejectRedirect).open(request,timeout=self.timeout) as response:
             raw=response.read(16*1024*1024+1)
         if len(raw)>16*1024*1024:
             raise ValueError('embedding response too large')

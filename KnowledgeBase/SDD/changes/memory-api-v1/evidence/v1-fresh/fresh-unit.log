@@ -1,0 +1,8 @@
+test_disabled_invalid_and_constrained_requests_fail_closed (services.common.tests.test_fresh_corrections.FreshCorrectionMatchingTest.test_disabled_invalid_and_constrained_requests_fail_closed) ... ok
+test_large_history_is_processed_in_bounded_batches (services.common.tests.test_fresh_corrections.FreshCorrectionMatchingTest.test_large_history_is_processed_in_bounded_batches) ... ok
+test_only_explicit_current_corrections_are_sent_and_ranked (services.common.tests.test_fresh_corrections.FreshCorrectionMatchingTest.test_only_explicit_current_corrections_are_sent_and_ranked) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK

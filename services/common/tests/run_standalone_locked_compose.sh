@@ -51,6 +51,9 @@ trap cleanup EXIT HUP INT TERM
 lock_images() { python3 deploy/lock-images.py --compose-file "$root/compose.yaml" --compose-file "$root/deploy/compose.memobase-control.yaml" --compose-file "$lockdir/profile-proxy.yaml" "$@"; }
 lock_images "$lock"
 lock_images --verify "$lock"
+if [ -n "${RELEASE_IMAGE_LOCK:-}" ]; then
+  python3 "$root/services/common/release_image_lock.py" "$RELEASE_IMAGE_LOCK" "$lock"
+fi
 compose up --no-build --pull never -d --wait --wait-timeout 180
 compose exec -T memory python - < "$root/services/common/tests/seed_bootstrap.py"
 compose exec -T user-profile python - < "$root/services/common/tests/seed_bootstrap.py"

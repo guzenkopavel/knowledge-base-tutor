@@ -45,7 +45,10 @@ class Relay(BaseHTTPRequestHandler):
             self.server.remaining -= 1
         args.pop("stream_options", None)
         args.pop("max_completion_tokens", None)
-        args.update(temperature=0.2, reasoning={"effort": "minimal"}, stream=False,
+        reasoning = args.get("reasoning") if os.environ.get("PILOT_PRESERVE_REASONING") == "1" else None
+        if reasoning == {"enabled": False}:
+            print("PILOT_REFLECT_REASONING_DISABLED", flush=True)
+        args.update(temperature=0.2, reasoning=reasoning or {"effort": "minimal"}, stream=False,
                     max_tokens=self.server.max_output_tokens)
         request = Request(UPSTREAM, data=json.dumps(args).encode(), headers={
             "Content-Type": "application/json", "Authorization": "Bearer " + os.environ["OPENROUTER_API_KEY"],

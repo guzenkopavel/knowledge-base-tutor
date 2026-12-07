@@ -1,0 +1,25 @@
+test_revocation_during_extraction_and_isolation (services.common.tests.test_profile_extraction_windows_integration.ExtractionWindowTest.test_revocation_during_extraction_and_isolation) ... /private/tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+ok
+test_all_revoked_window_fences_late_delivery_over_http (services.common.tests.test_profile_extraction_worker_integration.ExtractionWorkerIntegrationTest.test_all_revoked_window_fences_late_delivery_over_http) ... /private/tmp/companion-implementation-venv/lib/python3.14/site-packages/uvicorn/config.py:459: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  use_asgi_3 = asyncio.iscoroutinefunction(call)
+ok
+test_durable_delivery_and_correction_barrier (services.common.tests.test_profile_extraction_worker_integration.ExtractionWorkerIntegrationTest.test_durable_delivery_and_correction_barrier) ... FAIL
+test_version_range_is_scoped_complete_and_rejects_user_changes (services.common.tests.test_profile_recovery_version_integration.ProfileRecoveryVersionTest.test_version_range_is_scoped_complete_and_rejects_user_changes) ... ok
+
+======================================================================
+FAIL: test_durable_delivery_and_correction_barrier (services.common.tests.test_profile_extraction_worker_integration.ExtractionWorkerIntegrationTest.test_durable_delivery_and_correction_barrier)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/test_profile_extraction_worker_integration.py", line 599, in test_durable_delivery_and_correction_barrier
+    self.assertEqual(state[0],'delivering')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'done' != 'delivering'
+- done
++ delivering
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 4.929s
+
+FAILED (failures=1)

@@ -8,10 +8,18 @@ gate_armed = False
 gate_entered = threading.Event()
 gate_release = threading.Event()
 quoted_proposals = 0
+empty_proposals = 0
 
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
+        if self.path == '/test/empty-proposals':
+            data = json.dumps({'count': empty_proposals}).encode()
+            self.send_response(200)
+            self.send_header('Content-Length', str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
         if self.path == '/test/quoted-proposals':
             data = json.dumps({'count': quoted_proposals}).encode()
             self.send_response(200)
@@ -29,7 +37,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_POST(self):
-        global gate_armed, quoted_proposals
+        global gate_armed, quoted_proposals, empty_proposals
         if self.path in ('/test/hold', '/test/release'):
             with gate_lock:
                 if self.path == '/test/hold':
@@ -57,18 +65,33 @@ class Handler(BaseHTTPRequestHandler):
                 output.write('memobase\n' if 'hints' in payload else 'hindsight\n')
             proposals = [{'source': s['id'], 'field': 'music.instrument', 'value': 'альте',
                           'kind': 'stated_fact', 'evidence': s['text']}
-                         for s in payload['sources'] if s['text'] == 'Я играю на альте']
+                         for s in payload['sources'] if s['text'] in (
+                             'Я играю на альте', 'На альте я играю', 'Я музыкант и играю на альте',
+                             'Я играю на альте дома',
+                             'Я играю на альте по вечерам')]
             proposals.extend({'source': s['id'], 'field': 'music.instrument', 'value': 'альте',
                               'kind': 'hypothesis', 'evidence': s['text']}
                              for s in payload['sources'] if s['text'] == 'Я много репетирую на альте')
             for source in payload['sources']:
-                if source['text'] == 'Цитата «Я играю на альте»':
+                if source['text'] in ('Цитата «Я играю на альте»',
+                                      'Я пересказываю: я играю на альте',
+                                      'Как я уже говорил, я играю на альте'):
                     # Deliberately wrong even if the verifier would approve it.
                     proposals.extend({'source': source['id'], 'field': 'music.instrument',
                                       'value': 'альте', 'kind': kind, 'evidence': source['text']}
                                      for kind in ('stated_fact', 'hypothesis'))
                     quoted_proposals += 1
-            value = {'proposals': proposals}
+            # The production prompt permits a bare empty array for no result.
+            # Exercise that representation through the actual worker path.
+            value = {'proposals': proposals} if proposals else []
+            if not proposals:
+                empty_proposals += 1
+        elif query.startswith('Compare each pair of original messages'):
+            payload = json.loads(query.split('Input: ', 1)[1])
+            # Controlled decisions for the fixture; not an evaluation of a model.
+            value = {'approved': [i for i,pair in enumerate(payload['comparisons'])
+                                  if pair['later'] in ('Я играю на альте дома',
+                                                       'Я играю на альте по вечерам')]}
         else:
             payload = json.loads(query.split('Input: ', 1)[1])
             value = {'approved': list(range(len(payload['proposals'])))}

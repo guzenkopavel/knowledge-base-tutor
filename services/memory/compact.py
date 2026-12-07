@@ -44,11 +44,13 @@ def summarize(identity, prefix, authority='service'):
               'Do not invent facts. Return only a JSON object {"points":[{"text":"...","seqs":[1]}]}. '
               'Every point must cite one or more input seq values; at most 128 points, 16 seqs per point.')
     try:
-        response = requests.post(url, headers={'Authorization': 'Bearer ' + key}, timeout=(5, 90), json={
+        response = requests.post(url, headers={'Authorization': 'Bearer ' + key}, timeout=(5, 90), allow_redirects=False, json={
             'model': model, 'messages': [{'role': 'system', 'content': prompt},
                       {'role': 'user', 'content': json.dumps(data, ensure_ascii=False)}],
             'response_format': {'type': 'json_object'}})
         response.raise_for_status()
+        if response.status_code != 200:
+            raise ValueError('unexpected compact provider status')
         obj = json.loads(response.json()['choices'][0]['message']['content'])
         points = obj['points']
         if not isinstance(points, list) or len(points) > 128:

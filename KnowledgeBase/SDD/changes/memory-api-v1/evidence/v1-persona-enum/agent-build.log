@@ -1,0 +1,80 @@
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.agent
+#1 transferring dockerfile: 1.07kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for public.ecr.aws/docker/library/node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+#2 DONE 1.8s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 122B 0.0s done
+#3 DONE 0.0s
+
+#4 [build 1/7] FROM public.ecr.aws/docker/library/node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 173.24kB 0.0s done
+#5 DONE 0.1s
+
+#6 [build 2/7] WORKDIR /app/services/agent-profile
+#6 CACHED
+
+#7 [build 3/7] COPY services/agent-profile/package*.json ./
+#7 CACHED
+
+#8 [build 4/7] RUN npm ci
+#8 CACHED
+
+#9 [build 5/7] COPY services/agent-profile/tsconfig.json ./
+#9 CACHED
+
+#10 [build 6/7] COPY services/agent-profile/src ./src
+#10 DONE 0.2s
+
+#11 [build 7/7] RUN ./node_modules/.bin/tsc && npm prune --omit=dev
+#11 4.205 
+#11 4.205 removed 1 package, and audited 134 packages in 2s
+#11 4.205 
+#11 4.205 28 packages are looking for funding
+#11 4.205   run `npm fund` for details
+#11 4.211 
+#11 4.211 5 moderate severity vulnerabilities
+#11 4.211 
+#11 4.211 Some issues need review, and may require choosing
+#11 4.211 a different dependency.
+#11 4.211 
+#11 4.211 Run `npm audit` for details.
+#11 4.212 npm warn install-scripts 3 packages have install scripts not yet covered by allowScripts:
+#11 4.212 npm warn install-scripts   esbuild@0.18.20 (postinstall: node install.js)
+#11 4.212 npm warn install-scripts   esbuild@0.25.12 (postinstall: node install.js)
+#11 4.212 npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+#11 4.212 npm warn install-scripts
+#11 4.212 npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+#11 DONE 4.3s
+
+#12 [stage-1 2/7] WORKDIR /app
+#12 CACHED
+
+#13 [stage-1 3/7] COPY --from=build /app/services/agent-profile/package.json ./services/agent-profile/package.json
+#13 CACHED
+
+#14 [stage-1 4/7] COPY --from=build /app/services/agent-profile/node_modules ./services/agent-profile/node_modules
+#14 CACHED
+
+#15 [stage-1 5/7] COPY --from=build /app/services/agent-profile/dist ./services/agent-profile/dist
+#15 DONE 0.1s
+
+#16 [stage-1 6/7] COPY services/agent-profile/migrations ./services/agent-profile/migrations
+#16 DONE 0.1s
+
+#17 [stage-1 7/7] COPY services/common/registry.sql ./services/common/registry.sql
+#17 DONE 0.1s
+
+#18 exporting to image
+#18 exporting layers 0.1s done
+#18 writing image sha256:f4e112833119960239f1f814e6c420113776dad5ab6df9bd594e3b1e463ea8e1
+#18 writing image sha256:f4e112833119960239f1f814e6c420113776dad5ab6df9bd594e3b1e463ea8e1 done
+#18 naming to docker.io/library/companion-agent-profile:dev done
+#18 DONE 0.1s

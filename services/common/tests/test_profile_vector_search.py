@@ -17,7 +17,7 @@ class Response:
 class ProfileVectorSearchTest(unittest.TestCase):
     def test_batch_validates_indices_and_vectors(self):
         service=Embeddings('http://test','key')
-        with patch('urllib.request.urlopen',return_value=Response({'data':[
+        with patch('urllib.request.OpenerDirector.open',return_value=Response({'data':[
                 {'index':1,'embedding':[0,1]},{'index':0,'embedding':[1,0]}]})) as request:
             self.assertEqual(service.embed_many(['a','b'],'m',2),[[1,0],[0,1]])
             self.assertEqual(json.loads(request.call_args.args[0].data),
@@ -25,7 +25,7 @@ class ProfileVectorSearchTest(unittest.TestCase):
         for data in ([{'index':0,'embedding':[1,0]},{'index':0,'embedding':[0,1]}],
                      [{'index':0,'embedding':[1,0]},{'index':1,'embedding':[0,0]}],
                      [{'index':0,'embedding':[1,0]}]):
-            with patch('urllib.request.urlopen',return_value=Response({'data':data})):
+            with patch('urllib.request.OpenerDirector.open',return_value=Response({'data':data})):
                 with self.assertRaises(ValueError): service.embed_many(['a','b'],'m',2)
 
     def test_opt_in_threshold_and_provider_failure(self):

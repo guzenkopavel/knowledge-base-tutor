@@ -2,6 +2,11 @@
 set -eu
 root=$(CDPATH= cd -- "$(dirname -- "$0")/../../.." && pwd)
 cd "$root"
+: "${PYTHON:=/tmp/companion-implementation-venv/bin/python}"
+if ! "$PYTHON" -c 'import fastapi, httpx, psycopg, requests, yaml' >/dev/null 2>&1; then
+  echo "Acceptance Python dependencies missing; install services/common/tests/requirements.txt into $PYTHON" >&2
+  exit 1
+fi
 project="companion-lock-test-$$"
 lockdir=$(mktemp -d)
 lock="$lockdir/images.json"
@@ -11,8 +16,8 @@ export MEMORY_PROFILE_ROUTES_FILE="$lockdir/memory-profile.json"
 export MEMORY_GATEWAY_HASH_KEY=disposable-compose-gateway-hmac-key-32-bytes
 export COMPACT_LLM_URL=http://127.0.0.1:19009/v1/chat/completions COMPACT_LLM_MODEL=test COMPACT_LLM_API_KEY=test
 printf '%s\n' '{"ac02-compose":{"studio":{"chat":{"url":"http://127.0.0.1:19011/chat","token":"test","model":"test"}}}}' > "$MEMORY_GATEWAY_ROUTES_FILE"
-printf '%s\n' '{"delegation-net":{"studio":"delegation-net-token"},"notice-net":{"studio":"notice-net-profile"},"pause-a":{"studio":"pause-a-notifier"},"worker-a":{"studio":"worker-a"},"worker-b":{"studio":"worker-b"},"worker-c":{"studio":"worker-c"}}' > "$PROFILE_MEMORY_ROUTES_FILE"
-printf '%s\n' '{"delegation-net":{"studio":"delegation-net-token"},"notice-net":{"studio":"notice-net-memory"},"multiapp-a":{"studio":"multiapp-a"},"multiapp-b":{"studio":"multiapp-b"},"occurrence-profile-net":{"studio":"occurrence-profile-net"},"pause-a":{"studio":"pause-a"},"worker-a":{"studio":"worker-a"},"worker-b":{"studio":"worker-b"},"worker-c":{"studio":"worker-c"},"tenant-boundary-net":{"north":"tenant-boundary-north","south":"tenant-boundary-south"}}' > "$MEMORY_PROFILE_ROUTES_FILE"
+printf '%s\n' '{"delegation-net":{"studio":"delegation-net-token"},"notice-net":{"studio":"notice-net-profile"},"pause-a":{"studio":"pause-a-notifier"},"pause-b":{"studio":"pause-b-notifier"},"worker-a":{"studio":"worker-a"},"worker-b":{"studio":"worker-b"},"worker-c":{"studio":"worker-c"}}' > "$PROFILE_MEMORY_ROUTES_FILE"
+printf '%s\n' '{"delegation-net":{"studio":"delegation-net-token"},"notice-net":{"studio":"notice-net-memory"},"multiapp-a":{"studio":"multiapp-a"},"multiapp-b":{"studio":"multiapp-b"},"occurrence-profile-net":{"studio":"occurrence-profile-net"},"pause-a":{"studio":"pause-a"},"pause-b":{"studio":"pause-b"},"worker-a":{"studio":"worker-a"},"worker-b":{"studio":"worker-b"},"worker-c":{"studio":"worker-c"},"tenant-boundary-net":{"north":"tenant-boundary-north","south":"tenant-boundary-south"}}' > "$MEMORY_PROFILE_ROUTES_FILE"
 cat > "$lockdir/profile-proxy.yaml" <<'EOF'
 services:
   postgres:
@@ -46,11 +51,22 @@ encoder_pid=''
 set -- $(python3 -c 'import socket; ss=[socket.socket() for _ in range(3)]; [s.bind(("127.0.0.1",0)) for s in ss]; print(*[s.getsockname()[1] for s in ss]); [s.close() for s in ss]')
 export MEMORY_PORT="$1" USER_PROFILE_PORT="$2" AGENT_PROFILE_PORT="$3"
 compose() { docker compose --project-directory "$root" -f "$root/compose.yaml" -f "$root/deploy/compose.memobase-control.yaml" -f "$lockdir/profile-proxy.yaml" -f "$lock" -p "$project" "$@"; }
-cleanup() { result=$?; if [ "$result" -ne 0 ]; then compose logs --tail 80 memory user-profile >&2 || true; fi; compose --profile embedding-worker --profile profile-extraction --profile profile-notifier --profile engine-worker down --volumes --remove-orphans >/dev/null 2>&1 || true; docker rm -f "$project-image-anchor" >/dev/null 2>&1 || true; if [ -n "$encoder_pid" ]; then kill "$encoder_pid" 2>/dev/null || true; wait "$encoder_pid" 2>/dev/null || true; fi; rm -rf "$lockdir"; }
+cleanup() { result=$?; if [ "$result" -ne 0 ]; then worker=$(compose ps -aq memory-embedding-worker 2>/dev/null || true); if [ -n "$worker" ]; then docker inspect -f 'Embedding worker at failure: state={{.State.Status}} running={{.State.Running}} exit={{.State.ExitCode}} restarts={{.RestartCount}}' "$worker" >&2 || true; docker top "$worker" >&2 || true; fi; compose exec -T postgres psql -U postgres -d postgres -c "SELECT pid,datname,state,wait_event_type,wait_event,pg_blocking_pids(pid),left(query,160) AS query FROM pg_stat_activity WHERE datname LIKE 'companion_%' AND (state <> 'idle' OR cardinality(pg_blocking_pids(pid)) > 0) ORDER BY pid" >&2 || true; compose logs --tail 80 memory user-profile memory-embedding-worker hindsight >&2 || true; fi; compose --profile embedding-worker --profile profile-extraction --profile profile-notifier --profile engine-worker down --volumes --remove-orphans >/dev/null 2>&1 || true; docker rm -f "$project-image-anchor" >/dev/null 2>&1 || true; if [ -n "$encoder_pid" ]; then kill "$encoder_pid" 2>/dev/null || true; wait "$encoder_pid" 2>/dev/null || true; fi; rm -rf "$lockdir"; }
 trap cleanup EXIT HUP INT TERM
 lock_images() { python3 deploy/lock-images.py --compose-file "$root/compose.yaml" --compose-file "$root/deploy/compose.memobase-control.yaml" --compose-file "$lockdir/profile-proxy.yaml" "$@"; }
 lock_images "$lock"
 lock_images --verify "$lock"
+if [ -n "${RELEASE_IMAGE_LOCK:-}" ]; then
+  python3 "$root/services/common/release_image_lock.py" "$RELEASE_IMAGE_LOCK" "$lock"
+fi
+if [ -n "${RELEASE_IMAGE_LOCK_OUT:-}" ]; then
+  python3 - "$lock" "$RELEASE_IMAGE_LOCK_OUT" <<'PY'
+from pathlib import Path
+import sys
+with Path(sys.argv[2]).open('x', encoding='utf-8') as target:
+    target.write(Path(sys.argv[1]).read_text(encoding='utf-8'))
+PY
+fi
 # The optional control worker is recreated after the transfer scenario; keep
 # its fixed image referenced even when that scenario removes Compose orphans.
 control_image=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["services"]["memory-profile-extraction-worker"]["image"])' "$lock")
@@ -267,7 +283,7 @@ export PROFILE_TEST_COMPOSE_PROJECT="$project" PROFILE_TEST_COMPOSE_ROOT="$root"
 # The standalone profile test covers deliberately unresolved timestamps; in
 # this shared installation keep the real housekeeping process running.
 TEST_IMAGE="$(docker inspect -f '{{.Image}}' "$(compose ps -q postgres)")" \
-PROFILE_TEST_SHARED_HOUSEKEEPING=1 PROFILE_TEST_SOURCE_PORT="$source_port" PYTHON="${PROFILE_TRANSFER_PYTHON:-python3}" \
+PROFILE_TEST_SHARED_HOUSEKEEPING=1 PROFILE_TEST_SOURCE_PORT="$source_port" PYTHON="${PROFILE_TRANSFER_PYTHON:-$PYTHON}" \
     sh "$root/services/common/tests/run_profile_transfer_integration.sh" \
     services.common.tests.test_profile_transfer_copy_integration.ProfileTransferCopyTest.test_closed_app_copies_to_empty_store_with_portable_history
 # Return the installation to its original single-store configuration before
@@ -305,6 +321,23 @@ compose cp "$root/services/common/tests/forward_hindsight_embeddings.py" hindsig
 compose exec -d -T -e TEST_EMBEDDING_URL="$MEMORY_EMBEDDINGS_URL" -e TEST_EMBEDDING_TOKEN="$MEMORY_EMBEDDINGS_KEY" hindsight python /tmp/forward_hindsight_embeddings.py
 compose exec -T -e HINDSIGHT_FENCE_DATABASE_URL="$HINDSIGHT_DATABASE_URL" memory python - memory < "$root/services/common/tests/check_extraction_compose.py"
 compose exec -T memory python - < "$root/services/common/tests/check_extracted_context_compose.py"
+compose exec -T memory python - < "$root/services/common/tests/check_profile_real_embeddings_compose.py"
+container=$(compose ps -q memory-embedding-worker)
+if [ -z "$container" ]; then
+  echo 'Embedding worker container is absent before index cutover' >&2
+  exit 1
+fi
+docker inspect -f 'Embedding worker before cutover: state={{.State.Status}} running={{.State.Running}} exit={{.State.ExitCode}} restarts={{.RestartCount}} image={{.Image}}' "$container"
+test "$(docker inspect -f '{{.State.Running}}' "$container")" = true
+expected=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["services"]["memory-embedding-worker"]["image"])' "$lock")
+test "$(docker inspect -f '{{.Image}}' "$container")" = "$expected"
+compose exec -d -T memory python /tmp/fake_compact_server.py
+compose exec -T memory python -c "import socket,time
+for i in range(50):
+ try:
+  socket.create_connection(('127.0.0.1',19009),timeout=1).close(); break
+ except OSError: time.sleep(.1)
+else: raise SystemExit('fake compact server did not start')"
 compose exec -T -e HINDSIGHT_REAL_EMBEDDINGS=1 -e HINDSIGHT_FENCE_DATABASE_URL="$HINDSIGHT_DATABASE_URL" memory python - < "$root/services/common/tests/check_hindsight_vector_cutover.py"
 compose run --pull never --rm --no-deps -T migrate-hindsight-fence
 compose --profile profile-notifier --profile profile-extraction up -d --no-build --pull never --wait --wait-timeout 180 profile-notice-worker memory-profile-extraction-worker

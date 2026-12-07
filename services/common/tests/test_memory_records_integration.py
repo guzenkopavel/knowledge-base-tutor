@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor
+from threading import Event
 import hashlib
 import json
 import os
@@ -22,6 +23,112 @@ PORT = os.environ.get('TEST_PG_PORT')
 
 @unittest.skipUnless(PORT, 'requires disposable PostgreSQL')
 class MemoryRecordsTest(unittest.TestCase):
+    def test_topical_context_includes_explicit_correction_before_indexing(self):
+        import psycopg
+        dsn = f'postgresql://companion_memory:test-memory@127.0.0.1:{PORT}/companion_memory'
+        token = 'immediate-correction-topic'
+        def disable_embeddings():
+            with psycopg.connect(dsn) as db:
+                db.execute("UPDATE applications SET config = jsonb_set(config, '{embeddings,enabled}', 'false'::jsonb) WHERE app_id = %s", (token,))
+        self.addCleanup(disable_embeddings)
+        with psycopg.connect(dsn) as db:
+            migrate(db, 'memory')
+            register(db, {'app_id': token, 'config_revision': 1,
+                'config': {'memory_mode': 'standard', 'allowed_memory_policies': ['standard'],
+                           'embeddings': {'enabled': True, 'model_revision': 'test', 'dimensions': 2,
+                                          'fresh_corrections_enabled': True}},
+                'tenants': ['studio'], 'credential': {'sha256': hashlib.sha256(token.encode()).hexdigest(),
+                'principal': 'backend', 'permissions': ['session.open', 'memory.write_explicit', 'owner.manage', 'memory.context'],
+                'tenants': ['studio']}})
+            register_contact(db, {'app_id': token, 'tenant': 'studio', 'principal': 'backend', 'user': 'u',
+                'persona': 'p', 'relation': 'r', 'channel': 'web', 'audience': 'private',
+                'speakers': [{'role': 'user', 'id': 'u'}]})
+        with patch.dict(os.environ, {'COMPANION_SERVICE': 'memory', 'DATABASE_URL': dsn}):
+            client = TestClient(create_app())
+        headers = {'Authorization': 'Bearer ' + token}
+        opened = client.post('/v1/sessions', headers=headers | {'Idempotency-Key': 'open'}, json={
+            'client_session': 'chat', 'select': {'user': 'u', 'persona': 'p', 'channel': 'web', 'audience': 'private'}})
+        self.assertEqual(opened.status_code, 200, opened.text)
+        session = opened.json()
+        path = '/v1/sessions/' + session['session_id']
+        now = datetime.now(timezone.utc).isoformat()
+        def basis(identifier, text):
+            return {'inline': {'id': identifier, 'rev': 1, 'speaker': 'u', 'origin': 'form',
+                'at': now, 'modality': 'text', 'text': text}}
+        saved = client.post(path + '/commands', headers=headers | {'Idempotency-Key': 'save'}, json={
+            'op': 'remember', 'area': 'relation', 'write_ref': session['write_ref'],
+            'fact': {'field': 'instrument', 'kind': 'stated_fact', 'value': 'гитара'},
+            'basis': basis('first', 'Я играю на гитаре.')})
+        self.assertEqual(saved.status_code, 200, saved.text)
+        corrected = client.post(path + '/commands', headers=headers | {'Idempotency-Key': 'correct'}, json={
+            'op': 'revise', 'area': 'relation', 'write_ref': session['write_ref'],
+            'record_id': saved.json()['record_id'], 'if_version': saved.json()['stamp']['version'],
+            'fact': {'field': 'instrument', 'kind': 'stated_fact', 'value': 'альт'},
+            'basis': basis('corrected', 'Исправляю: я играю на альте.')})
+        self.assertEqual(corrected.status_code, 200, corrected.text)
+        response = client.post(path + '/context', headers=headers, json={
+            'purpose': 'direct_answer', 'query': 'instrument',
+            'min_version': corrected.json()['stamp']['version'],
+            'budget': {'tokens': 512, 'encoding': 'o200k_base'}})
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertIn('альт', response.json()['rendered'])
+        self.assertNotIn('гитар', response.json()['rendered'])
+        with patch.dict(os.environ, {'MEMORY_EMBEDDINGS_URL': 'http://test', 'MEMORY_EMBEDDINGS_KEY': 'test'}), \
+             patch('services.memory.vector_search.semantic_references', return_value=[]), \
+             patch('services.memory.fresh_corrections.Embeddings') as provider:
+            provider.return_value.embed_many.return_value = [[1, 0], [1, 0]]
+            topical = client.post(path + '/context', headers=headers, json={
+                'purpose': 'direct_answer', 'query': 'музыкальный инструмент', 'turn_id': 'turn',
+                'min_version': corrected.json()['stamp']['version'],
+                'budget': {'tokens': 512, 'encoding': 'o200k_base'}})
+            self.assertEqual(topical.status_code, 200, topical.text)
+            self.assertIn('альт', topical.json()['rendered'])
+            self.assertNotIn('гитар', topical.json()['rendered'])
+            provider.reset_mock()
+            continued = client.post(path + '/context', headers=headers, json={
+                'purpose': 'direct_answer', 'query': 'музыкальный инструмент', 'turn_id': 'turn',
+                'anchor_packet_id': topical.json()['packet_id'],
+                'budget': {'tokens': 512, 'encoding': 'o200k_base'}})
+            self.assertEqual(continued.status_code, 200, continued.text)
+            self.assertIn('альт', continued.json()['rendered'])
+            provider.assert_not_called()
+            entered, release = Event(), Event()
+            def delayed(*args):
+                entered.set()
+                if not release.wait(10):
+                    raise TimeoutError('test did not release provider')
+                return [[1, 0], [1, 0]]
+            provider.return_value.embed_many.side_effect = delayed
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                reading = pool.submit(client.post, path + '/context', headers=headers, json={
+                    'purpose': 'direct_answer', 'query': 'музыкальный инструмент',
+                    'budget': {'tokens': 512, 'encoding': 'o200k_base'}})
+                try:
+                    self.assertTrue(entered.wait(10))
+                    forgetting = pool.submit(client.post, path + '/commands',
+                        headers=headers | {'Idempotency-Key': 'forget'}, json={
+                            'op': 'forget', 'area': 'relation', 'if_version': corrected.json()['stamp']['version'],
+                            'target': {'record_id': saved.json()['record_id']}})
+                    time.sleep(0.2)
+                    self.assertFalse(forgetting.done(), 'revocation acknowledged before provider call completed')
+                finally:
+                    release.set()
+                self.assertEqual(reading.result(timeout=10).status_code, 200)
+                forgotten = forgetting.result(timeout=10)
+                self.assertEqual(forgotten.status_code, 200, forgotten.text)
+        unrelated = client.post(path + '/context', headers=headers, json={
+            'purpose': 'direct_answer', 'query': 'город',
+            'budget': {'tokens': 512, 'encoding': 'o200k_base'}})
+        self.assertEqual(unrelated.status_code, 200, unrelated.text)
+        self.assertNotIn('альт', unrelated.json()['rendered'])
+        after = client.post(path + '/context', headers=headers, json={
+            'purpose': 'direct_answer', 'query': 'instrument',
+            'min_version': forgotten.json()['stamp']['version'],
+            'budget': {'tokens': 512, 'encoding': 'o200k_base'}})
+        self.assertEqual(after.status_code, 200, after.text)
+        self.assertNotIn('альт', after.json()['rendered'])
+        self.assertNotIn('гитар', after.json()['rendered'])
+
     def test_reminder_write_requires_current_named_policy_and_user_source(self):
         import psycopg
         from services.memory.records import BasisNotAllowed, write_record

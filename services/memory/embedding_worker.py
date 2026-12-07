@@ -1,4 +1,5 @@
 """Restartable per-model embedding jobs; external calls run without DB locks."""
+import logging
 from uuid import uuid4
 
 from services.memory.engine_queue import register_outbox, source_state
@@ -92,11 +93,13 @@ def run_once(connection, provider):
         lease=uuid4()
         connection.execute('''UPDATE memory_embedding_tasks SET lease_id=%s,lease_until=clock_timestamp()+interval '2 minutes',
           attempts=attempts+1 WHERE (job_id,model_revision,dimensions)=(%s,%s,%s)''',(lease,job,model,dimensions))
+    stage='provider'
     try:
         vector=provider.embed(text,model,dimensions)
         _vector(vector)
         if len(vector)!=dimensions:
             raise ValueError('embedding dimension mismatch')
+        stage='publication'
         with connection.transaction():
             current=connection.execute('''SELECT t.lease_id,a.config_revision,a.config,t.lease_until>clock_timestamp() FROM memory_embedding_tasks t
               JOIN memory_engine_jobs j ON j.job_id=t.job_id JOIN applications a ON a.app_id=j.app_id
@@ -114,7 +117,11 @@ def run_once(connection, provider):
               WHERE (job_id,model_revision,dimensions)=(%s,%s,%s) AND lease_id=%s''',
               ('done' if published else 'ready' if not valid or changed_authority else 'retired',
                not published and valid and not changed_authority,job,model,dimensions,lease))
-    except Exception:
+    except Exception as exc:
+        # Exception messages may contain input, URLs or credentials. Keep the
+        # failure diagnosable without putting them or the vector in the logs.
+        logging.warning('Embedding task failed during %s (%s); retry scheduled',
+                        stage, type(exc).__name__)
         with connection.transaction():
             connection.execute('''UPDATE memory_embedding_tasks SET lease_id=NULL,lease_until=NULL,
               next_attempt=clock_timestamp()+interval '30 seconds'

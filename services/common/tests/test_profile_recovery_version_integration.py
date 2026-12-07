@@ -60,9 +60,29 @@ class ProfileRecoveryVersionTest(unittest.TestCase):
         self.assertEqual(changed.status_code,200,changed.text)
         self.assertEqual(client.get(url,params={'since':1},headers=headers('rebase-a')).status_code,409)
         self.assertEqual(client.get(admission,params={'since':1},headers=headers('rebase-a')).status_code,409)
+        # The private membership check never exposes a value and is scoped to
+        # the current owner revision. A deliberately staged claim makes the
+        # erasure boundary observable without a separate Memory server.
+        from psycopg.types.json import Jsonb
+        with psycopg.connect(dsn) as db:
+            db.execute("INSERT INTO user_profile_claims(claim_id,app_id,tenant_id,user_id,current_revision) VALUES ('proof-claim','rebase-a','studio','u',1)")
+            db.execute('''INSERT INTO user_profile_claim_revisions
+              (claim_id,revision,profile_version,state,fact,qualifier,basis,initiative)
+              VALUES ('proof-claim',1,2,'active',%s,%s,%s,'deny')''',
+              (Jsonb({'field':'music.instrument','kind':'stated_fact','value':'альте'}),
+               Jsonb({}),Jsonb({'type':'memory','proofs':['proof-a']})))
+        presence='/v1/internal/users/u/extraction-proof-presence'
+        before=client.get(presence,params={'proof':'proof-a'},headers=headers('rebase-a'))
+        self.assertEqual(before.status_code,200,before.text)
+        self.assertEqual((before.json()['present'],before.json()['profile_version']),(True,2))
+        self.assertFalse(client.get(presence,params={'proof':'proof-a'},headers=headers('rebase-b')).json()['present'])
+        self.assertEqual(client.get(presence,params={'proof':'proof-a'},headers=wrong).status_code,403)
         erased=client.post('/v1/users/u/erasure',headers=headers('rebase-a') | {'Idempotency-Key':'erase'},
                            json={'expected_profile_version':2})
         self.assertEqual(erased.status_code,200,erased.text)
+        after=client.get(presence,params={'proof':'proof-a'},headers=headers('rebase-a'))
+        self.assertEqual(after.status_code,200,after.text)
+        self.assertEqual((after.json()['present'],after.json()['profile_version']),(False,3))
         self.assertEqual(client.get(url,params={'since':2},headers=headers('rebase-a')).status_code,409)
         self.assertEqual(client.get(admission,params={'since':2},headers=headers('rebase-a')).status_code,409)
 

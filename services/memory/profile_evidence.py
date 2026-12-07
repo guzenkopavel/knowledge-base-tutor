@@ -142,6 +142,14 @@ def check(connection, identity, body, expected_scope=None):
                 or row[10] == 'group' and settings.get('allow_group_source') is not True
                 or scope['audience'] == 'group' and settings.get('allow_group_destination') is not True):
             return {'eligible': False}
+        predecessors = connection.execute('''SELECT source_id,source_revision
+          FROM memory_profile_proof_predecessors WHERE proof_id=%s ORDER BY source_id,source_revision''',
+          (body['proof'],)).fetchall()
+        for source_id, revision in predecessors:
+            predecessor = _source(connection, identity.app_id, scope['tenant'], body['user'], source_id, revision)
+            if (not _valid_source(predecessor, body['user'], revision) or not predecessor[4]
+                    or predecessor[6] > body['known_at']):
+                return {'eligible': False}
         source_scope = (row[7],row[8],row[9],row[10],row[11],row[12])
         request_scope = (scope['persona'],scope['relation'],scope['channel'],scope['audience'],scope['scene'] or '',scope['branch'])
         if body['purpose'] == 'ingest' and source_scope != request_scope:

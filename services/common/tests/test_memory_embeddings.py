@@ -2,12 +2,43 @@ import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import threading
 import unittest
+from urllib.error import HTTPError
 from types import SimpleNamespace
 
 from services.memory.embeddings import Embeddings
 
 
 class EmbeddingTransportTest(unittest.TestCase):
+    def test_redirect_never_exposes_credentials_or_input(self):
+        received = []
+        class Target(BaseHTTPRequestHandler):
+            def do_GET(self):
+                received.append((self.headers.get('Authorization'), self.path))
+                self.send_response(204); self.end_headers()
+            do_POST = do_GET
+            def log_message(self, *args): pass
+        target = ThreadingHTTPServer(('127.0.0.1', 0), Target)
+        class Redirect(BaseHTTPRequestHandler):
+            def do_POST(self):
+                self.rfile.read(int(self.headers['Content-Length']))
+                self.send_response(int(self.path[1:]))
+                self.send_header('Location', f'http://127.0.0.1:{target.server_port}/stolen')
+                self.send_header('Content-Length', '0'); self.end_headers()
+            def log_message(self, *args): pass
+        redirect = ThreadingHTTPServer(('127.0.0.1', 0), Redirect)
+        threads = [threading.Thread(target=s.serve_forever, daemon=True) for s in (target, redirect)]
+        for thread in threads: thread.start()
+        try:
+            for status in (301, 302, 303, 307, 308):
+                provider = Embeddings(f'http://127.0.0.1:{redirect.server_port}/{status}', 'private-key')
+                for call in (lambda: provider.embed('private text', 'model', 3),
+                             lambda: provider.embed_many(['private text'], 'model', 3)):
+                    with self.assertRaises(HTTPError): call()
+            self.assertEqual(received, [])
+        finally:
+            for server in (redirect, target): server.shutdown(); server.server_close()
+            for thread in threads: thread.join()
+
     def test_staged_model_does_not_change_reading_model(self):
         from services.memory.embedding_worker import _config, _configs
         active={'enabled':True,'model_revision':'old','dimensions':3,

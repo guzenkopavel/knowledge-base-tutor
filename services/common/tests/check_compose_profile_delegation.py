@@ -130,7 +130,9 @@ def independent_evidence():
         event = {'meta': {'event_id': name, 'turn_id': name, 'source_id': name,
             'source_rev': 1, 'role': 'user', 'speaker': 'u', 'origin': 'conversation',
             'at': datetime.now(timezone.utc).isoformat(), 'modality': 'text'},
-            'data': {'kind': 'message', 'stage': 'final_input', 'text': 'Я играю на фаготе'}}
+            'data': {'kind': 'message', 'stage': 'final_input', 'text': (
+                'Сегодня я играл на фаготе на репетиции.' if number == 1
+                else 'На прошлом концерте я выступал с фаготом.')}}
         saved = post(path + '/events', {'write_ref': session['write_ref'],
             'policy_epoch': session['stamp']['policy_epoch'], 'branch_rev': session['stamp']['branch_rev'],
             'event': event}, name)

@@ -1,0 +1,11 @@
+test_topical_context_includes_explicit_correction_before_indexing (services.common.tests.test_memory_records_integration.MemoryRecordsTest.test_topical_context_includes_explicit_correction_before_indexing) ... /tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+ok
+test_disabled_invalid_and_constrained_requests_fail_closed (services.common.tests.test_fresh_corrections.FreshCorrectionMatchingTest.test_disabled_invalid_and_constrained_requests_fail_closed) ... ok
+test_large_history_is_processed_in_bounded_batches (services.common.tests.test_fresh_corrections.FreshCorrectionMatchingTest.test_large_history_is_processed_in_bounded_batches) ... ok
+test_only_explicit_current_corrections_are_sent_and_ranked (services.common.tests.test_fresh_corrections.FreshCorrectionMatchingTest.test_only_explicit_current_corrections_are_sent_and_ranked) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.755s
+
+OK

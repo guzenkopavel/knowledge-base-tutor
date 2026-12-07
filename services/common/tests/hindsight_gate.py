@@ -5,10 +5,12 @@
 """Test-only OpenRouter relay with a controllable pause before model I/O."""
 import argparse
 import importlib.util
+import json
 import os
 from pathlib import Path
 import time
 import urllib.error
+from urllib.request import Request
 from http.server import ThreadingHTTPServer
 from threading import Lock
 
@@ -20,7 +22,19 @@ args = parser.parse_args()
 spec = importlib.util.spec_from_file_location('pilot_gateway', args.gateway)
 gateway = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gateway)
+gateway.MODEL = os.environ.get('HINDSIGHT_RACE_MODEL', gateway.MODEL)
 upstream = gateway.urlopen
+free_only = os.environ.get('HINDSIGHT_FREE_ONLY') == '1'
+if free_only:
+    if not gateway.MODEL.endswith(':free'):
+        raise ValueError('free-only mode requires an explicit free model ID')
+    with upstream('https://openrouter.ai/api/v1/models', timeout=20) as response:
+        models = json.load(response)['data']
+    model = next((item for item in models if item.get('id') == gateway.MODEL), None)
+    prices = model.get('pricing', {}) if model else {}
+    if not prices or any(float(value or 0) != 0 for value in prices.values()
+                         if isinstance(value, (str, int, float))):
+        raise ValueError('free-only model pricing is not zero')
 
 
 def gated(request, *arguments, **keywords):
@@ -33,6 +47,15 @@ def gated(request, *arguments, **keywords):
                 raise TimeoutError('test gate expired')
             time.sleep(.1)
     try:
+        if free_only and getattr(request, 'full_url', '') == gateway.UPSTREAM:
+            body = json.loads(request.data)
+            if body.get('model') != gateway.MODEL:
+                raise ValueError('unexpected free-only model')
+            body.pop('models', None)
+            body['provider'] = {'allow_fallbacks': False, 'require_parameters': True,
+                                'max_price': {'prompt': 0, 'completion': 0, 'request': 0}}
+            request = Request(request.full_url, data=json.dumps(body).encode(),
+                              headers=dict(request.header_items()), method=request.get_method())
         return upstream(request, *arguments, **keywords)
     except urllib.error.HTTPError as exc:
         if exc.code == 402:

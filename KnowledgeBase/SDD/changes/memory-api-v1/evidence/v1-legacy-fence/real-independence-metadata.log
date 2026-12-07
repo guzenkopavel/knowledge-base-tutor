@@ -1,0 +1,16 @@
+{"response_sample": null, "finish_reason": "length", "usage": {"prompt_tokens": 382, "completion_tokens": 1000, "total_tokens": 1382, "cost": 0, "is_byok": false, "prompt_tokens_details": {"cached_tokens": 256, "cache_write_tokens": 0, "audio_tokens": 0, "video_tokens": 0}, "cost_details": {"upstream_inference_cost": 0, "upstream_inference_prompt_cost": 0, "upstream_inference_completions_cost": 0}, "completion_tokens_details": {"reasoning_tokens": 1000, "image_tokens": 0, "audio_tokens": 0}}}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/probe_source_independence_model.py", line 52, in <module>
+    main()
+    ~~~~^^
+  File "/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/probe_source_independence_model.py", line 43, in main
+    actual=sorted(engine.independent_profile_sources('probe',pairs))
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/memory/hindsight.py", line 292, in independent_profile_sources
+    return self._verify_profile_approved(bank, query, comparisons)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/memory/hindsight.py", line 301, in _verify_profile_approved
+    raise ValueError('invalid profile verification response')
+ValueError: invalid profile verification response

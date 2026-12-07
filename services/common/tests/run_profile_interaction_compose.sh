@@ -7,6 +7,19 @@ routes=$(mktemp)
 encoder_log=$(mktemp)
 encoder_pid=''
 lockdir=''
+clock_override=$(mktemp)
+printf 'services: {}\n' > "$clock_override"
+if [ "${CONTROL_OCCURRENCE_CLOCK:-0}" = 1 ]; then
+  cat > "$clock_override" <<'EOF'
+services:
+  memory:
+    environment:
+      PGOPTIONS: "-c search_path=walkthrough_clock,pg_catalog,public"
+  user-profile:
+    environment:
+      PGOPTIONS: "-c search_path=walkthrough_clock,pg_catalog,public"
+EOF
+fi
 printf '%s\n' '{"occurrence-profile-net":{"studio":"occurrence-profile-net"},"multiapp-a":{"studio":"multiapp-a"},"multiapp-b":{"studio":"multiapp-b"},"tenant-boundary-net":{"north":"tenant-boundary-north","south":"tenant-boundary-south"}}' > "$routes"
 export MEMORY_PROFILE_ROUTES_FILE="$routes"
 export POSTGRES_PASSWORD=test-admin MEMORY_DB_PASSWORD=test-memory USER_PROFILE_DB_PASSWORD=test-user
@@ -25,22 +38,29 @@ set -- $(python3 -c 'import socket; ss=[socket.socket() for _ in range(3)]; [s.b
 export MEMORY_PORT="$1" USER_PROFILE_PORT="$2" AGENT_PROFILE_PORT="$3"
 compose() {
   if [ -n "$lockdir" ]; then
-    docker compose --project-directory "$root" -f "$root/compose.yaml" -f "$lockdir/images.json" -p "$project" "$@"
+    docker compose --project-directory "$root" -f "$root/compose.yaml" -f "$clock_override" -f "$lockdir/images.json" -p "$project" "$@"
   else
-    docker compose --project-directory "$root" -f "$root/compose.yaml" -p "$project" "$@"
+    docker compose --project-directory "$root" -f "$root/compose.yaml" -f "$clock_override" -p "$project" "$@"
   fi
 }
-cleanup() { compose --profile embedding-worker down --volumes --remove-orphans >/dev/null 2>&1 || true; if [ -n "$encoder_pid" ]; then kill "$encoder_pid" 2>/dev/null || true; wait "$encoder_pid" 2>/dev/null || true; fi; rm -f "$routes" "$encoder_log"; if [ -n "$lockdir" ]; then rm -rf "$lockdir"; fi; }
+cleanup() { compose --profile embedding-worker down --volumes --remove-orphans >/dev/null 2>&1 || true; if [ -n "$encoder_pid" ]; then kill "$encoder_pid" 2>/dev/null || true; wait "$encoder_pid" 2>/dev/null || true; fi; rm -f "$routes" "$encoder_log" "$clock_override"; if [ -n "$lockdir" ]; then rm -rf "$lockdir"; fi; }
 trap cleanup EXIT HUP INT TERM
 if [ "${LOCKED_IMAGES:-0}" = 1 ]; then
   lockdir=$(mktemp -d)
   python3 "$root/deploy/lock-images.py" "$lockdir/images.json"
   python3 "$root/deploy/lock-images.py" --verify "$lockdir/images.json"
+  if [ -n "${RELEASE_IMAGE_LOCK:-}" ]; then
+    python3 "$root/services/common/release_image_lock.py" "$RELEASE_IMAGE_LOCK" "$lockdir/images.json" \
+      --service postgres --service memory --service user-profile --service agent-profile --service memory-embedding-worker
+  fi
   python3 - "$lockdir/images.json" <<'PY'
 import json,sys
 lock=json.load(open(sys.argv[1]))
 print('Image lock IDs:',json.dumps(lock['services'],sort_keys=True),flush=True)
 PY
+fi
+if [ -n "${RELEASE_IMAGE_LOCK:-}" ] && [ -z "$lockdir" ]; then
+  echo "RELEASE_IMAGE_LOCK requires LOCKED_IMAGES=1" >&2; exit 1
 fi
 uv run --offline --script "$root/KnowledgeBase/discovery/experiments/memory-services/pilot_gateway.py" --port "$embedding_port" > "$encoder_log" 2>&1 &
 encoder_pid=$!
@@ -103,9 +123,13 @@ case "$occurrence_result" in
   *'Partial AC-05 HTTP: unknown outcome blocks redispatch until receipt: OK'*) ;;
   *) echo 'Occurrence unknown outcome scenario did not finish' >&2; exit 1 ;;
 esac
+case "$occurrence_result" in
+  *'Partial AC-05 HTTP: revocation between poll and claim and application isolation: OK'*) ;;
+  *) echo 'Occurrence revocation before claim scenario did not finish' >&2; exit 1 ;;
+esac
 compose exec -T user-profile python - profile < "$root/services/common/tests/check_occurrence_profile_compose.py"
 compose exec -T user-profile python - < "$root/services/common/tests/check_profile_dictionary_pages_compose.py"
-compose exec -T memory python - prepare < "$root/services/common/tests/check_occurrence_profile_compose.py"
+compose exec -T -e CONTROL_OCCURRENCE_CLOCK="${CONTROL_OCCURRENCE_CLOCK:-0}" memory python - prepare < "$root/services/common/tests/check_occurrence_profile_compose.py"
 compose exec -T user-profile python - revoke < "$root/services/common/tests/check_occurrence_profile_compose.py"
 compose exec -T memory python - denied-before-claim < "$root/services/common/tests/check_occurrence_profile_compose.py"
 compose exec -T user-profile python - restore < "$root/services/common/tests/check_occurrence_profile_compose.py"

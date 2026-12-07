@@ -8,17 +8,73 @@ from services.memory.hindsight import Hindsight, SubmissionNotSent
 
 
 class HindsightSubmissionTest(unittest.TestCase):
+    def test_empty_verifier_array_means_no_approval(self):
+        engine = Hindsight('http://hindsight:8888')
+        for text in ('[]', '```json\n[]\n```', '{"approved":[]}'):
+            with self.subTest(text=text), patch.object(engine, '_request', return_value={'text': text}):
+                self.assertEqual(engine._verify_profile_approved('bank', 'query', [{}]), set())
+        for text in ('[0]', '[false]', '{"approved":[false]}', '{"approved":[0,0]}'):
+            with self.subTest(text=text), patch.object(engine, '_request', return_value={'text': text}):
+                with self.assertRaises(ValueError):
+                    engine._verify_profile_approved('bank', 'query', [{}])
+
+    def test_profile_reflect_accepts_only_a_complete_json_fence(self):
+        engine = Hindsight('http://hindsight:8888')
+        sources = [{'id': 's', 'text': 'Я играю на гитаре'}]
+        fields = [{'field': 'music.instrument'}]
+        for text in ('[]', '```json\n[]\n```', '{"proposals":[]}', '```json\n{"proposals":[]}\n```',
+                     '```\n{"proposals":[]}\n```'):
+            with self.subTest(text=text), patch.object(engine, '_request', return_value={'text': text}):
+                self.assertEqual(engine.profile_proposals('bank', sources, fields), [])
+        for text in ('[0]', '[{}]', '```json\n{"proposals":[]}\n``` extra', 'prefix ```json\n{"proposals":[]}\n```',
+                     '```json\n{"proposals":[]}'):
+            with self.subTest(text=text), patch.object(engine, '_request', return_value={'text': text}):
+                with self.assertRaises(ValueError):
+                    engine.profile_proposals('bank', sources, fields)
+        with patch.object(engine, '_request', return_value={'text': '```json\n{"approved":[0]}\n```'}):
+            self.assertEqual(engine._verify_profile_approved('bank', 'query', [{}]), {0})
+
+    def test_missing_operation_is_distinct_from_malformed_response(self):
+        engine = Hindsight('http://hindsight:8888')
+        with patch.object(engine, '_request', return_value=None):
+            self.assertEqual(engine.operation('bank', 'op'), 'not_found')
+        for reply in ({}, [], {'status': None}, {'status': ''}, {'status': '  '}):
+            with self.subTest(reply=reply), patch.object(engine, '_request', return_value=reply):
+                with self.assertRaises(ValueError):
+                    engine.operation('bank', 'op')
+        with patch.object(engine, '_request', return_value={'status': 'processing'}):
+            self.assertEqual(engine.operation('bank', 'op'), 'processing')
+
+    def test_blank_operation_receipts_are_not_accepted(self):
+        engine = Hindsight('http://hindsight:8888')
+        items = [{'document_id': 'doc', 'content': 'text',
+                  'at': '2026-01-01T00:00:00Z', 'speaker': 'u', 'role': 'user'}]
+        for operation_id in ('', '   ', None):
+            reply = {'mental_model_id': 'summary', 'operation_id': operation_id}
+            for method, args in ((engine.submit_consolidation, ('bank',)),
+                                 (engine.submit_summary, ('bank', items))):
+                with self.subTest(method=method.__name__, operation_id=operation_id):
+                    with patch.object(engine, '_request', return_value=reply):
+                        with self.assertRaises(ValueError):
+                            method(*args)
+
     def test_operation_lists_reject_partial_or_unattributed_results(self):
         engine = Hindsight('http://hindsight:8888')
         for method in (engine.consolidation_operations, engine.summary_operations):
             for reply in (None, {'total': 1, 'operations': []},
                           {'total': True, 'operations': []},
-                          {'total': 1, 'operations': [{'status': 'processing'}]}):
+                          {'total': 1, 'operations': [{'status': 'processing'}]},
+                          {'total': 1, 'operations': [{'id': '  ', 'status': 'processing'}]},
+                          {'total': 1, 'operations': [{'id': 'op', 'status': '  '}]}):
                 with self.subTest(method=method.__name__, reply=reply), patch.object(engine, '_request', return_value=reply):
                     with self.assertRaises(ValueError):
                         method('bank')
         with patch.object(engine, '_request', return_value={'total': 1, 'operations': [
                 {'id': 'op', 'status': 'processing', 'mental_model_id': None}]}):
+            with self.assertRaises(ValueError):
+                engine.summary_operations('bank')
+        with patch.object(engine, '_request', return_value={'total': 1, 'operations': [
+                {'id': 'op', 'status': 'processing', 'mental_model_id': '  '}]}):
             with self.assertRaises(ValueError):
                 engine.summary_operations('bank')
         with patch.object(engine, '_request', return_value={'total': 1, 'operations': [

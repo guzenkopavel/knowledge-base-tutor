@@ -1,0 +1,21 @@
+test_malformed_route_is_unavailable_without_affecting_other_app (services.common.tests.test_gateway_route.GatewayRouteTest.test_malformed_route_is_unavailable_without_affecting_other_app) ... ok
+test_output_limit_is_scoped_and_strict (services.common.tests.test_gateway_route.GatewayRouteTest.test_output_limit_is_scoped_and_strict) ... ok
+test_reasoning_is_requested_only_when_explicit_for_http_and_sse (services.common.tests.test_gateway_route.GatewayRouteTest.test_reasoning_is_requested_only_when_explicit_for_http_and_sse) ... ok
+test_reasoning_setting_is_strict_and_scoped (services.common.tests.test_gateway_route.GatewayRouteTest.test_reasoning_setting_is_strict_and_scoped) ... ok
+test_buffered_response_rejects_ambiguous_json (services.common.tests.test_gateway_stream_parser.GatewayStreamParserTest.test_buffered_response_rejects_ambiguous_json) ... ok
+test_buffered_response_rejects_non_text_output (services.common.tests.test_gateway_stream_parser.GatewayStreamParserTest.test_buffered_response_rejects_non_text_output) ... ok
+test_compressed_chunked_stream_delivers_complete_events (services.common.tests.test_gateway_stream_parser.GatewayStreamParserTest.test_compressed_chunked_stream_delivers_complete_events) ... ok
+test_duplicate_or_unrecognized_fields_are_rejected (services.common.tests.test_gateway_stream_parser.GatewayStreamParserTest.test_duplicate_or_unrecognized_fields_are_rejected) ... ok
+test_fragmented_events_comments_and_incomplete_tail (services.common.tests.test_gateway_stream_parser.GatewayStreamParserTest.test_fragmented_events_comments_and_incomplete_tail) ... ok
+test_operator_output_limit_is_sent_in_both_modes (services.common.tests.test_gateway_stream_parser.GatewayStreamParserTest.test_operator_output_limit_is_sent_in_both_modes) ... ok
+test_provider_chunk_requires_single_text_choice (services.common.tests.test_gateway_stream_parser.GatewayStreamParserTest.test_provider_chunk_requires_single_text_choice) ... ok
+test_short_event_is_delivered_before_provider_continues (services.common.tests.test_gateway_stream_parser.GatewayStreamParserTest.test_short_event_is_delivered_before_provider_continues) ... ok
+test_unterminated_line_cannot_grow_without_bound (services.common.tests.test_gateway_stream_parser.GatewayStreamParserTest.test_unterminated_line_cannot_grow_without_bound) ... ok
+test_capture_never_implicitly_includes_the_message_history (services.common.tests.test_gateway_models.GatewayModelsTest.test_capture_never_implicitly_includes_the_message_history) ... ok
+test_contract_examples_and_private_extension_removed (services.common.tests.test_gateway_models.GatewayModelsTest.test_contract_examples_and_private_extension_removed) ... ok
+test_unsupported_or_ambiguous_requests_are_rejected (services.common.tests.test_gateway_models.GatewayModelsTest.test_unsupported_or_ambiguous_requests_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.188s
+
+OK

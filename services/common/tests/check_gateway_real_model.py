@@ -29,6 +29,9 @@ path='/sessions/'+opened['session_id']
 now=datetime.now(timezone.utc).isoformat()
 def basis(source,text):
     return {'inline':{'id':source,'rev':1,'speaker':'u','origin':'form','at':now,'modality':'text','text':text}}
+independent=post(path+'/commands',{'op':'remember','area':'relation','write_ref':opened['write_ref'],
+    'fact':{'field':'city','kind':'stated_fact','value':'Омск'},
+    'basis':basis('independent-city','Мой город — Омск')},'independent-city')
 saved=post(path+'/commands',{'op':'remember','area':'relation','write_ref':opened['write_ref'],
     'fact':{'field':'instrument','kind':'stated_fact','value':'виолончель'},
     'basis':basis('first','Мой музыкальный instrument — виолончель')},'first')
@@ -42,7 +45,8 @@ packet=post(path+'/context',{'purpose':'direct_answer','query':'Какой мо�
 assert 'альт' in packet['rendered'] and 'виолончел' not in packet['rendered'].lower(), packet['rendered']
 response=requests.post(base+'/gateway/chat/completions',timeout=100,
     headers=headers | {'Idempotency-Key':'model-after-correction','X-Memory-Session':opened['session_id']},
-    json={'model':'chat','messages':[{'role':'user','content':'Какой мой instrument? Ответь одним словом.'}],
+    json={'model':'chat','messages':[{'role':'system','content':'Назови оба известных значения: музыкальный инструмент и город.'},
+                                     {'role':'user','content':'instrument OR город'}],
           'memory':{'capture':'off','inject':'gateway','policy_epoch':opened['stamp']['policy_epoch'],
                     'branch_rev':opened['stamp']['branch_rev'],'purpose':'direct_answer',
                     'budget':{'tokens':1024,'encoding':'o200k_base'}}})
@@ -50,8 +54,10 @@ if response.status_code!=200:
     raise RuntimeError(f'gateway: HTTP {response.status_code}')
 body=response.json()
 answer=body['choices'][0]['message']['content'].lower()
-assert 'альт' in answer and 'виолончел' not in answer, ('unexpected synthetic model answer', answer)
+assert 'альт' in answer and 'омск' in answer and 'виолончел' not in answer, ('unexpected synthetic model answer', answer)
+assert independent['record_id'] != corrected['record_id']
 print('Real model through Memory gateway: corrected fact used in first answer: OK')
+print('Real model through Memory gateway: independent fact preserved in first answer: OK')
 
 # The client supplies the already-built packet as data and opts into capture
 # only for its new message. The gateway must validate the old packet, record

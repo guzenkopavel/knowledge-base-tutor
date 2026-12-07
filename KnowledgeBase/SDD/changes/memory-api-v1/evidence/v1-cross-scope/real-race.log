@@ -1,0 +1,48 @@
+Locked 18 services to 4 local image IDs: /var/folders/vg/xc3bvfhj1ggbfhwl7yz_mqbw0000gn/T/companion-race-f_y6ajd3/images.json
+Verified 18 services and 4 local image IDs
+Release image comparison: 5 service images match
+ Network companion-real-race-61148_engine Creating 
+ Network companion-real-race-61148_engine Created 
+ Network companion-real-race-61148_default Creating 
+ Network companion-real-race-61148_default Created 
+ Volume companion-real-race-61148_companion-postgres Creating 
+ Volume companion-real-race-61148_companion-postgres Created 
+ Container companion-real-race-61148-postgres-1 Creating 
+ Container companion-real-race-61148-postgres-1 Created 
+ Container companion-real-race-61148-migrate-memory-1 Creating 
+ Container companion-real-race-61148-hindsight-1 Creating 
+ Container companion-real-race-61148-migrate-memory-1 Created 
+ Container companion-real-race-61148-memory-1 Creating 
+ Container companion-real-race-61148-hindsight-1 Created 
+ Container companion-real-race-61148-memory-1 Created 
+ Container companion-real-race-61148-postgres-1 Starting 
+ Container companion-real-race-61148-postgres-1 Started 
+ Container companion-real-race-61148-postgres-1 Waiting 
+ Container companion-real-race-61148-postgres-1 Waiting 
+ Container companion-real-race-61148-postgres-1 Healthy 
+ Container companion-real-race-61148-hindsight-1 Starting 
+ Container companion-real-race-61148-postgres-1 Healthy 
+ Container companion-real-race-61148-migrate-memory-1 Starting 
+ Container companion-real-race-61148-migrate-memory-1 Started 
+ Container companion-real-race-61148-migrate-memory-1 Waiting 
+ Container companion-real-race-61148-hindsight-1 Started 
+ Container companion-real-race-61148-migrate-memory-1 Exited 
+ Container companion-real-race-61148-memory-1 Starting 
+ Container companion-real-race-61148-memory-1 Started 
+ Container companion-real-race-61148-migrate-memory-1 Waiting 
+ Container companion-real-race-61148-postgres-1 Waiting 
+ Container companion-real-race-61148-hindsight-1 Waiting 
+ Container companion-real-race-61148-memory-1 Waiting 
+ Container companion-real-race-61148-migrate-memory-1 Exited 
+ Container companion-real-race-61148-postgres-1 Healthy 
+ Container companion-real-race-61148-hindsight-1 Healthy 
+ Container companion-real-race-61148-memory-1 Healthy 
+ Container companion-real-race-61148-migrate-hindsight-fence-run-5ba49f026ae5 Creating 
+ Container companion-real-race-61148-migrate-hindsight-fence-run-5ba49f026ae5 Created 
+retain revocation acknowledgement to observed cleanup: 6.163 seconds
+late retain and cleanup verified for record; independent fact preserved
+semantic search and authorized summary verified
+generic_recall_contains_control=False
+revoked record while summary was running; awaiting cleanup
+summary revocation acknowledgement to observed cleanup: 11.303 seconds
+Real Hindsight: late deletion during summary, semantic isolation, authorized summary and snapshot cleanup: OK

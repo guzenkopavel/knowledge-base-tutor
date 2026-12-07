@@ -1026,6 +1026,22 @@ class GatewaySSETest(unittest.TestCase):
                         db.execute('UPDATE memory_context_packets SET candidate_manifest_complete=false WHERE packet_id=%s',
                                    (incomplete,))
                         incomplete=advance_packet(db,incomplete)
+                        # A fork must retain the exact vector snapshot and its
+                        # query binding across more than one capture stage.
+                        from services.memory.packets import anchored_vector_refs, vector_query_digest
+                        query = 'synthetic vector query'
+                        refs = [{'id':source['id'], 'rev':source['rev']}]
+                        db.execute('''UPDATE memory_context_packets SET vector_query_digest=%s,vector_refs=%s::jsonb
+                          WHERE packet_id=%s''', (vector_query_digest(anchor['packet_id'],query),
+                                                   json.dumps(refs),anchor['packet_id']))
+                        vector_fork = advance_packet(db,advance_packet(db,anchor['packet_id']))
+                        self.assertEqual(anchored_vector_refs(db,vector_fork,query),refs)
+                        self.assertIsNone(anchored_vector_refs(db,vector_fork,'different query'))
+                        db.execute('UPDATE memory_context_packets SET vector_refs=\'[]\'::jsonb WHERE packet_id=%s',
+                                   (vector_fork,))
+                        empty_fork = advance_packet(db,vector_fork)
+                        self.assertEqual(anchored_vector_refs(db,empty_fork,query),[])
+                        self.assertIsNone(anchored_vector_refs(db,empty_fork,'different query'))
                     refused=requests.post(base + '/v1/gateway/chat/completions',timeout=15,
                         headers=headers | {'Idempotency-Key':'incomplete-fork-rev-4','X-Memory-Session':sid},
                         json=identical_request(incomplete,4,content='revised old message'))
@@ -1040,6 +1056,33 @@ class GatewaySSETest(unittest.TestCase):
                         json=identical_request(anchor['packet_id'],5,True,content='revised again'))
                     self.assertEqual(changed.status_code,200)
                     self.assertIn(b'[DONE]',b''.join(changed.iter_content(1)))
+                    # Exercise the local proof with two packets in the same
+                    # application and relationship but distinct sessions.
+                    # The HTTP gateway normally rejects a foreign session
+                    # earlier; this covers the proof boundary itself too.
+                    other = requests.post(base + '/v1/sessions', timeout=10,
+                        headers=headers | {'Idempotency-Key':'proof-other-session'}, json={
+                            'client_session':'proof-other-session',
+                            'select':{'user':'u','persona':'p','channel':'web','audience':'private'}})
+                    self.assertEqual(other.status_code,200,other.text)
+                    other_packet = requests.post(base + '/v1/sessions/' + other.json()['session_id'] + '/context',
+                        timeout=10, headers=headers, json={'purpose':'direct_answer',
+                            'budget':{'tokens':512,'encoding':'o200k_base'}})
+                    self.assertEqual(other_packet.status_code,200,other_packet.text)
+                    other_app_packet = requests.post(base + '/v1/sessions/' + sessions[apps[1]] + '/context',
+                        timeout=10, headers={'Authorization':'Bearer ' + apps[1]}, json={
+                            'purpose':'direct_answer','budget':{'tokens':512,'encoding':'o200k_base'}})
+                    self.assertEqual(other_app_packet.status_code,200,other_app_packet.text)
+                    own_packet = identical_anchor()
+                    receipt = {'applied':'accepted','source':{'id':source['id'],'rev':5}}
+                    from services.memory.events import StaleContext
+                    from services.memory.gateway_capture import assert_packet_advance_safe
+                    with psycopg.connect(dsn) as db:
+                        assert_packet_advance_safe(db, own_packet['packet_id'], [receipt])
+                        with self.assertRaises(StaleContext):
+                            assert_packet_advance_safe(db, other_packet.json()['packet_id'], [receipt])
+                        with self.assertRaises(StaleContext):
+                            assert_packet_advance_safe(db, other_app_packet.json()['packet_id'], [receipt])
                     # A batch is atomic even when an independently safe
                     # revision precedes a revision affecting this packet (or
                     # vice versa). Neither may reach the provider or persist.
@@ -1073,6 +1116,21 @@ class GatewaySSETest(unittest.TestCase):
                             revisions=db.execute('''SELECT source_id,current_rev FROM memory_event_sources
                               WHERE service_id=ANY(%s) ORDER BY source_id''',([source['id'],candidate],)).fetchall()
                         self.assertEqual(dict(revisions),{'src-candidate-127':1,'src-identical-long':5})
+                    # A source outside the candidate set is only independent
+                    # while its temporal metadata stays unchanged. Check both
+                    # transport modes before any request reaches the model.
+                    for streaming in (False, True):
+                        metadata_change = identical_request(fork, 6, streaming, content='revised again')
+                        metadata_change['memory']['inputs'][0]['meta']['source_zone'] = 'Europe/Paris'
+                        before = len(received)
+                        refused = requests.post(base + '/v1/gateway/chat/completions', timeout=10,
+                            headers=headers | {'Idempotency-Key': f'outside-zone-{streaming}',
+                                               'X-Memory-Session': sid}, json=metadata_change)
+                        self.assertEqual((refused.status_code, refused.json()['code']), (409, 'stale_context'))
+                        self.assertEqual(len(received), before)
+                        with psycopg.connect(dsn) as db:
+                            self.assertEqual(db.execute('SELECT current_rev FROM memory_event_sources WHERE service_id=%s',
+                                                        (source['id'],)).fetchone()[0], 5)
                     anchor = identical_anchor({'query':'unrelated'})
                     refused = requests.post(base + '/v1/gateway/chat/completions',timeout=10,
                         headers=headers | {'Idempotency-Key':'outside-query-rev-6','X-Memory-Session':sid},

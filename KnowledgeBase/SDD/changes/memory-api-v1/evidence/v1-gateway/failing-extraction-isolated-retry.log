@@ -1,0 +1,58 @@
+test_recovered_profile_inherits_owner_version_and_detects_edits (services.common.tests.test_memory_engine_quota_integration.EngineQuotaTest.test_recovered_profile_inherits_owner_version_and_detects_edits) ... /tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.468s
+
+OK
+test_durable_delivery_and_correction_barrier (services.common.tests.test_profile_extraction_worker_integration.ExtractionWorkerIntegrationTest.test_durable_delivery_and_correction_barrier) ... /tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/tmp/companion-implementation-venv/lib/python3.14/site-packages/uvicorn/config.py:459: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  use_asgi_3 = asyncio.iscoroutinefunction(call)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 8.200s
+
+OK
+test_toggle_and_revocation_during_inflight_extraction (services.common.tests.test_profile_toggle_race_integration.ProfileToggleRaceTest.test_toggle_and_revocation_during_inflight_extraction) ... /tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.044s
+
+OK
+test_old_scheduled_window_does_not_repopulate_erased_profile (services.common.tests.test_profile_erasure_before_extraction_integration.ErasureBeforeExtractionTest.test_old_scheduled_window_does_not_repopulate_erased_profile) ... /tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/tmp/companion-implementation-venv/lib/python3.14/site-packages/uvicorn/config.py:459: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  use_asgi_3 = asyncio.iscoroutinefunction(call)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.369s
+
+OK
+test_erasure_after_owner_read_fences_gateway_and_inline_sources (services.common.tests.test_profile_capture_erasure_integration.CaptureErasureTest.test_erasure_after_owner_read_fences_gateway_and_inline_sources) ... /tmp/companion-implementation-venv/lib/python3.14/site-packages/fastapi/routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+/tmp/companion-implementation-venv/lib/python3.14/site-packages/uvicorn/config.py:459: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  use_asgi_3 = asyncio.iscoroutinefunction(call)
+
+  test_erasure_after_owner_read_fences_gateway_and_inline_sources (services.common.tests.test_profile_capture_erasure_integration.CaptureErasureTest.test_erasure_after_owner_read_fences_gateway_and_inline_sources) (user='gateway') ... FAIL
+
+======================================================================
+FAIL: test_erasure_after_owner_read_fences_gateway_and_inline_sources (services.common.tests.test_profile_capture_erasure_integration.CaptureErasureTest.test_erasure_after_owner_read_fences_gateway_and_inline_sources) (user='gateway')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pavel/.codex/worktrees/f739/knowledge-base-tutor/services/common/tests/test_profile_capture_erasure_integration.py", line 279, in test_erasure_after_owner_read_fences_gateway_and_inline_sources
+    self.assertEqual(owner.execute('''SELECT current_revision FROM user_profile_claims
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        WHERE app_id=%s AND user_id=%s''', (app, user)).fetchone()[0], 2)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2
+
+----------------------------------------------------------------------
+Ran 1 test in 4.484s
+
+FAILED (failures=1)

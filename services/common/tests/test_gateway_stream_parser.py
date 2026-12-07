@@ -7,7 +7,7 @@ from threading import Event, Thread
 from unittest.mock import patch
 
 import requests
-from services.memory.gateway_transit import UpstreamError, _chunk_valid, _events, invoke
+from services.memory.gateway_transit import UpstreamError, _chunk_valid, _events, invoke, open_stream
 
 
 class Response:
@@ -24,6 +24,28 @@ class Response:
 
 
 class GatewayStreamParserTest(unittest.TestCase):
+    def test_operator_output_limit_is_sent_in_both_modes(self):
+        class Body:
+            def upstream_body(self):
+                return {'messages': []}
+        class BufferedResponse(Response):
+            status_code = 200
+            def __enter__(self):
+                return self
+            def __exit__(self, *_args):
+                pass
+        valid = {'id':'id','object':'chat.completion','created':1,'model':'model',
+                 'choices':[{'index':0,'message':{'role':'assistant','content':'hello'},'finish_reason':'stop'}]}
+        with patch('services.memory.gateway_transit.requests.post',
+                   return_value=BufferedResponse([json.dumps(valid).encode()])) as post:
+            invoke('http://test', 'token', 'model', Body(), max_output_tokens=256)
+            self.assertEqual(post.call_args.kwargs['json']['max_tokens'], 256)
+        response = BufferedResponse([])
+        response.headers = {'Content-Type':'text/event-stream'}
+        with patch('services.memory.gateway_transit.requests.post', return_value=response) as post:
+            self.assertIs(open_stream('http://test', 'token', 'model', Body(), max_output_tokens=128), response)
+            self.assertEqual(post.call_args.kwargs['json']['max_tokens'], 128)
+
     def test_short_event_is_delivered_before_provider_continues(self):
         release = Event()
         class Provider(BaseHTTPRequestHandler):

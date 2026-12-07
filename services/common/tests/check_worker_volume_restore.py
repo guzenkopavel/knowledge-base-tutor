@@ -59,11 +59,12 @@ if sys.argv[1] == 'create':
         else:
             raise AssertionError(('retain did not complete', outcome))
         assert document in engine.recall_document_ids(bank, 'restore-worker-revoked')
+        revoked_started = time.time()
         forgotten = post(path + '/commands', {'op': 'forget', 'area': 'relation',
             'if_version': fact['stamp']['version'], 'target': {'source': fact['source']}}, 'restore-worker-forget')
         db.execute("UPDATE memory_engine_jobs SET lease_until=clock_timestamp()-interval '1 second', next_attempt=clock_timestamp() WHERE job_id=%s", (job,))
     print(json.dumps({'job': str(job), 'bank': bank, 'document': document, 'operation': str(operation),
-                      'path': path, 'version': forgotten['stamp']['version']}))
+                      'path': path, 'version': forgotten['stamp']['version'], 'revoked_started': revoked_started}))
 elif sys.argv[1] == 'inspect':
     state = json.loads(os.environ['RESTORE_WORKER_STATE'])
     with psycopg.connect('', autocommit=True) as db:
@@ -78,6 +79,9 @@ elif sys.argv[1] == 'verify':
             time.sleep(1)
         else:
             raise AssertionError(('worker did not clean restored job', status))
+    elapsed = time.time() - state['revoked_started']
+    assert elapsed >= 0
+    print('Cold restore: observed revoke-to-cleanup seconds:', round(elapsed, 3), flush=True)
     with psycopg.connect(os.environ['HINDSIGHT_FENCE_DATABASE_URL']) as db:
         assert db.execute('''SELECT retired_at IS NOT NULL FROM companion_retired_documents
           WHERE bank_id=%s AND document_id=%s''', (state['bank'], state['document'])).fetchone() == (True,)

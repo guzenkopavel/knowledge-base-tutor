@@ -174,6 +174,29 @@ assert status == 200 and resolved_ack['state'] == 'delivered', (status,resolved_
 assert post(app_a,path_a+'/occurrences',resolved) == (200,resolved_ack)
 status, page = post(app_a,path_a+'/occurrences',{'action':'poll'})
 assert status == 200 and page['items'] == [], (status,page)
+# Revocation after poll must invalidate the offer before any dispatcher sees
+# its content, while the second application's handoff remains independent.
+status, pending = post(app_a, path_a + '/commands', {'op': 'remember', 'area': 'relation',
+    'write_ref': resumed['write_ref'], 'fact': fact | {'field': 'remind-revoked', 'value': 'revoke-before-claim'},
+    'basis': {'inline': inline('revoked-after-poll')}}, 'pending-revocation')
+assert status == 200, (status, pending)
+status, page = post(app_a, path_a + '/occurrences', {'action': 'poll'})
+assert status == 200 and len(page['items']) == 1, (status, page)
+offered = page['items'][0]
+status, revoked = post(app_a, path_a + '/commands', {'op': 'forget', 'area': 'relation',
+    'if_version': pending['stamp']['version'], 'target': {'source': pending['source']}}, 'revoke-pending')
+assert status == 200, (status, revoked)
+status, denied = post(app_a, path_a + '/occurrences', {'action': 'claim',
+    'occurrence_id': offered['occurrence_id'], 'record_rev': offered['record_rev'],
+    'attempt_id': 'after-revocation'})
+assert status == 404 and 'revoke-before-claim' not in str(denied), (status, denied)
+status, page = post(app_a, path_a + '/occurrences', {'action': 'poll'})
+assert status == 200 and page['items'] == [], (status, page)
+status, other_ack = post(app_b, path_b + '/occurrences', {'action': 'ack',
+    'occurrence_id': item_b['occurrence_id'], 'attempt_id': winner['attempt_id'],
+    'outcome': 'delivered', 'channel_receipt': 'other-app-receipt'})
+assert status == 200 and other_ack['state'] == 'delivered', (status, other_ack)
 print('Partial AC-05 HTTP: concurrent claim, two applications, source revocation and delivered receipt: OK')
 print('Partial AC-05 HTTP: policy pause, moved schedule and late channel receipt: OK')
 print('Partial AC-05 HTTP: unknown outcome blocks redispatch until receipt: OK')
+print('Partial AC-05 HTTP: revocation between poll and claim and application isolation: OK')

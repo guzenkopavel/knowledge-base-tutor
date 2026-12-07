@@ -6,9 +6,10 @@ root=$(CDPATH= cd -- "$(dirname -- "$0")/../../.." && pwd)
 project="companion-fence-test-$$"
 restored_volume="${project}-restored"
 recovery_dir=$(mktemp -d)
-printf '%s\n' '{"pause-a":{"studio":"pause-a-notifier"}}' > "$recovery_dir/profile-routes.json"
+trap 'rm -rf "$recovery_dir"' EXIT HUP INT TERM
+printf '%s\n' '{"pause-a":{"studio":"pause-a-notifier"},"pause-b":{"studio":"pause-b-notifier"}}' > "$recovery_dir/profile-routes.json"
 export PROFILE_MEMORY_ROUTES_FILE="$recovery_dir/profile-routes.json"
-printf '%s\n' '{"pause-a":{"studio":"pause-a"}}' > "$recovery_dir/memory-profile-routes.json"
+printf '%s\n' '{"pause-a":{"studio":"pause-a"},"pause-b":{"studio":"pause-b"}}' > "$recovery_dir/memory-profile-routes.json"
 export MEMORY_PROFILE_ROUTES_FILE="$recovery_dir/memory-profile-routes.json"
 export POSTGRES_PASSWORD=test-admin MEMORY_DB_PASSWORD=test-memory USER_PROFILE_DB_PASSWORD=test-user
 export AGENT_PROFILE_DB_PASSWORD=test-agent HINDSIGHT_DB_PASSWORD=test-hindsight
@@ -27,16 +28,34 @@ services:
     environment:
       HINDSIGHT_API_URL: http://memory:19012
 EOF
+if [ -n "${RELEASE_IMAGE_LOCK:-}" ]; then
+  python3 - "$RELEASE_IMAGE_LOCK" "$recovery_dir/extraction-override.yaml" <<'PYLOCK'
+import json,re,sys
+from pathlib import Path
+image=json.loads(Path(sys.argv[1]).read_text())['services']['memory-profile-extraction-worker']['image']
+if not re.fullmatch(r'sha256:[0-9a-f]{64}',image):
+    raise SystemExit('Invalid extraction worker image in release lock')
+p=Path(sys.argv[2]); text=p.read_text(); p.write_text(text.replace('    environment:', '    image: '+image+'\n    environment:',1))
+PYLOCK
+fi
 upflags='' runflags=''
 if [ "${LOCKED_IMAGES:-0}" = 1 ]; then
   python3 "$root/deploy/lock-images.py" --compose-file "$root/compose.yaml" --compose-file "$recovery_dir/extraction-override.yaml" "$recovery_dir/images.json"
   python3 "$root/deploy/lock-images.py" --compose-file "$root/compose.yaml" --compose-file "$recovery_dir/extraction-override.yaml" --verify "$recovery_dir/images.json"
+  if [ -n "${RELEASE_IMAGE_LOCK:-}" ]; then
+    python3 "$root/services/common/release_image_lock.py" "$RELEASE_IMAGE_LOCK" "$recovery_dir/images.json" \
+      --service postgres --service hindsight --service memory --service user-profile --service agent-profile \
+      --service memory-engine-worker --service memory-profile-extraction-worker --service profile-notice-worker
+  fi
   python3 - "$recovery_dir/images.json" <<'PY'
 import json,sys
 print('Image lock IDs:',json.dumps(json.load(open(sys.argv[1]))['services'],sort_keys=True),flush=True)
 PY
   upflags='--no-build --pull never'
   runflags='--pull never'
+fi
+if [ -n "${RELEASE_IMAGE_LOCK:-}" ] && [ -z "$upflags" ]; then
+  echo "RELEASE_IMAGE_LOCK requires LOCKED_IMAGES=1" >&2; exit 1
 fi
 compose() {
   if [ -n "$upflags" ]; then

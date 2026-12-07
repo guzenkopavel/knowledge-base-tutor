@@ -214,11 +214,14 @@ def advance_packet(connection, packet_id):
     inserted = connection.execute('''INSERT INTO memory_context_packets
       (packet_id,app_id,tenant_id,user_id,persona_id,principal,credential_digest,session_id,config_revision,
        branch_rev,policy_epoch,version,grant_fingerprint,turn_id,purpose,as_of,expires_at,view,known_at,
-       checkpoint_id,profile_request,profile_snapshot,profile_version,profile_dictionary,profile_value_hash,source_manifest_complete,identical_input_safe,candidate_manifest_complete)
+       checkpoint_id,profile_request,profile_snapshot,profile_version,profile_dictionary,profile_value_hash,source_manifest_complete,identical_input_safe,candidate_manifest_complete,
+       vector_query_digest,vector_refs,vector_query_origin)
       SELECT %s,p.app_id,p.tenant_id,p.user_id,p.persona_id,p.principal,p.credential_digest,p.session_id,
        p.config_revision,p.branch_rev,p.policy_epoch,v.version,p.grant_fingerprint,p.turn_id,p.purpose,
        p.as_of,p.expires_at,p.view,p.known_at,p.checkpoint_id,p.profile_request,p.profile_snapshot,
-       p.profile_version,p.profile_dictionary,p.profile_value_hash,p.source_manifest_complete,p.identical_input_safe,p.candidate_manifest_complete
+       p.profile_version,p.profile_dictionary,p.profile_value_hash,p.source_manifest_complete,p.identical_input_safe,p.candidate_manifest_complete,
+       p.vector_query_digest,p.vector_refs,CASE WHEN p.vector_query_digest IS NOT NULL
+           THEN COALESCE(p.vector_query_origin,p.packet_id) ELSE NULL END
       FROM memory_context_packets p JOIN memory_subject_versions v
       ON (v.app_id,v.tenant_id,v.user_id)=(p.app_id,p.tenant_id,p.user_id)
       WHERE p.packet_id=%s AND p.expires_at>clock_timestamp() RETURNING packet_id''',
@@ -263,7 +266,7 @@ def assert_packet_advance_safe(connection, packet_id, receipts):
              previous.scene_key,previous.branch,previous.source_id,previous.source_rev)=
             (s.app_id,s.tenant_id,s.user_id,s.persona_id,s.principal,s.scene_key,s.branch,s.source_id,r.source_rev-1)
           JOIN memory_context_packets p ON p.packet_id=%s AND p.source_manifest_complete
-          WHERE s.service_id=%s AND s.revoked_at IS NULL
+          WHERE s.service_id=%s AND s.session_id=p.session_id AND s.revoked_at IS NULL
             AND r.event->'data'->>'kind'='message' AND r.event->'data'->>'stage'='generated'
             AND NOT EXISTS (SELECT 1 FROM memory_context_packet_sources x WHERE x.packet_id=p.packet_id AND x.source_id=s.service_id)
             AND NOT EXISTS (SELECT 1 FROM memory_checkpoints c
@@ -289,7 +292,7 @@ def assert_packet_advance_safe(connection, packet_id, receipts):
                  previous.scene_key,previous.branch,previous.source_id,previous.source_rev)=
                 (s.app_id,s.tenant_id,s.user_id,s.persona_id,s.principal,s.scene_key,s.branch,s.source_id,r.source_rev-1)
               JOIN memory_context_packets p ON p.packet_id=%s AND p.source_manifest_complete AND p.identical_input_safe
-              WHERE s.service_id=%s AND s.revoked_at IS NULL
+              WHERE s.service_id=%s AND s.session_id=p.session_id AND s.revoked_at IS NULL
                 AND r.event->'data'->>'kind'='message' AND r.event->'data'->>'stage'='final_input'
                 AND (r.event->'data'=previous.event->'data' OR
                   (p.candidate_manifest_complete

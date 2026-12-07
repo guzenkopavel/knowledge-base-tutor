@@ -40,8 +40,12 @@ def route(app, tenant, alias):
         routes = json.loads(Path(os.environ['MEMORY_GATEWAY_ROUTES_FILE']).read_text())
         item = routes[app][tenant][alias]
         if (not isinstance(item, dict) or not {'url', 'token', 'model'} <= set(item)
-                or set(item) - {'url', 'token', 'model', 'memory_injection'}
-                or type(item.get('memory_injection', False)) is not bool):
+                or set(item) - {'url', 'token', 'model', 'memory_injection', 'max_output_tokens', 'disable_reasoning'}
+                or type(item.get('memory_injection', False)) is not bool
+                or type(item.get('disable_reasoning', False)) is not bool):
+            raise ValueError()
+        maximum = item.get('max_output_tokens')
+        if maximum is not None and (type(maximum) is not int or not 1 <= maximum <= 32768):
             raise ValueError()
         url, token, model = item['url'], item['token'], item['model']
         if not isinstance(url, str):
@@ -51,7 +55,7 @@ def route(app, tenant, alias):
                 or parsed.query or parsed.fragment or not isinstance(token, str) or not token
                 or '\n' in token or '\r' in token or not isinstance(model, str) or not 1 <= len(model) <= 256):
             raise ValueError()
-        return url, token, model, item.get('memory_injection', False)
+        return url, token, model, item.get('memory_injection', False), maximum, item.get('disable_reasoning', False)
     except (KeyError, TypeError, ValueError, OSError, json.JSONDecodeError):
         raise GatewayUnavailable() from None
 
@@ -139,8 +143,12 @@ def finish_authorized(connection, identity, session_id, scope, memory, request_i
           WHERE request_id=%s AND state='started' ''', (request_id,))
 
 
-def invoke(url, token, model, body, messages=None):
+def invoke(url, token, model, body, messages=None, max_output_tokens=None, disable_reasoning=False):
     payload = body.upstream_body() | {'model': model}
+    if max_output_tokens is not None:
+        payload['max_tokens'] = max_output_tokens
+    if disable_reasoning:
+        payload['reasoning'] = {'enabled': False}
     if messages is not None:
         payload['messages'] = messages
     try:
@@ -177,9 +185,13 @@ def invoke(url, token, model, body, messages=None):
         raise UpstreamError() from None
 
 
-def open_stream(url, token, model, body, messages=None):
+def open_stream(url, token, model, body, messages=None, max_output_tokens=None, disable_reasoning=False):
     try:
         payload = body.upstream_body() | {'model': model}
+        if max_output_tokens is not None:
+            payload['max_tokens'] = max_output_tokens
+        if disable_reasoning:
+            payload['reasoning'] = {'enabled': False}
         if messages is not None:
             payload['messages'] = messages
         response = requests.post(url, headers={'Authorization': 'Bearer ' + token},

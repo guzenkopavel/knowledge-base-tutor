@@ -18,6 +18,9 @@ def observe(connection, app_id):
           SELECT 'retain' AS kind,j.status,j.created_at,j.cleanup_started_at,j.cleanup_completed_at
             FROM memory_engine_jobs j WHERE j.app_id=%s
           UNION ALL
+          SELECT 'embedding',t.status,j.created_at,NULL::timestamptz,NULL::timestamptz
+            FROM memory_embedding_tasks t JOIN memory_engine_jobs j USING(job_id) WHERE j.app_id=%s
+          UNION ALL
           SELECT 'window',r.status,r.created_at,r.cleanup_started_at,r.cleanup_completed_at
             FROM memory_engine_window_runs r JOIN memory_engine_windows w USING(window_id) WHERE w.app_id=%s
           UNION ALL
@@ -36,7 +39,7 @@ def observe(connection, app_id):
         )
         SELECT kind,status,count(*)::integer,
           greatest(0,extract(epoch FROM (clock_timestamp()-min(created_at))))::float8
-          FROM queue GROUP BY kind,status ORDER BY kind,status''',(app_id,)*6).fetchall()
+          FROM queue GROUP BY kind,status ORDER BY kind,status''',(app_id,)*7).fetchall()
         cleanup=connection.execute('''WITH tracked AS (
           SELECT status,cleanup_started_at,cleanup_completed_at FROM memory_engine_jobs WHERE app_id=%s
           UNION ALL SELECT r.status,r.cleanup_started_at,r.cleanup_completed_at
@@ -53,10 +56,18 @@ def observe(connection, app_id):
           max(greatest(0,extract(epoch FROM (r.next_attempt-clock_timestamp()))))::float8
           FROM memory_engine_window_runs r JOIN memory_engine_windows w USING(window_id)
           WHERE w.app_id=%s AND r.status='ready' AND r.retry_count>0''',(app_id,)).fetchone()
+        embeddings=connection.execute('''SELECT
+          count(*) FILTER (WHERE t.status='ready' AND t.attempts>0)::integer,
+          count(*) FILTER (WHERE t.status='ready' AND t.lease_until>clock_timestamp())::integer,
+          coalesce(max(t.attempts) FILTER (WHERE t.status='ready'),0)::integer
+          FROM memory_embedding_tasks t JOIN memory_engine_jobs j USING(job_id)
+          WHERE j.app_id=%s''',(app_id,)).fetchone()
         return {'app_id':app_id,'queues':[{'kind':kind,'status':status,'count':count,
                     'oldest_age_seconds':age} for kind,status,count,age in rows],
                 'window_retries':{'waiting':retries[0],'max_retry_count':retries[1],
                     'max_wait_seconds':retries[2]},
+                'embedding_work':{'ready_attempted':embeddings[0], 'active_leases':embeddings[1],
+                    'max_attempts':embeddings[2]},
                 'cleanup':{'pending':cleanup[0],'pending_unknown_start':cleanup[1],
                     'oldest_pending_seconds':cleanup[2],'completed_samples':cleanup[3],
                     'max_last_duration_seconds':cleanup[4]}}

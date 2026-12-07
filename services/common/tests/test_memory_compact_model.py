@@ -1,4 +1,6 @@
 import unittest
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
@@ -7,6 +9,35 @@ from services.memory.working_state import render, WorkingStateUnavailable
 
 
 class CompactModelTest(unittest.TestCase):
+    def test_redirect_does_not_forward_conversation(self):
+        received = []
+        class Target(BaseHTTPRequestHandler):
+            def do_POST(self):
+                received.append(self.rfile.read(int(self.headers['Content-Length'])))
+                self.send_response(204); self.end_headers()
+            def log_message(self, *args): pass
+        target = ThreadingHTTPServer(('127.0.0.1', 0), Target)
+        class Redirect(BaseHTTPRequestHandler):
+            def do_POST(self):
+                self.rfile.read(int(self.headers['Content-Length']))
+                self.send_response(307)
+                self.send_header('Location', f'http://127.0.0.1:{target.server_port}/stolen')
+                self.send_header('Content-Length', '0'); self.end_headers()
+            def log_message(self, *args): pass
+        redirect = ThreadingHTTPServer(('127.0.0.1', 0), Redirect)
+        threads = [Thread(target=s.serve_forever, daemon=True) for s in (target, redirect)]
+        for thread in threads: thread.start()
+        try:
+            with patch.dict('os.environ', {'COMPACT_LLM_URL': f'http://127.0.0.1:{redirect.server_port}/',
+                                           'COMPACT_LLM_API_KEY': 'private-key'}):
+                with self.assertRaises(WorkingStateUnavailable):
+                    summarize(SimpleNamespace(config={'compact_model': 'model'}),
+                              [(1, {'data': {'text': 'private conversation'}}, 'source', 1)])
+            self.assertEqual(received, [])
+        finally:
+            for server in (redirect, target): server.shutdown(); server.server_close()
+            for thread in threads: thread.join()
+
     def test_summary_sees_only_acknowledged_generated_prefix(self):
         generated = {'data': {'kind':'message','stage':'generated','text':'Привет, секрет'}, 'meta': {}}
         user = {'data': {'kind':'message','stage':'final_input','text':'Здравствуйте'}, 'meta': {}}
@@ -43,6 +74,7 @@ class CompactModelTest(unittest.TestCase):
     @patch('services.memory.compact.requests.post')
     def test_validates_model_citations_and_uses_application_model(self, post):
         response = Mock()
+        response.status_code = 200
         post.return_value = response
         identity = SimpleNamespace(config={'compact_model': 'model-a'})
         prefix = [(1, {'data': {'text': 'Встреча в субботу'}}, 'src1', 1)]

@@ -36,9 +36,14 @@ for app, name in [(os.getenv('CUTOVER_APP_A', 'cutover-one'), 'Первая'),
         status, _ = call(app, 'POST', '/personas',
                          {'persona_id': 'retired', 'visibility': 'tenant', 'card': card}, 'second-card')
         assert status == 201, status
+        status, _ = call(app, 'PUT', '/personas/retired/variants/mine',
+                         {'expected_revision': 0, 'base_revision': 1, 'overrides': {'length': 'compact'}},
+                         'retired-variant')
+        assert status == 200, status
     elif phase == 'snapshot':
-        status, result = call(app, 'POST', '/personas/retired/resolve', {})
-        assert status == 200 and result['card']['name'] == name, (status, result)
+        status, result = call(app, 'POST', '/personas/retired/resolve', {'variant_id': 'mine'})
+        assert (status == 200 and result['card']['name'] == name
+                and result['card']['tone']['length'] == 'compact'), (status, result)
     elif phase == 'retire':
         if app == os.getenv('CUTOVER_APP_A', 'cutover-one'):
             status, _ = call(app, 'POST', '/personas/retired/retirement', {'expected_revision': 1}, 'retire')
@@ -49,8 +54,21 @@ for app, name in [(os.getenv('CUTOVER_APP_A', 'cutover-one'), 'Первая'),
         assert result['card']['tone']['length'] == 'compact', result
         status, result = call(app, 'POST', '/personas/retired/resolve', {})
         assert status == (404 if app == os.getenv('CUTOVER_APP_A', 'cutover-one') else 200), (app, status, result)
+        status, result = call(app, 'POST', '/personas/retired/resolve', {'variant_id': 'mine'})
+        assert status == (404 if app == os.getenv('CUTOVER_APP_A', 'cutover-one') else 200), (app, status, result)
+        if status == 200:
+            assert result['card']['name'] == name and result['card']['tone']['length'] == 'compact', result
+        status, result = call(app, 'GET', '/personas/retired/versions/1', {})
+        assert status == (404 if app == os.getenv('CUTOVER_APP_A', 'cutover-one') else 200), (app, status, result)
+        if app == os.getenv('CUTOVER_APP_A', 'cutover-one'):
+            receipts = [call(app, 'POST', '/personas/retired/retirement',
+                             {'expected_revision': 1}, 'retire') for _ in range(2)]
+            assert receipts[0] == receipts[1] == (200, {'persona_id': 'retired', 'revision': 2,
+                                                       'state': 'retired'}), receipts
     else:
         raise ValueError('unknown phase')
 
 if phase == 'snapshot':
     print('Agent Profile: both applications resolve the card before retirement and cutover: OK')
+elif phase == 'check':
+    print('Agent Profile: retired card, historical version, variant and receipt remain fenced; neighbour survives: OK')

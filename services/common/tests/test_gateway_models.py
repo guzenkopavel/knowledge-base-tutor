@@ -6,13 +6,14 @@ from pydantic import ValidationError
 import yaml
 
 from services.memory.gateway_models import GatewayRequest
+from services.common.tests.change_paths import memory_api_change
 
 
 class GatewayModelsTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         root = Path(__file__).resolve().parents[3]
-        with (root / 'KnowledgeBase/SDD/changes/memory-api-v1/openapi.yaml').open() as source:
+        with (memory_api_change(root) / 'openapi.yaml').open() as source:
             cls.examples = yaml.safe_load(source)['components']['examples']
 
     def example(self, name):

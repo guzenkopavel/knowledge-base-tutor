@@ -23,6 +23,82 @@ from services.user_profile.confirmation_journal import register as register_deci
 
 @unittest.skipUnless(os.environ.get('TEST_TARGET_PG_PORT'), 'requires two disposable PostgreSQL servers')
 class ProfileTransferCopyTest(unittest.TestCase):
+    def test_restriction_and_revoked_snapshot_survive_transfer(self):
+        import psycopg
+        from services.user_profile.register_projection import register_projection
+        def dsn(port):
+            return f'postgresql://companion_user_profile:test-user@127.0.0.1:{port}/companion_user_profile'
+        source, target = dsn(os.environ['TEST_PG_PORT']), dsn(os.environ['TEST_TARGET_PG_PORT'])
+        app='restricted-transfer'
+        for url in (source,target):
+            with psycopg.connect(url) as db:
+                migrate(db,'user-profile')
+        with psycopg.connect(source) as db:
+            register(db, {'app_id':app,'config_revision':1,'config':{},'tenants':['studio'],
+                'credential':{'sha256':hashlib.sha256(app.encode()).hexdigest(),'principal':'backend',
+                    'permissions':['profile.write','profile.manage','profile.project'],'tenants':['studio']}})
+            register_subject(db, {'app_id':app,'tenant':'studio','principal':'backend','user':'u'})
+            register_projection(db, {'app_id':app,'tenant':'studio','principal':'backend','user':'u',
+                'persona':'p','relation':'r','channel':'web','audience':'private','scene':None,
+                'branch':'main','allow_initiative':False})
+        with patch.dict(os.environ, {'COMPANION_SERVICE':'user-profile','DATABASE_URL':source}):
+            client=TestClient(create_app())
+        auth={'Authorization':'Bearer '+app}
+        created=client.post('/v1/users/u/claims',headers=auth | {'Idempotency-Key':'claim'},json={
+            'expected_profile_version':0,'input':{'fact':{'field':'human.name','value':'Лина','kind':'stated_fact'},
+            'basis':{'type':'setting','form_id':'name'}}})
+        self.assertEqual(created.status_code,201,created.text)
+        with psycopg.connect(source) as db:
+            now=db.execute('SELECT clock_timestamp()').fetchone()[0].isoformat()
+        view={'read_id':'restricted-before','scope':{'tenant':'studio','user':'u','persona':'p','relation':'r',
+            'channel':'web','audience':'private','scene':None,'branch':'main'},'as_of':now,'known_at':now,'mode':'live'}
+        original=client.post('/v1/users/u/views',headers=auth,json=view)
+        self.assertEqual(original.status_code,200,original.text)
+        self.assertEqual([item['value'] for item in original.json()['features']],['Лина'])
+        access={'expected_profile_version':1,'access':{'readers':{'mode':'product_policy'},
+            'allow_group':False,'excluded_fields':['human.name']}}
+        receipt=client.put('/v1/users/u/access',headers=auth | {'Idempotency-Key':'restrict'},json=access)
+        self.assertEqual(receipt.status_code,200,receipt.text)
+        previous=view | {'profile_snapshot':original.json()['profile_snapshot']}
+        self.assertEqual(client.post('/v1/users/u/views',headers=auth,json=previous).status_code,409)
+        with psycopg.connect(source) as db:
+            db.execute('UPDATE user_profile_outbox SET delivered_at=clock_timestamp() WHERE app_id=%s',(app,))
+        with psycopg.connect(source,autocommit=True) as db:
+            self.assertTrue(close_for_transfer(db,app))
+        with psycopg.connect(source) as src, psycopg.connect(target) as dst, \
+             psycopg.connect(target,autocommit=True) as allocator:
+            copy_closed_app_to_empty(src,dst,allocator,app)
+        with psycopg.connect(target) as db:
+            db.execute('UPDATE user_profile_transfer_gates SET closed=false WHERE app_id=%s',(app,))
+        client.app.state.profile_connector=lambda selected: lambda: open_profile_connection(target,selected)
+        stale=client.post('/v1/users/u/views',headers=auth,json=previous)
+        self.assertEqual((stale.status_code,stale.json()['code']),(409,'stale_context'))
+        fresh=client.post('/v1/users/u/views',headers=auth,json=view | {'read_id':'restricted-after'})
+        self.assertEqual(fresh.status_code,200,fresh.text)
+        self.assertEqual(fresh.json()['features'],[])
+        replay=client.put('/v1/users/u/access',headers=auth | {'Idempotency-Key':'restrict'},json=access)
+        self.assertEqual(replay.status_code,200,replay.text)
+        self.assertEqual(replay.json(),receipt.json())
+        # Restore the original closed store from the current owner, then
+        # reopen it. The old snapshot and access receipt remain authoritative.
+        from services.user_profile.transfer_copy import replace_closed_app
+        with psycopg.connect(target,autocommit=True) as db:
+            self.assertTrue(close_for_transfer(db,app))
+        with psycopg.connect(target) as src, psycopg.connect(source) as dst, \
+             psycopg.connect(source,autocommit=True) as allocator:
+            replace_closed_app(src,dst,allocator,app)
+        with psycopg.connect(source) as db:
+            db.execute('UPDATE user_profile_transfer_gates SET closed=false WHERE app_id=%s',(app,))
+        client.app.state.profile_connector=lambda selected: lambda: open_profile_connection(source,selected)
+        stale=client.post('/v1/users/u/views',headers=auth,json=previous)
+        self.assertEqual((stale.status_code,stale.json()['code']),(409,'stale_context'))
+        restored=client.post('/v1/users/u/views',headers=auth,json=view | {'read_id':'restricted-rollback'})
+        self.assertEqual(restored.status_code,200,restored.text)
+        self.assertEqual(restored.json()['features'],[])
+        replay=client.put('/v1/users/u/access',headers=auth | {'Idempotency-Key':'restrict'},json=access)
+        self.assertEqual(replay.status_code,200,replay.text)
+        self.assertEqual(replay.json(),receipt.json())
+
     def test_disabled_authority_workers_skip_transferred_application(self):
         import json
         import psycopg
@@ -692,8 +768,13 @@ class ProfileTransferCopyTest(unittest.TestCase):
             for app in ('copy-a','copy-b','clock-neighbour'):
                 register(db, {'app_id':app,'config_revision':1,'config':{},'tenants':['studio'],
                     'credential':{'sha256':hashlib.sha256(app.encode()).hexdigest(),'principal':'backend',
-                        'permissions':['profile.write','profile.manage'],'tenants':['studio']}})
+                        'permissions':['profile.write','profile.manage'] + (['profile.project'] if app == 'copy-a' else []),
+                        'tenants':['studio']}})
                 register_subject(db, {'app_id':app,'tenant':'studio','principal':'backend','user':'u'})
+            from services.user_profile.register_projection import register_projection
+            register_projection(db, {'app_id':'copy-a','tenant':'studio','principal':'backend','user':'u',
+                'persona':'p','relation':'r','channel':'web','audience':'private','scene':None,
+                'branch':'main','allow_initiative':False})
             db.execute('INSERT INTO user_profile_bootstrap_markers(app_id,manifest_hash) VALUES (%s,%s)',
                        ('copy-a',bytes(32)))
         with patch.dict(os.environ, {'COMPANION_SERVICE':'user-profile','DATABASE_URL':source_dsn}):
@@ -724,6 +805,14 @@ class ProfileTransferCopyTest(unittest.TestCase):
         second_headers={'Authorization':'Bearer copy-a','Idempotency-Key':'other'}
         second=client.post('/v1/users/u/claims',headers=second_headers,json=second_body)
         self.assertEqual(second.status_code,201,second.text)
+        with psycopg.connect(source_dsn) as db:
+            view_time=db.execute('SELECT clock_timestamp()').fetchone()[0].isoformat()
+        view_request={'read_id':'transfer-live-snapshot','scope':{'tenant':'studio','user':'u',
+            'persona':'p','relation':'r','channel':'web','audience':'private','scene':None,'branch':'main'},
+            'as_of':view_time,'known_at':view_time,'mode':'live'}
+        original_view=client.post('/v1/users/u/views',headers={'Authorization':'Bearer copy-a'},json=view_request)
+        self.assertEqual(original_view.status_code,200,original_view.text)
+        self.assertEqual([item['value'] for item in original_view.json()['features']],['Лина'])
         other=client.post('/v1/users/u/claims',headers={'Authorization':'Bearer copy-b','Idempotency-Key':'same'},json=body)
         self.assertEqual(other.status_code,201,other.text)
         def copy():
@@ -839,6 +928,10 @@ class ProfileTransferCopyTest(unittest.TestCase):
             return lambda: open_profile_connection(selected,app)
         client.app.state.profile_connector=select
         migrated=client
+        continued=migrated.post('/v1/users/u/views',headers={'Authorization':'Bearer copy-a'},
+            json=view_request | {'profile_snapshot':original_view.json()['profile_snapshot']})
+        self.assertEqual(continued.status_code,200,continued.text)
+        self.assertEqual(continued.json(),original_view.json())
         def flip_after_gate(app):
             selected=routes[app]
             calls=[]
@@ -1262,6 +1355,17 @@ class ProfileTransferCopyTest(unittest.TestCase):
             self.assertEqual(source.execute("SELECT legacy_boundary FROM user_profile_transfer_gates WHERE app_id='copy-b'").fetchone(),
                              target.execute("SELECT legacy_boundary FROM user_profile_transfer_gates WHERE app_id='copy-b'").fetchone())
             self.assertEqual(target.execute("SELECT closed FROM user_profile_transfer_gates WHERE app_id='copy-b'").fetchone(),(True,))
+            # The destination has another global migration boundary.  Legacy
+            # revisions must nevertheless have the same historical visibility
+            # for the transferred application on both owners.
+            boundary=source.execute("SELECT legacy_boundary FROM user_profile_transfer_gates WHERE app_id='copy-b'").fetchone()[0]
+            for db in (source,target):
+                with self.assertRaises(psycopg.Error), db.transaction():
+                    db.execute('SELECT user_profile_known_by_app(NULL,%s,%s)',
+                               (boundary-timedelta(microseconds=1),'copy-b')).fetchone()
+                for cutoff in (boundary,boundary+timedelta(microseconds=1)):
+                    self.assertEqual(db.execute('SELECT user_profile_known_by_app(NULL,%s,%s)',
+                                                (cutoff,'copy-b')).fetchone(),(True,))
         with psycopg.connect(source_dsn) as source, psycopg.connect(target_dsn) as target, \
              psycopg.connect(target_dsn,autocommit=True) as allocator, self.assertRaises(ValueError):
             copy_closed_app_to_store(source,target,allocator,'copy-b')
@@ -1860,6 +1964,119 @@ class ProfileTransferCopyTest(unittest.TestCase):
                 result=subprocess.run([sys.executable,'-m','services.common.register','register',str(updated_manifest)],
                     env=operator_env,capture_output=True,text=True,timeout=20)
                 self.assertEqual(result.returncode,0,result.stderr)
+                network_access=None
+                if compose_mode:
+                    # Use the live API to restrict a field before the CLI
+                    # roundtrip, and check its receipt on each new owner.
+                    import requests
+                    project_manifest=Path(switched_directory)/'copy-b-project-credential.json'
+                    project_manifest.write_text(json.dumps({'app_id':'copy-b','config_revision':revision+1,
+                        'config':updated_config,'tenants':['studio','lab'],
+                        'credential':{'sha256':hashlib.sha256(b'copy-b-project').hexdigest(),
+                            'principal':'backend','permissions':['profile.project'],'tenants':['studio']}}))
+                    result=subprocess.run([sys.executable,'-m','services.common.register','register',str(project_manifest)],
+                        env=operator_env,capture_output=True,text=True,timeout=20)
+                    self.assertEqual(result.returncode,0,result.stderr)
+                    projection_manifest=Path(switched_directory)/'copy-b-projection.json'
+                    projection_manifest.write_text(json.dumps({'app_id':'copy-b','tenant':'studio',
+                        'principal':'backend','user':'u','persona':'p','relation':'r','channel':'web',
+                        'audience':'private','scene':None,'branch':'main','allow_initiative':False}))
+                    result=subprocess.run([sys.executable,'-m','services.user_profile.register_projection',
+                        'register',str(projection_manifest)],env=operator_env,capture_output=True,text=True,timeout=20)
+                    self.assertEqual(result.returncode,0,result.stderr)
+                    access_url=live_container['root']+'/v1/users/u/access'
+                    projection_url=live_container['root']+'/v1/users/u/views'
+                    auth={'Authorization':'Bearer copy-b'}
+                    projection_auth={'Authorization':'Bearer copy-b-project'}
+                    current=requests.get(access_url,headers=auth,timeout=10)
+                    self.assertEqual(current.status_code,200,current.text)
+                    created=requests.post(live_container['root']+'/v1/users/u/claims',headers=auth | {
+                        'Idempotency-Key':'cli-projection-claim'},json={
+                            'expected_profile_version':current.json()['profile_version'],
+                            'input':{'fact':{'field':'human.name','value':'Лина','kind':'stated_fact'},
+                                     'basis':{'type':'setting','form_id':'cli-projection'}}},timeout=10)
+                    self.assertEqual(created.status_code,201,created.text)
+                    claims_url=live_container['root']+'/v1/users/u/claims'
+                    current=requests.get(access_url,headers=auth,timeout=10)
+                    self.assertEqual(current.status_code,200,current.text)
+                    timeline_input={'expected_profile_version':current.json()['profile_version'],
+                        'input':{'fact':{'field':'human.profession','value':'архитектор','kind':'stated_fact'},
+                                 'basis':{'type':'setting','form_id':'cli-timeline'}}}
+                    timeline_headers=auth | {'Idempotency-Key':'cli-timeline-claim'}
+                    with psycopg.connect(source_dsn) as db:
+                        timeline_before=db.execute('SELECT clock_timestamp()').fetchone()[0].isoformat()
+                    timeline_created=requests.post(claims_url,headers=timeline_headers,json=timeline_input,timeout=10)
+                    self.assertEqual(timeline_created.status_code,201,timeline_created.text)
+                    timeline_receipt=timeline_created.json()
+                    with psycopg.connect(source_dsn) as db:
+                        timeline_after=db.execute('SELECT clock_timestamp()').fetchone()[0].isoformat()
+                    def verify_timeline():
+                        for moment,expected in ((timeline_before,False),(timeline_after,True)):
+                            response=requests.get(claims_url,headers=auth,params={'known_at':moment},timeout=10)
+                            self.assertEqual(response.status_code,200,response.text)
+                            matching=[item for item in response.json()['items']
+                                      if item['claim_id']==timeline_receipt['claim_id']]
+                            self.assertEqual(bool(matching),expected,response.text)
+                            if expected:
+                                self.assertEqual(matching[0]['revision'],timeline_receipt['revision'])
+                                self.assertEqual(matching[0]['fact']['value'],'архитектор')
+                        replay=requests.post(claims_url,headers=timeline_headers,json=timeline_input,timeout=10)
+                        self.assertEqual(replay.status_code,201,replay.text)
+                        self.assertEqual(replay.json(),timeline_receipt)
+                    verify_timeline()
+                    with psycopg.connect(source_dsn) as db:
+                        view_time=db.execute('SELECT clock_timestamp()').fetchone()[0].isoformat()
+                    projection={'read_id':'cli-before-restriction','scope':{'tenant':'studio','user':'u',
+                        'persona':'p','relation':'r','channel':'web','audience':'private','scene':None,
+                        'branch':'main'},'as_of':view_time,'known_at':view_time,'mode':'live'}
+                    before=requests.post(projection_url,headers=projection_auth,json=projection,timeout=10)
+                    self.assertEqual(before.status_code,200,before.text)
+                    self.assertTrue(any(item['field']=='human.name' and item['value']=='Лина'
+                                        for item in before.json()['features']))
+                    stale_projection=projection | {'profile_snapshot':before.json()['profile_snapshot']}
+                    current=requests.get(access_url,headers=auth,timeout=10)
+                    self.assertEqual(current.status_code,200,current.text)
+                    network_access={'expected_profile_version':current.json()['profile_version'],
+                        'access':{'readers':{'mode':'product_policy'},'allow_group':False,
+                                  'excluded_fields':['human.name']}}
+                    restricted=requests.put(access_url,headers=auth | {'Idempotency-Key':'cli-restrict'},
+                                            json=network_access,timeout=10)
+                    self.assertEqual(restricted.status_code,200,restricted.text)
+                    access_receipt=restricted.json()
+                    stale=requests.post(projection_url,headers=projection_auth,json=stale_projection,timeout=10)
+                    self.assertEqual((stale.status_code,stale.json()['code']),(409,'stale_context'))
+                    # Drain the restriction through the running production
+                    # notifier and the actual Memory HTTP endpoint before the
+                    # reservation; never manufacture an acknowledgement.
+                    with psycopg.connect(source_dsn) as db:
+                        expected_events={str(row[0]) for row in db.execute("""SELECT event_id
+                            FROM user_profile_outbox WHERE app_id='copy-b' AND delivered_at IS NULL""").fetchall()}
+                    self.assertTrue(expected_events)
+                    with psycopg.connect(memory_dsn) as db:
+                        previous_events={str(row[0]) for row in db.execute("""SELECT event_id
+                            FROM memory_profile_notice_events WHERE app_id='copy-b'""").fetchall()}
+                    mounted_routes=Path(os.environ['PROFILE_MEMORY_ROUTES_FILE'])
+                    original_routes=mounted_routes.read_text()
+                    try:
+                        routes=json.loads(original_routes)
+                        routes['copy-b']={'studio':'reverse-token'}
+                        mounted_routes.write_text(json.dumps(routes))
+                        deadline=time.monotonic()+30
+                        pending=1
+                        while time.monotonic()<deadline:
+                            with psycopg.connect(source_dsn) as db:
+                                pending=db.execute("""SELECT count(*) FROM user_profile_outbox
+                                    WHERE app_id='copy-b' AND delivered_at IS NULL""").fetchone()[0]
+                            if not pending:
+                                break
+                            time.sleep(.1)
+                        self.assertEqual(pending,0,'profile restriction notice was not delivered')
+                        with psycopg.connect(memory_dsn) as db:
+                            received={str(row[0]) for row in db.execute("""SELECT event_id
+                                FROM memory_profile_notice_events WHERE app_id='copy-b'""").fetchall()}
+                        self.assertEqual(received-previous_events,expected_events)
+                    finally:
+                        mounted_routes.write_text(original_routes)
                 for old_owner, new_owner, epoch in (('source','target-one',2),
                                                      ('target-one','source',3)):
                     transition=uuid4()
@@ -1907,6 +2124,21 @@ class ProfileTransferCopyTest(unittest.TestCase):
                     verify_real_container(expect_closed=True)
                     self.assertFalse(cli_step('recover')['replayed'])
                     verify_real_container(added_id)
+                    if network_access is not None:
+                        current=requests.get(access_url,headers=auth,timeout=10)
+                        self.assertEqual(current.status_code,200,current.text)
+                        self.assertIn('human.name',current.json()['access']['excluded_fields'])
+                        repeated=requests.put(access_url,headers=auth | {'Idempotency-Key':'cli-restrict'},
+                                              json=network_access,timeout=10)
+                        self.assertEqual(repeated.status_code,200,repeated.text)
+                        self.assertEqual(repeated.json(),access_receipt)
+                        stale=requests.post(projection_url,headers=projection_auth,json=stale_projection,timeout=10)
+                        self.assertEqual((stale.status_code,stale.json()['code']),(409,'stale_context'))
+                        fresh=requests.post(projection_url,headers=projection_auth,
+                            json=projection | {'read_id':f'cli-after-restriction-{epoch}'},timeout=10)
+                        self.assertEqual(fresh.status_code,200,fresh.text)
+                        self.assertFalse(any(item['field']=='human.name' for item in fresh.json()['features']))
+                        verify_timeline()
                     selected_dsn=target_dsn if new_owner=='target-one' else source_dsn
                     with psycopg.connect(selected_dsn) as db:
                         self.assertEqual(db.execute("SELECT config_revision,config FROM applications WHERE app_id='copy-b'").fetchone(),

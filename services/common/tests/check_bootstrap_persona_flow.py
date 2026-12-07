@@ -21,6 +21,10 @@ for app,name in [('a','Мира'),('b','Вера')]:
     card={'name':name,'age_band':'adult','profession':'наставница','domains':['музыка'],
           'tone':{'warmth':'warm','length':'balanced'},'editable':['length']}
     body={'persona_id':'mira','visibility':'tenant','card':card}
+    for invalid in (body | {'persona_id':'bad-age','card':card | {'age_band':['adult']}},
+                    body | {'persona_id':'bad-visibility','visibility':['tenant']}):
+        status,error=call(app,'',invalid,'invalid-enumeration-'+invalid['persona_id'])
+        assert (status,error.get('code'))==(400,'invalid_request'),(status,error)
     status,made=call(app,'',body,'create')
     assert status==201 and made['revision']==1,made
     variant={'expected_revision':0,'base_revision':1,'overrides':{'length':'compact'}}
@@ -46,15 +50,31 @@ for app,name in [('a','Мира'),('b','Вера')]:
         assert status==200 and other['card']['tone']['length']=='detailed',(status,other)
         status,original=call(app,'/mira/resolve',{'variant_id':'mine'})
         assert status==200 and original['card']['tone']['length']=='compact',(status,original)
-    status,published=call(app,'/mira/versions',{'expected_revision':1,'card':card | {'name':name+' 2'}},'publish')
+    next_card=card | {'name':name+' 2', 'editable': [] if app=='a' else ['length']}
+    status,published=call(app,'/mira/versions',{'expected_revision':1,'card':next_card},'publish')
     assert status==201 and published['revision']==2,published
     status,effective=call(app,'/mira/resolve',{'variant_id':'mine'})
     assert status==200 and effective['card']['name']==name and effective['card']['tone']['length']=='compact',effective
+    if app=='a':
+        forbidden_rebase={'expected_revision':2,'base_revision':2,'overrides':{'length':'compact'}}
+        status,error=call(app,'/mira/variants/mine',forbidden_rebase,'forbidden-rebase','PUT')
+        assert (status,error.get('code'))==(422,'invalid_value'),(status,error)
+        status,unchanged=call(app,'/mira/resolve',{'variant_id':'mine'})
+        assert status==200 and unchanged['base_revision']==1 and unchanged['variant_revision']==2,unchanged
+        status,rebased=call(app,'/mira/variants/mine',
+            {'expected_revision':2,'base_revision':2,'overrides':{}},'allowed-rebase','PUT')
+        assert status==200 and rebased['base_revision']==2 and rebased['revision']==3,rebased
+        status,effective=call(app,'/mira/resolve',{'variant_id':'mine','expected_variant_revision':3})
+        assert status==200 and effective['base_revision']==2 and effective['card']['name']==name+' 2',effective
+        assert effective['card']['tone']['length']=='balanced',effective
     if app=='b':
         status,foreign=call(app,'/mira/resolve',{'variant_id':'a-only'})
         assert status==404,(status,foreign)
 status,retired=call('a','/mira/retirement',{'expected_revision':2},'retire')
 assert status==200 and retired['state']=='retired',retired
 assert call('a','/mira/resolve',{'variant_id':'mine'})[0]==404
+assert call('a','/mira/versions/1')[0]==404
+assert call('a','/mira/versions/2')[0]==404
 assert call('b','/mira/resolve',{'variant_id':'mine'})[1]['card']['name']=='Вера'
 print('Compose Agent Profile network flow: pinned variants, retirement and application isolation: OK')
+print('Agent Profile: explicit rebase validates the new base editable fields: OK')

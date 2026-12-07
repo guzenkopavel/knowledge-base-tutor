@@ -27,9 +27,9 @@ def vector_query_digest(packet_id, query):
 def anchored_vector_refs(connection, packet_id, query):
     if not query:
         return None
-    row=connection.execute('SELECT vector_query_digest,vector_refs FROM memory_context_packets WHERE packet_id=%s',
+    row=connection.execute('SELECT vector_query_digest,vector_refs,vector_query_origin FROM memory_context_packets WHERE packet_id=%s',
                            (packet_id,)).fetchone()
-    if not row or row[0] is None or bytes(row[0])!=vector_query_digest(packet_id,query):
+    if not row or row[0] is None or bytes(row[0])!=vector_query_digest(row[2] or packet_id,query):
         return None
     return row[1]
 
@@ -61,7 +61,9 @@ def store_packet(connection, identity, session_id, body, scope, stamp, fingerpri
        stamp['branch_rev'], stamp['policy_epoch'], stamp['version'], fingerprint, body.get('turn_id'),
        body['purpose'], as_of, expires, json.dumps(normalized_view(body.get('view'))), known_at or as_of,
        body.get('checkpoint_id')))
-    if body.get('query') and vector_refs:
+    # An empty result is still a snapshot. Without its digest, continuation
+    # would issue a new vector search and could silently add newer candidates.
+    if body.get('query'):
         connection.execute('''UPDATE memory_context_packets SET vector_query_digest=%s,vector_refs=%s::jsonb
           WHERE packet_id=%s''', (vector_query_digest(packet_id,body['query']),json.dumps(list(vector_refs[:64])),packet_id))
     if profile is not None:

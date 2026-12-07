@@ -45,7 +45,9 @@ def _intent(connection, identity, session_id, command, key):
               JOIN descendants x ON d.basis_id=x.id
           ), latest AS (
             SELECT DISTINCT ON (p.dependency_id) n.event_id,p.dependency_id
-            FROM memory_profile_proofs p JOIN descendants d ON d.id=p.source_id
+            FROM memory_profile_proofs p JOIN descendants d ON d.id=p.source_id OR EXISTS (
+              SELECT 1 FROM memory_profile_proof_predecessors parent
+              WHERE parent.proof_id=p.proof_id AND parent.source_id=d.id)
             JOIN memory_profile_source_notices n ON n.dependency_id=p.dependency_id
               AND (n.app_id,n.tenant_id,n.user_id)=(p.app_id,p.tenant_id,p.user_id)
               AND n.action='forgotten'
@@ -56,7 +58,9 @@ def _intent(connection, identity, session_id, command, key):
         dependencies=connection.execute('''WITH RECURSIVE descendants(id) AS (
             SELECT %s::text UNION SELECT d.derived_id FROM memory_source_dependencies d
               JOIN descendants x ON d.basis_id=x.id
-          ) SELECT count(*) FROM memory_profile_proofs p JOIN descendants d ON d.id=p.source_id
+          ) SELECT count(DISTINCT p.proof_id) FROM memory_profile_proofs p JOIN descendants d ON d.id=p.source_id OR EXISTS (
+            SELECT 1 FROM memory_profile_proof_predecessors parent
+            WHERE parent.proof_id=p.proof_id AND parent.source_id=d.id)
           WHERE (p.app_id,p.tenant_id,p.user_id)=(%s,%s,%s)''',(source_id,)+scope[:3]).fetchone()[0]
         if len(ids) != dependencies:
             raise MutationUnavailable()

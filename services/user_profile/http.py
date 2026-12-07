@@ -271,6 +271,35 @@ def source_admission_version(user_id: ID, request: Request,
         raise _error(503, 'unavailable', 'Profile storage unavailable') from None
 
 
+@router.get('/internal/users/{user_id}/extraction-proof-presence')
+def extraction_proof_presence(user_id: ID, request: Request, proof: ID,
+                              expected_app: Annotated[ID, Header(alias='X-Expected-App')],
+                              expected_tenant: Annotated[ID, Header(alias='X-Expected-Tenant')],
+                              delegation: Annotated[str, Header(alias='X-Profile-Delegation')],
+                              identity=Depends(require_permission('profile.write'))):
+    """Report owner membership, not source authorization or fact contents."""
+    from services.user_profile.access import lock_state
+    try:
+        if delegation != 'durable-v1' or 'profile.delegate' not in identity.permissions:
+            raise ContactNotAuthorized()
+        with request.state.profile_connect() as connection, connection.transaction():
+            scope, state = lock_state(connection, identity, user_id, 'profile.write')
+            if scope[:2] != (expected_app, expected_tenant):
+                raise SubjectNotAuthorized()
+            present = connection.execute('''SELECT EXISTS (
+              SELECT 1 FROM user_profile_claims c JOIN user_profile_claim_revisions r
+                ON (r.claim_id,r.revision)=(c.claim_id,c.current_revision)
+              WHERE (c.app_id,c.tenant_id,c.user_id)=(%s,%s,%s)
+                AND r.state IN ('active','candidate','disputed') AND r.basis->>'type'='memory'
+                AND r.basis->'proofs' ? %s)''', scope+(proof,)).fetchone()[0]
+            return {'app_id':scope[0], 'tenant_id':scope[1], 'user_id':user_id,
+                    'profile_version':state[0], 'present':present}
+    except (ContactNotAuthorized, SubjectNotAuthorized):
+        raise _error(403, 'forbidden', 'Subject is not authorized') from None
+    except psycopg.Error:
+        raise _error(503, 'unavailable', 'Profile storage unavailable') from None
+
+
 class ExtractionFence(BaseModel):
     model_config = ConfigDict(extra='forbid', strict=True)
     intention_key: ID

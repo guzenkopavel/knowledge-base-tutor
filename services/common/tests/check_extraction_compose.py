@@ -1,6 +1,7 @@
 """Drive a real Compose extraction worker; retained windows are test fixtures."""
 from datetime import datetime, timezone
 import hashlib
+import json
 import os
 import sys
 import time
@@ -30,6 +31,10 @@ if sys.argv[1] == 'profile':
             register_projection(db, {'app_id': app, 'tenant': 'studio', 'principal': 'backend', 'user': 'u',
                 'persona': 'p', 'relation': 'r', 'channel': 'web', 'audience': 'private', 'scene': None,
                 'branch': 'main', 'allow_initiative': False})
+            if app == 'worker-c':
+                register_projection(db, {'app_id': app, 'tenant': 'studio', 'principal': 'backend', 'user': 'u',
+                    'persona': 'other', 'relation': 'other-r', 'channel': 'web', 'audience': 'private',
+                    'scene': None, 'branch': 'main', 'allow_initiative': False})
             publish_dictionary(db, {'app_id': app, 'expected_revision': 1, 'fields': [
                 {'field': 'music.instrument', 'value_type': 'string', 'allowed_values': [],
                  'purpose': 'fact', 'action_axis': None, 'accept_hypothesis': True}]})
@@ -88,8 +93,19 @@ with psycopg.connect('', autocommit=True) as db:
         response.raise_for_status()
         sessions[app] = response.json()
 
-    def run_window(app, serial, after_enqueue=None, expected_status=None):
+    def run_window(app, serial, after_enqueue=None, expected_status=None, expected_revision=None):
         session = sessions[app]
+        # Window 4 uses a different fact kind so the erasure race reaches an
+        # actual durable delivery intent even when identical facts are deduped.
+        texts = {2: 'Я играю на альте дома', 3: 'Я играю на альте по вечерам',
+                 90: 'Сегодня я гулял',
+                 4: 'Я много репетирую на альте'}
+        message = texts.get(serial, 'Я играю на альте')
+        if os.environ.get('REQUIRE_REPEAT_INDEPENDENCE') == '1' and serial == 2:
+            message = ('Я музыкант и играю на альте' if os.environ.get('REQUIRE_PARAPHRASE_REPEAT') == '1'
+                       else 'На альте я играю' if os.environ.get('REQUIRE_REORDERED_REPEAT') == '1'
+                       else 'Я играю на альте')
+        started = time.monotonic()
         response = requests.post(memory + '/sessions/' + session['session_id'] + '/events',
             headers={'Authorization': 'Bearer ' + app, 'Idempotency-Key': 'event-' + str(serial)}, json={
             'write_ref': session['write_ref'], 'policy_epoch': session['stamp']['policy_epoch'],
@@ -97,10 +113,27 @@ with psycopg.connect('', autocommit=True) as db:
             'event_id': 'e' + str(serial), 'turn_id': 't' + str(serial), 'source_id': 's' + str(serial),
             'source_rev': 1, 'role': 'user', 'speaker': 'u', 'origin': 'conversation',
             'at': datetime.now(timezone.utc).isoformat(), 'modality': 'text'},
-            'data': {'kind': 'message', 'stage': 'final_input', 'text': 'Я играю на альте'}}}, timeout=10)
+            'data': {'kind': 'message', 'stage': 'final_input', 'text': message}}}, timeout=10)
         response.raise_for_status()
+        event_seconds = round(time.monotonic() - started, 3)
         sources[(app, serial)] = response.json()['source']
         source = sources[(app, serial)]['id']
+        baseline = db.execute('''SELECT owner_version FROM memory_source_profile_baselines
+          WHERE (source_id,source_rev,app_id,tenant_id,user_id)=(%s,%s,%s,%s,%s)''',
+          (source, sources[(app, serial)]['rev'], app, 'studio', 'u')).fetchone()
+        if baseline is None:
+            # Preserve the failed source and report owner reachability; do not
+            # backfill a version after the write or hide the missing evidence.
+            try:
+                owner = requests.get(profile + '/internal/users/u/delegation-version', headers={
+                    'Authorization': 'Bearer ' + app, 'X-Expected-App': app,
+                    'X-Expected-Tenant': 'studio', 'X-Profile-Delegation': 'durable-v1'}, timeout=10)
+                owner_status = owner.status_code
+            except requests.RequestException as error:
+                owner_status = type(error).__name__
+            raise AssertionError(('missing source baseline at write', app, serial,
+                                  'event_seconds', event_seconds,
+                                  'owner_status_after_write', owner_status))
         bank = await_engine_job(db, source)
         db.execute("UPDATE memory_engine_jobs SET status='skipped' WHERE app_id=%s", (app,))
         db.execute("UPDATE memory_engine_jobs SET status='published' WHERE source_id=%s", (source,))
@@ -109,6 +142,14 @@ with psycopg.connect('', autocommit=True) as db:
             window = capture_window(db, (app, 'studio', 'u', 'p'), bank)
             enqueue_window(db, window)
             db.execute("UPDATE memory_engine_window_runs SET status='summarized' WHERE window_id=%s", (window,))
+        if os.environ.get('RESTORE_EXTRACTION_PREPARE') == '1':
+            from services.memory.profile_extraction_worker import schedule
+            assert schedule(db), 'extraction job was not scheduled'
+            row = db.execute('SELECT status FROM memory_profile_extraction_jobs WHERE window_id=%s', (window,)).fetchone()
+            assert row == ('ready',), row
+            print(json.dumps({'window': str(window), 'app': app,
+                              'session': session['session_id'], 'source': sources[(app, serial)]}), flush=True)
+            sys.exit(0)
         if after_enqueue:
             after_enqueue(window)
         deadline = time.monotonic() + 90
@@ -136,7 +177,10 @@ with psycopg.connect('', autocommit=True) as db:
                        (window,)).fetchall(),
             db.execute('SELECT reason FROM memory_profile_extraction_exclusions WHERE window_id=%s',
                        (window,)).fetchall())
-        assert items[0]['revision'] == serial, (app, serial, items[0]['revision'])
+        expected_revision = serial if expected_revision is None else expected_revision
+        if expected_revision is not False:
+            assert items[0]['revision'] == expected_revision, (
+                'unexpected claim revision', app, serial, expected_revision, items[0]['revision'])
         return items[0]['claim_id']
 
     first = run_window(APPS[0], 1)
@@ -210,18 +254,48 @@ with psycopg.connect('', autocommit=True) as db:
             'data': {'kind': 'message', 'stage': 'final_input', 'text': quote_text}}})
     response.raise_for_status()
     quote_source = response.json()['source']['id']
+    paraphrase_text = 'Я пересказываю: я играю на альте'
+    response = requests.post(quote_url + '/events', headers={
+        'Authorization': 'Bearer ' + app, 'Idempotency-Key': 'paraphrase-event'}, timeout=10, json={
+        'write_ref': quote_session['write_ref'], 'policy_epoch': quote_session['stamp']['policy_epoch'],
+        'branch_rev': quote_session['stamp']['branch_rev'], 'event': {'meta': {
+            'event_id': 'paraphrase-event', 'turn_id': 'paraphrase-turn', 'source_id': 'paraphrase-source',
+            'source_rev': 1, 'role': 'user', 'speaker': 'u', 'origin': 'conversation',
+            'at': datetime.now(timezone.utc).isoformat(), 'modality': 'text'},
+            'data': {'kind': 'message', 'stage': 'final_input', 'text': paraphrase_text}}})
+    response.raise_for_status()
+    paraphrase_source = response.json()['source']['id']
+    repeat_text = 'Как я уже говорил, я играю на альте'
+    response = requests.post(quote_url + '/events', headers={
+        'Authorization': 'Bearer ' + app, 'Idempotency-Key': 'reported-repeat-event'}, timeout=10, json={
+        'write_ref': quote_session['write_ref'], 'policy_epoch': quote_session['stamp']['policy_epoch'],
+        'branch_rev': quote_session['stamp']['branch_rev'], 'event': {'meta': {
+            'event_id': 'reported-repeat-event', 'turn_id': 'reported-repeat-turn',
+            'source_id': 'reported-repeat-source', 'source_rev': 1, 'role': 'user',
+            'speaker': 'u', 'origin': 'conversation', 'at': datetime.now(timezone.utc).isoformat(),
+            'modality': 'text'}, 'data': {'kind': 'message', 'stage': 'final_input', 'text': repeat_text}}})
+    response.raise_for_status()
+    repeat_source = response.json()['source']['id']
     response = requests.get(quote_url + '/state', headers={'Authorization': 'Bearer ' + scene_reader}, timeout=10)
     response.raise_for_status()
     assert any(item['event']['data'].get('text') == quote_text for item in response.json()['tail']), response.text
+    assert any(item['event']['data'].get('text') == paraphrase_text for item in response.json()['tail']), response.text
+    assert any(item['event']['data'].get('text') == repeat_text for item in response.json()['tail']), response.text
     bank = await_engine_job(db, quote_source)
+    await_engine_job(db, paraphrase_source)
+    await_engine_job(db, repeat_source)
     db.execute("UPDATE memory_engine_jobs SET status='skipped' WHERE app_id=%s", (app,))
     db.execute("UPDATE memory_engine_jobs SET status='published' WHERE source_id=%s", (quote_source,))
+    db.execute("UPDATE memory_engine_jobs SET status='published' WHERE source_id=%s", (paraphrase_source,))
+    db.execute("UPDATE memory_engine_jobs SET status='published' WHERE source_id=%s", (repeat_source,))
     pin_published(db)
     with db.transaction():
         quote_window = capture_window(db, (app, 'studio', 'u', 'p'), bank)
         enqueue_window(db, quote_window)
         db.execute("UPDATE memory_engine_window_runs SET status='summarized' WHERE window_id=%s", (quote_window,))
     assert quote_source in [source['id'] for source in capture(db, quote_window)['sources']]
+    assert paraphrase_source in [source['id'] for source in capture(db, quote_window)['sources']]
+    assert repeat_source in [source['id'] for source in capture(db, quote_window)['sources']]
     deadline = time.monotonic() + 90
     while time.monotonic() < deadline:
         row = db.execute('SELECT status FROM memory_profile_extraction_jobs WHERE window_id=%s', (quote_window,)).fetchone()
@@ -232,12 +306,13 @@ with psycopg.connect('', autocommit=True) as db:
         raise AssertionError(('quote extraction timeout', row))
     response = requests.get('http://memory-profile-extraction-worker:19012/test/quoted-proposals', timeout=10)
     response.raise_for_status()
-    assert response.json()['count'] >= 1, response.text
-    assert db.execute('SELECT count(*) FROM memory_profile_extraction_items WHERE source_id=%s', (quote_source,)).fetchone()[0] == 0
+    assert response.json()['count'] >= 3, response.text
+    for source in (quote_source, paraphrase_source, repeat_source):
+        assert db.execute('SELECT count(*) FROM memory_profile_extraction_items WHERE source_id=%s', (source,)).fetchone()[0] == 0
     response = requests.get(profile + '/users/u/claims', headers={'Authorization': 'Bearer ' + app}, timeout=10)
     response.raise_for_status()
     assert len(response.json()['items']) == 1 and response.json()['items'][0]['claim_id'] == other, response.text
-    print('Partial AC-08: adversarial quotation proposals cannot change user profile: OK')
+    print('Partial AC-08: adversarial quotation, paraphrase and reported repeat cannot change user profile: OK')
     # Preserve a source admitted at version 1 while later automatic
     # extractions advance the owner. It will model a pre-upgrade worker that
     # already staged an intent before those other jobs completed.
@@ -256,7 +331,32 @@ with psycopg.connect('', autocommit=True) as db:
     for revision, config in ((2, switched), (3, old)):
         register(db, {'app_id': APPS[0], 'config_revision': revision, 'tenants': ['studio'], 'config': config,
             'credential': credential(APPS[0], ['session.open', 'event.write', 'owner.manage', 'profile.evidence', 'product.policy'])})
-        assert run_window(APPS[0], revision) == first
+        require_independence = os.environ.get('REQUIRE_REPEAT_INDEPENDENCE') == '1'
+        assert run_window(APPS[0], revision,
+                          expected_revision=False if require_independence and revision == 2 else None) == first
+        if revision == 2:
+            empty_url = 'http://memory-profile-extraction-worker:19012/test/empty-proposals'
+            before_empty = requests.get(empty_url, timeout=10).json()['count']
+            assert run_window(APPS[0], 90, expected_revision=False) == first
+            assert requests.get(empty_url, timeout=10).json()['count'] > before_empty
+            assert db.execute('SELECT count(*) FROM memory_profile_extraction_items WHERE source_id=%s',
+                              (sources[(APPS[0], 90)]['id'],)).fetchone()[0] == 0
+            print('Empty model proposals completed without changing the profile: OK', flush=True)
+            repeated_ids=[sources[(APPS[0], n)]['id'] for n in (1, 2)]
+            repeated_proofs=db.execute('''SELECT source_id,proof_id FROM memory_profile_extraction_items
+              WHERE source_id=ANY(%s) ORDER BY source_id''',(repeated_ids,)).fetchall()
+            if require_independence:
+                assert len({proof for _, proof in repeated_proofs}) == 1, (
+                    'repeated message created another proof', repeated_proofs)
+                print('AC-08: repeated message did not create independent profile evidence: OK',flush=True)
+                sys.exit(0)
+            assert len(repeated_proofs)==2 and len({p[1] for p in repeated_proofs})==2, repeated_proofs
+            review=db.execute('''SELECT 1 FROM memory_profile_independence_reviews
+              WHERE later_source_id=%s AND later_revision=1 AND earlier_source_id=%s
+                AND earlier_revision=1''',
+              (sources[(APPS[0],2)]['id'],sources[(APPS[0],1)]['id'])).fetchone()
+            assert review, 'worker did not persist the pre-deletion independence review'
+            print('Distinct source texts created separate profile proofs; independence is not established: OK',flush=True)
         assert db.execute('SELECT config_revision,config FROM applications WHERE app_id=%s', (APPS[1],)).fetchone() == neighbour
     assert run_window(APPS[1], 2) == other
 
@@ -369,8 +469,8 @@ with psycopg.connect('', autocommit=True) as db:
     print('Compose worker: old staged intent fenced and rebased through owner HTTP; neighbour unchanged: OK')
     print('Compose worker: retained document recalled, bank retired, switch and rollback after rebased receipt: OK')
 
-    # The three completed windows provide independent evidence for one claim.
-    # Revoking one source must not hide evidence supplied by the other windows.
+    # Different source texts exercise proof revocation mechanics. Textual
+    # difference alone does not establish independent evidence.
     version = db.execute('''SELECT version FROM memory_subject_versions
       WHERE (app_id,tenant_id,user_id)=(%s,'studio','u')''', (APPS[0],)).fetchone()[0]
     forgotten = requests.post(memory + '/sessions/' + sessions[APPS[0]]['session_id'] + '/commands',
@@ -382,7 +482,7 @@ with psycopg.connect('', autocommit=True) as db:
         headers={'Authorization': 'Bearer ' + APPS[0]}, timeout=10)
     remaining.raise_for_status()
     assert len(remaining.json()['items']) == 1 and remaining.json()['items'][0]['claim_id'] == first, remaining.text
-    print('Partial AC-14: independent extracted evidence survives one source revocation: OK')
+    print('Proof mechanics: another extracted source remains after one revocation; independence unproven: OK')
 
     now = datetime.now(timezone.utc).isoformat()
     view_body = {'read_id': 'before-forget-claim', 'scope': {'tenant': 'studio', 'user': 'u', 'persona': 'p',
@@ -487,7 +587,7 @@ with psycopg.connect('', autocommit=True) as db:
         json={'purpose':'direct_answer','filters':{'area':'relation'},
               'lookup':{'by_refs':[{'authority':'service','id':source,'rev':revision}]}},timeout=10)
     assert primary.status_code==200,(primary.status_code,primary.text)
-    assert any(hit['text']=='Я играю на альте' and hit['evidence']['ref']==
+    assert any(hit['text']=='Я много репетирую на альте' and hit['evidence']['ref']==
                {'authority':'service','id':source,'rev':revision}
                for hit in primary.json()['hits']),primary.json()
     print('Partial AC-14: replayed old delivery intent stays conflicted after erasure: OK')
@@ -647,5 +747,34 @@ with psycopg.connect('', autocommit=True) as db:
     response.raise_for_status()
     assert any(feature['field'] == 'music.instrument' and feature['value'] == 'альте'
                for feature in response.json()['features']), response.text
+    # Another authorized persona receives the shared confirmed attribute, but
+    # neither the private utterance nor its source reference or metadata.
+    other_view = view | {'read_id': 'other-confirmed', 'as_of': instant, 'known_at': instant,
+        'scope': view['scope'] | {'persona': 'other', 'relation': 'other-r'}}
+    response = requests.post(profile + '/users/u/views', headers=profile_headers, json=other_view, timeout=10)
+    response.raise_for_status()
+    projection = response.json()
+    assert any(feature['field'] == 'music.instrument' and feature['value'] == 'альте'
+               for feature in projection['features']), projection
+    allowed = {'view_id', 'revision', 'field', 'value', 'qualifier', 'use', 'kind', 'changed_version', 'revised_at'}
+    assert all(set(feature) <= allowed for feature in projection['features']), projection
+    rendered = json.dumps(projection, ensure_ascii=False)
+    assert source not in rendered and 'candidate-source' not in rendered and 'Я много репетирую' not in rendered, projection
+    reader = 'worker-c-other-reader'
+    register(db, {'app_id': app, 'config_revision': 1, 'tenants': ['studio'], 'config': config,
+        'credential': credential(reader, ['session.open', 'memory.search'])})
+    register_contact(db, {'app_id': app, 'tenant': 'studio', 'principal': 'backend', 'user': 'u',
+        'persona': 'other', 'relation': 'other-r', 'channel': 'web', 'audience': 'private',
+        'speakers': [{'role': 'user', 'id': 'u'}]})
+    other_headers = {'Authorization': 'Bearer ' + reader, 'Idempotency-Key': 'other-open'}
+    response = requests.post(memory + '/sessions', headers=other_headers, timeout=10, json={
+        'client_session': 'other', 'select': {'user': 'u', 'persona': 'other', 'channel': 'web', 'audience': 'private'}})
+    response.raise_for_status()
+    response = requests.post(memory + '/sessions/' + response.json()['session_id'] + '/recall',
+        headers=other_headers, timeout=10, json={'purpose': 'direct_answer',
+        'lookup': {'by_refs': [{'authority': 'service', 'id': source, 'rev': 1}]}})
+    response.raise_for_status()
+    assert not response.json()['hits'], response.text
+    print('AC-06: other persona receives confirmed profile value without private source or exact-reference access: OK')
     print('Partial AC-08: extracted candidate is hidden until owner confirmation: OK')
 print('Compose worker: two apps, committed extractor cutover and rollback, same owner assertions: OK')
