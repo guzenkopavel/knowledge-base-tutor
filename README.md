@@ -23,21 +23,23 @@ VOICE_PROJECT_CONFIG=projects/my-app/project.json npm run start:local
 
 ### Локальный запуск
 
-Для демонстрации с Grok STT запустите `npm run start:grok`. Настройте на сервере `XAI_API_KEY` для распознавания и голосов Grok и `OPENROUTER_API_KEY` для моделей ответа и Jev. Все содержательные ответы даёт GLM 5.3 Flash. Jev выбирает готовые реакции. При первом запуске выбрана Carina. В настройках можно выбрать Лиору или Татьяну. [Голоса, ключи и режимы демо](projects/voice-demo/README.md) · [Распознавание русской, английской и смешанной речи](services/voice-input/README.md#потоковый-grok-русский-английский-и-смешанная-речь) · [Как выбирается модель ответа](services/voice-api/README.md#пилот-talkerreasoner)
-
-Нужны Node.js 22.13+ и uv с Python 3.12. Создайте `.env` по [шаблону](.env.example). Для текстового режима настройте Ollama, Chutes или OpenRouter. Для голосового звонка нужны распознавание и синтез. Один ключ SpeechKit подходит для обоих этапов, если выбрать `STT_PROVIDER=yandex` и `TTS_PROVIDER=yandex`.
+Для демонстрации с Grok STT нужны Node.js 22.13+ и uv с Python 3.12. На чистом клоне создайте `.env` по [шаблону](.env.example). Заполните `XAI_API_KEY` для распознавания и голосов Grok и `OPENROUTER_API_KEY` для GLM и Jev. Файл `.env` исключён из Git.
 
 ```sh
 npm ci
 uv sync --locked --project services/voice-input
-npm start
+npm run start:grok
 ```
+
+Все содержательные ответы даёт GLM 5.3 Flash. Jev выбирает готовые реакции. При первом запуске выбрана Carina. В настройках можно выбрать Лиору. Для Татьяны добавьте `MISTRAL_API_KEY`. [Голоса, ключи и режимы демо](projects/voice-demo/README.md) · [Распознавание русской, английской и смешанной речи](services/voice-input/README.md#потоковый-grok-русский-английский-и-смешанная-речь) · [Как выбирается модель ответа](services/voice-api/README.md#пилот-talkerreasoner)
+
+Для запуска со своей конфигурацией используйте `npm start`. Для текстового режима настройте Ollama, Chutes или OpenRouter. Один ключ SpeechKit подходит для распознавания и синтеза, если выбрать `STT_PROVIDER=yandex` и `TTS_PROVIDER=yandex`.
 
 Профиль `npm run start:local` по умолчанию использует GLM 5.3 Flash через Wafer и Sulafat через OpenRouter. Команда `npm run start:demo` выбирает демонстрационный каталог и Grok TTS. Для распознавания смеха с микрофона один раз выполните `npm run voice:prepare-laughter`.
 
 На Apple Silicon профиль `start:local` использует многоязычный Whisper large-v3-turbo через MLX. Перед первым звонком выполните `npm run voice:prepare-stt`, чтобы сохранить модель (около 1,6 ГБ) в локальном кэше. На остальных платформах локальный профиль использует Vosk для русского. Его можно выбрать явно через `STT_PROVIDER=vosk`. Установите [модель Vosk](https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22.zip) в `~/.cache/voice-input/vosk-model-small-ru-0.22` или задайте `VOSK_MODEL_PATH`. Словарь проекта задаётся через `STT_KEYTERMS`. Для Grok допустимо до 50 символов на термин. [Подробности STT](services/voice-input/README.md).
 
-На macOS скрипт локального запуска поддерживает записи Keychain `local.golos.chutes`, `local.golos.openrouter` и `local.golos.xai` с аккаунтом `voice-api`. Их также можно передать как `CHUTES_API_KEY`, `OPENROUTER_API_KEY` и `XAI_API_KEY`. Для переопределения провайдера и модели используйте окружение команды запуска. [Настройка Voice API](services/voice-api/README.md).
+Скрипт локального запуска берёт ключи из окружения, затем из `.env`, затем из macOS Keychain. Записи Keychain называются `local.golos.xai`, `local.golos.openrouter`, `local.golos.mistral`, `local.golos.chutes` и `local.golos.fish` с аккаунтом `voice-api`. Для переопределения провайдера и модели используйте окружение команды запуска. [Настройка Voice API](services/voice-api/README.md)
 
 Откройте в браузере адрес, который напечатал сервер. По умолчанию это [локальный интерфейс на порту 4317](http://127.0.0.1:4317). На главном экране «Начать разговор» включает голосовой режим, а «Написать» открывает текстовый. Характер помощника, проверка микрофона и журнал находятся в «Настройках».
 
