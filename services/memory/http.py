@@ -383,6 +383,33 @@ def append_event_http(session_id: ID, body: Append, request: Request,
         raise _error(503, 'unavailable', 'Memory storage unavailable') from None
 
 
+class EventRevocation(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+    source_ids: Annotated[list[ID], Field(min_length=1, max_length=32)]
+
+    @model_validator(mode='after')
+    def distinct_ids(self):
+        if len(set(self.source_ids)) != len(self.source_ids):
+            raise ValueError('Duplicate source')
+        return self
+
+
+@router.post('/sessions/{session_id}/event-revocations')
+def revoke_events_http(session_id: ID, body: EventRevocation, request: Request,
+                       key: Annotated[ID, Header(alias='Idempotency-Key')],
+                       identity=Depends(require_permission('owner.manage'))):
+    from services.memory.forget import revoke_events
+    try:
+        with request.app.state.memory_connect() as connection:
+            return revoke_events(connection, identity, session_id, body.source_ids, key)
+    except ContactNotAuthorized:
+        raise _error(403, 'forbidden', 'Session scope is not authorized') from None
+    except IdempotencyConflict:
+        raise _error(409, 'idempotency_conflict', 'Idempotency key conflicts with the prior request') from None
+    except psycopg.Error:
+        raise _error(503, 'unavailable', 'Memory storage unavailable') from None
+
+
 class SetPolicy(BaseModel):
     model_config = ConfigDict(extra='forbid', strict=True)
     op: Literal['set_policy']
@@ -859,6 +886,34 @@ def recall_http(session_id: ID, body: Recall, request: Request,
         raise _error(503, 'unavailable', 'Memory storage unavailable') from None
 
 from services.memory.context_models import Context
+
+
+class AddressRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+    turn_id: ID
+    min_version: int = Field(ge=0, le=2147483647)
+    policy_epoch: int = Field(ge=0, le=2147483647)
+    branch_rev: int = Field(ge=0, le=2147483647)
+
+
+@router.post('/sessions/{session_id}/address-preference')
+def address_http(session_id: ID, body: AddressRequest, request: Request,
+                 identity=Depends(require_permission('memory.context'))):
+    from services.memory.address import read_address
+    from services.memory.context import ContextUnavailable
+    from services.memory.events import MemoryDisabled, StaleContext
+    from services.memory.read_records import MinimumVersionUnavailable, RecordCursorStale
+    try:
+        with request.app.state.memory_connect() as connection:
+            return read_address(connection, identity, session_id, body.model_dump())
+    except ContactNotAuthorized:
+        raise _error(403, 'forbidden', 'Address preference is not authorized') from None
+    except MemoryDisabled:
+        raise _error(403, 'memory_disabled', 'Memory reading is disabled') from None
+    except (StaleContext, RecordCursorStale):
+        raise _error(409, 'stale_context', 'Address preference is no longer current') from None
+    except (ContextUnavailable, MinimumVersionUnavailable, psycopg.Error):
+        raise _error(503, 'unavailable', 'Address preference is unavailable') from None
 
 
 class TurnInputsRequest(BaseModel):

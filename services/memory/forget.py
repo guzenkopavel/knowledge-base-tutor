@@ -3,12 +3,32 @@ import json
 
 from services.memory.events import _digest
 from services.memory.policies import VersionConflict, lock_authorized_session
-from services.memory.scope import lock_current_identity
+from services.memory.scope import ContactNotAuthorized, lock_current_identity
 from services.memory.sessions import IdempotencyConflict, new_id
 
 
 class SourceNotFound(Exception):
     pass
+
+
+def _revoke_sources(connection, scope, service_ids):
+    """Caller owns the pair and subject locks and has authorized the complete set."""
+    revoked = connection.execute('''WITH RECURSIVE descendants(id) AS (
+        SELECT unnest(%s::text[])
+        UNION SELECT d.derived_id FROM memory_source_dependencies d JOIN descendants x ON d.basis_id=x.id
+      ) UPDATE memory_event_sources SET revoked_at=clock_timestamp()
+        WHERE service_id IN (SELECT id FROM descendants) AND revoked_at IS NULL RETURNING service_id''',
+      (service_ids,)).fetchall()
+    connection.execute('''DELETE FROM memory_source_embeddings e USING memory_engine_jobs j
+      WHERE e.job_id=j.job_id AND j.source_id=ANY(%s)''', ([row[0] for row in revoked],))
+    version = connection.execute('''UPDATE memory_subject_versions SET version=version+1
+      WHERE (app_id,tenant_id,user_id)=(%s,%s,%s) RETURNING version''', scope[:3]).fetchone()[0]
+    for (service_id,) in revoked:
+        connection.execute('''INSERT INTO memory_outbox
+          (outbox_id,app_id,tenant_id,user_id,persona_id,version,kind,payload)
+          VALUES (%s,%s,%s,%s,%s,%s,'source.revoked',%s::jsonb)''',
+          (new_id('out'),) + scope + (version, json.dumps({'source_id': service_id})))
+    return version
 
 
 def forget_source(connection, identity, session_id, body, key):
@@ -51,21 +71,7 @@ def forget_source(connection, identity, session_id, body, key):
                 (requested_area in ('relation','profile') and source[0] != '') or
                 (requested_area == 'scene' and (not scene or (source[0], source[1]) != (scene, branch)))):
             raise SourceNotFound()
-        revoked = connection.execute('''WITH RECURSIVE descendants(id) AS (
-            SELECT %s::text
-            UNION SELECT d.derived_id FROM memory_source_dependencies d JOIN descendants x ON d.basis_id=x.id
-          ) UPDATE memory_event_sources SET revoked_at=clock_timestamp()
-            WHERE service_id IN (SELECT id FROM descendants) AND revoked_at IS NULL RETURNING service_id''',
-          (ref['id'],)).fetchall()
-        connection.execute('''DELETE FROM memory_source_embeddings e USING memory_engine_jobs j
-          WHERE e.job_id=j.job_id AND j.source_id=ANY(%s)''', ([row[0] for row in revoked],))
-        version = connection.execute('''UPDATE memory_subject_versions SET version=version+1
-          WHERE (app_id,tenant_id,user_id)=(%s,%s,%s) RETURNING version''', scope[:3]).fetchone()[0]
-        for (service_id,) in revoked:
-            connection.execute('''INSERT INTO memory_outbox
-              (outbox_id,app_id,tenant_id,user_id,persona_id,version,kind,payload)
-              VALUES (%s,%s,%s,%s,%s,%s,'source.revoked',%s::jsonb)''',
-              (new_id('out'),) + scope + (version, json.dumps({'source_id': service_id})))
+        version = _revoke_sources(connection, scope, [ref['id']])
         receipt = {'receipt_id': new_id('ack'), 'stamp': {'version': version, 'policy_epoch': policy[0],
                    'branch_rev': branch_rev}, 'applied': 'accepted', 'area': requested_area}
         connection.execute('''INSERT INTO memory_intentions
@@ -130,4 +136,43 @@ def forget_record(connection, identity, session_id, body, key):
         connection.execute('''INSERT INTO memory_intentions
           (app_id,tenant_id,principal,operation,target,key,body_hash,session_id,response)
           VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s::jsonb)''', intention + (digest, session_id, json.dumps(receipt)))
+        return receipt
+
+
+def revoke_events(connection, identity, session_id, source_ids, key):
+    """Fence even unseen IDs. The session lock orders us against append_event."""
+    if 'owner.manage' not in identity.permissions:
+        raise ContactNotAuthorized()
+    ids = sorted(source_ids)
+    digest = _digest(ids)
+    with connection.transaction():
+        lock_current_identity(connection, identity)
+        tenant, user, persona, branch_rev = lock_authorized_session(connection, identity, session_id)[:4]
+        scope = (identity.app_id, tenant, user, persona)
+        epoch = connection.execute("""SELECT policy_epoch FROM memory_pair_policies
+          WHERE (app_id,tenant_id,user_id,persona_id)=(%s,%s,%s,%s) FOR UPDATE""", scope).fetchone()[0]
+        version = connection.execute("""SELECT version FROM memory_subject_versions
+          WHERE (app_id,tenant_id,user_id)=(%s,%s,%s) FOR UPDATE""", scope[:3]).fetchone()[0]
+        intention = (identity.app_id, tenant, identity.principal, 'revokeEvents', session_id, key)
+        prior = connection.execute("""SELECT body_hash,response FROM memory_intentions
+          WHERE (app_id,tenant_id,principal,operation,target,key)=(%s,%s,%s,%s,%s,%s)""", intention).fetchone()
+        if prior:
+            if bytes(prior[0]) != digest:
+                raise IdempotencyConflict()
+            return prior[1]
+
+        args = (session_id, identity.principal, ids)
+        inserted = connection.execute("""INSERT INTO memory_event_revocations(session_id,principal,source_id)
+          SELECT %s,%s,unnest(%s::text[]) ON CONFLICT DO NOTHING""", args).rowcount
+        sources = connection.execute("""SELECT service_id FROM memory_event_sources
+          WHERE session_id=%s AND principal=%s AND source_id=ANY(%s) AND source_kind='event'
+            AND revoked_at IS NULL FOR UPDATE""", args).fetchall()
+        if inserted or sources:
+            version = _revoke_sources(connection, scope, [row[0] for row in sources])
+        receipt = {'receipt_id': new_id('ack'), 'session_id': session_id, 'source_ids': ids,
+                   'stamp': {'version': version, 'policy_epoch': epoch, 'branch_rev': branch_rev},
+                   'applied': 'revoked'}
+        connection.execute("""INSERT INTO memory_intentions
+          (app_id,tenant_id,principal,operation,target,key,body_hash,session_id,response)
+          VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s::jsonb)""", intention + (digest, session_id, json.dumps(receipt)))
         return receipt

@@ -21,7 +21,9 @@ class PublicRouteSurfaceTest(unittest.TestCase):
     def test_contract_operations_have_facade_routes(self):
         change = memory_api_change(ROOT)
         for facade, schemas in (
-            ('services/memory/http.py', ('openapi.yaml', 'memory-profile.openapi.yaml')),
+            ('services/memory/http.py', ('openapi.yaml', 'memory-profile.openapi.yaml',
+                                         ROOT / 'services/memory/address-preference.openapi.yaml',
+                                         ROOT / 'services/memory/event-revocations.openapi.yaml')),
             ('services/user_profile/http.py', ('user-profile.openapi.yaml',)),
         ):
             with self.subTest(facade=facade):

@@ -31,6 +31,25 @@ AUTO_PREFERENCES = {
 }
 
 
+def _preference_active(fact, now):
+    when = fact.get('when')
+    if fact['kind'] != 'stated_preference' or not when or when['precision'] == 'after_event':
+        return True
+    if when['precision'] == 'unknown' or when['precision'] in ('day', 'weekly') and not when.get('zone'):
+        raise ContextUnavailable()
+    return temporal_match(fact, {'mode': 'at', 'valid_at': now})
+
+
+def _record_use(item, reading, purpose):
+    if purpose == 'initiative' or reading['status'] == 'outcome_unknown':
+        return 'may_ask'
+    fact = item['fact']
+    if (fact['kind'] == 'stated_preference' and item['source_status'] == 'explicit'
+            and isinstance(fact['value'], str) and fact['value'] in AUTO_PREFERENCES.get(fact['field'], set())):
+        return 'apply_silently'
+    return 'on_request'
+
+
 def _boundaries(now, zone_name, records, upcoming):
     end = now + timedelta(minutes=5)
     zones = {zone_name} if zone_name else set()
@@ -446,13 +465,8 @@ def prepare_context(connection, identity, session_id, body, semantic_documents=(
                                             for interval in uncertain for bound in interval)
                 if not applicable:
                     continue
-            when = fact.get('when')
-            if fact['kind'] == 'stated_preference' and when and when['precision'] != 'after_event':
-                if (when['precision'] == 'unknown'
-                        or when['precision'] in ('day','weekly') and not when.get('zone')):
-                    raise ContextUnavailable()
-                if not temporal_match(fact, {'mode':'at','valid_at':now}):
-                    continue
+            if not _preference_active(fact, now):
+                continue
             active_records.append(item)
         records = active_records
         # Any time boundary in this scope can change packet applicability,
@@ -546,12 +560,8 @@ def prepare_context(connection, identity, session_id, body, semantic_documents=(
             required = body['purpose'] == 'direct_answer' and (preference or related and item['record_rev'] > 1 and item['source_status'] == 'explicit')
             if not required and refs and refs <= present:
                 continue
-            value = fact['value']
-            automatic = (preference and item['source_status'] == 'explicit' and isinstance(value, str)
-                         and value in AUTO_PREFERENCES.get(fact['field'], set()))
             reading = time_reading(fact, as_of)
-            use = ('may_ask' if body['purpose'] == 'initiative' or reading['status'] == 'outcome_unknown'
-                   else ('apply_silently' if automatic else 'on_request'))
+            use = _record_use(item, reading, body['purpose'])
             block = {'kind': 'preference' if preference else 'episode', 'text': _text(fact, reading), 'time': reading,
                      'evidence': item['basis'], 'area': item['area'], 'use': use,
                      'record_id': item['record_id'], 'record_rev': item['record_rev']}

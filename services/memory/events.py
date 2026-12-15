@@ -2,6 +2,8 @@
 from hashlib import sha256
 import json
 
+import psycopg
+
 from services.memory.policies import lock_authorized_session
 from services.memory.scope import ContactNotAuthorized, lock_current_identity
 from services.memory.sessions import IdempotencyConflict, new_id
@@ -178,11 +180,17 @@ def append_event(connection, identity, session_id, body, key, *, profile_baselin
                 _turn_action(connection, session_id, event)
                 seq, service_id = last_seq + 1, new_id('src')
                 connection.execute('''UPDATE memory_sessions SET last_seq=%s WHERE session_id=%s''', (seq, session_id))
-                connection.execute('''INSERT INTO memory_event_sources
-                  (app_id,tenant_id,user_id,persona_id,principal,scene_key,branch,source_id,
-                   service_id,session_id,seq,turn_id,current_rev)
-                  VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)''',
-                  source_key + (service_id, session_id, seq, meta['turn_id'], meta['source_rev']))
+                try:
+                    connection.execute('''INSERT INTO memory_event_sources
+                      (app_id,tenant_id,user_id,persona_id,principal,scene_key,branch,source_id,
+                       service_id,session_id,seq,turn_id,current_rev)
+                      VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)''',
+                      source_key + (service_id, session_id, seq, meta['turn_id'], meta['source_rev']))
+                except psycopg.Error as error:
+                    # Migration 0100 checks unseen IDs inside INSERT, without an extra round trip.
+                    if error.sqlstate == 'PVR01':
+                        raise StaleContext() from None
+                    raise
             connection.execute('''INSERT INTO memory_event_revisions
               (app_id,tenant_id,user_id,persona_id,principal,scene_key,branch,source_id,source_rev,event_id,event,event_hash)
               VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s::jsonb,%s)''',
