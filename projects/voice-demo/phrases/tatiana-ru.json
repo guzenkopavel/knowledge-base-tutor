@@ -1,0 +1,142 @@
+{
+  "phrases": [
+    {
+      "id": "ugu",
+      "text": "Угу.",
+      "when": "Короткий отклик внимательного слушателя; без согласия с неизвестным фактом. Не для тяжёлой темы или просьбы не перебивать.",
+      "family": "acknowledge",
+      "intent": "hum",
+      "language": "ru",
+      "register": "neutral",
+      "purpose": "either",
+      "whileListening": "acknowledge",
+      "recordings": [
+        {
+          "provider": "mistral",
+          "model": "voxtral-mini-tts-3-0",
+          "voice": "voice_3132",
+          "language": "auto",
+          "parametersHash": "ffa334f2dfbd5c9d9354fb8ae8d2c48fa6639467696d2f51a93948fc166b338b",
+          "sourceHash": "13a6006bf54ab8fff6c22d3e6c54178d74397498bef4da9135ff73d21573a49e",
+          "recipe": {
+            "id": "mistral.ugu",
+            "version": 1
+          },
+          "file": "acb66e17dfcd8f90180ca531f85f73f333b37236ad0a96ee253d3b5ea77c75e8.wav",
+          "sha256": "45fb9d41a195c7d5331458709681e70aa062c4ba22e9f30980c3205dc426f449",
+          "durationMs": 640,
+          "sampleRate": 24000,
+          "status": "candidate",
+          "source": "Explicit offline generation via voice:phrases; 2026-12-09T14:59:42.021Z"
+        },
+        {
+          "provider": "mistral",
+          "model": "voxtral-mini-tts-3-0",
+          "voice": "voice_3132",
+          "language": "auto",
+          "parametersHash": "86d493e50646ef6bd3ddd1db5db616d4cc6686da9987f7693cae603802734e43",
+          "sourceHash": "13a6006bf54ab8fff6c22d3e6c54178d74397498bef4da9135ff73d21573a49e",
+          "recipe": {
+            "id": "mistral.ugu",
+            "version": 1
+          },
+          "file": "df11cd06e77f72dd1385158a6bd5cfc0d67071da1c02a403fc820c3df252ebd5.wav",
+          "sha256": "e96fbc9b5534fd00fc75115972e520cca59c73fe77ea037c79780631e9eb308e",
+          "durationMs": 1040,
+          "sampleRate": 24000,
+          "status": "candidate",
+          "source": "Explicit offline generation via voice:phrases; 2026-12-09T15:03:10.297Z"
+        }
+      ]
+    },
+    {
+      "id": "consider",
+      "text": "Эм.",
+      "when": "Действительно неоднозначный выбор: короткая заминка перед обдуманным ответом. Не для простой справки, приветствия или повторения на каждом ходе.",
+      "family": "thinking",
+      "intent": "thinking",
+      "language": "multilingual",
+      "register": "neutral",
+      "purpose": "waiting",
+      "recordings": [
+        {
+          "provider": "mistral",
+          "model": "voxtral-mini-tts-3-0",
+          "voice": "voice_3132",
+          "language": "auto",
+          "parametersHash": "ffa334f2dfbd5c9d9354fb8ae8d2c48fa6639467696d2f51a93948fc166b338b",
+          "sourceHash": "2d38748929f03e0e3288b5b6a3b7642d5ec9c6f0dd842e60df3249e57adf9954",
+          "recipe": {
+            "id": "mistral.um",
+            "version": 1
+          },
+          "file": "e7051db7169600a6a302316d5be9d96f3d63a7e90bf72a36ab490252570c7cb6.wav",
+          "sha256": "8fce92aee5fd1e03e2ffa50b404574ea56dafaa941349bd71f73b39ec8748890",
+          "durationMs": 880,
+          "sampleRate": 24000,
+          "status": "candidate",
+          "source": "Explicit offline generation via voice:phrases; 2026-12-09T14:59:44.246Z"
+        },
+        {
+          "provider": "mistral",
+          "model": "voxtral-mini-tts-3-0",
+          "voice": "voice_3132",
+          "language": "auto",
+          "parametersHash": "86d493e50646ef6bd3ddd1db5db616d4cc6686da9987f7693cae603802734e43",
+          "sourceHash": "2d38748929f03e0e3288b5b6a3b7642d5ec9c6f0dd842e60df3249e57adf9954",
+          "recipe": {
+            "id": "mistral.um",
+            "version": 1
+          },
+          "file": "5c2050d308aa134af9b3f9855262a484f2b086f3cab5795c162fb8c94476c3a8.wav",
+          "sha256": "3ea75f5b0d441a2bc045fd86161b1755e66baa7054c13b3204578e4e00181677",
+          "durationMs": 960,
+          "sampleRate": 24000,
+          "status": "candidate",
+          "source": "Explicit offline generation via voice:phrases; 2026-12-09T15:03:11.231Z"
+        }
+      ]
+    },
+    {
+      "id": "chuckle",
+      "text": "Ха.",
+      "when": "Явный общий безобидный юмор; собеседник шутит и короткий смешок уместен. Не для серьёзной, грустной, опасной или неясной темы.",
+      "family": "laugh",
+      "intent": "short_laugh",
+      "language": "multilingual",
+      "register": "neutral",
+      "purpose": "either",
+      "whileListening": "laugh",
+      "recordings": [
+        {
+          "provider": "mistral",
+          "model": "voxtral-mini-tts-3-0",
+          "voice": "voice_3132",
+          "language": "auto",
+          "parametersHash": "86d493e50646ef6bd3ddd1db5db616d4cc6686da9987f7693cae603802734e43",
+          "sourceHash": "0d8d7917c48dcbd8087c8e0363e97ab74ece49ff38e8c66645459f79ad142273",
+          "recipe": {
+            "id": "mistral.chuckle",
+            "version": 2
+          },
+          "file": "caf8319029fcf437a18ab0e86d96ff76cdca518a3f1ca7daba7a172f276fe931.wav",
+          "sha256": "36889289e26851fa8a23cb8478059f46a433136d0d346a83c763f985c8969f0d",
+          "durationMs": 560,
+          "sampleRate": 24000,
+          "status": "candidate",
+          "source": "Explicit offline generation via voice:phrases; 2026-12-09T15:02:26.625Z"
+        }
+      ]
+    },
+    {
+      "id": "relief",
+      "text": "Уф.",
+      "when": "Явное облегчение после благополучной развязки. Без горя, опасности или недовольства собеседником.",
+      "family": "sigh",
+      "intent": "sigh",
+      "language": "multilingual",
+      "register": "neutral",
+      "purpose": "waiting"
+    }
+  ]
+}

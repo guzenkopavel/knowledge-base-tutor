@@ -1,0 +1,595 @@
+{
+  "phrases": [
+    {
+      "id": "compare",
+      "text": "Давай сравним.",
+      "when": "Просят сравнить два или больше вариантов.",
+      "family": "thinking",
+      "intent": "verbal",
+      "language": "ru",
+      "register": "neutral",
+      "purpose": "waiting",
+      "recordings": [
+        {
+          "provider": "grok",
+          "model": "grok-voice-tts",
+          "voice": "carina",
+          "language": "auto",
+          "parametersHash": "4cdf1c2c3b5d20701d2270e041f4595b52ae8900ce473f353cd709b86f477fcd",
+          "sourceHash": "c04681fe5dfd35c7e9651cabfc7ae9bb1a262c0d526f435d61f29e826d31af7e",
+          "recipe": {
+            "id": "ordinary",
+            "version": 1
+          },
+          "file": "43d04eefa29a6acfefe729d15ebfe25c9c039929375c0f953b66e27f8f17f533.wav",
+          "sha256": "89364f257f06faf13b5614fffe77c9a3783261a23e83a021e496d6c25ff3f0c9",
+          "durationMs": 1257,
+          "sampleRate": 24000,
+          "status": "approved",
+          "source": "Human audition in Codex chat, 2026-12-07: «М-м не нравится, всё сотальное ок». Samples: listening rejected; chuckle and compare approved. Historical Carina recording; WAV unchanged.",
+          "reviewer": "Владелец проекта",
+          "reviewedAt": "2026-12-07T12:57:43Z"
+        }
+      ]
+    },
+    {
+      "id": "difference",
+      "text": "Посмотрим, в чём разница.",
+      "when": "Просят объяснить различия между вещами или подходами.",
+      "family": "thinking",
+      "intent": "verbal",
+      "language": "ru",
+      "register": "neutral",
+      "purpose": "waiting",
+      "recordings": [
+        {
+          "provider": "grok",
+          "model": "grok-voice-tts",
+          "voice": "carina",
+          "language": "auto",
+          "parametersHash": "4cdf1c2c3b5d20701d2270e041f4595b52ae8900ce473f353cd709b86f477fcd",
+          "sourceHash": "a219f5bfc67d3f0199722a05b94b389e58f2b6d60f6e68ae98da4c52d55f4a0f",
+          "recipe": {
+            "id": "ordinary",
+            "version": 1
+          },
+          "file": "73903c152909e7cd8833081810f827f650e11906c569e1a10a8f5e3bc40973c4.wav",
+          "sha256": "be36cee4e919881d252e87c71554ff2ced2a7615e95bf4988f0bb68b262fcd42",
+          "durationMs": 1562,
+          "sampleRate": 24000,
+          "status": "candidate",
+          "source": "Historical Carina cache imported 2026-12-07; no human approval for the new voice-expression pilot is inferred."
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "text": "Давай по порядку.",
+      "when": "Просят разобрать последовательность действий или дать пошаговый план.",
+      "family": "thinking",
+      "intent": "verbal",
+      "language": "ru",
+      "register": "neutral",
+      "purpose": "waiting",
+      "recordings": [
+        {
+          "provider": "grok",
+          "model": "grok-voice-tts",
+          "voice": "carina",
+          "language": "auto",
+          "parametersHash": "4cdf1c2c3b5d20701d2270e041f4595b52ae8900ce473f353cd709b86f477fcd",
+          "sourceHash": "8ce628d640f3fa1427e1c77f04e0f80721c5f94eae86a8f9e19b1c8540e25394",
+          "recipe": {
+            "id": "ordinary",
+            "version": 1
+          },
+          "file": "1f665de29c27517b9f6b375469124147a0eb27542192329a9e2e351605c1132a.wav",
+          "sha256": "d2b317e60aea4c2b1cf536a251500db4a737518ac35e6f0c95219c23cbc6742e",
+          "durationMs": 1257,
+          "sampleRate": 24000,
+          "status": "candidate",
+          "source": "Historical Carina cache imported 2026-12-07; no human approval for the new voice-expression pilot is inferred."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "text": "Прикинем, с чего начать.",
+      "when": "Просят помочь начать проект, освоить занятие или наметить первые шаги.",
+      "family": "thinking",
+      "intent": "verbal",
+      "language": "ru",
+      "register": "neutral",
+      "purpose": "waiting",
+      "recordings": [
+        {
+          "provider": "grok",
+          "model": "grok-voice-tts",
+          "voice": "carina",
+          "language": "auto",
+          "parametersHash": "4cdf1c2c3b5d20701d2270e041f4595b52ae8900ce473f353cd709b86f477fcd",
+          "sourceHash": "a7513a2f28a1b11d95f97c153a23ca5743e370370fe9c69d34b4f7c88fe5ce27",
+          "recipe": {
+            "id": "ordinary",
+            "version": 1
+          },
+          "file": "da3e6050a791d1ff66df0f51521325888f1f14240ad136aa2dffcdf6bd682109.wav",
+          "sha256": "63df2f05e2d4a63c620b03de952f6555c6670707f1d26600f2df0b7d34bff65c",
+          "durationMs": 1562,
+          "sampleRate": 24000,
+          "status": "candidate",
+          "source": "Historical Carina cache imported 2026-12-07; no human approval for the new voice-expression pilot is inferred."
+        }
+      ]
+    },
+    {
+      "id": "explain",
+      "text": "Давай разберёмся.",
+      "when": "Хотят понять сложную тему или причину явления.",
+      "family": "thinking",
+      "intent": "verbal",
+      "language": "ru",
+      "register": "neutral",
+      "purpose": "waiting",
+      "recordings": [
+        {
+          "provider": "grok",
+          "model": "grok-voice-tts",
+          "voice": "carina",
+          "language": "auto",
+          "parametersHash": "4cdf1c2c3b5d20701d2270e041f4595b52ae8900ce473f353cd709b86f477fcd",
+          "sourceHash": "8deed39d155e0e33f12fc2dc4716b0ff40770980ce910070cb8fbe009aaf7acd",
+          "recipe": {
+            "id": "ordinary",
+            "version": 1
+          },
+          "file": "bec8fc9331ae8fe908e97a015d10a986ca23f78ee7193953520b78f61dcda7c4.wav",
+          "sha256": "3ac8935381ed8c68227db312e099076a15b06c962fd40f0fe2cc77c249e2be0a",
+          "durationMs": 1257,
+          "sampleRate": 24000,
+          "status": "candidate",
+          "source": "Historical Carina cache imported 2026-12-07; no human approval for the new voice-expression pilot is inferred."
+        }
+      ]
+    },
+    {
+      "id": "details",
+      "text": "Попробую объяснить попроще.",
+      "when": "Явно просят объяснить сложное простыми словами.",
+      "family": "thinking",
+      "intent": "verbal",
+      "language": "ru",
+      "register": "neutral",
+      "purpose": "waiting",
+      "recordings": [
+        {
+          "provider": "grok",
+          "model": "grok-voice-tts",
+          "voice": "carina",
+          "language": "auto",
+          "parametersHash": "4cdf1c2c3b5d20701d2270e041f4595b52ae8900ce473f353cd709b86f477fcd",
+          "sourceHash": "1f5e7cbe895c72c23629fd1303481f76419218594a4e998d2682468b98e1d4ac",
+          "recipe": {
+            "id": "ordinary",
+            "version": 1
+          },
+          "file": "c52f421742b8b76855ea62f8ddd83f4509da47e348c674a990d1c0f5b284a418.wav",
+          "sha256": "a9037562296305b07b415fc4e9e65be22a4093e86a3393e736ebcd18d1e100a0",
+          "durationMs": 1867,
+          "sampleRate": 24000,
+          "status": "candidate",
+          "source": "Historical Carina cache imported 2026-12-07; no human approval for the new voice-expression pilot is inferred."
+        }
+      ]
+    },
+    {
+      "id": "options",
+      "text": "Подумаем, какие есть варианты.",
+      "when": "Просят предложить несколько идей, способов или рекомендаций.",
+      "family": "thinking",
+      "intent": "verbal",
+      "language": "ru",
+      "register": "neutral",
+      "purpose": "waiting",
+      "recordings": [
+        {
+          "provider": "grok",
+          "model": "grok-voice-tts",
+          "voice": "carina",
+          "language": "auto",
+          "parametersHash": "4cdf1c2c3b5d20701d2270e041f4595b52ae8900ce473f353cd709b86f477fcd",
+          "sourceHash": "bbbb26db63013b7911bf46bd57e8a819fc802b28d762d4dfd0507ba54972323d",
+          "recipe": {
+            "id": "ordinary",
+            "version": 1
+          },
+          "file": "8c886308ea183b7e82f70e0eaff7eb9f9872d535ccb6afd4f9a1f27cede4ff93.wav",
+          "sha256": "490a58479a2b22dc8474e3529b053568763b4b4c67fc65064f73b40be1207e46",
+          "durationMs": 1867,
+          "sampleRate": 24000,
+          "status": "candidate",
+          "source": "Historical Carina cache imported 2026-12-07; no human approval for the new voice-expression pilot is inferred."
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "text": "Подберу пример.",
+      "when": "Просят содержательный пример или аналогию.",
+      "family": "thinking",
+      "intent": "verbal",
+      "language": "ru",
+      "register": "neutral",
+      "purpose": "waiting",
+      "recordings": [
+        {
+          "provider": "grok",
+          "model": "grok-voice-tts",
+          "voice": "carina",
+          "language": "auto",
+          "parametersHash": "4cdf1c2c3b5d20701d2270e041f4595b52ae8900ce473f353cd709b86f477fcd",
+          "sourceHash": "674c8c742b0be1e802b4f3e5c5909868e91f1b980b7a3b67c32d190bdb7ec87b",
+          "recipe": {
+            "id": "ordinary",
+            "version": 1
+          },
+          "file": "b2067c6cfa8f50ed18e0e8608157ddf4182883afebaf45633f7b215bfa004487.wav",
+          "sha256": "091ef57cafa885e997e000dacbf8a2d2d8c3eb83a2d8aacefba41854b26536c8",
+          "durationMs": 1257,
+          "sampleRate": 24000,
+          "status": "candidate",
+          "source": "Historical Carina cache imported 2026-12-07; no human approval for the new voice-expression pilot is inferred."
+        }
+      ]
+    },
+    {
+      "id": "weigh",
+      "text": "Давай взвесим.",
+      "when": "Нужна помощь с выбором, преимуществами и недостатками решения.",
+      "family": "thinking",
+      "intent": "verbal",
+      "language": "ru",
+      "register": "neutral",
+      "purpose": "waiting",
+      "recordings": [
+        {
+          "provider": "grok",
+          "model": "grok-voice-tts",
+          "voice": "carina",
+          "language": "auto",
+          "parametersHash": "4cdf1c2c3b5d20701d2270e041f4595b52ae8900ce473f353cd709b86f477fcd",
+          "sourceHash": "78fdd49acb6d1321b892c749edd5f2246f745948b2ec2cc07f12e38998b3bc5a",
+          "recipe": {
+            "id": "ordinary",
+            "version": 1
+          },
+          "file": "d215c6372c2d46fe4e84f570e7f0faa4b682e470134f0b503943813100247555.wav",
+          "sha256": "5a61347cda4ef28871fe0062baefce7e3f5a0293adb5f33b8343b11112581c1f",
+          "durationMs": 1257,
+          "sampleRate": 24000,
+          "status": "candidate",
+          "source": "Historical Carina cache imported 2026-12-07; no human approval for the new voice-expression pilot is inferred."
+        }
+      ]
+    },
+    {
+      "id": "think",
+      "waitingFallback": true,
+      "text": "Дай секунду подумать.",
+      "when": "Задан сложный открытый вопрос, требующий размышления, остальные реакции подходят хуже.",
+      "family": "thinking",
+      "intent": "verbal",
+      "language": "ru",
+      "register": "neutral",
+      "purpose": "waiting",
+      "recordings": [
+        {
+          "provider": "grok",
+          "model": "grok-voice-tts",
+          "voice": "carina",
+          "language": "auto",
+          "parametersHash": "4cdf1c2c3b5d20701d2270e041f4595b52ae8900ce473f353cd709b86f477fcd",
+          "sourceHash": "02341f38a1ca908f45e3b781ee7e947a9f754ed063b2627b2d513966c9c45dea",
+          "recipe": {
+            "id": "ordinary",
+            "version": 1
+          },
+          "file": "f6622f061d8bbc25a96f33ee5055b385a10a96bf52bd9fc7b4f5ede4fbb6c46a.wav",
+          "sha256": "86b57c126daa8f86332a34249959eea91a03b83d0de2624a15b5a09d12eed9c2",
+          "durationMs": 1562,
+          "sampleRate": 24000,
+          "status": "candidate",
+          "source": "Historical Carina cache imported 2026-12-07; no human approval for the new voice-expression pilot is inferred."
+        }
+      ]
+    },
+    {
+      "id": "chuckle",
+      "whileListening": "laugh",
+      "text": "(тихий смешок)",
+      "when": "Собеседник добродушно смеётся или явно приглашает посмеяться вместе над безобидной шуткой. Исключить чужую боль, неловкость, нервный смех и насмешку.",
+      "vocalTag": "laugh",
+      "delivery": "Тихий, тёплый и заразительный смешок в ответ на удачную шутку. Два-три коротких звонких ха-ха, без слов.",
+      "family": "laugh",
+      "intent": "short_laugh",
+      "language": "multilingual",
+      "register": "neutral",
+      "purpose": "either",
+      "recordings": [
+        {
+          "provider": "grok",
+          "model": "grok-voice-tts",
+          "voice": "carina",
+          "language": "auto",
+          "parametersHash": "4cdf1c2c3b5d20701d2270e041f4595b52ae8900ce473f353cd709b86f477fcd",
+          "sourceHash": "a5598b537123439ce26b45d32d1c3aefdecaa623c9b2a6f91d603412c66dcbd1",
+          "recipe": {
+            "id": "grok.chuckle",
+            "version": 1
+          },
+          "file": "2d2c05ce5c837055b7bacbac6aff65d2347ad796de9fab9397774d552616868f.wav",
+          "sha256": "86ba5988d821ff75deac4882e9ea3acb2a7fc70bf86c8bf327c7cd863399598a",
+          "durationMs": 952,
+          "sampleRate": 24000,
+          "status": "approved",
+          "source": "Human audition in Codex chat, 2026-12-07: «М-м не нравится, всё сотальное ок». Samples: listening rejected; chuckle and compare approved. Historical Carina recording; WAV unchanged.",
+          "reviewer": "Владелец проекта",
+          "reviewedAt": "2026-12-07T12:57:43Z"
+        }
+      ]
+    },
+    {
+      "id": "hmm",
+      "text": "Хм.",
+      "when": "В разговоре прозвучало любопытное наблюдение или неожиданный поворот и уместна тихая задумчивая пауза.",
+      "delivery": "A short thoughtful closed-mouth hum. Relaxed, curious, subtle and low; no other words.",
+      "family": "thinking",
+      "intent": "thinking",
+      "language": "multilingual",
+      "register": "neutral",
+      "purpose": "waiting",
+      "recordings": [
+        {
+          "provider": "grok",
+          "model": "grok-voice-tts",
+          "voice": "carina",
+          "language": "auto",
+          "parametersHash": "4cdf1c2c3b5d20701d2270e041f4595b52ae8900ce473f353cd709b86f477fcd",
+          "sourceHash": "ba491748593e2d87658e7707de06a45cf0d154b63d7eae8f0527fbad9f908433",
+          "recipe": {
+            "id": "grok.soft",
+            "version": 1
+          },
+          "file": "b2005659a761effcaddcca178425f54c4cfa4553d289571ca273e765cc1a3b0e.wav",
+          "sha256": "2c5cb3930fb08d0ff6c5cf859d2a6f51c0cf8a05bea3676adcd42f4c41198e42",
+          "durationMs": 648,
+          "sampleRate": 24000,
+          "status": "candidate",
+          "source": "Historical Carina cache imported 2026-12-07; no human approval for the new voice-expression pilot is inferred."
+        }
+      ]
+    },
+    {
+      "id": "listening",
+      "whileListening": "acknowledge",
+      "text": "М-м.",
+      "when": "Собеседник делится обыкновенным впечатлением или хочет просто поболтать. Короткий тёплый отклик внимательного слушателя здесь естественен.",
+      "delivery": "One short, warm, attentive closed-mouth mm. No question, no theatrical emphasis.",
+      "family": "acknowledge",
+      "intent": "hum",
+      "language": "multilingual",
+      "register": "neutral",
+      "purpose": "either",
+      "recordings": [
+        {
+          "provider": "grok",
+          "model": "grok-voice-tts",
+          "voice": "carina",
+          "language": "auto",
+          "parametersHash": "4cdf1c2c3b5d20701d2270e041f4595b52ae8900ce473f353cd709b86f477fcd",
+          "sourceHash": "f83b792f9b514f9206bed458e72731d2b0f83862d935acf2e5e4fedfe6a35c58",
+          "recipe": {
+            "id": "grok.soft",
+            "version": 1
+          },
+          "file": "3a2274ffd150b9102377bb9dae8063a723ee02da0f59137f85e85ccca322f4d5.wav",
+          "sha256": "821ece11745fd39211edbaae1e74d2eee3559121c849a483275fd80faffcf85b",
+          "durationMs": 952,
+          "sampleRate": 24000,
+          "status": "rejected",
+          "source": "Human audition in Codex chat, 2026-12-07: «М-м не нравится, всё сотальное ок». Samples: listening rejected; chuckle and compare approved. Historical Carina recording; WAV unchanged.",
+          "reviewer": "Владелец проекта",
+          "reviewedAt": "2026-12-07T12:57:43Z"
+        }
+      ]
+    },
+    {
+      "id": "realized",
+      "text": "А-а, понятно.",
+      "when": "Собеседник пояснил недоразумение или уточнил деталь, и теперь его смысл стал понятнее.",
+      "delivery": "A quick understated sound of recognition, as if something just clicked.",
+      "family": "acknowledge",
+      "intent": "verbal",
+      "language": "ru",
+      "register": "neutral",
+      "purpose": "waiting",
+      "recordings": [
+        {
+          "provider": "grok",
+          "model": "grok-voice-tts",
+          "voice": "carina",
+          "language": "auto",
+          "parametersHash": "4cdf1c2c3b5d20701d2270e041f4595b52ae8900ce473f353cd709b86f477fcd",
+          "sourceHash": "44235799c1b9a11274eaf2e9672d10a8e43763766c928397ad5817825f297da8",
+          "recipe": {
+            "id": "grok.soft",
+            "version": 1
+          },
+          "file": "c930735873e4e83926c5716c53764c57a5280dc501f02472c899b6db9c789f52.wav",
+          "sha256": "1863dc473c3a02210b137b9c94b709d46990bb92abe4c5d3387fcc4152aad029",
+          "durationMs": 1562,
+          "sampleRate": 24000,
+          "status": "candidate",
+          "source": "Historical Carina cache imported 2026-12-07; no human approval for the new voice-expression pilot is inferred."
+        }
+      ]
+    },
+    {
+      "id": "surprise",
+      "text": "Ого.",
+      "when": "Делится приятной неожиданностью или безобидной удивительной новостью.",
+      "delivery": "A small, warm note of genuine surprise. Brief and understated.",
+      "family": "acknowledge",
+      "intent": "verbal",
+      "language": "ru",
+      "register": "neutral",
+      "purpose": "waiting",
+      "recordings": [
+        {
+          "provider": "grok",
+          "model": "grok-voice-tts",
+          "voice": "carina",
+          "language": "auto",
+          "parametersHash": "4cdf1c2c3b5d20701d2270e041f4595b52ae8900ce473f353cd709b86f477fcd",
+          "sourceHash": "bf5460a4571986ced0a6cbc7575e4e780456a79b212d66eb01a387bb778a32ec",
+          "recipe": {
+            "id": "grok.soft",
+            "version": 1
+          },
+          "file": "f55845ad2e6b8d40db3a74df73f4770062e3f800175839e29d04f7c96e87ab25.wav",
+          "sha256": "30b1335843080aaf5e11f734671d35c4b3b7d55f130da7b73689353686636314",
+          "durationMs": 952,
+          "sampleRate": 24000,
+          "status": "candidate",
+          "source": "Historical Carina cache imported 2026-12-07; no human approval for the new voice-expression pilot is inferred."
+        }
+      ]
+    },
+    {
+      "id": "relief",
+      "text": "Уф.",
+      "when": "Собеседник делится облегчением после благополучной развязки. Короткий дружеский выдох в ответ естественен.",
+      "delivery": "One quiet breath of sympathetic relief; gentle and brief.",
+      "family": "sigh",
+      "intent": "sigh",
+      "language": "multilingual",
+      "register": "neutral",
+      "purpose": "waiting",
+      "recordings": [
+        {
+          "provider": "grok",
+          "model": "grok-voice-tts",
+          "voice": "carina",
+          "language": "auto",
+          "parametersHash": "4cdf1c2c3b5d20701d2270e041f4595b52ae8900ce473f353cd709b86f477fcd",
+          "sourceHash": "6f62b1d1974b742b92d009606029f0bb5c4a0324cc5fac497f4945c0af68af23",
+          "recipe": {
+            "id": "grok.soft",
+            "version": 1
+          },
+          "file": "4dfe1c621e09788f8f6073be010317e4dbd87bfa972493a2999165e7c4701bd2.wav",
+          "sha256": "39d5b4cc18b1d15278857971e0c5fbe99a7ccc65bc0835710e4cd0dad1b7f8ad",
+          "durationMs": 648,
+          "sampleRate": 24000,
+          "status": "candidate",
+          "source": "Historical Carina cache imported 2026-12-07; no human approval for the new voice-expression pilot is inferred."
+        }
+      ]
+    },
+    {
+      "id": "story",
+      "text": "Ну, слушай.",
+      "when": "Предлагает рассказать что-нибудь интересное, историю или говорит, что хочет просто послушать собеседницу.",
+      "delivery": "A conversational storyteller leaning in, quietly, as if starting a short anecdote.",
+      "family": "thinking",
+      "intent": "verbal",
+      "language": "ru",
+      "register": "informal",
+      "purpose": "waiting",
+      "recordings": [
+        {
+          "provider": "grok",
+          "model": "grok-voice-tts",
+          "voice": "carina",
+          "language": "auto",
+          "parametersHash": "4cdf1c2c3b5d20701d2270e041f4595b52ae8900ce473f353cd709b86f477fcd",
+          "sourceHash": "b2b7d467397f3cee914a2ed6d9a5d74a847c8d2c48fdecac056edec6b00b65e0",
+          "recipe": {
+            "id": "grok.soft",
+            "version": 1
+          },
+          "file": "c0d2ac4cae7eeadbb022da9e5274e6fcdaa0786375d9be2de92aaba4ef7606d7.wav",
+          "sha256": "fc56306d50981eca555699ce500b51a5d74e200f42b5ba25bc6f95b3f53a213d",
+          "durationMs": 1562,
+          "sampleRate": 24000,
+          "status": "candidate",
+          "source": "Historical Carina cache imported 2026-12-07; no human approval for the new voice-expression pilot is inferred."
+        }
+      ]
+    },
+    {
+      "id": "ugu",
+      "text": "Угу.",
+      "when": "Короткое спокойное подтверждение, что слушаешь собеседника; без согласия с неизвестным фактом. Не для тяжёлой темы, приказа или просьбы не перебивать.",
+      "family": "acknowledge",
+      "intent": "hum",
+      "language": "ru",
+      "register": "neutral",
+      "purpose": "either",
+      "whileListening": "acknowledge",
+      "recordings": [
+        {
+          "provider": "grok",
+          "model": "grok-voice-tts",
+          "voice": "carina",
+          "language": "auto",
+          "parametersHash": "4cdf1c2c3b5d20701d2270e041f4595b52ae8900ce473f353cd709b86f477fcd",
+          "sourceHash": "d5c898a47d5cae4763ba81b5a493c93a4003ef25d1420031dae7b0ee643c8d7d",
+          "recipe": {
+            "id": "grok.soft",
+            "version": 1
+          },
+          "file": "1d764c7b0f0440b9dc0f2ec0834833ed66dc19ae729335d5e7976cb187658989.wav",
+          "sha256": "21748732611984b9f7ba912b824a5cf5c46523e6c2af1122b452e2ef75044f9c",
+          "durationMs": 648,
+          "sampleRate": 24000,
+          "status": "approved",
+          "source": "Human audition in Codex chat, 2026-12-07: explicit selection «Угу» instead of the rejected listening «м-м». Generated candidate approved unchanged; ага not selected.",
+          "reviewer": "Владелец проекта",
+          "reviewedAt": "2026-12-07T13:14:46Z"
+        }
+      ]
+    },
+    {
+      "id": "aga",
+      "text": "Ага.",
+      "when": "Короткое спокойное подтверждение, что слушаешь собеседника; без согласия с неизвестным фактом. Не для тяжёлой темы, приказа или просьбы не перебивать.",
+      "family": "acknowledge",
+      "intent": "hum",
+      "language": "ru",
+      "register": "neutral",
+      "purpose": "either",
+      "whileListening": "acknowledge",
+      "recordings": [
+        {
+          "provider": "grok",
+          "model": "grok-voice-tts",
+          "voice": "carina",
+          "language": "auto",
+          "parametersHash": "4cdf1c2c3b5d20701d2270e041f4595b52ae8900ce473f353cd709b86f477fcd",
+          "sourceHash": "c9c8d389c2e35f202b6fc7f82f39663791fe37cbff81ba31b36797f01f0beb20",
+          "recipe": {
+            "id": "grok.soft",
+            "version": 1
+          },
+          "file": "529c8b185b4c575515a8b53fdaf991b5db250a9d42f733bb735ae6ee2a5b4f68.wav",
+          "sha256": "9296ae5278bb73864af9d9789a9fa4160c8b67c6f40a9fecf7cccced13381072",
+          "durationMs": 952,
+          "sampleRate": 24000,
+          "status": "candidate",
+          "source": "Explicit offline generation via voice:phrases; 2026-12-07T13:12:33.206Z"
+        }
+      ]
+    }
+  ]
+}

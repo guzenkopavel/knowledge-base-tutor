@@ -1,0 +1,14 @@
+[project]
+name = "voice-analysis"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["faster-whisper==1.2.1", "websockets==15.0.1"]
+
+[dependency-groups]
+dev = ["pytest==8.4.2", "pytest-asyncio==1.2.0"]
+acoustic = ["torch==2.8.0", "torchaudio==2.8.0", "speechbrain==1.0.3", "einops==0.8.1", "requests==2.32.5"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_mode = "auto"

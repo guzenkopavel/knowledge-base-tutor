@@ -43,6 +43,8 @@ build/
 coverage/
 .nyc_output/
 *.tsbuildinfo
+# Editorial voice assets shipped with the service
+!/services/voice-api/assets/qwen3-1.7b-serena-ru-pcm24k-v1/*.pcm
 playwright-report/
 test-results/
 
@@ -82,3 +84,7 @@ venv/
 .aider.chat.history.md
 .aider.input.history
 .aider.tags.cache.v*
+
+# Local browser evidence, including synthetic test audio
+/output/playwright/
+/.playwright-cli/

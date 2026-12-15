@@ -1,0 +1,38 @@
+{
+  "name": "voice-platform",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "workspaces": [
+    "apps/voice-web",
+    "services/voice-api",
+    "packages/voice-protocol"
+  ],
+  "scripts": {
+    "build": "npm run build -w @voice/web",
+    "check": "npm run check --workspaces --if-present",
+    "start": "npm run build && node --env-file-if-exists=.env --import tsx scripts/run-voice.ts",
+    "start:api": "node --env-file-if-exists=.env --import tsx services/voice-api/src/index.ts",
+    "test": "npm test --workspaces --if-present",
+    "test:voice": "uv run --locked --directory services/voice-input pytest -q",
+    "test:analysis": "uv run --locked --directory services/voice-analysis pytest -q",
+    "voice:prepare-alignment": "uv run --locked --directory services/voice-analysis python -m voice_analysis.prepare",
+    "voice:prepare-laughter": "uv run --locked --directory services/voice-input python -m voice_input.laughter",
+    "voice:prepare-stt": "uv run --locked --directory services/voice-input python -m voice_input --prepare-stt",
+    "voice:doctor": "uv run --locked --directory services/voice-input python -m voice_input --doctor",
+    "check:providers": "node --env-file-if-exists=.env --import tsx scripts/check-providers.ts",
+    "voice:phrases": "node --env-file-if-exists=.env --import tsx scripts/voice-phrases.ts",
+    "voice:calibrate-jev": "node --import tsx scripts/jev-calibrate.ts",
+    "start:demo": "TTS_PROVIDER=${TTS_PROVIDER:-grok} JEV_MODE=${JEV_MODE:-active} VOICE_PROJECT_CONFIG=projects/voice-demo/project.json npm run start:local",
+    "start:grok": "STT_PROVIDER=grok VOICE_TALKER_MODE=off npm run start:demo",
+    "start:local": "sh scripts/start-local.sh",
+    "start:zonos": "sh scripts/start-zonos.sh"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.9.0"
+  }
+}

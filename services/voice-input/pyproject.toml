@@ -1,0 +1,20 @@
+[project]
+name = "voice-input"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pipecat-ai[deepgram,silero]==1.10.0",
+    "soxr~=1.0.0",
+    "mlx-whisper==0.4.3 ; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "mlx==0.32.5 ; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "vosk==0.3.44 ; sys_platform == 'darwin'",
+    "vosk==0.3.45 ; sys_platform != 'darwin'",
+    "websockets>=13.1,<16",
+    "yandexcloud>=0.360,<1",
+]
+[dependency-groups]
+dev = ["pytest>=8,<10", "pytest-asyncio>=1,<2"]
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_mode = "auto"
