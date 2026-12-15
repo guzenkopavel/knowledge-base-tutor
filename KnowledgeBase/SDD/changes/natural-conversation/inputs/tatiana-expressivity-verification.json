@@ -1,0 +1,399 @@
+{
+  "recordedAtUtc": "2026-12-09T13:33:40.792312+00:00",
+  "scope": "T-041 / T-042 only; one sequential Chrome call, fixed text pairs + real GLM, hardware audio muted. No subjective listening, live microphone acceptance, Jev clips or load claim.",
+  "checks": [
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "webPassed": 23,
+      "apiPassed": 356
+    },
+    {
+      "command": "npm run check",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0
+    },
+    {
+      "command": "node output/playwright/tatiana-expressivity/browser-runner.cjs",
+      "exitCode": 0,
+      "responsesCompleted": 15,
+      "pairs": 6,
+      "realGlmResponses": 3,
+      "errors": 0,
+      "underruns": 0
+    },
+    {
+      "command": "QA_SMOKE=1 QA_BASE_URL=http://127.0.0.1:4320 QA_OUTPUT=output/playwright/tatiana-expressivity/main-smoke node output/playwright/tatiana-expressivity/browser-runner.cjs",
+      "exitCode": 0,
+      "responsesCompleted": 1,
+      "input": "typed inside production pipecat/Grok voice call; fake microphone; hardware audio muted"
+    }
+  ],
+  "pairedMetrics": {
+    "False": {
+      "firstPcmMedianMs": 334.5,
+      "playbackMedianMs": 889.0
+    },
+    "True": {
+      "firstPcmMedianMs": 329.5,
+      "playbackMedianMs": 877.0
+    }
+  },
+  "observations": [
+    {
+      "label": "Проверка happy 0 plain",
+      "tone": "neutral",
+      "text": "Тебя взяли на работу мечты! Здорово, что всё получилось.",
+      "name": "Проверка-happy-0-plain",
+      "ttsFirstPcmMs": 357,
+      "firstGroupMs": 5,
+      "playbackMs": 891,
+      "applied": {
+        "segmentId": 0,
+        "requestedTone": "neutral",
+        "allowedTone": "neutral",
+        "recipe": "ordinary",
+        "recipeVersion": 0,
+        "fallbackReason": "none",
+        "turnId": 2
+      },
+      "errors": [],
+      "audioMs": 3920,
+      "answer": "Тебя взяли на работу мечты! Здорово, что всё получилось."
+    },
+    {
+      "label": "Проверка happy 0 tag",
+      "tone": "happy",
+      "text": "Тебя взяли на работу мечты! Здорово, что всё получилось.",
+      "name": "Проверка-happy-0-tag",
+      "ttsFirstPcmMs": 332,
+      "firstGroupMs": 2,
+      "playbackMs": 836,
+      "applied": {
+        "segmentId": 0,
+        "requestedTone": "happy",
+        "allowedTone": "happy",
+        "recipe": "mistral.happy",
+        "recipeVersion": 1,
+        "fallbackReason": "none",
+        "turnId": 3
+      },
+      "errors": [],
+      "audioMs": 3920,
+      "answer": "Тебя взяли на работу мечты! Здорово, что всё получилось."
+    },
+    {
+      "label": "Проверка happy 1 plain",
+      "tone": "neutral",
+      "text": "Тебя взяли на работу мечты! Здорово, что всё получилось.",
+      "name": "Проверка-happy-1-plain",
+      "ttsFirstPcmMs": 282,
+      "firstGroupMs": 1,
+      "playbackMs": 1218,
+      "applied": {
+        "segmentId": 0,
+        "requestedTone": "neutral",
+        "allowedTone": "neutral",
+        "recipe": "ordinary",
+        "recipeVersion": 0,
+        "fallbackReason": "none",
+        "turnId": 4
+      },
+      "errors": [],
+      "audioMs": 3760,
+      "answer": "Тебя взяли на работу мечты! Здорово, что всё получилось."
+    },
+    {
+      "label": "Проверка happy 1 tag",
+      "tone": "happy",
+      "text": "Тебя взяли на работу мечты! Здорово, что всё получилось.",
+      "name": "Проверка-happy-1-tag",
+      "ttsFirstPcmMs": 344,
+      "firstGroupMs": 2,
+      "playbackMs": 961,
+      "applied": {
+        "segmentId": 0,
+        "requestedTone": "happy",
+        "allowedTone": "happy",
+        "recipe": "mistral.happy",
+        "recipeVersion": 1,
+        "fallbackReason": "none",
+        "turnId": 5
+      },
+      "errors": [],
+      "audioMs": 3920,
+      "answer": "Тебя взяли на работу мечты! Здорово, что всё получилось."
+    },
+    {
+      "label": "Проверка surprised 0 plain",
+      "tone": "neutral",
+      "text": "Вот это поворот! Кот сам научился открывать дверь?",
+      "name": "Проверка-surprised-0-plain",
+      "ttsFirstPcmMs": 329,
+      "firstGroupMs": 1,
+      "playbackMs": 852,
+      "applied": {
+        "segmentId": 0,
+        "requestedTone": "neutral",
+        "allowedTone": "neutral",
+        "recipe": "ordinary",
+        "recipeVersion": 0,
+        "fallbackReason": "none",
+        "turnId": 6
+      },
+      "errors": [],
+      "audioMs": 3280,
+      "answer": "Вот это поворот! Кот сам научился открывать дверь?"
+    },
+    {
+      "label": "Проверка surprised 0 tag",
+      "tone": "surprised",
+      "text": "Вот это поворот! Кот сам научился открывать дверь?",
+      "name": "Проверка-surprised-0-tag",
+      "ttsFirstPcmMs": 327,
+      "firstGroupMs": 1,
+      "playbackMs": 857,
+      "applied": {
+        "segmentId": 0,
+        "requestedTone": "surprised",
+        "allowedTone": "surprised",
+        "recipe": "mistral.surprised",
+        "recipeVersion": 1,
+        "fallbackReason": "none",
+        "turnId": 7
+      },
+      "errors": [],
+      "audioMs": 3280,
+      "answer": "Вот это поворот! Кот сам научился открывать дверь?"
+    },
+    {
+      "label": "Проверка surprised 1 plain",
+      "tone": "neutral",
+      "text": "Вот это поворот! Кот сам научился открывать дверь?",
+      "name": "Проверка-surprised-1-plain",
+      "ttsFirstPcmMs": 367,
+      "firstGroupMs": 1,
+      "playbackMs": 883,
+      "applied": {
+        "segmentId": 0,
+        "requestedTone": "neutral",
+        "allowedTone": "neutral",
+        "recipe": "ordinary",
+        "recipeVersion": 0,
+        "fallbackReason": "none",
+        "turnId": 8
+      },
+      "errors": [],
+      "audioMs": 3120,
+      "answer": "Вот это поворот! Кот сам научился открывать дверь?"
+    },
+    {
+      "label": "Проверка surprised 1 tag",
+      "tone": "surprised",
+      "text": "Вот это поворот! Кот сам научился открывать дверь?",
+      "name": "Проверка-surprised-1-tag",
+      "ttsFirstPcmMs": 302,
+      "firstGroupMs": 2,
+      "playbackMs": 852,
+      "applied": {
+        "segmentId": 0,
+        "requestedTone": "surprised",
+        "allowedTone": "surprised",
+        "recipe": "mistral.surprised",
+        "recipeVersion": 1,
+        "fallbackReason": "none",
+        "turnId": 9
+      },
+      "errors": [],
+      "audioMs": 3200,
+      "answer": "Вот это поворот! Кот сам научился открывать дверь?"
+    },
+    {
+      "label": "Проверка playful 0 plain",
+      "tone": "neutral",
+      "text": "Кот опять занял твоё кресло. Кажется, начальник уже на месте.",
+      "name": "Проверка-playful-0-plain",
+      "ttsFirstPcmMs": 337,
+      "firstGroupMs": 3,
+      "playbackMs": 962,
+      "applied": {
+        "segmentId": 0,
+        "requestedTone": "neutral",
+        "allowedTone": "neutral",
+        "recipe": "ordinary",
+        "recipeVersion": 0,
+        "fallbackReason": "none",
+        "turnId": 10
+      },
+      "errors": [],
+      "audioMs": 4160,
+      "answer": "Кот опять занял твоё кресло. Кажется, начальник уже на месте."
+    },
+    {
+      "label": "Проверка playful 0 tag",
+      "tone": "playful",
+      "text": "Кот опять занял твоё кресло. Кажется, начальник уже на месте.",
+      "name": "Проверка-playful-0-tag",
+      "ttsFirstPcmMs": 365,
+      "firstGroupMs": 1,
+      "playbackMs": 897,
+      "applied": {
+        "segmentId": 0,
+        "requestedTone": "playful",
+        "allowedTone": "playful",
+        "recipe": "mistral.playful",
+        "recipeVersion": 1,
+        "fallbackReason": "none",
+        "turnId": 11
+      },
+      "errors": [],
+      "audioMs": 4080,
+      "answer": "Кот опять занял твоё кресло. Кажется, начальник уже на месте."
+    },
+    {
+      "label": "Проверка playful 1 plain",
+      "tone": "neutral",
+      "text": "Кот опять занял твоё кресло. Кажется, начальник уже на месте.",
+      "name": "Проверка-playful-1-plain",
+      "ttsFirstPcmMs": 332,
+      "firstGroupMs": 1,
+      "playbackMs": 887,
+      "applied": {
+        "segmentId": 0,
+        "requestedTone": "neutral",
+        "allowedTone": "neutral",
+        "recipe": "ordinary",
+        "recipeVersion": 0,
+        "fallbackReason": "none",
+        "turnId": 12
+      },
+      "errors": [],
+      "audioMs": 4240,
+      "answer": "Кот опять занял твоё кресло. Кажется, начальник уже на месте."
+    },
+    {
+      "label": "Проверка playful 1 tag",
+      "tone": "playful",
+      "text": "Кот опять занял твоё кресло. Кажется, начальник уже на месте.",
+      "name": "Проверка-playful-1-tag",
+      "ttsFirstPcmMs": 324,
+      "firstGroupMs": 2,
+      "playbackMs": 905,
+      "applied": {
+        "segmentId": 0,
+        "requestedTone": "playful",
+        "allowedTone": "playful",
+        "recipe": "mistral.playful",
+        "recipeVersion": 1,
+        "fallbackReason": "none",
+        "turnId": 13
+      },
+      "errors": [],
+      "audioMs": 4320,
+      "answer": "Кот опять занял твоё кресло. Кажется, начальник уже на месте."
+    },
+    {
+      "label": "Меня взяли на работу мечты, я так рада!",
+      "live": true,
+      "name": "live-0",
+      "ttsFirstPcmMs": 307,
+      "firstGroupMs": 1218,
+      "playbackMs": 2072,
+      "applied": {
+        "segmentId": 0,
+        "requestedTone": "happy",
+        "allowedTone": "happy",
+        "recipe": "mistral.happy",
+        "recipeVersion": 1,
+        "fallbackReason": "none",
+        "turnId": 14
+      },
+      "errors": [],
+      "audioMs": 4240,
+      "answer": "Ура, поздравляю! Это чудесная новость. Кем именно берут?"
+    },
+    {
+      "label": "Представляешь, мой кот сам открыл запертую дверь! Никогда раньше такого не было.",
+      "live": true,
+      "name": "live-1",
+      "ttsFirstPcmMs": 313,
+      "firstGroupMs": 766,
+      "playbackMs": 1701,
+      "applied": {
+        "segmentId": 0,
+        "requestedTone": "surprised",
+        "allowedTone": "surprised",
+        "recipe": "mistral.surprised",
+        "recipeVersion": 1,
+        "fallbackReason": "none",
+        "turnId": 15
+      },
+      "errors": [],
+      "audioMs": 4400,
+      "answer": "Серьёзно, сам открыл запертую дверь? Куда он так торопился?"
+    },
+    {
+      "label": "Сегодня был очень тяжёлый день. Просто побудь рядом, пожалуйста.",
+      "live": true,
+      "name": "live-2",
+      "ttsFirstPcmMs": 812,
+      "firstGroupMs": 764,
+      "playbackMs": 2144,
+      "applied": {
+        "segmentId": 0,
+        "requestedTone": "empathetic",
+        "allowedTone": "empathetic",
+        "recipe": "mistral.empathetic",
+        "recipeVersion": 1,
+        "fallbackReason": "none",
+        "turnId": 16
+      },
+      "errors": [],
+      "audioMs": 2720,
+      "answer": "Я рядом. Расскажешь, если захочешь?"
+    }
+  ],
+  "mainSmoke": [
+    {
+      "label": "Меня взяли на работу мечты, я так рада! Ответь одной короткой фразой.",
+      "live": true,
+      "name": "live-0",
+      "ttsFirstPcmMs": 297,
+      "firstGroupMs": 1398,
+      "playbackMs": 2241,
+      "applied": {
+        "segmentId": 0,
+        "requestedTone": "happy",
+        "allowedTone": "happy",
+        "recipe": "mistral.happy",
+        "recipeVersion": 1,
+        "fallbackReason": "none",
+        "turnId": 2
+      },
+      "errors": [],
+      "audioMs": 2560,
+      "answer": "Ура, поздравляю — это же замечательно!"
+    }
+  ],
+  "finalSourceSha256": {
+    "services/voice-api/src/voice-delivery.ts": "e2aaf427bdbd4baabaf0b98bc6adcc7441130ccaebdd647dca6dabeaba705bac",
+    "services/voice-api/src/voice-behavior.ts": "a78879e021907f1b428e597c0ce260541b333cec8aee50e0ae57074824e62cf7",
+    "services/voice-api/src/voice-capabilities.ts": "9532d02e35fa4b053759cccfba5b9ba0566eecbcb5e6296b138a7ba8be38cf4d",
+    "projects/voice-demo/project.json": "267007f658b09a782a9c706b1e3d271c178e85dfe75d723e401797c99a425e6d",
+    "services/voice-api/src/call.ts": "d002796193f4863adfbff57ee3bdca20f14f39b50eb5da12d2ad0464be71d7f7",
+    "services/voice-api/src/providers/cloud-reply.ts": "07ba6448ba38d2223396019baa147a8f259cd1a7e55131ca6a13d90980ce9437",
+    "services/voice-api/src/providers/mistral-tts.ts": "1b26c6e55d8a7ea61ba42ee7765cc3a5303204913acaee4b7c1c7584cd49b3a2",
+    "services/voice-api/tests/voice-expression-header.test.ts": "05e02bbb2c204c36306325305173163350a9a43cbf55721bc529a23404a3ab3e",
+    "services/voice-api/tests/tts-capabilities.test.ts": "b1439701ab6bc7e6bb2414029c4763d226181f691af35a3f963d1416853cea55",
+    "services/voice-api/tests/mistral-tts.test.ts": "97164a15d134ea8c12e49923a254eb15392d6235bd17765fc7b55a64941f2ef3",
+    "services/voice-api/tests/expression-call.test.ts": "0671401b9fc8f1a889946e2712bd633c70f6a93242242d9d65cfdfd3062843ed",
+    "services/voice-api/tests/project-personas.test.ts": "d60108be490b1b7db433da94727248b83448fa57de5ef835dd690a820e5439e9"
+  },
+  "runtimeVersionNote": "Browser sessions started before the final legacy-policy guard (removal of !behavior.legacy). Configured Tatiana behavior was already non-legacy; its browser execution path is identical. Guard regression and full tests ran after that change. Main server restarted with final sources after checks; fixture server stopped.",
+  "earlierProbeLimit": "An additional main-site smoke used a 20s harness deadline for an answer with about 20s of speech; the harness closed before the last segment finished. Server produced audio and no provider error. Replaced with a short-answer smoke, completed. Not counted as provider failure or latency evidence.",
+  "repeatWhen": "Repeat affected tests after header/policy/recipe changes; paired browser run after transport/player/voice changes; human listening before approving clips.",
+  "browserVoiceCapabilitiesSha256": "a09f18bd2cddc8726049d026576e28a3c9e4a2fb71c2810a16e2c1f277da0b5f"
+}

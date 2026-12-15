@@ -1,0 +1,239 @@
+{
+  "date": "2026-12-04",
+  "timezone": "Europe/Moscow",
+  "runtime": "Headed Chromium 159.0.8154.6 via Playwright; actual AudioContext at 24000 Hz, output PCM at 44100 Hz",
+  "scope": "Questions typed through normal UI controls during a voice call; fake microphone silence. Playback, pause, interruption, mute/unmute and ending checked. Physical audio muted in final runs; analysis taps confirmed nonzero rendered signal. STT recognition quality and subjective voice quality excluded.",
+  "fixtureNote": "Fixture snapshot collected after automatic idle closure; its playback_done and exact sample duration were recorded before closure. A separate interrupted call resumed with a new answer.",
+  "sourceSha256": {
+    "apps/voice-web/src/audio.ts": "d1b8e111d06a8aa500b54cc136b21960bd7dadceb9180e31fce168d55da24227",
+    "apps/voice-web/src/call-session.ts": "1c7e3866578fa8bd8d0a1bf83d2905e448282c2042341937437916729e3f10e4",
+    "packages/voice-protocol/protocol.ts": "8d20a8b099a5a758edb42185451c426b98b6e5a32cd837324da840bc421238d0",
+    "services/voice-api/src/playback-window.ts": "07c9227ab5b9a1345ce4e08e765c9ac5a164d18904555756dfdbbda9ae70bf9d",
+    "services/voice-api/src/call.ts": "9adffb57f25f053c8ba1d9e1a26fa334c438cd6c9786541f34ebf18a5e0ccd96",
+    "services/voice-api/src/index.ts": "a34f27d6736bf9387cd0da07a97405635814d3a8a1337f7eab5d448bdcdb0aa1",
+    "services/voice-api/src/providers/qwen.ts": "44495f8356c803618b46796aab1d5a13f9bacc4a65547a485077dd37f8289f20",
+    "services/voice-api/src/providers/speech-queue.ts": "6d3fbbbb905762b29650d95e8f5185c4a7d9857578d76dd30690f1ea1ddaede1",
+    "services/voice-api/src/providers/openrouter.ts": "bc6f271cd17051ed9443d272385e7c825fad390ab975dd158240ee5258a2c0ce",
+    "services/voice-api/src/providers/fish.ts": "b29caf6ea2fe413320b5abf0d962e7059b0e65a963ad319e7b7d0349bcb2a0ef",
+    "services/voice-api/src/providers/zonos.ts": "de9551920e1857670467bbcfec9fb3db3022f38dd0ee19646b3b83422ffc86bf",
+    "services/voice-api/src/providers/yandex.ts": "03cbc34f595fda59e49c5f2ef35883d724a8c4e815ebd54220d97651be1d30fc",
+    "apps/voice-web/tests/audio.test.ts": "93c47ffadfd9a1bc8dc409ca36dc44648fe0643e59014cc8ce79d5f776e0a073",
+    "services/voice-api/tests/playback-window.test.ts": "60607eb02ebac4a2f50e7d6fe1cdc1e534a33d241594cbe6a12f447492604b9d",
+    "services/voice-api/tests/speech-backpressure.test.ts": "1235dc163c326e9fcfbdf77aa2bc20c219a215f3be6c9baac8266621b9518e30"
+  },
+  "longFixture": {
+    "turns": {
+      "1": {
+        "receivedMs": 1000,
+        "playedMs": 1000,
+        "maxAheadMs": 1000,
+        "chunks": 10,
+        "done": true,
+        "doneAt": 1449.5
+      },
+      "2": {
+        "receivedMs": 34783.49206349206,
+        "playedMs": 34783,
+        "maxAheadMs": 5000,
+        "chunks": 348,
+        "done": true,
+        "doneAt": 38302.5
+      },
+      "3": {
+        "receivedMs": 1000,
+        "playedMs": 1000,
+        "maxAheadMs": 1000,
+        "chunks": 10,
+        "done": true,
+        "doneAt": 54382.59999999404
+      },
+      "4": {
+        "receivedMs": 1000,
+        "playedMs": 1000,
+        "maxAheadMs": 1000,
+        "chunks": 10,
+        "done": true,
+        "doneAt": 84399
+      }
+    },
+    "errors": [],
+    "peak": 0.9470459222793579,
+    "contexts": [
+      {
+        "state": "closed",
+        "sampleRate": 24000
+      }
+    ],
+    "sourcePlayedMs": 34783.50566893427,
+    "unfinishedSources": 0,
+    "overflow": 0
+  },
+  "pause": {
+    "pauseBefore": {
+      "receivedMs": 15800,
+      "playedMs": 10869,
+      "maxAheadMs": 5000,
+      "chunks": 158
+    },
+    "pauseAfter": {
+      "receivedMs": 15800,
+      "playedMs": 10869,
+      "maxAheadMs": 5000,
+      "chunks": 158,
+      "peak": 0
+    }
+  },
+  "interruption": {
+    "turns": {
+      "1": {
+        "receivedMs": 1000,
+        "playedMs": 1000,
+        "maxAheadMs": 1000,
+        "chunks": 10,
+        "done": true,
+        "doneAt": 1312.8999999985099
+      },
+      "2": {
+        "receivedMs": 6000,
+        "playedMs": 6000,
+        "maxAheadMs": 5000,
+        "chunks": 60
+      },
+      "3": {
+        "receivedMs": 1000,
+        "playedMs": 1000,
+        "maxAheadMs": 1000,
+        "chunks": 10,
+        "done": true,
+        "doneAt": 3573.60000000149
+      }
+    },
+    "errors": [],
+    "contexts": [
+      "running"
+    ],
+    "peak": 0.636676013469696,
+    "overflow": 0,
+    "sourceSummary": {
+      "1": {
+        "sources": 10,
+        "stopped": 0,
+        "playedMs": 1000
+      },
+      "2": {
+        "sources": 60,
+        "stopped": 50,
+        "playedMs": 1002.666666666666
+      },
+      "3": {
+        "sources": 10,
+        "stopped": 0,
+        "playedMs": 1000
+      }
+    }
+  },
+  "live": {
+    "turns": {
+      "1": {
+        "receivedMs": 2136.235827664399,
+        "playedMs": 2136,
+        "maxAheadMs": 2008.235827664399,
+        "chunks": 75,
+        "done": true,
+        "doneAt": 4118.60000000149
+      },
+      "2": {
+        "receivedMs": 47229.38775510205,
+        "playedMs": 47229,
+        "maxAheadMs": 4999.972789115656,
+        "chunks": 623,
+        "done": true,
+        "doneAt": 52731.10000000149
+      }
+    },
+    "errors": [],
+    "peak": 0.9363952875137329,
+    "contexts": [
+      {
+        "state": "running",
+        "sampleRate": 24000
+      }
+    ],
+    "callId": "b8d1056f-6f3c-4ce8-ad1a-c35b48556357",
+    "overflow": 0,
+    "underruns": [],
+    "metrics": [
+      {
+        "at": 1905.5,
+        "direction": "in",
+        "type": "metric",
+        "name": "tts_first_audio_ms",
+        "value": 612,
+        "turnId": 1
+      },
+      {
+        "at": 5510,
+        "direction": "out",
+        "type": "diagnostic",
+        "name": "latency.first_audio",
+        "detail": {
+          "turnId": 2,
+          "value": 1283,
+          "measurementDelayMs": 11,
+          "basis": "browser_received_submit_to_playback",
+          "clientMs": 4607
+        }
+      },
+      {
+        "at": 6181.30000000447,
+        "direction": "in",
+        "type": "metric",
+        "name": "reply_ready_ms",
+        "value": 1959,
+        "turnId": 2
+      },
+      {
+        "at": 6612.5,
+        "direction": "in",
+        "type": "metric",
+        "name": "tts_first_audio_ms",
+        "value": 431,
+        "turnId": 2
+      },
+      {
+        "at": 6949.20000000298,
+        "direction": "out",
+        "type": "diagnostic",
+        "name": "latency.first_content_audio",
+        "detail": {
+          "turnId": 2,
+          "value": 2722,
+          "measurementDelayMs": 0,
+          "basis": "browser_received_submit_to_playback",
+          "clientMs": 6046
+        }
+      },
+      {
+        "at": 52731,
+        "direction": "out",
+        "type": "diagnostic",
+        "name": "latency.content_end",
+        "detail": {
+          "turnId": 2,
+          "value": 48504,
+          "clientMs": 51828
+        }
+      }
+    ],
+    "sourcePlayedMs": 47229.38775510205,
+    "unfinishedSources": 0,
+    "scrollOverflow": false
+  },
+  "automated": {
+    "webTests": 19,
+    "apiTests": 58,
+    "failures": 0,
+    "typecheck": "pass",
+    "build": "pass"
+  }
+}

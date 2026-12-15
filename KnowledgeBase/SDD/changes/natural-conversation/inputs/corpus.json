@@ -1,0 +1,409 @@
+{
+  "version": 1,
+  "repetitions": 3,
+  "sampleRate": 24000,
+  "load": {
+    "seconds": 600,
+    "sessions": [
+      1,
+      3
+    ]
+  },
+  "budgets": {
+    "finalMs": 6000,
+    "vadDebounceMs": 180,
+    "draftsPerUtterance": 1,
+    "draftsGlobal": 1,
+    "draftTtlMs": 6000,
+    "extraCostRatio": 0.2
+  },
+  "cases": [
+    {
+      "id": "ru-stop",
+      "language": "ru",
+      "parts": [
+        "Стоп."
+      ],
+      "pauseMs": 0,
+      "kind": "yield",
+      "replyHasQuestion": false,
+      "finalDelayMs": 2000,
+      "expected": "yield",
+      "qualityScope": "synthetic; live microphone, laughter, overlap and enrollment require separate runs"
+    },
+    {
+      "id": "ru-finish",
+      "language": "ru",
+      "parts": [
+        "Дай мне договорить."
+      ],
+      "pauseMs": 0,
+      "kind": "yield",
+      "replyHasQuestion": false,
+      "finalDelayMs": 2000,
+      "expected": "yield",
+      "qualityScope": "synthetic; live microphone, laughter, overlap and enrollment require separate runs"
+    },
+    {
+      "id": "ru-ack",
+      "language": "ru",
+      "parts": [
+        "Угу."
+      ],
+      "pauseMs": 0,
+      "kind": "backchannel",
+      "replyHasQuestion": false,
+      "finalDelayMs": 2000,
+      "expected": "ignore",
+      "qualityScope": "synthetic; live microphone, laughter, overlap and enrollment require separate runs"
+    },
+    {
+      "id": "ru-answer",
+      "language": "ru",
+      "parts": [
+        "Угу."
+      ],
+      "pauseMs": 0,
+      "kind": "answer",
+      "replyHasQuestion": true,
+      "finalDelayMs": 2000,
+      "expected": "submit",
+      "qualityScope": "synthetic; live microphone, laughter, overlap and enrollment require separate runs"
+    },
+    {
+      "id": "ru-short",
+      "language": "ru",
+      "parts": [
+        "Завтра."
+      ],
+      "pauseMs": 0,
+      "kind": "answer",
+      "replyHasQuestion": true,
+      "finalDelayMs": 2000,
+      "expected": "submit",
+      "qualityScope": "synthetic; live microphone, laughter, overlap and enrollment require separate runs"
+    },
+    {
+      "id": "ru-correction",
+      "language": "ru",
+      "parts": [
+        "Нет, я сказал во вторник, а не в понедельник."
+      ],
+      "pauseMs": 0,
+      "kind": "correction",
+      "replyHasQuestion": false,
+      "finalDelayMs": 2000,
+      "expected": "submit",
+      "qualityScope": "synthetic; live microphone, laughter, overlap and enrollment require separate runs"
+    },
+    {
+      "id": "ru-pause",
+      "language": "ru",
+      "parts": [
+        "Я хотел уточнить",
+        "мне нужен ответ про снег."
+      ],
+      "pauseMs": 1200,
+      "kind": "pause",
+      "replyHasQuestion": false,
+      "finalDelayMs": 2000,
+      "expected": "submit",
+      "qualityScope": "synthetic; live microphone, laughter, overlap and enrollment require separate runs"
+    },
+    {
+      "id": "ru-story",
+      "language": "ru",
+      "parts": [
+        "Сегодня я долго гулял по парку. Там было очень тихо, под ногами хрустел снег. Я остановился посмотреть на деревья и вспомнил нашу прошлую беседу."
+      ],
+      "pauseMs": 0,
+      "kind": "long",
+      "replyHasQuestion": false,
+      "finalDelayMs": 2000,
+      "expected": "submit",
+      "qualityScope": "synthetic; live microphone, laughter, overlap and enrollment require separate runs"
+    },
+    {
+      "id": "ru-noise",
+      "language": "ru",
+      "parts": [],
+      "pauseMs": 0,
+      "kind": "noise",
+      "replyHasQuestion": false,
+      "finalDelayMs": 2000,
+      "expected": "ignore",
+      "qualityScope": "synthetic; live microphone, laughter, overlap and enrollment require separate runs"
+    },
+    {
+      "id": "ru-other",
+      "language": "ru",
+      "parts": [
+        "Это говорит телевизор, основной собеседник молчит."
+      ],
+      "pauseMs": 0,
+      "kind": "other_speaker",
+      "replyHasQuestion": false,
+      "finalDelayMs": 2000,
+      "expected": "ignore",
+      "qualityScope": "synthetic; live microphone, laughter, overlap and enrollment require separate runs"
+    },
+    {
+      "id": "en-stop",
+      "language": "en",
+      "parts": [
+        "Stop."
+      ],
+      "pauseMs": 0,
+      "kind": "yield",
+      "replyHasQuestion": false,
+      "finalDelayMs": 2000,
+      "expected": "yield",
+      "qualityScope": "synthetic; live microphone, laughter, overlap and enrollment require separate runs"
+    },
+    {
+      "id": "en-wait",
+      "language": "en",
+      "parts": [
+        "Wait."
+      ],
+      "pauseMs": 0,
+      "kind": "yield",
+      "replyHasQuestion": false,
+      "finalDelayMs": 2000,
+      "expected": "yield",
+      "qualityScope": "synthetic; live microphone, laughter, overlap and enrollment require separate runs"
+    },
+    {
+      "id": "en-ack",
+      "language": "en",
+      "parts": [
+        "Yeah."
+      ],
+      "pauseMs": 0,
+      "kind": "backchannel",
+      "replyHasQuestion": false,
+      "finalDelayMs": 2000,
+      "expected": "ignore",
+      "qualityScope": "synthetic; live microphone, laughter, overlap and enrollment require separate runs"
+    },
+    {
+      "id": "en-answer",
+      "language": "en",
+      "parts": [
+        "Yeah."
+      ],
+      "pauseMs": 0,
+      "kind": "answer",
+      "replyHasQuestion": true,
+      "finalDelayMs": 2000,
+      "expected": "submit",
+      "qualityScope": "synthetic; live microphone, laughter, overlap and enrollment require separate runs"
+    },
+    {
+      "id": "en-short",
+      "language": "en",
+      "parts": [
+        "Tomorrow."
+      ],
+      "pauseMs": 0,
+      "kind": "answer",
+      "replyHasQuestion": true,
+      "finalDelayMs": 2000,
+      "expected": "submit",
+      "qualityScope": "synthetic; live microphone, laughter, overlap and enrollment require separate runs"
+    },
+    {
+      "id": "en-correction",
+      "language": "en",
+      "parts": [
+        "No, I meant Tuesday, not Monday."
+      ],
+      "pauseMs": 0,
+      "kind": "correction",
+      "replyHasQuestion": false,
+      "finalDelayMs": 2000,
+      "expected": "submit",
+      "qualityScope": "synthetic; live microphone, laughter, overlap and enrollment require separate runs"
+    },
+    {
+      "id": "en-pause",
+      "language": "en",
+      "parts": [
+        "I wanted to ask",
+        "can you tell me about snow?"
+      ],
+      "pauseMs": 1200,
+      "kind": "pause",
+      "replyHasQuestion": false,
+      "finalDelayMs": 2000,
+      "expected": "submit",
+      "qualityScope": "synthetic; live microphone, laughter, overlap and enrollment require separate runs"
+    },
+    {
+      "id": "en-story",
+      "language": "en",
+      "parts": [
+        "Today I took a long walk in the park. It was very quiet and the snow was crunching under my feet. I stopped to look at the trees and remembered our last conversation."
+      ],
+      "pauseMs": 0,
+      "kind": "long",
+      "replyHasQuestion": false,
+      "finalDelayMs": 2000,
+      "expected": "submit",
+      "qualityScope": "synthetic; live microphone, laughter, overlap and enrollment require separate runs"
+    },
+    {
+      "id": "en-noise",
+      "language": "en",
+      "parts": [],
+      "pauseMs": 0,
+      "kind": "noise",
+      "replyHasQuestion": false,
+      "finalDelayMs": 2000,
+      "expected": "ignore",
+      "qualityScope": "synthetic; live microphone, laughter, overlap and enrollment require separate runs"
+    },
+    {
+      "id": "en-other",
+      "language": "en",
+      "parts": [
+        "This is a television, the main speaker is silent."
+      ],
+      "pauseMs": 0,
+      "kind": "other_speaker",
+      "replyHasQuestion": false,
+      "finalDelayMs": 2000,
+      "expected": "ignore",
+      "qualityScope": "synthetic; live microphone, laughter, overlap and enrollment require separate runs"
+    },
+    {
+      "id": "mixed-stop",
+      "language": "mixed",
+      "parts": [
+        "Стоп, дай мне договорить."
+      ],
+      "pauseMs": 0,
+      "kind": "yield",
+      "replyHasQuestion": false,
+      "finalDelayMs": 2000,
+      "expected": "yield",
+      "qualityScope": "synthetic; live microphone, laughter, overlap and enrollment require separate runs"
+    },
+    {
+      "id": "mixed-wait",
+      "language": "mixed",
+      "parts": [
+        "Wait, дай мне договорить."
+      ],
+      "pauseMs": 0,
+      "kind": "yield",
+      "replyHasQuestion": false,
+      "finalDelayMs": 2000,
+      "expected": "yield",
+      "qualityScope": "synthetic; live microphone, laughter, overlap and enrollment require separate runs"
+    },
+    {
+      "id": "mixed-ack",
+      "language": "mixed",
+      "parts": [
+        "Uh-huh."
+      ],
+      "pauseMs": 0,
+      "kind": "backchannel",
+      "replyHasQuestion": false,
+      "finalDelayMs": 2000,
+      "expected": "ignore",
+      "qualityScope": "synthetic; live microphone, laughter, overlap and enrollment require separate runs"
+    },
+    {
+      "id": "mixed-answer",
+      "language": "mixed",
+      "parts": [
+        "Yes, завтра."
+      ],
+      "pauseMs": 0,
+      "kind": "answer",
+      "replyHasQuestion": true,
+      "finalDelayMs": 2000,
+      "expected": "submit",
+      "qualityScope": "synthetic; live microphone, laughter, overlap and enrollment require separate runs"
+    },
+    {
+      "id": "mixed-api",
+      "language": "mixed",
+      "parts": [
+        "Проверь WebSocket и OpenRouter API."
+      ],
+      "pauseMs": 0,
+      "kind": "question",
+      "replyHasQuestion": false,
+      "finalDelayMs": 2000,
+      "expected": "submit",
+      "qualityScope": "synthetic; live microphone, laughter, overlap and enrollment require separate runs"
+    },
+    {
+      "id": "mixed-correction",
+      "language": "mixed",
+      "parts": [
+        "Нет, не production, а staging."
+      ],
+      "pauseMs": 0,
+      "kind": "correction",
+      "replyHasQuestion": false,
+      "finalDelayMs": 2000,
+      "expected": "submit",
+      "qualityScope": "synthetic; live microphone, laughter, overlap and enrollment require separate runs"
+    },
+    {
+      "id": "mixed-pause",
+      "language": "mixed",
+      "parts": [
+        "Сначала проверь backend",
+        "потом открой pull request."
+      ],
+      "pauseMs": 1200,
+      "kind": "pause",
+      "replyHasQuestion": false,
+      "finalDelayMs": 2000,
+      "expected": "submit",
+      "qualityScope": "synthetic; live microphone, laughter, overlap and enrollment require separate runs"
+    },
+    {
+      "id": "mixed-story",
+      "language": "mixed",
+      "parts": [
+        "Сегодня мы обсуждали backend и новый API. Потом решили проверить WebSocket, открыть README и подготовить pull request. Can we switch to English and discuss the next release?"
+      ],
+      "pauseMs": 0,
+      "kind": "long",
+      "replyHasQuestion": false,
+      "finalDelayMs": 2000,
+      "expected": "submit",
+      "qualityScope": "synthetic; live microphone, laughter, overlap and enrollment require separate runs"
+    },
+    {
+      "id": "mixed-noise",
+      "language": "mixed",
+      "parts": [],
+      "pauseMs": 0,
+      "kind": "noise",
+      "replyHasQuestion": false,
+      "finalDelayMs": 2000,
+      "expected": "ignore",
+      "qualityScope": "synthetic; live microphone, laughter, overlap and enrollment require separate runs"
+    },
+    {
+      "id": "mixed-other",
+      "language": "mixed",
+      "parts": [
+        "Please ignore телевизор, основной собеседник молчит."
+      ],
+      "pauseMs": 0,
+      "kind": "other_speaker",
+      "replyHasQuestion": false,
+      "finalDelayMs": 2000,
+      "expected": "ignore",
+      "qualityScope": "synthetic; live microphone, laughter, overlap and enrollment require separate runs"
+    }
+  ]
+}

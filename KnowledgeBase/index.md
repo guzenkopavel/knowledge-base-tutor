@@ -6,9 +6,9 @@
 
 - [Состав релиза v1 трёх сервисов](SDD/changes/archive/2026-12-07-memory-api-v1/spec.md#состав-релиза-v1), [установка на одной VPS](SDD/changes/archive/2026-12-07-memory-api-v1/design.md#развёртывание-на-одной-vps) и [план реализации](SDD/changes/archive/2026-12-07-memory-api-v1/tasks.md).
 - [Три внешних API — выбор компонентов, методы и примеры](discovery/service-api.md) и [коллекция Postman](discovery/service-api.postman_collection.json).
-- [Память v1 — руководство клиента](SDD/changes/archive/2026-12-07-memory-api-v1/client.md) и [OpenAPI](SDD/changes/archive/2026-12-07-memory-api-v1/openapi.yaml). Действующие требования: [Memory](SDD/specs/memory-api/spec.md), [User Profile](SDD/specs/user-profile/spec.md), [Agent Profile](SDD/specs/agent-profile/spec.md); [принятая дельта v1](SDD/changes/archive/2026-12-07-memory-api-v1/spec.md) сохранена в архиве.
+- [Память v1 — руководство клиента](SDD/changes/archive/2026-12-07-memory-api-v1/client.md) и [исходный OpenAPI](SDD/changes/archive/2026-12-07-memory-api-v1/openapi.yaml). Дополнения v1 включают [чтение формы обращения](architecture/companion-services.md#форма-обращения-без-истории) ([OpenAPI](../services/memory/address-preference.openapi.yaml)), [отзыв событий при потере ответа](architecture/companion-services.md#отзыв-событий-при-потере-ответа) и [схема операции](../services/memory/event-revocations.openapi.yaml). Действующие требования: [Memory](SDD/specs/memory-api/spec.md), [User Profile](SDD/specs/user-profile/spec.md), [Agent Profile](SDD/specs/agent-profile/spec.md); [принятая дельта v1](SDD/changes/archive/2026-12-07-memory-api-v1/spec.md) сохранена в архиве.
 
-## Исследования
+## Исследования памяти и профилей
 
 - [Три независимых сервиса и их открытые движки](discovery/three-service-boundaries.md) — внешний интерфейс каждого сервиса, сравнение по задачам, владелец каждой записи и выбор между адаптером и форком. [Исходная проверка компонентов](discovery/profile-services-oss.md).
 - [Пилот трёх сервисов на русском диалоге](discovery/experiments/memory-services/README.md) — четыре варианта поиска, извлечение фактов, отзыв источника и закрепление версии персоны.
@@ -26,11 +26,34 @@
 
 | Когда читать | Документ |
 | --- | --- |
-| Что приложение получит через голосовой API и когда ему понадобятся характер, память или собственные источники знаний | [Голосовой сервис](product/voice-service.md) |
+| Как подключить приложение, что помнит голосовой сервис и чем персонаж отличается от голоса | [Голосовой сервис](product/voice-service.md) |
 | Несколько пилотов на одной VPS, отдельные профили, каталоги и настройки | [Изоляция приложений](architecture/application-isolation.md) |
 | Владельцы данных, подключение и эксплуатация трёх сервисов | [Memory и профили](architecture/companion-services.md) |
 | Выделение сервиса, подключение приложения, изменение API или события, смена владельца данных | [Границы сервисов и публичные контракты](architecture/service-contracts.md) |
+| Изменение голосовой сессии, звукового потока или провайдера STT, LLM, TTS | [Голосовой контур](architecture/voice-runtime.md) |
+| Перебивание, конец мысли, маршрутизация моделей, черновая генерация и акустические пилоты | [Управление естественным диалогом](architecture/conversation-control.md) |
+| Выбор TTS: цены, условия для взрослого контента, спокойный женский голос и параллельные разговоры | [Сравнение TTS-провайдеров](architecture/tts-providers.md) |
+| Выбор разговорного API с русским аудиовходом и аудиовыходом вместо каскада STT → LLM → TTS | [Speech-to-speech API](architecture/speech-to-speech.md) |
 
 Команда, меняющая поведение или принимающая решение, поддерживает соответствующую статью в этой базе. Когда материалов об одной области станет много, добавьте тематический индекс внутри `KnowledgeBase/` и ссылку на него здесь. Новую статью достаточно добавить в ближайший тематический индекс. [Ведение знаний и формат OKF](../workflow/context.md#обновление-базы-знаний)
 
 Действующие контракты, планы и архив находятся в [разделе SDD](SDD/README.md). Рабочие исследования при необходимости сохраняются в `KnowledgeBase/discovery/`. Проверенные выводы, полезные для следующих задач, получают место в тематической статье.
+
+## Исследования
+
+| Когда читать | Документ |
+| --- | --- |
+| Основания общего характера/роли GLM/Jev, сменных TTS и согласованных реакций; передано в SDD; актуальное исполнение — в плане и voice-runtime | [Jev и координация голосового диалога — рабочий brief](discovery/jev-voice-coordination.md) |
+| Двуязычный банк Jev для Татьяны, смешанный разговор и адаптация манеры по памяти | [Исследование и план](discovery/jev-bilingual-phrase-library.md) · [Текстовый каталог](discovery/jev-bilingual-phrase-catalog.md) |
+| Открытые компоненты для перебиваний, конца мысли, акустических реакций и истории услышанного; ограничения текущей связки со STT | [Естественный голосовой диалог — рабочий brief](discovery/open-source-voice-interaction.md) |
+| Пилот различения ораторов и обращений, запуск и проверенные ограничения Grok | [Собеседники и адресат](discovery/primary-speaker-isolation.md) · [Браузерная проверка](discovery/grok-diarization-pilot.md) |
+| Спокойный женский голос для взрослого продукта: замена Sulafat, квоты API, перенос Jev и границы проверки | [Женский TTS для параллельных звонков — рабочий brief](discovery/sulafat-concurrent-sessions.md) |
+
+## Предложения и планы изменений
+
+| Когда читать | Документ |
+| --- | --- |
+| Подключение продуктов, доступ к памяти и профилям, смена голоса одного персонажа, фоновые задания и защита от регрессий | [Требования и приёмка](SDD/changes/voice-product-integration/spec.md) · [Решение](SDD/changes/voice-product-integration/design.md) · [План подключения и проверки](SDD/changes/voice-product-integration/tasks.md) · [Пример и откат](../projects/voice-integration-pilot/README.md) · [Результаты](SDD/changes/voice-product-integration/inputs/integration-check.md) · [Память и реакции Лиоры](SDD/changes/voice-product-integration/inputs/dialogue-followup.md) |
+| Каталог проекта, выбор личности и правила быстрой реакции | [Контракт](SDD/changes/responsive-voice/spec.md) · [План](SDD/changes/responsive-voice/tasks.md) |
+| Перебивания, история услышанного, общий характер GLM и Jev, сменные TTS и ограничения параллельного синтеза | [Контракт](SDD/changes/natural-conversation/spec.md) · [Решение](SDD/changes/natural-conversation/design.md) · [План](SDD/changes/natural-conversation/tasks.md) · [Повтор нагрузки](SDD/changes/natural-conversation/inputs/concurrent-voice-pilot.md) |
+| Лиора и Татьяна, задержки речи, выбор модели, реакции Jev, перебивания и параллельные звонки | [Контракт](SDD/changes/voice-dialogue-latency/spec.md) · [Решение](SDD/changes/voice-dialogue-latency/design.md) · [План сравнения](SDD/changes/voice-dialogue-latency/tasks.md) · [Исходные измерения](SDD/changes/voice-dialogue-latency/inputs/dialogue-review.md) · [Результаты пилота](SDD/changes/voice-dialogue-latency/inputs/experiment.md) · [Переслушивание и проверка повторов](SDD/changes/voice-dialogue-latency/inputs/voice-loop.md) · [Проверки Лиоры](SDD/changes/voice-dialogue-latency/inputs/liora.md) |

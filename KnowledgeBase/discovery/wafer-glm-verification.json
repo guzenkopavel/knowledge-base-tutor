@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-06",
+  "scope": "Switch local GLM provider from Chutes to OpenRouter Wafer; preserve Grok STT, Jev and Carina.",
+  "providerProbe": {
+    "status": 200,
+    "requested": {
+      "model": "z-ai/glm-5.3-flash",
+      "provider": {
+        "only": [
+          "wafer"
+        ],
+        "sort": "latency",
+        "require_parameters": true
+      },
+      "reasoning": {
+        "effort": "low"
+      }
+    },
+    "id": "gen-1796577284-6EHGFvhhtkoF0ENfU9lE",
+    "model": "z-ai/glm-5.3-flash",
+    "provider": "Wafer",
+    "headersMs": 912,
+    "firstContentMs": 916,
+    "finish": "stop",
+    "content": "[[voice:neutral]]Снег состоит из ледяных кристаллов, которые рассеивают весь видимый свет одинаково во все стороны. Смесь всех длин волн даёт белый цвет.",
+    "totalMs": 1425
+  },
+  "health": {
+    "llm": {
+      "provider": "openrouter",
+      "configured": true,
+      "reachable": true,
+      "model": "z-ai/glm-5.3-flash"
+    },
+    "stt": {
+      "provider": "Grok",
+      "configured": true,
+      "model": "grok-voice-transcribe-2.0",
+      "verification": "checked-on-call"
+    },
+    "tts": {
+      "provider": "Grok",
+      "configured": true,
+      "model": "grok-voice-tts",
+      "voice": "carina",
+      "verification": "checked-on-call"
+    },
+    "calls": {
+      "active": 0,
+      "limit": 3
+    },
+    "capabilities": {
+      "listenerFeedback": true,
+      "playbackTelemetryV1": true,
+      "playbackReferenceV1": false
+    },
+    "voice": {
+      "engine": "pipecat",
+      "ready": true,
+      "model": "smart-turn-v3.2-cpu",
+      "error": null
+    },
+    "ready": true
+  },
+  "browser": {
+    "method": "Real headless Chrome with AudioContext playback clock, muted hardware output. Typed RU, EN and supportive prompts inside a voice call; silent test microphone. No subjective voice-quality or STT-accuracy claim. Three sequential turns, not a load test or paired benchmark.",
+    "rows": [
+      {
+        "case": 1,
+        "turn": 2,
+        "models": {
+          "engine": "pipecat",
+          "turnModel": "smart-turn-v3.2-cpu",
+          "pipecat": "1.10.0",
+          "stt": "grok-voice-transcribe-2.0",
+          "sttProvider": "Grok",
+          "llm": "z-ai/glm-5.3-flash",
+          "tts": "grok-voice-tts",
+          "voice": "carina",
+          "project": "voice-demo",
+          "persona": "companion",
+          "glmVoiceOutput": "stream",
+          "preemptiveMode": "off",
+          "convfillMode": "off",
+          "jev": "typesafe/jev-1.14",
+          "jevMode": "active"
+        },
+        "times": {
+          "llm": 4628,
+          "content": 5524,
+          "group": 5525,
+          "request": 5528,
+          "pcm": 6160,
+          "main": 6674,
+          "jevEnd": 6668
+        },
+        "llmMs": 896,
+        "groupMs": 1,
+        "dispatchMs": 3,
+        "delivery": [
+          "neutral"
+        ],
+        "ttsMs": 632,
+        "playerMs": 514,
+        "jevGapMs": 6,
+        "jev": [
+          {
+            "turnId": 2,
+            "action": "explain",
+            "text": "Давай разберёмся.",
+            "reason": "jev"
+          }
+        ],
+        "http": [
+          200,
+          200
+        ],
+        "segments": [
+          0,
+          1
+        ],
+        "underruns": [],
+        "errors": [],
+        "dropped": 0
+      },
+      {
+        "case": 2,
+        "turn": 3,
+        "models": {
+          "engine": "pipecat",
+          "turnModel": "smart-turn-v3.2-cpu",
+          "pipecat": "1.10.0",
+          "stt": "grok-voice-transcribe-2.0",
+          "sttProvider": "Grok",
+          "llm": "z-ai/glm-5.3-flash",
+          "tts": "grok-voice-tts",
+          "voice": "carina",
+          "project": "voice-demo",
+          "persona": "companion",
+          "glmVoiceOutput": "stream",
+          "preemptiveMode": "off",
+          "convfillMode": "off",
+          "jev": "typesafe/jev-1.14",
+          "jevMode": "active"
+        },
+        "times": {
+          "llm": 13509,
+          "content": 14928,
+          "group": 15045,
+          "request": 15045,
+          "pcm": 15947,
+          "main": 16404,
+          "jevEnd": 16396
+        },
+        "llmMs": 1419,
+        "groupMs": 117,
+        "dispatchMs": 0,
+        "delivery": [
+          "neutral"
+        ],
+        "ttsMs": 902,
+        "playerMs": 457,
+        "jevGapMs": 8,
+        "jev": [
+          {
+            "turnId": 3,
+            "action": "details",
+            "text": "Попробую объяснить попроще.",
+            "reason": "jev"
+          }
+        ],
+        "http": [
+          200,
+          200
+        ],
+        "segments": [
+          0,
+          1
+        ],
+        "underruns": [],
+        "errors": [],
+        "dropped": 0
+      },
+      {
+        "case": 3,
+        "turn": 4,
+        "models": {
+          "engine": "pipecat",
+          "turnModel": "smart-turn-v3.2-cpu",
+          "pipecat": "1.10.0",
+          "stt": "grok-voice-transcribe-2.0",
+          "sttProvider": "Grok",
+          "llm": "z-ai/glm-5.3-flash",
+          "tts": "grok-voice-tts",
+          "voice": "carina",
+          "project": "voice-demo",
+          "persona": "companion",
+          "glmVoiceOutput": "stream",
+          "preemptiveMode": "off",
+          "convfillMode": "off",
+          "jev": "typesafe/jev-1.14",
+          "jevMode": "active"
+        },
+        "times": {
+          "llm": 28341,
+          "content": 29055,
+          "group": 29098,
+          "request": 29098,
+          "pcm": 29972,
+          "main": 30060
+        },
+        "llmMs": 714,
+        "groupMs": 43,
+        "dispatchMs": 0,
+        "delivery": [
+          "empathetic"
+        ],
+        "ttsMs": 874,
+        "playerMs": 88,
+        "jevGapMs": null,
+        "jev": [],
+        "http": [
+          200,
+          200
+        ],
+        "segments": [
+          0,
+          1
+        ],
+        "underruns": [],
+        "errors": [],
+        "dropped": 0
+      }
+    ]
+  },
+  "checks": {
+    "fullSuite": "23 web + 195 API tests passed before two additional provider cases; final affected cloud/delivery suite: 22 passed",
+    "types": "npm run check passed",
+    "shell": "sh -n scripts/start-local.sh passed",
+    "build": "npm run start:grok completed web build"
+  },
+  "limits": [
+    "Standard z-ai GLM model, not the previous dealignai uncensored variant.",
+    "provider.only pins Wafer without cross-provider fallback.",
+    "VOICE_PREEMPTIVE remains off.",
+    "A small sample does not establish typical latency or concurrency capacity."
+  ]
+}

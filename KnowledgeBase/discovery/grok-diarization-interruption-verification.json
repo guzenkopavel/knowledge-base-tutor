@@ -1,0 +1,158 @@
+{
+  "date": "2026-12-07",
+  "change": "natural-conversation",
+  "tasks": [
+    "T-002",
+    "T-018"
+  ],
+  "status": "implemented_awaiting_human_live_microphone_acceptance",
+  "prior_receipt": "grok-diarization-unknown-verification.json",
+  "live_failure": {
+    "callId": "6e0cfbf8-e542-40b2-b951-1100c5aacfb2",
+    "source": "real user microphone, before this fix",
+    "droppedEvents": 11077,
+    "scope": "Retained bounded journal only; no claims about dropped events",
+    "timingsMs": {
+      "outputStarted": 660783,
+      "sttPartial": 662885,
+      "sttStable": 663566,
+      "outputDone": 666643,
+      "vadStarted": 666920,
+      "nextPause": 669421,
+      "nextResume": 670484,
+      "nextVadStopped": 671473
+    },
+    "clientPauseAckMs": "1–2",
+    "acousticCauseOfMissedVad": "unknown"
+  },
+  "implementation": {
+    "reversiblePause": "fresh bounded STT capture ranges also work without VAD",
+    "earlyAddressee": "max one additional same-GLM request per utterance; full agreed hypothesis; 2000 ms; no retry; assistant-only cancel",
+    "identity": "unknown; early classifier does not enroll or refresh guest context",
+    "endpoint": "separate final addressee; main GLM/Jev/history still wait for accepted endpoint",
+    "inputFallback": "diarization only; built-in transcription start and same Smart Turn on buffered real PCM; finalized ASR alone is insufficient",
+    "unchanged": [
+      "providers",
+      "persona",
+      "voice",
+      "PCM protocol",
+      "VAD thresholds",
+      "ordinary mode"
+    ]
+  },
+  "checks": {
+    "npm_run_check": {
+      "exitCode": 0
+    },
+    "npm_run_build": {
+      "exitCode": 0
+    },
+    "npm_test": {
+      "exitCode": 0,
+      "webPassed": 23,
+      "apiPassed": 222,
+      "failed": 0
+    },
+    "npm_run_test_voice": {
+      "exitCode": 0,
+      "passed": 66,
+      "failed": 0,
+      "warnings": "153 existing dependency/deprecation warnings"
+    },
+    "regressions": {
+      "apiInitialRed": "23 passed, 9 failed",
+      "pythonRealMetadataRed": "1 failed before Smart Turn fallback",
+      "pythonFocusedGreen": "2 passed; complete/incomplete finals with real 6 s STT metadata",
+      "lifecycle": "background/uncertain/backchannel/mute/end/new output/corrected prefix/new input/one final commit"
+    },
+    "realGlm": {
+      "scope": "Real current GLM early-addressee checks only; not microphone/audio acceptance",
+      "results": [
+        {
+          "name": "live-mic-check",
+          "expected": "assistant",
+          "decision": "assistant",
+          "reason": "semantic_address_unknown_speaker",
+          "role": "unknown",
+          "requests": 1,
+          "latencyMs": 812,
+          "passed": true
+        },
+        {
+          "name": "yield",
+          "expected": "assistant",
+          "decision": "assistant",
+          "reason": "semantic_address_unknown_speaker",
+          "role": "unknown",
+          "requests": 1,
+          "latencyMs": 945,
+          "passed": true
+        },
+        {
+          "name": "english-yield",
+          "expected": "assistant",
+          "decision": "assistant",
+          "reason": "semantic_address_unknown_speaker",
+          "role": "unknown",
+          "requests": 1,
+          "latencyMs": 539,
+          "passed": true
+        },
+        {
+          "name": "side-named",
+          "expected": "background",
+          "decision": "background",
+          "reason": "semantic_address",
+          "role": "unknown",
+          "requests": 1,
+          "latencyMs": 628,
+          "passed": true
+        },
+        {
+          "name": "side-explicit",
+          "expected": "background",
+          "decision": "background",
+          "reason": "semantic_address",
+          "role": "unknown",
+          "requests": 1,
+          "latencyMs": 1012,
+          "passed": true
+        }
+      ]
+    }
+  },
+  "afterFixLiveAudio": {
+    "status": "pending",
+    "requires": "Human microphone interruption during actual playback plus side conversation; user feedback and matching call journal",
+    "notEquivalent": [
+      "deterministic fake-STT tests",
+      "real text-only GLM preflight",
+      "recorded or injected audio"
+    ]
+  },
+  "server": {
+    "url": "http://127.0.0.1:4320/",
+    "health": "voice ready, speakerRoutingV1 true, active calls 0 after restart"
+  },
+  "artifactsLocalOnly": [
+    "before.json",
+    "red-api.log",
+    "red-real-stt-budget.log",
+    "green-smart-turn.log",
+    "tests.log",
+    "voice-tests.log",
+    "check.log",
+    "build.log",
+    "preflight.json",
+    "server.log"
+  ],
+  "sourceSha256": {
+    "services/voice-api/src/call.ts": "b138f839f582c0eb47ca337b41525fa7923712466f5b04992dae00bf986ae259",
+    "services/voice-api/src/conversation-policy.ts": "150921f8425e62029dd7762adac4375ad6641fff2d2dbb38e6703ffb770b9946",
+    "services/voice-api/tests/conversation-policy.test.ts": "9c56e6b663846db1dd2f5c19c0bb100d91432b74e009012cb8d58a33b2fb0f22",
+    "services/voice-api/tests/diarized-interruption.test.ts": "a3e5c91035316ae3aec7b815d72f460f271758fe2c4b76d1aa0cbd724869acbf",
+    "services/voice-input/voice_input/pipeline.py": "2caafc1f0141adcd721b4e6cfdfc4eeaf60f952c56540a2f481d1a2f707fdd53",
+    "services/voice-input/voice_input/turn_stop.py": "220d4202d0bee83ebcd72c39cb0e37793441edcdf6e9519742b5d4252d070cce",
+    "services/voice-input/tests/test_pipeline.py": "275b14a069378d8c32f45113699491d20d46752e471f1e9b6a2ee68b61242f81"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "verifiedAt": "2026-12-07T08:04:33.636765+00:00",
+  "change": "natural-conversation",
+  "tasks": [
+    "T-002",
+    "T-018"
+  ],
+  "status": "implemented_automated_checks_passed_live_acceptance_pending",
+  "reviewFindings": [
+    {
+      "priority": 1,
+      "cause": "Background recovery covered the whole pending utterance and stale previews could act after continued speech.",
+      "fix": "Recovery covers only checked speech; fresh words/capture or VAD rearm reversible pause, invalidate the old preview, and preserve one early request per utterance."
+    },
+    {
+      "priority": 2,
+      "cause": "Cancelled endpoint classification could leave a permanent address wait and held PCM.",
+      "fix": "routingRevision owns the wait; finally releases only its own still-current finished endpoint. New speech and newer requests are protected."
+    }
+  ],
+  "verification": {
+    "red": {
+      "tests": 30,
+      "passed": 20,
+      "failed": 10,
+      "log": "output/playwright/diarization-interruption/red-review-fixes.log"
+    },
+    "greenTargeted": {
+      "tests": 30,
+      "passed": 30,
+      "failed": 0,
+      "log": "output/playwright/diarization-interruption/green-review-fixes.log"
+    },
+    "web": 23,
+    "api": 244,
+    "totalExecutedTs": 267,
+    "check": "passed",
+    "build": "passed",
+    "sdd": "passed",
+    "testsLog": "output/playwright/diarization-interruption/tests-review-fixes.log",
+    "checkLog": "output/playwright/diarization-interruption/check-review-fixes.log",
+    "buildLog": "output/playwright/diarization-interruption/build-review-fixes.log",
+    "python": {
+      "executedThisFix": false,
+      "reason": "No Python changes.",
+      "previousPassed": 66,
+      "historicalReceipt": "KnowledgeBase/discovery/grok-diarization-recovery-verification.json"
+    },
+    "sddLog": "output/playwright/diarization-interruption/sdd-review-fixes.log"
+  },
+  "runtime": {
+    "url": "http://127.0.0.1:4320/",
+    "refresh": "completed",
+    "activeCallsBeforeRestart": 0,
+    "latestDiagnosticBeforeRestart": 404,
+    "listenerPid": 64373,
+    "sessionId": 4858,
+    "ready": true,
+    "activeCallsAtRestart": 0,
+    "log": "output/playwright/diarization-interruption/server-review-fixes.log",
+    "health": "output/playwright/diarization-interruption/health-review-fixes.json",
+    "browser": {
+      "tabId": "5",
+      "reloadedAfterBuild": true,
+      "serviceConnected": true,
+      "microphoneAvailable": true,
+      "speakerRouting": 1,
+      "activeCallStarted": false,
+      "liveAcceptance": "pending_human_speech"
+    }
+  },
+  "sourceHashes": {
+    "services/voice-api/src/call.ts": "3e4b297f00a2a746212bd9c6b56e79153c5ec613d23555bac8b5a3f8bde3e08d",
+    "services/voice-api/src/conversation-policy.ts": "d39f443abc7f37e72db69deb4864259b5c4eddb9d67675f548489fcbbe182819",
+    "services/voice-api/src/speaker-routing.ts": "30c064c4aa1c8ab8000e5f8ec7ae4afffaef51ee16e45bbdca7e469bad3af4c3",
+    "services/voice-api/tests/conversation-policy.test.ts": "b2c4a58e6e60bf9bae88ca6ab4cd16dbaaf3a294d76f71a32297fc810d3114ad",
+    "services/voice-api/tests/diarized-recovery.test.ts": "1316e2da75ef35feaae89e4c6af577b13c8a10dc5cc36fdb4e4fd1f6e4cca2d9",
+    "services/voice-api/tests/diarized-interruption.test.ts": "bb8d5008de1ff01d8adf6ecb69f64fc9c2eb59eab31808111dcbbe6c6f7c2d72"
+  },
+  "remaining": [
+    "Human live-microphone interruption across a hesitation; verify no premature resume and one accepted final.",
+    "Background voice and noise live acceptance.",
+    "No claim of acoustically complete recognition without microphone recording."
+  ],
+  "unchanged": [
+    "Grok STT",
+    "GLM/Wafer low",
+    "Jev",
+    "Grok Carina",
+    "VAD thresholds",
+    "PCM",
+    "normal mode",
+    "public protocol",
+    "Python"
+  ]
+}

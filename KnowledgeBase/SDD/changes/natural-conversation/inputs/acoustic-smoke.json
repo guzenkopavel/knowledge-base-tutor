@@ -1,0 +1,46 @@
+{
+  "vap": {
+    "checkpointSha256": "043f2800bb95a7c27ad4271b1034fe2c1b70766f20e3b4ff91fe76ee9dc2360e",
+    "status": "smoke",
+    "ms": 260,
+    "shapes": {
+      "probs": [
+        1,
+        200,
+        256
+      ],
+      "vad": [
+        1,
+        200,
+        2
+      ],
+      "p_now": [
+        1,
+        200,
+        2
+      ],
+      "p_future": [
+        1,
+        200,
+        2
+      ],
+      "H": [
+        1,
+        200
+      ],
+      "loss": [
+        1,
+        100
+      ]
+    }
+  },
+  "pvad": {
+    "status": "smoke",
+    "ms": 2289,
+    "frames": 991,
+    "max": 0.9998503923416138,
+    "mean": 0.8339519840557087,
+    "scope": "explicit synthetic corpus enrollment only; no human voiceprint"
+  },
+  "rssMaxBytes": 744816640
+}

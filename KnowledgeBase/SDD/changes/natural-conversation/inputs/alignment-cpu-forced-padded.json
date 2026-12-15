@@ -1,0 +1,663 @@
+{
+  "scope": "isolated CPU; actual browser-rendered Sulafat; fixed canonical text",
+  "loadMs": 947,
+  "rows": [
+    {
+      "attempt": 0,
+      "cursorSec": 1.2,
+      "ms": 4415,
+      "prefix": "",
+      "boundaryMs": 0,
+      "uncertain": "Хорошо, спрашивай про снег. Что именно уточнить?",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 0,
+      "status": "uncertain",
+      "words": [
+        {
+          "word": "Хорошо",
+          "start": 0.0,
+          "end": 0.88,
+          "probability": 0.4477344955521403
+        },
+        {
+          "word": ",",
+          "start": 0.88,
+          "end": 1.34,
+          "probability": 0.520486056804657
+        },
+        {
+          "word": " спрашивай",
+          "start": 1.34,
+          "end": 1.98,
+          "probability": 0.7835552990436554
+        },
+        {
+          "word": " про",
+          "start": 1.98,
+          "end": 2.14,
+          "probability": 0.05843465030193329
+        },
+        {
+          "word": " снег",
+          "start": 2.14,
+          "end": 2.52,
+          "probability": 0.9826596081256866
+        },
+        {
+          "word": ".",
+          "start": 2.52,
+          "end": 3.14,
+          "probability": 0.4812389016151428
+        },
+        {
+          "word": " Что",
+          "start": 3.14,
+          "end": 3.36,
+          "probability": 0.8918458223342896
+        },
+        {
+          "word": " именно",
+          "start": 3.36,
+          "end": 3.66,
+          "probability": 0.47244682908058167
+        },
+        {
+          "word": " уточнить",
+          "start": 3.66,
+          "end": 4.32,
+          "probability": 0.9252227544784546
+        },
+        {
+          "word": "?",
+          "start": 4.32,
+          "end": 4.98,
+          "probability": 0.785804808139801
+        }
+      ]
+    },
+    {
+      "attempt": 0,
+      "cursorSec": 2.4,
+      "ms": 2614,
+      "prefix": "",
+      "boundaryMs": 0,
+      "uncertain": "Хорошо, спрашивай про снег. Что именно уточнить?",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 0,
+      "status": "uncertain",
+      "words": [
+        {
+          "word": "Хорошо",
+          "start": 0.0,
+          "end": 0.88,
+          "probability": 0.4477344955521403
+        },
+        {
+          "word": ",",
+          "start": 0.88,
+          "end": 1.34,
+          "probability": 0.520486056804657
+        },
+        {
+          "word": " спрашивай",
+          "start": 1.34,
+          "end": 1.98,
+          "probability": 0.7835552990436554
+        },
+        {
+          "word": " про",
+          "start": 1.98,
+          "end": 2.14,
+          "probability": 0.05843465030193329
+        },
+        {
+          "word": " снег",
+          "start": 2.14,
+          "end": 2.52,
+          "probability": 0.9826596081256866
+        },
+        {
+          "word": ".",
+          "start": 2.52,
+          "end": 3.14,
+          "probability": 0.4812389016151428
+        },
+        {
+          "word": " Что",
+          "start": 3.14,
+          "end": 3.36,
+          "probability": 0.8918458223342896
+        },
+        {
+          "word": " именно",
+          "start": 3.36,
+          "end": 3.66,
+          "probability": 0.47244682908058167
+        },
+        {
+          "word": " уточнить",
+          "start": 3.66,
+          "end": 4.32,
+          "probability": 0.9252227544784546
+        },
+        {
+          "word": "?",
+          "start": 4.32,
+          "end": 4.98,
+          "probability": 0.785804808139801
+        }
+      ]
+    },
+    {
+      "attempt": 0,
+      "cursorSec": 4.8,
+      "ms": 2655,
+      "prefix": "",
+      "boundaryMs": 0,
+      "uncertain": "Хорошо, спрашивай про снег. Что именно уточнить?",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 0,
+      "status": "uncertain",
+      "words": [
+        {
+          "word": "Хорошо",
+          "start": 0.0,
+          "end": 0.88,
+          "probability": 0.4477344955521403
+        },
+        {
+          "word": ",",
+          "start": 0.88,
+          "end": 1.34,
+          "probability": 0.520486056804657
+        },
+        {
+          "word": " спрашивай",
+          "start": 1.34,
+          "end": 1.98,
+          "probability": 0.7835552990436554
+        },
+        {
+          "word": " про",
+          "start": 1.98,
+          "end": 2.14,
+          "probability": 0.05843465030193329
+        },
+        {
+          "word": " снег",
+          "start": 2.14,
+          "end": 2.52,
+          "probability": 0.9826596081256866
+        },
+        {
+          "word": ".",
+          "start": 2.52,
+          "end": 3.14,
+          "probability": 0.4812389016151428
+        },
+        {
+          "word": " Что",
+          "start": 3.14,
+          "end": 3.36,
+          "probability": 0.8918458223342896
+        },
+        {
+          "word": " именно",
+          "start": 3.36,
+          "end": 3.66,
+          "probability": 0.47244682908058167
+        },
+        {
+          "word": " уточнить",
+          "start": 3.66,
+          "end": 4.32,
+          "probability": 0.9252227544784546
+        },
+        {
+          "word": "?",
+          "start": 4.32,
+          "end": 4.98,
+          "probability": 0.785804808139801
+        }
+      ]
+    },
+    {
+      "attempt": 1,
+      "cursorSec": 1.2,
+      "ms": 2638,
+      "prefix": "",
+      "boundaryMs": 0,
+      "uncertain": "Хорошо, спрашивай про снег. Что именно уточнить?",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 0,
+      "status": "uncertain",
+      "words": [
+        {
+          "word": "Хорошо",
+          "start": 0.0,
+          "end": 0.88,
+          "probability": 0.4477344955521403
+        },
+        {
+          "word": ",",
+          "start": 0.88,
+          "end": 1.34,
+          "probability": 0.520486056804657
+        },
+        {
+          "word": " спрашивай",
+          "start": 1.34,
+          "end": 1.98,
+          "probability": 0.7835552990436554
+        },
+        {
+          "word": " про",
+          "start": 1.98,
+          "end": 2.14,
+          "probability": 0.05843465030193329
+        },
+        {
+          "word": " снег",
+          "start": 2.14,
+          "end": 2.52,
+          "probability": 0.9826596081256866
+        },
+        {
+          "word": ".",
+          "start": 2.52,
+          "end": 3.14,
+          "probability": 0.4812389016151428
+        },
+        {
+          "word": " Что",
+          "start": 3.14,
+          "end": 3.36,
+          "probability": 0.8918458223342896
+        },
+        {
+          "word": " именно",
+          "start": 3.36,
+          "end": 3.66,
+          "probability": 0.47244682908058167
+        },
+        {
+          "word": " уточнить",
+          "start": 3.66,
+          "end": 4.32,
+          "probability": 0.9252227544784546
+        },
+        {
+          "word": "?",
+          "start": 4.32,
+          "end": 4.98,
+          "probability": 0.785804808139801
+        }
+      ]
+    },
+    {
+      "attempt": 1,
+      "cursorSec": 2.4,
+      "ms": 2913,
+      "prefix": "",
+      "boundaryMs": 0,
+      "uncertain": "Хорошо, спрашивай про снег. Что именно уточнить?",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 0,
+      "status": "uncertain",
+      "words": [
+        {
+          "word": "Хорошо",
+          "start": 0.0,
+          "end": 0.88,
+          "probability": 0.4477344955521403
+        },
+        {
+          "word": ",",
+          "start": 0.88,
+          "end": 1.34,
+          "probability": 0.520486056804657
+        },
+        {
+          "word": " спрашивай",
+          "start": 1.34,
+          "end": 1.98,
+          "probability": 0.7835552990436554
+        },
+        {
+          "word": " про",
+          "start": 1.98,
+          "end": 2.14,
+          "probability": 0.05843465030193329
+        },
+        {
+          "word": " снег",
+          "start": 2.14,
+          "end": 2.52,
+          "probability": 0.9826596081256866
+        },
+        {
+          "word": ".",
+          "start": 2.52,
+          "end": 3.14,
+          "probability": 0.4812389016151428
+        },
+        {
+          "word": " Что",
+          "start": 3.14,
+          "end": 3.36,
+          "probability": 0.8918458223342896
+        },
+        {
+          "word": " именно",
+          "start": 3.36,
+          "end": 3.66,
+          "probability": 0.47244682908058167
+        },
+        {
+          "word": " уточнить",
+          "start": 3.66,
+          "end": 4.32,
+          "probability": 0.9252227544784546
+        },
+        {
+          "word": "?",
+          "start": 4.32,
+          "end": 4.98,
+          "probability": 0.785804808139801
+        }
+      ]
+    },
+    {
+      "attempt": 1,
+      "cursorSec": 4.8,
+      "ms": 3000,
+      "prefix": "",
+      "boundaryMs": 0,
+      "uncertain": "Хорошо, спрашивай про снег. Что именно уточнить?",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 0,
+      "status": "uncertain",
+      "words": [
+        {
+          "word": "Хорошо",
+          "start": 0.0,
+          "end": 0.88,
+          "probability": 0.4477344955521403
+        },
+        {
+          "word": ",",
+          "start": 0.88,
+          "end": 1.34,
+          "probability": 0.520486056804657
+        },
+        {
+          "word": " спрашивай",
+          "start": 1.34,
+          "end": 1.98,
+          "probability": 0.7835552990436554
+        },
+        {
+          "word": " про",
+          "start": 1.98,
+          "end": 2.14,
+          "probability": 0.05843465030193329
+        },
+        {
+          "word": " снег",
+          "start": 2.14,
+          "end": 2.52,
+          "probability": 0.9826596081256866
+        },
+        {
+          "word": ".",
+          "start": 2.52,
+          "end": 3.14,
+          "probability": 0.4812389016151428
+        },
+        {
+          "word": " Что",
+          "start": 3.14,
+          "end": 3.36,
+          "probability": 0.8918458223342896
+        },
+        {
+          "word": " именно",
+          "start": 3.36,
+          "end": 3.66,
+          "probability": 0.47244682908058167
+        },
+        {
+          "word": " уточнить",
+          "start": 3.66,
+          "end": 4.32,
+          "probability": 0.9252227544784546
+        },
+        {
+          "word": "?",
+          "start": 4.32,
+          "end": 4.98,
+          "probability": 0.785804808139801
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "cursorSec": 1.2,
+      "ms": 2827,
+      "prefix": "",
+      "boundaryMs": 0,
+      "uncertain": "Хорошо, спрашивай про снег. Что именно уточнить?",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 0,
+      "status": "uncertain",
+      "words": [
+        {
+          "word": "Хорошо",
+          "start": 0.0,
+          "end": 0.88,
+          "probability": 0.4477344955521403
+        },
+        {
+          "word": ",",
+          "start": 0.88,
+          "end": 1.34,
+          "probability": 0.520486056804657
+        },
+        {
+          "word": " спрашивай",
+          "start": 1.34,
+          "end": 1.98,
+          "probability": 0.7835552990436554
+        },
+        {
+          "word": " про",
+          "start": 1.98,
+          "end": 2.14,
+          "probability": 0.05843465030193329
+        },
+        {
+          "word": " снег",
+          "start": 2.14,
+          "end": 2.52,
+          "probability": 0.9826596081256866
+        },
+        {
+          "word": ".",
+          "start": 2.52,
+          "end": 3.14,
+          "probability": 0.4812389016151428
+        },
+        {
+          "word": " Что",
+          "start": 3.14,
+          "end": 3.36,
+          "probability": 0.8918458223342896
+        },
+        {
+          "word": " именно",
+          "start": 3.36,
+          "end": 3.66,
+          "probability": 0.47244682908058167
+        },
+        {
+          "word": " уточнить",
+          "start": 3.66,
+          "end": 4.32,
+          "probability": 0.9252227544784546
+        },
+        {
+          "word": "?",
+          "start": 4.32,
+          "end": 4.98,
+          "probability": 0.785804808139801
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "cursorSec": 2.4,
+      "ms": 2946,
+      "prefix": "",
+      "boundaryMs": 0,
+      "uncertain": "Хорошо, спрашивай про снег. Что именно уточнить?",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 0,
+      "status": "uncertain",
+      "words": [
+        {
+          "word": "Хорошо",
+          "start": 0.0,
+          "end": 0.88,
+          "probability": 0.4477344955521403
+        },
+        {
+          "word": ",",
+          "start": 0.88,
+          "end": 1.34,
+          "probability": 0.520486056804657
+        },
+        {
+          "word": " спрашивай",
+          "start": 1.34,
+          "end": 1.98,
+          "probability": 0.7835552990436554
+        },
+        {
+          "word": " про",
+          "start": 1.98,
+          "end": 2.14,
+          "probability": 0.05843465030193329
+        },
+        {
+          "word": " снег",
+          "start": 2.14,
+          "end": 2.52,
+          "probability": 0.9826596081256866
+        },
+        {
+          "word": ".",
+          "start": 2.52,
+          "end": 3.14,
+          "probability": 0.4812389016151428
+        },
+        {
+          "word": " Что",
+          "start": 3.14,
+          "end": 3.36,
+          "probability": 0.8918458223342896
+        },
+        {
+          "word": " именно",
+          "start": 3.36,
+          "end": 3.66,
+          "probability": 0.47244682908058167
+        },
+        {
+          "word": " уточнить",
+          "start": 3.66,
+          "end": 4.32,
+          "probability": 0.9252227544784546
+        },
+        {
+          "word": "?",
+          "start": 4.32,
+          "end": 4.98,
+          "probability": 0.785804808139801
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "cursorSec": 4.8,
+      "ms": 2895,
+      "prefix": "",
+      "boundaryMs": 0,
+      "uncertain": "Хорошо, спрашивай про снег. Что именно уточнить?",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 0,
+      "status": "uncertain",
+      "words": [
+        {
+          "word": "Хорошо",
+          "start": 0.0,
+          "end": 0.88,
+          "probability": 0.4477344955521403
+        },
+        {
+          "word": ",",
+          "start": 0.88,
+          "end": 1.34,
+          "probability": 0.520486056804657
+        },
+        {
+          "word": " спрашивай",
+          "start": 1.34,
+          "end": 1.98,
+          "probability": 0.7835552990436554
+        },
+        {
+          "word": " про",
+          "start": 1.98,
+          "end": 2.14,
+          "probability": 0.05843465030193329
+        },
+        {
+          "word": " снег",
+          "start": 2.14,
+          "end": 2.52,
+          "probability": 0.9826596081256866
+        },
+        {
+          "word": ".",
+          "start": 2.52,
+          "end": 3.14,
+          "probability": 0.4812389016151428
+        },
+        {
+          "word": " Что",
+          "start": 3.14,
+          "end": 3.36,
+          "probability": 0.8918458223342896
+        },
+        {
+          "word": " именно",
+          "start": 3.36,
+          "end": 3.66,
+          "probability": 0.47244682908058167
+        },
+        {
+          "word": " уточнить",
+          "start": 3.66,
+          "end": 4.32,
+          "probability": 0.9252227544784546
+        },
+        {
+          "word": "?",
+          "start": 4.32,
+          "end": 4.98,
+          "probability": 0.785804808139801
+        }
+      ]
+    }
+  ]
+}

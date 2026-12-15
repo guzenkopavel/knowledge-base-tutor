@@ -1,0 +1,150 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Europe/Moscow",
+  "scope": "live microphone diagnosis after T-017",
+  "verdict": "unresolved_diarization_gate_blocks_recognized_speech",
+  "callId": "c675cca3-c18c-48a4-8de1-105d25b57457",
+  "startedAt": "2026-12-06T21:01:27.528Z",
+  "droppedEvents": 0,
+  "observations": [
+    {
+      "sequence": 4,
+      "atMs": 1,
+      "source": "server",
+      "event": "speaker_state",
+      "detail": {
+        "enrolling": false
+      }
+    },
+    {
+      "sequence": 10,
+      "atMs": 840,
+      "source": "server",
+      "event": "speaker_state",
+      "detail": {
+        "enrolling": false
+      }
+    },
+    {
+      "sequence": 103,
+      "atMs": 6176,
+      "source": "server",
+      "event": "voice.speakers",
+      "detail": {
+        "utteranceId": 1,
+        "inputEpoch": 1,
+        "speakers": "0",
+        "complete": true,
+        "overlap": false,
+        "confidence": 0.038
+      }
+    },
+    {
+      "sequence": 104,
+      "atMs": 6176,
+      "source": "server",
+      "event": "speaker_state",
+      "detail": {
+        "enrolling": false,
+        "inputEpoch": 1
+      }
+    },
+    {
+      "sequence": 106,
+      "atMs": 6176,
+      "source": "server",
+      "event": "speaker_turn",
+      "detail": {
+        "role": "unknown",
+        "reason": "uncertain_speakers",
+        "decision": "uncertain",
+        "utteranceId": 1
+      }
+    },
+    {
+      "sequence": 167,
+      "atMs": 14769,
+      "source": "server",
+      "event": "voice.speakers",
+      "detail": {
+        "utteranceId": 2,
+        "inputEpoch": 1,
+        "speakers": "0,1",
+        "complete": true,
+        "overlap": false,
+        "confidence": 0
+      }
+    },
+    {
+      "sequence": 168,
+      "atMs": 14769,
+      "source": "server",
+      "event": "speaker_state",
+      "detail": {
+        "enrolling": false,
+        "inputEpoch": 1
+      }
+    },
+    {
+      "sequence": 170,
+      "atMs": 14769,
+      "source": "server",
+      "event": "speaker_turn",
+      "detail": {
+        "role": "unknown",
+        "reason": "uncertain_speakers",
+        "decision": "uncertain",
+        "utteranceId": 2
+      }
+    },
+    {
+      "sequence": 313,
+      "atMs": 29167,
+      "source": "server",
+      "event": "voice.speakers",
+      "detail": {
+        "utteranceId": 3,
+        "inputEpoch": 1,
+        "speakers": "0,2",
+        "complete": true,
+        "overlap": false,
+        "confidence": 0.258
+      }
+    },
+    {
+      "sequence": 314,
+      "atMs": 29167,
+      "source": "server",
+      "event": "speaker_state",
+      "detail": {
+        "enrolling": false,
+        "inputEpoch": 1
+      }
+    },
+    {
+      "sequence": 316,
+      "atMs": 29167,
+      "source": "server",
+      "event": "speaker_turn",
+      "detail": {
+        "role": "unknown",
+        "reason": "uncertain_speakers",
+        "decision": "uncertain",
+        "utteranceId": 3
+      }
+    }
+  ],
+  "confirmedCause": "First complete single-speaker endpoint had minimum word confidence 0.038 below the configured 0.75. Later endpoints had multiple IDs (0,1 and 0,2). All three were rejected as uncertain_speakers before addressedness; primary was never assigned.",
+  "textRecognitionConfirmed": true,
+  "rawUserTextStored": false,
+  "notEstablished": [
+    "Why Grok produced low confidence and multiple labels on this live input.",
+    "Whether clipping, echo, background speakers, or initial speaker-label instability caused the provider evidence."
+  ],
+  "priorVerificationLimit": "Recorded synthetic voices passed; this did not establish live-microphone diarization accuracy.",
+  "remediationConstraint": "Do not lower the threshold or attribute mixed/unknown evidence to primary without a calibrated test and accepted product policy. Uncertain-speaker behavior needs an explicit recovery path instead of a silent dead end.",
+  "sourceHashes": {
+    "services/voice-input/voice_input/diarization.py": "f66f64aa24aa56563e2d4bf29d6b89a6ce7f398f919ab6acbd30bd635374dc2d",
+    "services/voice-api/src/speaker-routing.ts": "fce376221bc4e1a9355cc5306085f57f0afda6fb6b61b5dca29be23b13d2e5e4"
+  }
+}

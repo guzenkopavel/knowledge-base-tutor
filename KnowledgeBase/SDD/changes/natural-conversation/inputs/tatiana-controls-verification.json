@@ -1,0 +1,238 @@
+{
+  "date": "2026-12-09",
+  "task": "T-043",
+  "source": "SRC-20",
+  "scope": "Tatiana controls; no provider/model replacement",
+  "verification": {
+    "npm test": {
+      "exitCode": 0,
+      "webPassed": 23,
+      "apiPassed": 368
+    },
+    "npm run check": {
+      "exitCode": 0
+    },
+    "browser": {
+      "exitCode": 0,
+      "environment": "headless Chrome, normal web player, typed input in voice call; fake microphone; hardware audio muted",
+      "turns": [
+        {
+          "label": "Меня взяли на работу мечты, я так рада! Ответь одной короткой фразой.",
+          "live": true,
+          "name": "live-0",
+          "ttsFirstPcmMs": 340,
+          "firstGroupMs": 1104,
+          "controls": {
+            "segmentId": 0,
+            "requestedPace": "fast",
+            "appliedPace": "fast",
+            "fallbackReason": "none",
+            "turnId": 2
+          },
+          "delivery": {
+            "turnId": 2,
+            "action": "happy",
+            "pace": "fast",
+            "status": "selected"
+          },
+          "playbackMs": 3457,
+          "applied": {
+            "segmentId": 0,
+            "requestedTone": "happy",
+            "allowedTone": "happy",
+            "recipe": "mistral.happy",
+            "recipeVersion": 3,
+            "fallbackReason": "none",
+            "turnId": 2
+          },
+          "session": {
+            "mode": "responsive",
+            "name": "expressiveness",
+            "value": 4,
+            "turnId": 2
+          },
+          "errors": [],
+          "audioMs": 2960,
+          "answer": "Ура, поздравляю! Это просто прекрасно!"
+        },
+        {
+          "label": "Мой кот сам открыл запертую дверь! Представляешь? Ответь одним коротким предложением.",
+          "live": true,
+          "name": "live-1",
+          "ttsFirstPcmMs": 672,
+          "firstGroupMs": 1123,
+          "controls": {
+            "segmentId": 0,
+            "requestedPace": "normal",
+            "appliedPace": "normal",
+            "fallbackReason": "none",
+            "turnId": 3
+          },
+          "delivery": {
+            "turnId": 3,
+            "action": "surprised",
+            "pace": "normal",
+            "status": "selected"
+          },
+          "playbackMs": 4355,
+          "applied": {
+            "segmentId": 0,
+            "requestedTone": "surprised",
+            "allowedTone": "surprised",
+            "recipe": "mistral.surprised",
+            "recipeVersion": 3,
+            "fallbackReason": "none",
+            "turnId": 3
+          },
+          "session": {
+            "mode": "responsive",
+            "name": "expressiveness",
+            "value": 4,
+            "turnId": 3
+          },
+          "errors": [],
+          "audioMs": 3760,
+          "answer": "Ого, какой хитрый кот! Настоящий мастер взлома!"
+        },
+        {
+          "label": "Мне тяжело и одиноко сегодня. Просто поддержи меня одной короткой фразой.",
+          "live": true,
+          "name": "live-2",
+          "ttsFirstPcmMs": 353,
+          "firstGroupMs": 802,
+          "controls": {
+            "segmentId": 0,
+            "requestedPace": "normal",
+            "appliedPace": "normal",
+            "fallbackReason": "none",
+            "turnId": 4
+          },
+          "delivery": {
+            "turnId": 4,
+            "action": "empathetic",
+            "pace": "normal",
+            "status": "selected"
+          },
+          "playbackMs": 2179,
+          "applied": {
+            "segmentId": 0,
+            "requestedTone": "empathetic",
+            "allowedTone": "empathetic",
+            "recipe": "mistral.empathetic",
+            "recipeVersion": 1,
+            "fallbackReason": "none",
+            "turnId": 4
+          },
+          "session": {
+            "mode": "responsive",
+            "name": "expressiveness",
+            "value": 2,
+            "turnId": 4
+          },
+          "errors": [],
+          "audioMs": 3600,
+          "answer": "Я рядом с тобой, и мне не всё равно, как ты себя чувствуешь."
+        }
+      ],
+      "ttsConnectionReadyMs": [
+        1924,
+        2471,
+        935
+      ]
+    },
+    "providerProbes": {
+      "file": "output/playwright/tatiana-controls/probe.json",
+      "confirmedExpressiveness": 4,
+      "rusAudioGenerated": true,
+      "tagAdherenceAudiblyProven": false
+    },
+    "offlineBank": [
+      {
+        "id": "ugu",
+        "intent": "hum",
+        "family": "acknowledge",
+        "status": "unapproved",
+        "canGenerate": true,
+        "reason": "candidate",
+        "durationMs": 1040,
+        "sha256": "e96fbc9b5534fd00fc75115972e520cca59c73fe77ea037c79780631e9eb308e",
+        "recipe": {
+          "id": "mistral.ugu",
+          "version": 1
+        }
+      },
+      {
+        "id": "consider",
+        "intent": "thinking",
+        "family": "thinking",
+        "status": "unapproved",
+        "canGenerate": true,
+        "reason": "candidate",
+        "durationMs": 960,
+        "sha256": "3ea75f5b0d441a2bc045fd86161b1755e66baa7054c13b3204578e4e00181677",
+        "recipe": {
+          "id": "mistral.um",
+          "version": 1
+        }
+      },
+      {
+        "id": "chuckle",
+        "intent": "short_laugh",
+        "family": "laugh",
+        "status": "unapproved",
+        "canGenerate": true,
+        "reason": "candidate",
+        "durationMs": 560,
+        "sha256": "36889289e26851fa8a23cb8478059f46a433136d0d346a83c763f985c8969f0d",
+        "recipe": {
+          "id": "mistral.chuckle",
+          "version": 2
+        }
+      },
+      {
+        "id": "relief",
+        "intent": "sigh",
+        "family": "sigh",
+        "status": "role-forbidden",
+        "canGenerate": true,
+        "reason": null,
+        "durationMs": null,
+        "sha256": null,
+        "recipe": {
+          "id": "mistral.sigh",
+          "version": 1
+        }
+      }
+    ]
+  },
+  "boundaries": [
+    "No live microphone/STT or new interruption assessment",
+    "No human acoustic acceptance",
+    "No new clip approval; runtime ready count 0",
+    "No parallel-load claim or production latency SLO",
+    "No new emotion RPC, extra timer or live effect synthesis; existing connection setup remains material"
+  ],
+  "artifacts": "output/playwright/tatiana-controls/",
+  "sourceSha256": {
+    "projects/voice-demo/phrases/tatiana-ru.json": "008db391ed6b2e7f7af79de66b7e71e7d889fcbb3045f1a5de776fcf38e63c01",
+    "projects/voice-demo/project.json": "8107ca6f7972bb132b2699a2554c39ca675315014c3fc21a0267c95755fdceb6",
+    "scripts/voice-phrases.ts": "d7e6b3417becd8b7f63182f9016e95f3bd4f63bb4c2af63b27aed6079cf780ee",
+    "services/voice-api/src/call.ts": "6c38e30f88b3d7b796df04475bf4d3ea117b4a80fe3d175ca6cadaaf8f5ac732",
+    "services/voice-api/src/diagnostics.ts": "129daea8fbc254b6436636c138691c00d3fcec58fa3fc1da190422c581ca9f80",
+    "services/voice-api/src/draft-reply.ts": "12f5c49d827b2aec2b74e7e9c9007f90aaa6516670813b49eb4dda2570d1efc7",
+    "services/voice-api/src/project.ts": "7e3b74fe1b25af471cc926c1442ada903451a3734e7107f6ad04508a3eb1ed15",
+    "services/voice-api/src/providers/mistral-tts.ts": "6bb0d8d26f6b7e6cdb5ad59b597257609e5075ce1957168b16c144af8b689141",
+    "services/voice-api/src/providers/tts.ts": "2c3657d6ac62cb052f68474fe7b640d457e750fe4e0dd3eccc63d1fb09e6daf1",
+    "services/voice-api/src/providers/types.ts": "29754c431f10a7676489c43497322aa43358c7402f3266cf2d325d070c6107d5",
+    "services/voice-api/src/voice-behavior.ts": "82070909c574216af3d206aafecce3159ec017a5a1b547ce60f3e7f607a0a06f",
+    "services/voice-api/src/voice-capabilities.ts": "7213b1204040e9e05cdbf61957d25eaf6b539794dff10eac5891086754ac7ec5",
+    "services/voice-api/src/voice-delivery.ts": "d3a7c20d1e4c6a83d4cfbffef984f0bd8037c86f1294c14f68541f72315e3b1f",
+    "services/voice-api/tests/diagnostics.test.ts": "5e63c715289008fce325d7480c903ed827d5004dfed7b0debab25724bfb042e5",
+    "services/voice-api/tests/draft-reply.test.ts": "393d05a4857d7359e534098e048e04a1dce280231600852119737d46a2b31c0f",
+    "services/voice-api/tests/expression-call.test.ts": "b804310a31e16d63950174a81ad783f162f08f52112e7406b053fd2ced5ff9ba",
+    "services/voice-api/tests/mistral-tts.test.ts": "87e5249daa88a0bdbf992fecd9ab2dff4cc570cfd4b357ecbdc790848582d92c",
+    "services/voice-api/tests/project-personas.test.ts": "cc58285a7fb4c2fe1d381eafd20f6684c1fbaffb52663fdc6b4dd42f2d0586b6",
+    "services/voice-api/tests/tts-capabilities.test.ts": "8aa5d4171a3c5c1cb73cfca2a8f610d0f840201b1bf0690c11ec98ca8ab2f00c",
+    "services/voice-api/tests/voice-expression-header.test.ts": "89ed19d34de64bde8f29cec2c40aa630dfc6c40c08e52967e56ed8faec3144d7"
+  }
+}

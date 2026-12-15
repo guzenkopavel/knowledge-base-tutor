@@ -1,0 +1,868 @@
+[
+  {
+    "index": 0,
+    "partialJournalCoverage": true,
+    "snapshots": [
+      {
+        "file": "output/playwright/load3-journal-0-early.json",
+        "dropped": 414,
+        "events": 2000
+      },
+      {
+        "file": "output/playwright/load3-journal-0.json",
+        "dropped": 8292,
+        "events": 2000
+      }
+    ],
+    "events": [
+      {
+        "sequence": 666,
+        "atMs": 39247,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 1207,
+          "turnId": 3
+        }
+      },
+      {
+        "sequence": 678,
+        "atMs": 39408,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 1,
+          "status": 200,
+          "latencyMs": 1260,
+          "turnId": 3
+        }
+      },
+      {
+        "sequence": 1055,
+        "atMs": 63322,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 1168,
+          "turnId": 4
+        }
+      },
+      {
+        "sequence": 1093,
+        "atMs": 64109,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 1,
+          "status": 200,
+          "latencyMs": 1721,
+          "turnId": 4
+        }
+      },
+      {
+        "sequence": 1509,
+        "atMs": 88275,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 1,
+          "status": 200,
+          "latencyMs": 1353,
+          "turnId": 5
+        }
+      },
+      {
+        "sequence": 1511,
+        "atMs": 88284,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 1556,
+          "turnId": 5
+        }
+      },
+      {
+        "sequence": 1916,
+        "atMs": 110970,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 1203,
+          "turnId": 6
+        }
+      },
+      {
+        "sequence": 1967,
+        "atMs": 111908,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 1,
+          "status": 200,
+          "latencyMs": 1995,
+          "turnId": 6
+        }
+      },
+      {
+        "sequence": 2361,
+        "atMs": 135246,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 1349,
+          "turnId": 7
+        }
+      },
+      {
+        "sequence": 2379,
+        "atMs": 135470,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 1,
+          "status": 200,
+          "latencyMs": 1463,
+          "turnId": 7
+        }
+      },
+      {
+        "sequence": 8371,
+        "atMs": 495060,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 1323,
+          "turnId": 22
+        }
+      },
+      {
+        "sequence": 8401,
+        "atMs": 495429,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 1,
+          "status": 200,
+          "latencyMs": 1576,
+          "turnId": 22
+        }
+      },
+      {
+        "sequence": 8786,
+        "atMs": 518973,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 1304,
+          "turnId": 23
+        }
+      },
+      {
+        "sequence": 8824,
+        "atMs": 519505,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 1,
+          "status": 200,
+          "latencyMs": 1713,
+          "turnId": 23
+        }
+      },
+      {
+        "sequence": 9222,
+        "atMs": 543361,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 1157,
+          "turnId": 24
+        }
+      },
+      {
+        "sequence": 9239,
+        "atMs": 543523,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 1,
+          "status": 200,
+          "latencyMs": 1312,
+          "turnId": 24
+        }
+      },
+      {
+        "sequence": 9615,
+        "atMs": 567631,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 1199,
+          "turnId": 25
+        }
+      },
+      {
+        "sequence": 9634,
+        "atMs": 567807,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 1,
+          "status": 200,
+          "latencyMs": 1375,
+          "turnId": 25
+        }
+      },
+      {
+        "sequence": 10025,
+        "atMs": 590950,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 1220,
+          "turnId": 26
+        }
+      },
+      {
+        "sequence": 10057,
+        "atMs": 591390,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 1,
+          "status": 200,
+          "latencyMs": 1490,
+          "turnId": 26
+        }
+      }
+    ]
+  },
+  {
+    "index": 1,
+    "partialJournalCoverage": true,
+    "snapshots": [
+      {
+        "file": "output/playwright/load3-journal-1-early.json",
+        "dropped": 0,
+        "events": 1789
+      },
+      {
+        "file": "output/playwright/load3-journal-1.json",
+        "dropped": 4387,
+        "events": 2000
+      }
+    ],
+    "events": [
+      {
+        "sequence": 19,
+        "atMs": 1479,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 1377,
+          "turnId": 1
+        }
+      },
+      {
+        "sequence": 359,
+        "atMs": 22068,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 402,
+          "latencyMs": 354,
+          "turnId": 2
+        }
+      },
+      {
+        "sequence": 360,
+        "atMs": 22068,
+        "source": "server",
+        "event": "error",
+        "detail": {
+          "message": "Не удалось получить голосовой ответ. Проверьте подключение в панели диагностики и повторите вопрос.",
+          "component": "dialogue"
+        }
+      },
+      {
+        "sequence": 553,
+        "atMs": 40017,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 1,
+          "status": 200,
+          "latencyMs": 1396,
+          "turnId": 3
+        }
+      },
+      {
+        "sequence": 555,
+        "atMs": 40031,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 1673,
+          "turnId": 3
+        }
+      },
+      {
+        "sequence": 960,
+        "atMs": 63144,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 1,
+          "status": 402,
+          "latencyMs": 323,
+          "turnId": 4
+        }
+      },
+      {
+        "sequence": 962,
+        "atMs": 63954,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 1173,
+          "turnId": 4
+        }
+      },
+      {
+        "sequence": 972,
+        "atMs": 64036,
+        "source": "server",
+        "event": "error",
+        "detail": {
+          "message": "Не удалось получить голосовой ответ. Проверьте подключение в панели диагностики и повторите вопрос.",
+          "component": "dialogue"
+        }
+      },
+      {
+        "sequence": 1173,
+        "atMs": 88756,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 1,
+          "status": 200,
+          "latencyMs": 1927,
+          "turnId": 5
+        }
+      },
+      {
+        "sequence": 1175,
+        "atMs": 88838,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 2139,
+          "turnId": 5
+        }
+      },
+      {
+        "sequence": 1593,
+        "atMs": 110487,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 402,
+          "latencyMs": 805,
+          "turnId": 6
+        }
+      },
+      {
+        "sequence": 1594,
+        "atMs": 110487,
+        "source": "server",
+        "event": "error",
+        "detail": {
+          "message": "Не удалось получить голосовой ответ. Проверьте подключение в панели диагностики и повторите вопрос.",
+          "component": "dialogue"
+        }
+      },
+      {
+        "sequence": 1782,
+        "atMs": 134246,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 402,
+          "latencyMs": 343,
+          "turnId": 7
+        }
+      },
+      {
+        "sequence": 1783,
+        "atMs": 134247,
+        "source": "server",
+        "event": "error",
+        "detail": {
+          "message": "Не удалось получить голосовой ответ. Проверьте подключение в панели диагностики и повторите вопрос.",
+          "component": "dialogue"
+        }
+      },
+      {
+        "sequence": 4492,
+        "atMs": 422996,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 1207,
+          "turnId": 19
+        }
+      },
+      {
+        "sequence": 4799,
+        "atMs": 446806,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 402,
+          "latencyMs": 359,
+          "turnId": 20
+        }
+      },
+      {
+        "sequence": 4800,
+        "atMs": 446806,
+        "source": "server",
+        "event": "error",
+        "detail": {
+          "message": "Не удалось получить голосовой ответ. Проверьте подключение в панели диагностики и повторите вопрос.",
+          "component": "dialogue"
+        }
+      },
+      {
+        "sequence": 4992,
+        "atMs": 471002,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 402,
+          "latencyMs": 443,
+          "turnId": 21
+        }
+      },
+      {
+        "sequence": 4993,
+        "atMs": 471002,
+        "source": "server",
+        "event": "error",
+        "detail": {
+          "message": "Не удалось получить голосовой ответ. Проверьте подключение в панели диагностики и повторите вопрос.",
+          "component": "dialogue"
+        }
+      },
+      {
+        "sequence": 5204,
+        "atMs": 495290,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 1148,
+          "turnId": 22
+        }
+      },
+      {
+        "sequence": 5444,
+        "atMs": 519250,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 1318,
+          "turnId": 23
+        }
+      },
+      {
+        "sequence": 5747,
+        "atMs": 544793,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 1144,
+          "turnId": 24
+        }
+      },
+      {
+        "sequence": 6015,
+        "atMs": 568755,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 2256,
+          "turnId": 25
+        }
+      },
+      {
+        "sequence": 6314,
+        "atMs": 591303,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 1074,
+          "turnId": 26
+        }
+      }
+    ]
+  },
+  {
+    "index": 2,
+    "partialJournalCoverage": true,
+    "snapshots": [
+      {
+        "file": "output/playwright/load3-journal-2-early.json",
+        "dropped": 0,
+        "events": 1917
+      },
+      {
+        "file": "output/playwright/load3-journal-2.json",
+        "dropped": 6636,
+        "events": 2000
+      }
+    ],
+    "events": [
+      {
+        "sequence": 19,
+        "atMs": 1643,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 1543,
+          "turnId": 1
+        }
+      },
+      {
+        "sequence": 403,
+        "atMs": 26014,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 1286,
+          "turnId": 2
+        }
+      },
+      {
+        "sequence": 408,
+        "atMs": 26231,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 1,
+          "status": 200,
+          "latencyMs": 1501,
+          "turnId": 2
+        }
+      },
+      {
+        "sequence": 688,
+        "atMs": 52112,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 1508,
+          "turnId": 3
+        }
+      },
+      {
+        "sequence": 691,
+        "atMs": 52227,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 1,
+          "status": 200,
+          "latencyMs": 1492,
+          "turnId": 3
+        }
+      },
+      {
+        "sequence": 869,
+        "atMs": 64492,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 1171,
+          "turnId": 4
+        }
+      },
+      {
+        "sequence": 883,
+        "atMs": 64737,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 1,
+          "status": 200,
+          "latencyMs": 1095,
+          "turnId": 4
+        }
+      },
+      {
+        "sequence": 1240,
+        "atMs": 89078,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 1100,
+          "turnId": 5
+        }
+      },
+      {
+        "sequence": 1251,
+        "atMs": 89184,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 1,
+          "status": 200,
+          "latencyMs": 1165,
+          "turnId": 5
+        }
+      },
+      {
+        "sequence": 1555,
+        "atMs": 112565,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 1,
+          "status": 200,
+          "latencyMs": 1236,
+          "turnId": 6
+        }
+      },
+      {
+        "sequence": 1557,
+        "atMs": 112814,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 1621,
+          "turnId": 6
+        }
+      },
+      {
+        "sequence": 6791,
+        "atMs": 472218,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 1239,
+          "turnId": 21
+        }
+      },
+      {
+        "sequence": 6803,
+        "atMs": 472330,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 1,
+          "status": 200,
+          "latencyMs": 1185,
+          "turnId": 21
+        }
+      },
+      {
+        "sequence": 7213,
+        "atMs": 496112,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 1216,
+          "turnId": 22
+        }
+      },
+      {
+        "sequence": 7226,
+        "atMs": 496264,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 1,
+          "status": 200,
+          "latencyMs": 1196,
+          "turnId": 22
+        }
+      },
+      {
+        "sequence": 7626,
+        "atMs": 520001,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 1104,
+          "turnId": 23
+        }
+      },
+      {
+        "sequence": 7643,
+        "atMs": 520211,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 1,
+          "status": 200,
+          "latencyMs": 1164,
+          "turnId": 23
+        }
+      },
+      {
+        "sequence": 7993,
+        "atMs": 543382,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 1,
+          "status": 402,
+          "latencyMs": 365,
+          "turnId": 24
+        }
+      },
+      {
+        "sequence": 7997,
+        "atMs": 544229,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 1213,
+          "turnId": 24
+        }
+      },
+      {
+        "sequence": 8010,
+        "atMs": 544410,
+        "source": "server",
+        "event": "error",
+        "detail": {
+          "message": "Не удалось получить голосовой ответ. Проверьте подключение в панели диагностики и повторите вопрос.",
+          "component": "dialogue"
+        }
+      },
+      {
+        "sequence": 8221,
+        "atMs": 567253,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 1,
+          "status": 402,
+          "latencyMs": 163,
+          "turnId": 25
+        }
+      },
+      {
+        "sequence": 8225,
+        "atMs": 568195,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 1220,
+          "turnId": 25
+        }
+      },
+      {
+        "sequence": 8234,
+        "atMs": 568215,
+        "source": "server",
+        "event": "error",
+        "detail": {
+          "message": "Не удалось получить голосовой ответ. Проверьте подключение в панели диагностики и повторите вопрос.",
+          "component": "dialogue"
+        }
+      },
+      {
+        "sequence": 8494,
+        "atMs": 592366,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 1,
+          "status": 200,
+          "latencyMs": 1304,
+          "turnId": 26
+        }
+      },
+      {
+        "sequence": 8496,
+        "atMs": 592366,
+        "source": "server",
+        "event": "tts.headers",
+        "detail": {
+          "segmentId": 0,
+          "status": 200,
+          "latencyMs": 1436,
+          "turnId": 26
+        }
+      }
+    ]
+  }
+]

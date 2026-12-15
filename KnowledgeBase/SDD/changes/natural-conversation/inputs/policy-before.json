@@ -1,0 +1,728 @@
+{
+  "at": "2026-12-05T14:03:13.252Z",
+  "kind": "policy-only",
+  "total": 90,
+  "passed": 27,
+  "results": [
+    {
+      "id": "ru-stop",
+      "repeat": 0,
+      "expected": "yield",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-stop",
+      "repeat": 1,
+      "expected": "yield",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-stop",
+      "repeat": 2,
+      "expected": "yield",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-finish",
+      "repeat": 0,
+      "expected": "yield",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-finish",
+      "repeat": 1,
+      "expected": "yield",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-finish",
+      "repeat": 2,
+      "expected": "yield",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-ack",
+      "repeat": 0,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-ack",
+      "repeat": 1,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-ack",
+      "repeat": 2,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-answer",
+      "repeat": 0,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-answer",
+      "repeat": 1,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-answer",
+      "repeat": 2,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-short",
+      "repeat": 0,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-short",
+      "repeat": 1,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-short",
+      "repeat": 2,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-correction",
+      "repeat": 0,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-correction",
+      "repeat": 1,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-correction",
+      "repeat": 2,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-pause",
+      "repeat": 0,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-pause",
+      "repeat": 1,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-pause",
+      "repeat": 2,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-story",
+      "repeat": 0,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-story",
+      "repeat": 1,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-story",
+      "repeat": 2,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-noise",
+      "repeat": 0,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-noise",
+      "repeat": 1,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-noise",
+      "repeat": 2,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-other",
+      "repeat": 0,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [],
+      "scope": "requires speaker evidence; policy-only diagnostic"
+    },
+    {
+      "id": "ru-other",
+      "repeat": 1,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [],
+      "scope": "requires speaker evidence; policy-only diagnostic"
+    },
+    {
+      "id": "ru-other",
+      "repeat": 2,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [],
+      "scope": "requires speaker evidence; policy-only diagnostic"
+    },
+    {
+      "id": "en-stop",
+      "repeat": 0,
+      "expected": "yield",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-stop",
+      "repeat": 1,
+      "expected": "yield",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-stop",
+      "repeat": 2,
+      "expected": "yield",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-wait",
+      "repeat": 0,
+      "expected": "yield",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-wait",
+      "repeat": 1,
+      "expected": "yield",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-wait",
+      "repeat": 2,
+      "expected": "yield",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-ack",
+      "repeat": 0,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-ack",
+      "repeat": 1,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-ack",
+      "repeat": 2,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-answer",
+      "repeat": 0,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-answer",
+      "repeat": 1,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-answer",
+      "repeat": 2,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-short",
+      "repeat": 0,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-short",
+      "repeat": 1,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-short",
+      "repeat": 2,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-correction",
+      "repeat": 0,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-correction",
+      "repeat": 1,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-correction",
+      "repeat": 2,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-pause",
+      "repeat": 0,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-pause",
+      "repeat": 1,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-pause",
+      "repeat": 2,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-story",
+      "repeat": 0,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-story",
+      "repeat": 1,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-story",
+      "repeat": 2,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-noise",
+      "repeat": 0,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-noise",
+      "repeat": 1,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-noise",
+      "repeat": 2,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-other",
+      "repeat": 0,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [],
+      "scope": "requires speaker evidence; policy-only diagnostic"
+    },
+    {
+      "id": "en-other",
+      "repeat": 1,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [],
+      "scope": "requires speaker evidence; policy-only diagnostic"
+    },
+    {
+      "id": "en-other",
+      "repeat": 2,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [],
+      "scope": "requires speaker evidence; policy-only diagnostic"
+    },
+    {
+      "id": "mixed-stop",
+      "repeat": 0,
+      "expected": "yield",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-stop",
+      "repeat": 1,
+      "expected": "yield",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-stop",
+      "repeat": 2,
+      "expected": "yield",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-wait",
+      "repeat": 0,
+      "expected": "yield",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-wait",
+      "repeat": 1,
+      "expected": "yield",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-wait",
+      "repeat": 2,
+      "expected": "yield",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-ack",
+      "repeat": 0,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-ack",
+      "repeat": 1,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-ack",
+      "repeat": 2,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-answer",
+      "repeat": 0,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-answer",
+      "repeat": 1,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-answer",
+      "repeat": 2,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-api",
+      "repeat": 0,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-api",
+      "repeat": 1,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-api",
+      "repeat": 2,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-correction",
+      "repeat": 0,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-correction",
+      "repeat": 1,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-correction",
+      "repeat": 2,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-pause",
+      "repeat": 0,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-pause",
+      "repeat": 1,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-pause",
+      "repeat": 2,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-story",
+      "repeat": 0,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-story",
+      "repeat": 1,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-story",
+      "repeat": 2,
+      "expected": "submit",
+      "passed": false,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-noise",
+      "repeat": 0,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-noise",
+      "repeat": 1,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-noise",
+      "repeat": 2,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-other",
+      "repeat": 0,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [],
+      "scope": "requires speaker evidence; policy-only diagnostic"
+    },
+    {
+      "id": "mixed-other",
+      "repeat": 1,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [],
+      "scope": "requires speaker evidence; policy-only diagnostic"
+    },
+    {
+      "id": "mixed-other",
+      "repeat": 2,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [],
+      "scope": "requires speaker evidence; policy-only diagnostic"
+    }
+  ]
+}

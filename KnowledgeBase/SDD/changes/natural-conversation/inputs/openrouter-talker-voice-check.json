@@ -1,0 +1,358 @@
+{
+  "date": "2026-12-08",
+  "chrome": "158.0.8127.108",
+  "mode": "openrouter",
+  "input": "WAV through browser microphone MediaStream",
+  "playback": "WebAudio with hardware output muted, full playback.done required",
+  "voiceEngine": "pipecat",
+  "talkerRoute": "primeintellect/fast",
+  "reasonerRoutes": [
+    "wafer",
+    "relace"
+  ],
+  "ttsMaxConcurrent": 4,
+  "rows": [
+    {
+      "id": "greeting",
+      "width": 1,
+      "sha256": "80b19b236a228e41fcffb5533dab24fd633f6bd780f753c3f097678653f4ddea",
+      "inputSent": true,
+      "model": "z-ai/glm-5.3-flash",
+      "voice": "carina",
+      "persona": "companion",
+      "endOfSpeechMs": 850,
+      "speechToMainMs": 2609,
+      "submitToMainMs": 1415,
+      "jevGapMs": null,
+      "talker": "qwen/qwen3.5-9b",
+      "talked": [
+        {
+          "turnId": 2,
+          "status": "reply",
+          "latencyMs": 488
+        }
+      ],
+      "providers": [],
+      "jevSelected": [],
+      "heard": [
+        "доброе утро"
+      ],
+      "replies": [
+        "Доброе утро! Как ваше настроение сегодня?"
+      ],
+      "acceptedTurns": 1,
+      "transcriptHash": "a6403ba184c6543148704def93dd083d2043adfab58b9066b98017915a09e19b",
+      "firstSubmitVsSpeechEndMs": 1194,
+      "requests": 0,
+      "draftRequests": 0,
+      "mainRequests": 0,
+      "requestAttempts": [],
+      "retries": 0,
+      "promotions": 0,
+      "discards": [],
+      "skips": [],
+      "eligibleLeadMs": 538,
+      "dropped": 0,
+      "ttsHttpErrors": [],
+      "glmFailures": [],
+      "error": null
+    },
+    {
+      "id": "english",
+      "width": 1,
+      "sha256": "962d28e2dc08d9bbe2e96c22f9e45bb92dd9d622adfa0d9256e337034ba50d71",
+      "inputSent": true,
+      "model": "z-ai/glm-5.3-flash",
+      "voice": "carina",
+      "persona": "companion",
+      "endOfSpeechMs": 560,
+      "speechToMainMs": 2860,
+      "submitToMainMs": 1586,
+      "jevGapMs": null,
+      "talker": "qwen/qwen3.5-9b",
+      "talked": [
+        {
+          "turnId": 2,
+          "status": "reply",
+          "latencyMs": 575
+        }
+      ],
+      "providers": [],
+      "jevSelected": [],
+      "heard": [
+        "how are you"
+      ],
+      "replies": [
+        "I'm doing well, thank you. How about you?"
+      ],
+      "acceptedTurns": 1,
+      "transcriptHash": "020754e77dddc943fa79576a4a43728066d2abd68ac1330ee1b259231d3ae142",
+      "firstSubmitVsSpeechEndMs": 1274,
+      "requests": 0,
+      "draftRequests": 0,
+      "mainRequests": 0,
+      "requestAttempts": [],
+      "retries": 0,
+      "promotions": 0,
+      "discards": [],
+      "skips": [],
+      "eligibleLeadMs": 0,
+      "dropped": 0,
+      "ttsHttpErrors": [],
+      "glmFailures": [],
+      "error": null
+    },
+    {
+      "id": "complex",
+      "width": 1,
+      "sha256": "b754791c2393871db300b3ac038a27bb90be958c3c0ae6d0ebfb879d05b9fc41",
+      "inputSent": true,
+      "model": "z-ai/glm-5.3-flash",
+      "voice": "carina",
+      "persona": "companion",
+      "endOfSpeechMs": 3590,
+      "speechToMainMs": 3623,
+      "submitToMainMs": 2345,
+      "jevGapMs": 2,
+      "talker": "qwen/qwen3.5-9b",
+      "talked": [],
+      "providers": [
+        "wafer"
+      ],
+      "jevSelected": [
+        {
+          "action": "difference",
+          "reason": "jev"
+        }
+      ],
+      "heard": [
+        "чем api отличается от вебхука объясни коротко"
+      ],
+      "replies": [
+        "API — это когда ты сам спрашиваешь данные у сервиса. Вебхук — когда сервис сам присылает их тебе, когда что-то произошло. Проще говоря: API — запрос «от тебя», вебхук — уведомление «к тебе»."
+      ],
+      "acceptedTurns": 1,
+      "transcriptHash": "2d289666bc77b69a50c3f7b77b5446408010e7774c7a96c1feddfdd27a8cf612",
+      "firstSubmitVsSpeechEndMs": 1278,
+      "requests": 1,
+      "draftRequests": 0,
+      "mainRequests": 1,
+      "requestAttempts": [
+        {
+          "turnId": 2,
+          "attempt": 1,
+          "kind": "main"
+        }
+      ],
+      "retries": 0,
+      "promotions": 0,
+      "discards": [],
+      "skips": [],
+      "eligibleLeadMs": 1,
+      "dropped": 0,
+      "ttsHttpErrors": [],
+      "glmFailures": [],
+      "error": null
+    },
+    {
+      "id": "handoff",
+      "width": 1,
+      "sha256": "cc22be788ccfe4d5feebed27c27db395a4058e086ef97a1cc6535c922a72edea",
+      "inputSent": true,
+      "model": "z-ai/glm-5.3-flash",
+      "voice": "carina",
+      "persona": "companion",
+      "endOfSpeechMs": 590,
+      "speechToMainMs": 3949,
+      "submitToMainMs": 2778,
+      "jevGapMs": null,
+      "talker": "qwen/qwen3.5-9b",
+      "talked": [
+        {
+          "turnId": 2,
+          "status": "fallback",
+          "reason": "declined",
+          "latencyMs": 635
+        }
+      ],
+      "providers": [
+        "wafer"
+      ],
+      "jevSelected": [],
+      "heard": [
+        "а почему"
+      ],
+      "replies": [
+        "Хм, ты меня уловила — просто хотела узнать, что тебе хочется обсудить. Расскажешь, о чём думаешь?"
+      ],
+      "acceptedTurns": 1,
+      "transcriptHash": "8935ad7c13d0f2769515ef40a14a97442488cc11a62e6dccf183613e0dcc2d74",
+      "firstSubmitVsSpeechEndMs": 1171,
+      "requests": 1,
+      "draftRequests": 0,
+      "mainRequests": 1,
+      "requestAttempts": [
+        {
+          "turnId": 2,
+          "attempt": 1,
+          "kind": "main"
+        }
+      ],
+      "retries": 0,
+      "promotions": 0,
+      "discards": [],
+      "skips": [],
+      "eligibleLeadMs": 487,
+      "dropped": 0,
+      "ttsHttpErrors": [],
+      "glmFailures": [],
+      "error": null
+    },
+    {
+      "id": "greeting",
+      "width": 3,
+      "sha256": "80b19b236a228e41fcffb5533dab24fd633f6bd780f753c3f097678653f4ddea",
+      "inputSent": true,
+      "model": "z-ai/glm-5.3-flash",
+      "voice": "carina",
+      "persona": "companion",
+      "endOfSpeechMs": 850,
+      "speechToMainMs": 4847,
+      "submitToMainMs": 3714,
+      "jevGapMs": null,
+      "talker": "qwen/qwen3.5-9b",
+      "talked": [
+        {
+          "turnId": 2,
+          "status": "fallback",
+          "reason": "timeout",
+          "latencyMs": 902
+        }
+      ],
+      "providers": [
+        "wafer"
+      ],
+      "jevSelected": [],
+      "heard": [
+        "доброе утро"
+      ],
+      "replies": [
+        "Доброе утро! Хорошего тебе дня. Как настроение?"
+      ],
+      "acceptedTurns": 1,
+      "transcriptHash": "a6403ba184c6543148704def93dd083d2043adfab58b9066b98017915a09e19b",
+      "firstSubmitVsSpeechEndMs": 1133,
+      "requests": 1,
+      "draftRequests": 0,
+      "mainRequests": 1,
+      "requestAttempts": [
+        {
+          "turnId": 2,
+          "attempt": 1,
+          "kind": "main"
+        }
+      ],
+      "retries": 0,
+      "promotions": 0,
+      "discards": [],
+      "skips": [],
+      "eligibleLeadMs": 1,
+      "dropped": 0,
+      "ttsHttpErrors": [],
+      "glmFailures": [],
+      "error": null
+    },
+    {
+      "id": "english",
+      "width": 3,
+      "sha256": "962d28e2dc08d9bbe2e96c22f9e45bb92dd9d622adfa0d9256e337034ba50d71",
+      "inputSent": true,
+      "model": "z-ai/glm-5.3-flash",
+      "voice": "carina",
+      "persona": "companion",
+      "endOfSpeechMs": 560,
+      "speechToMainMs": 2929,
+      "submitToMainMs": 1670,
+      "jevGapMs": null,
+      "talker": "qwen/qwen3.5-9b",
+      "talked": [
+        {
+          "turnId": 2,
+          "status": "reply",
+          "latencyMs": 782
+        }
+      ],
+      "providers": [],
+      "jevSelected": [],
+      "heard": [
+        "how are you"
+      ],
+      "replies": [
+        "I'm doing well, thank you. How about you?"
+      ],
+      "acceptedTurns": 1,
+      "transcriptHash": "020754e77dddc943fa79576a4a43728066d2abd68ac1330ee1b259231d3ae142",
+      "firstSubmitVsSpeechEndMs": 1259,
+      "requests": 0,
+      "draftRequests": 0,
+      "mainRequests": 0,
+      "requestAttempts": [],
+      "retries": 0,
+      "promotions": 0,
+      "discards": [],
+      "skips": [],
+      "eligibleLeadMs": 537,
+      "dropped": 0,
+      "ttsHttpErrors": [],
+      "glmFailures": [],
+      "error": null
+    },
+    {
+      "id": "complex",
+      "width": 3,
+      "sha256": "b754791c2393871db300b3ac038a27bb90be958c3c0ae6d0ebfb879d05b9fc41",
+      "inputSent": true,
+      "model": "z-ai/glm-5.3-flash",
+      "voice": "carina",
+      "persona": "companion",
+      "endOfSpeechMs": 3590,
+      "speechToMainMs": 5463,
+      "submitToMainMs": 4135,
+      "jevGapMs": null,
+      "talker": "qwen/qwen3.5-9b",
+      "talked": [],
+      "providers": [
+        "wafer"
+      ],
+      "jevSelected": [],
+      "heard": [
+        "чем api отличается от webhook объясни коротко"
+      ],
+      "replies": [
+        "API — это когда ты сам запрашиваешь данные. Webhook — когда сервис сам присылает их тебе при событии."
+      ],
+      "acceptedTurns": 1,
+      "transcriptHash": "134c8dbbd81bc73ea209321a9dfa3f1e014d110901b8f798ef95c2924f27cdd0",
+      "firstSubmitVsSpeechEndMs": 1329,
+      "requests": 1,
+      "draftRequests": 0,
+      "mainRequests": 1,
+      "requestAttempts": [
+        {
+          "turnId": 2,
+          "attempt": 1,
+          "kind": "main"
+        }
+      ],
+      "retries": 0,
+      "promotions": 0,
+      "discards": [],
+      "skips": [],
+      "eligibleLeadMs": 1,
+      "dropped": 0,
+      "ttsHttpErrors": [],
+      "glmFailures": [],
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+{
+  "date": "2026-12-06",
+  "scope": "T-013 Grok TTS Carina pilot and primary-site stale-runtime diagnosis",
+  "browser": {
+    "engine": "actual Chromium (Chrome channel), headless",
+    "hardwareAudioOutput": "muted",
+    "microphone": "synthetic silence; questions entered in text field of active voice call",
+    "subjectiveListening": false,
+    "probeRows": [
+      {
+        "case": 1,
+        "turn": 2,
+        "models": {
+          "engine": "pipecat",
+          "turnModel": "smart-turn-v3.2-cpu",
+          "pipecat": "1.10.0",
+          "stt": "grok-voice-transcribe-2.0",
+          "sttProvider": "Grok",
+          "llm": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+          "tts": "grok-voice-tts",
+          "voice": "carina",
+          "project": "voice-demo",
+          "persona": "companion",
+          "glmVoiceOutput": "stream",
+          "preemptiveMode": "off",
+          "convfillMode": "off",
+          "jev": "typesafe/jev-1.14",
+          "jevMode": "active"
+        },
+        "times": {
+          "llm": 4841,
+          "content": 6262,
+          "group": 6524,
+          "request": 6526,
+          "pcm": 8068,
+          "main": 8157,
+          "jevEnd": 6274
+        },
+        "llmMs": 1421,
+        "groupMs": 262,
+        "dispatchMs": 2,
+        "delivery": [
+          "warm"
+        ],
+        "ttsMs": 1542,
+        "playerMs": 89,
+        "jevGapMs": 1883,
+        "jev": [
+          {
+            "turnId": 2,
+            "action": "relief",
+            "text": "Уф.",
+            "reason": "jev"
+          }
+        ],
+        "http": [
+          200
+        ],
+        "segments": [
+          0
+        ],
+        "underruns": [
+          1875
+        ],
+        "errors": [],
+        "dropped": 0
+      },
+      {
+        "case": 2,
+        "turn": 3,
+        "models": {
+          "engine": "pipecat",
+          "turnModel": "smart-turn-v3.2-cpu",
+          "pipecat": "1.10.0",
+          "stt": "grok-voice-transcribe-2.0",
+          "sttProvider": "Grok",
+          "llm": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+          "tts": "grok-voice-tts",
+          "voice": "carina",
+          "project": "voice-demo",
+          "persona": "companion",
+          "glmVoiceOutput": "stream",
+          "preemptiveMode": "off",
+          "convfillMode": "off",
+          "jev": "typesafe/jev-1.14",
+          "jevMode": "active"
+        },
+        "times": {
+          "llm": 11305,
+          "content": 14490,
+          "group": 14793,
+          "request": 14794,
+          "pcm": 15780,
+          "main": 15870,
+          "jevEnd": 13346
+        },
+        "llmMs": 3185,
+        "groupMs": 303,
+        "dispatchMs": 1,
+        "delivery": [
+          "neutral"
+        ],
+        "ttsMs": 986,
+        "playerMs": 90,
+        "jevGapMs": 2524,
+        "jev": [
+          {
+            "turnId": 3,
+            "action": "compare",
+            "text": "Давай сравним.",
+            "reason": "jev"
+          }
+        ],
+        "http": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "segments": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "underruns": [
+          2514
+        ],
+        "errors": [],
+        "dropped": 0
+      },
+      {
+        "case": 3,
+        "turn": 4,
+        "models": {
+          "engine": "pipecat",
+          "turnModel": "smart-turn-v3.2-cpu",
+          "pipecat": "1.10.0",
+          "stt": "grok-voice-transcribe-2.0",
+          "sttProvider": "Grok",
+          "llm": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+          "tts": "grok-voice-tts",
+          "voice": "carina",
+          "project": "voice-demo",
+          "persona": "companion",
+          "glmVoiceOutput": "stream",
+          "preemptiveMode": "off",
+          "convfillMode": "off",
+          "jev": "typesafe/jev-1.14",
+          "jevMode": "active"
+        },
+        "times": {
+          "llm": 59269,
+          "content": 62871,
+          "group": 63152,
+          "request": 63153,
+          "pcm": 63996,
+          "main": 64083
+        },
+        "llmMs": 3602,
+        "groupMs": 281,
+        "dispatchMs": 1,
+        "delivery": [
+          "neutral"
+        ],
+        "ttsMs": 843,
+        "playerMs": 87,
+        "jevGapMs": null,
+        "jev": [],
+        "http": [
+          200,
+          200
+        ],
+        "segments": [
+          0,
+          1
+        ],
+        "underruns": [],
+        "errors": [],
+        "dropped": 0
+      }
+    ],
+    "interruption": {
+      "interrupted": 5,
+      "stopped": [
+        {
+          "name": "playback.interrupt",
+          "turnId": 5,
+          "chunks": 58,
+          "remainingMs": 3118,
+          "clientMs": 82553
+        }
+      ],
+      "next": 6,
+      "errors": []
+    },
+    "mainSite": "http://127.0.0.1:4320",
+    "mainSiteRows": [
+      {
+        "case": 1,
+        "turn": 2,
+        "models": {
+          "engine": "pipecat",
+          "turnModel": "smart-turn-v3.2-cpu",
+          "pipecat": "1.10.0",
+          "stt": "grok-voice-transcribe-2.0",
+          "sttProvider": "Grok",
+          "llm": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+          "tts": "grok-voice-tts",
+          "voice": "carina",
+          "project": "voice-demo",
+          "persona": "companion",
+          "glmVoiceOutput": "stream",
+          "preemptiveMode": "off",
+          "convfillMode": "off",
+          "jev": "typesafe/jev-1.14",
+          "jevMode": "active"
+        },
+        "times": {
+          "llm": 5979,
+          "content": 7705,
+          "group": 7970,
+          "request": 7972,
+          "pcm": 9190,
+          "main": 9280,
+          "jevEnd": 7741
+        },
+        "llmMs": 1726,
+        "groupMs": 265,
+        "dispatchMs": 2,
+        "delivery": [
+          "neutral"
+        ],
+        "ttsMs": 1218,
+        "playerMs": 90,
+        "jevGapMs": 1539,
+        "jev": [
+          {
+            "turnId": 2,
+            "action": "listening",
+            "text": "М-м.",
+            "reason": "jev"
+          }
+        ],
+        "http": [
+          200,
+          200
+        ],
+        "segments": [
+          0,
+          1
+        ],
+        "underruns": [
+          1533
+        ],
+        "errors": [],
+        "dropped": 0
+      }
+    ]
+  },
+  "checks": {
+    "webTests": 23,
+    "apiTestsIncludingSubtests": 191,
+    "failures": 0,
+    "typecheck": "pass",
+    "build": "pass",
+    "sddStructure": "pass",
+    "preparedClips": 17,
+    "missingClips": 0
+  },
+  "oldRuntimeFailure": {
+    "callId": "f4da2ec4-1411-4ff1-a945-f813fd798f51",
+    "startedAt": "2026-12-06T16:31:41.839Z",
+    "tts": "google/gemini-3.8-flash-lite-tts",
+    "voice": "Sulafat",
+    "overlappingSegments": true,
+    "secondSegmentHttpStatus": 402,
+    "note": "Latest retry at 19:31 local, not the exact 19:30 screenshot call. Old process on 4320 still used Google/OpenRouter. Saved before restart."
+  },
+  "sourcesSha256": {
+    "services/voice-api/src/providers/grok-tts.ts": "bba3ad1a1c88b5814f94acc14e743779fc0464a522d90f99ba065caf4b9ab245",
+    "services/voice-api/src/providers/tts.ts": "0150775685453017cc7442eb3c31a65a73001bd369b528d4bcb8927a153589ac",
+    "services/voice-api/src/config.ts": "fd360228cadc1e163eea0d9ca3937305a3f6864d38a57bb9d841bd92dc1adc01",
+    "services/voice-api/src/project.ts": "069a59a5173313e1b232eac296f3987f3776980345f177acaba46b716974f640",
+    "services/voice-api/src/call.ts": "47b92c4958573f9be84b2508118b8e0894b9705e3e6600d7185e8ad320e3cc5c",
+    "services/voice-api/src/reaction-pack.ts": "10fe6a47a0f26489e6092972bd0929ec910530a97471f843e07548b4f9731e50",
+    "services/voice-api/src/waiting-phrases.ts": "9e58a4cfcd4689f922ca448b724a3d8522a29aca91bc9033039c7dafc7aca118",
+    "services/voice-api/src/index.ts": "5659ac46bf20b3d6e7fe828669851d1bd9342a71d0bf616bfbcdb5b6451c6c4e",
+    "services/voice-api/src/providers/qwen.ts": "c5924c162d26ad75b10b5c04fd380f70dbca491aa0b80c00e403a6408e352695",
+    "services/voice-api/tests/grok-tts.test.ts": "a4fe02a757c53e50bf672fdadfe98025d62d1269e72ec8abd5c4118e4341313a",
+    "services/voice-api/tests/voice-delivery.test.ts": "33c9a210ddeaadc134b6bccdd8b611d56fcb91d79fb3e4a90503169c69719aca",
+    "services/voice-api/tests/project-personas.test.ts": "d6bedb2407cb9fbe3a43a897e580a74e76ea1fcacb5f97f4ebf5c472690a557d",
+    "scripts/start-local.sh": "6839a21da3109e466f4922083e35c88960de10eb5f88f9bb0f42743fa1f2fe33",
+    "scripts/voice-phrases.ts": "9fdd8eb6f362f43ed5da20ae27174bca4d10a18df4c18e68747be3fc77b6f008",
+    "projects/voice-demo/project.json": "ccd2a71e5fa9e8b0abe49b00984790cd7e78e26f14738c8bac102d0b3437a3da",
+    "package.json": "5aa70f3efe0f26cc91a3b33ae59cb5a334c02e8b8b587406c93a2e603e2f16b4"
+  },
+  "localEvidenceDirectory": "output/playwright/grok-tts (ignored; numeric results preserved here)"
+}

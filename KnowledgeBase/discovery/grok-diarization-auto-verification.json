@@ -1,0 +1,433 @@
+{
+  "date": "2026-12-06",
+  "timezone": "Europe/Moscow",
+  "scope": "USR-12 / REQ-VOICE-23 / T-017",
+  "verdict": "automatic_primary_fix_verified_in_recorded_voice_browser_pilot",
+  "overallSddChange": "active_not_archived",
+  "manualLiveMicrophoneAcceptance": "pending",
+  "reportedFailure": {
+    "source": "local diagnostics, metadata only",
+    "callId": "f2d1c829-12be-4761-a999-b851575e3caa",
+    "completeSingleSpeakerEndpoints": 4,
+    "speakerId": 0,
+    "confidenceRange": [
+      0.9763,
+      0.9849
+    ],
+    "cause": "Recognized speech was rejected by mandatory enrollment and uncertain addressedness, including a primary utterance after enrollment.",
+    "rawUserTranscriptsCopied": false
+  },
+  "behavior": {
+    "assignment": "first complete, single, non-overlapping speaker with confidence >= 0.75 per input epoch is primary; subsequent IDs are guests",
+    "manualEnrollmentRequired": false,
+    "uiEnrollmentButtonPresent": false,
+    "legacyEnrollmentCommand": "optional explicit reassignment retained",
+    "primaryUncertainErrorOrDeadline": "accept current utterance",
+    "primaryExplicitBackground": "reject",
+    "guestUncertainOrError": "reject",
+    "invalidatedClassifierFallback": "reject",
+    "epochMuteEnd": "reset; automatically assign again on next certain speaker",
+    "normalMode": "unchanged; pilot remains opt-in"
+  },
+  "mode": "real Chrome, recorded Rex/Carina WAV -> WebAudio MediaStream -> real Grok STT / GLM Wafer low / Jev / Grok Carina -> real WebAudio, hardware muted",
+  "models": {
+    "engine": "pipecat",
+    "turnModel": "smart-turn-v3.2-cpu",
+    "pipecat": "1.10.0",
+    "stt": "grok-voice-transcribe-2.0",
+    "sttProvider": "Grok",
+    "llm": "z-ai/glm-5.3-flash",
+    "tts": "grok-voice-tts",
+    "voice": "carina",
+    "project": "voice-demo",
+    "persona": "companion",
+    "glmVoiceOutput": "stream",
+    "preemptiveMode": "off",
+    "convfillMode": "off",
+    "jev": "typesafe/jev-1.14",
+    "jevMode": "active"
+  },
+  "run": {
+    "callId": "1564db90-714c-4f56-b8b5-ac53eb8e8839",
+    "startedAt": "2026-12-06T20:47:17.400Z",
+    "checks": [
+      {
+        "name": "ordinary-first-primary",
+        "index": 15,
+        "expected": "assistant",
+        "turn": {
+          "type": "speaker_turn",
+          "utteranceId": 1,
+          "role": "primary",
+          "speakerId": 0,
+          "decision": "assistant",
+          "reason": "semantic_address",
+          "at": 7946.0999999940395
+        },
+        "errors": [],
+        "primary": {
+          "type": "speaker_state",
+          "enrolling": false,
+          "inputEpoch": 1,
+          "primarySpeaker": 0
+        },
+        "done": 2,
+        "users": 1,
+        "passed": true
+      },
+      {
+        "name": "ordinary-primary-i-am-speaking",
+        "index": 17,
+        "expected": "assistant",
+        "turn": {
+          "type": "speaker_turn",
+          "utteranceId": 2,
+          "role": "primary",
+          "speakerId": 0,
+          "decision": "assistant",
+          "reason": "semantic_address",
+          "at": 16128.5
+        },
+        "errors": [],
+        "primary": {
+          "type": "speaker_state",
+          "enrolling": false,
+          "inputEpoch": 1,
+          "primarySpeaker": 0
+        },
+        "done": 3,
+        "users": 2,
+        "passed": true
+      },
+      {
+        "name": "primary-to-person",
+        "index": 6,
+        "expected": "background",
+        "turn": {
+          "type": "speaker_turn",
+          "utteranceId": 3,
+          "role": "primary",
+          "speakerId": 0,
+          "decision": "background",
+          "reason": "semantic_address",
+          "at": 25699.20000001788
+        },
+        "errors": [],
+        "primary": {
+          "type": "speaker_state",
+          "enrolling": false,
+          "inputEpoch": 1,
+          "primarySpeaker": 0
+        },
+        "done": 3,
+        "users": 2,
+        "passed": true
+      },
+      {
+        "name": "guest-address",
+        "index": 4,
+        "expected": "assistant",
+        "turn": {
+          "type": "speaker_turn",
+          "utteranceId": 4,
+          "role": "guest",
+          "speakerId": 1,
+          "decision": "assistant",
+          "reason": "direct_address",
+          "at": 31425.20000001788
+        },
+        "errors": [],
+        "primary": {
+          "type": "speaker_state",
+          "enrolling": false,
+          "inputEpoch": 1,
+          "primarySpeaker": 0
+        },
+        "done": 4,
+        "users": 3,
+        "passed": true
+      },
+      {
+        "name": "guest-context-followup",
+        "index": 5,
+        "expected": "assistant",
+        "turn": {
+          "type": "speaker_turn",
+          "utteranceId": 5,
+          "role": "guest",
+          "speakerId": 1,
+          "decision": "assistant",
+          "reason": "semantic_address",
+          "at": 41767.30000001192
+        },
+        "errors": [],
+        "primary": {
+          "type": "speaker_state",
+          "enrolling": false,
+          "inputEpoch": 1,
+          "primarySpeaker": 0
+        },
+        "done": 5,
+        "users": 4,
+        "passed": true
+      },
+      {
+        "name": "guest-to-person",
+        "index": 9,
+        "expected": "background",
+        "turn": {
+          "type": "speaker_turn",
+          "utteranceId": 6,
+          "role": "guest",
+          "speakerId": 1,
+          "decision": "background",
+          "reason": "semantic_address",
+          "at": 63906.30000001192
+        },
+        "errors": [],
+        "primary": {
+          "type": "speaker_state",
+          "enrolling": false,
+          "inputEpoch": 1,
+          "primarySpeaker": 0
+        },
+        "done": 5,
+        "users": 4,
+        "passed": true
+      },
+      {
+        "name": "guest-mixed-api",
+        "index": 7,
+        "expected": "assistant",
+        "turn": {
+          "type": "speaker_turn",
+          "utteranceId": 7,
+          "role": "guest",
+          "speakerId": 1,
+          "decision": "assistant",
+          "reason": "semantic_address",
+          "at": 69226.5
+        },
+        "errors": [],
+        "primary": {
+          "type": "speaker_state",
+          "enrolling": false,
+          "inputEpoch": 1,
+          "primarySpeaker": 0
+        },
+        "done": 6,
+        "users": 5,
+        "passed": true
+      },
+      {
+        "name": "primary-english",
+        "index": 3,
+        "expected": "assistant",
+        "turn": {
+          "type": "speaker_turn",
+          "utteranceId": 8,
+          "role": "primary",
+          "speakerId": 0,
+          "decision": "assistant",
+          "reason": "semantic_address",
+          "at": 83215.90000000596
+        },
+        "errors": [],
+        "primary": {
+          "type": "speaker_state",
+          "enrolling": false,
+          "inputEpoch": 1,
+          "primarySpeaker": 0
+        },
+        "done": 7,
+        "users": 6,
+        "passed": true
+      },
+      {
+        "name": "mute-resets-primary",
+        "passed": true
+      },
+      {
+        "name": "new-epoch-first-is-primary",
+        "index": 11,
+        "expected": "assistant",
+        "turn": {
+          "type": "speaker_turn",
+          "utteranceId": 9,
+          "role": "primary",
+          "speakerId": 0,
+          "decision": "assistant",
+          "reason": "direct_address",
+          "at": 94642
+        },
+        "errors": [],
+        "primary": {
+          "type": "speaker_state",
+          "enrolling": false,
+          "inputEpoch": 4,
+          "primarySpeaker": 0
+        },
+        "done": 8,
+        "users": 7,
+        "passed": true
+      }
+    ],
+    "inputs": [
+      {
+        "name": "ordinary-first-primary",
+        "start": 4984.300000011921,
+        "seconds": 1.257125,
+        "end": 6242.5999999940395
+      },
+      {
+        "name": "ordinary-primary-i-am-speaking",
+        "start": 13532.300000011921,
+        "seconds": 0.952375,
+        "end": 14482.59999999404
+      },
+      {
+        "name": "primary-to-person",
+        "start": 21917.80000001192,
+        "seconds": 2.1714166666666666,
+        "end": 24093.40000000596
+      },
+      {
+        "name": "guest-address",
+        "start": 25726.09999999404,
+        "seconds": 4.30475,
+        "end": 30034.59999999404
+      },
+      {
+        "name": "guest-context-followup",
+        "start": 38897.80000001192,
+        "seconds": 1.257125,
+        "end": 40152
+      },
+      {
+        "name": "guest-to-person",
+        "start": 59751.90000000596,
+        "seconds": 2.476208333333333,
+        "end": 62226.70000001788
+      },
+      {
+        "name": "guest-mixed-api",
+        "start": 63937.90000000596,
+        "seconds": 3.69525,
+        "end": 67629.5
+      },
+      {
+        "name": "primary-english",
+        "start": 77163.09999999404,
+        "seconds": 3.69525,
+        "end": 80856.09999999404
+      },
+      {
+        "name": "new-epoch-first-is-primary",
+        "start": 90786.90000000596,
+        "seconds": 2.7809583333333334,
+        "end": 93570.80000001192
+      }
+    ],
+    "endpoints": 9,
+    "accepted": 7,
+    "background": 2,
+    "playbackDoneIncludingGreeting": 8,
+    "errors": [],
+    "journalRetainedEvents": 2000,
+    "journalDroppedOldestEvents": 152,
+    "earlyEventsEvidence": "Full browser WebSocket/diagnostic capture retained separately; bounded server journal dropped its oldest 152 events."
+  },
+  "verification": {
+    "targetedBeforeFix": {
+      "pass": 4,
+      "fail": 4
+    },
+    "targetedAfterFix": {
+      "pass": 8,
+      "fail": 0
+    },
+    "currentFullTests": {
+      "webPass": 23,
+      "apiPass": 209,
+      "fail": 0
+    },
+    "typescriptCheck": "pass",
+    "webBuild": "pass during server startup",
+    "python": "unchanged, prior 64-pass baseline; not rerun for this TS/UI fix"
+  },
+  "sourceHashes": {
+    "services/voice-api/src/speaker-routing.ts": "fce376221bc4e1a9355cc5306085f57f0afda6fb6b61b5dca29be23b13d2e5e4",
+    "services/voice-api/tests/speaker-routing.test.ts": "76f93cc0d6a377a8719448a1aa23776ea8407462b55f43eba6d050bb2e988abe",
+    "services/voice-api/tests/diarized-session.test.ts": "340db61669aefcd77307c636024fcf74ddaa0b3ba0917de8cd2691fd5b49ded5",
+    "apps/voice-web/src/App.tsx": "21d48a28fff39c141a75ee399f2d92caa206dbf095e0e2d936fa4dc9b9c2620c",
+    "services/voice-input/voice_input/diarization.py": "f66f64aa24aa56563e2d4bf29d6b89a6ce7f398f919ab6acbd30bd635374dc2d"
+  },
+  "fixtures": [
+    {
+      "file": "output/playwright/diarization/case-15.wav",
+      "sha256": "8ae3610594637ddce3ac2c5d823b0725dae71d1bf740635c56b4d715442e803e",
+      "durationSeconds": 1.257125
+    },
+    {
+      "file": "output/playwright/diarization/case-17.wav",
+      "sha256": "b8fe92901a84c11e77e56563b6b7724a2130edc26e47cd83ea064e418df6b147",
+      "durationSeconds": 0.952375
+    },
+    {
+      "file": "output/playwright/diarization/case-6.wav",
+      "sha256": "ff3ac8db683017dafb340f90f0bdd69c48aa2f7cdff9a634337f82c034f1270a",
+      "durationSeconds": 2.1714166666666666
+    },
+    {
+      "file": "output/playwright/diarization/case-4.wav",
+      "sha256": "843f23e812325456b24b728cce755c922e5a0c7ff5cc07db794758c8bf0cd6ba",
+      "durationSeconds": 4.30475
+    },
+    {
+      "file": "output/playwright/diarization/case-5.wav",
+      "sha256": "9cfc1c3d8efd61526ea66f0f327ae63ae12e6e725b9e2f82f99b86f9820a4fc3",
+      "durationSeconds": 1.257125
+    },
+    {
+      "file": "output/playwright/diarization/case-9.wav",
+      "sha256": "5a2a437729d6a913113bf5dfe54c2c359ac5da5ef08db4e2096c390a4b864e2e",
+      "durationSeconds": 2.476208333333333
+    },
+    {
+      "file": "output/playwright/diarization/case-7.wav",
+      "sha256": "a2eb1a88b30efa18d5bbc70368ead677e5b601c6f67f60b97a14e6165857f241",
+      "durationSeconds": 3.69525
+    },
+    {
+      "file": "output/playwright/diarization/case-3.wav",
+      "sha256": "944c30ea09ffcfc0b9cdf648e5534e65299091eccdaba4c2a9da0d098031baac",
+      "durationSeconds": 3.69525
+    },
+    {
+      "file": "output/playwright/diarization/case-11.wav",
+      "sha256": "705d6ac00e0fc64c3d6b880053b420327d4d027ab145b958f10b9a513a394760",
+      "durationSeconds": 2.7809583333333334
+    }
+  ],
+  "localArtifacts": {
+    "output/playwright/diarization-auto/red.log": "809f57c125aaa92a4b42283428f6dc0511b38e60c5d8ce0bf78c81dacec0aa16",
+    "output/playwright/diarization-auto/green.log": "17f3f3192c873349e0e0e9e28dc426b9538b363e8743e2341c43f5456aff1faa",
+    "output/playwright/diarization-auto/tests.log": "77167207721c1f04b78a4aa05479ad091e0b8c7c2374fdaad04338fddce1d7c8",
+    "output/playwright/diarization-auto/check.log": "fad7622705acb2c1f87b1de0f12f59b1271ad19f911dc322b9992efb1047ff8c",
+    "output/playwright/diarization-auto/server.log": "4390cfd1aaabb5676f6de5f2ae05b2ef6231cba7ea3198cbded43eef92050107",
+    "output/playwright/diarization-auto/browser.cjs": "858761d24302c276bd8f02c91f5b7b682cc91b60e025e2a5c4dce87241944f61",
+    "output/playwright/diarization-auto/browser-auto/cases.json": "a92940b30a0316f918dc5e776a3006d595282ba99b47fafca0e3b28d9c3ce6c1",
+    "output/playwright/diarization-auto/browser-auto/browser.json": "bf85ab5b3656f16f817351c910b597950292566e292b74d70af1408dc7129fde",
+    "output/playwright/diarization-auto/browser-auto/journal.json": "f2b6e7265069ba5fd4eaecd9fbd2ec3f9ef8c5cbb1aaa34e1ea84f391e6f0c89",
+    "output/playwright/diarization-auto/browser-auto/screen.png": "5e482e93bd9ccdf61dba7eea43885d5c56c22499de7e5662b051eb440e95e5b1",
+    "output/playwright/diarization-auto/reported-failure.json": "6ec7b3749373febe40156885b148d0d1956f14d2e706103d4704a84b75965500"
+  },
+  "limits": [
+    "Synthetic test voices do not establish live human or similar-timbre accuracy.",
+    "First voice may be a bystander; session speaker IDs are not biometric authentication.",
+    "If primary addressedness classification is unavailable, background primary speech may also be accepted.",
+    "Unknown/mixed/incomplete evidence is not auto-enrolled.",
+    "Very short speech without VAD endpoint remains an open, separate T-002 defect.",
+    "No concurrent-session load test or subjective listening acceptance in this run."
+  ]
+}

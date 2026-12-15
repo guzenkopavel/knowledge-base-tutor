@@ -1,0 +1,261 @@
+{
+  "date": "2026-12-09",
+  "environment": "Chrome headless, Web Audio microphone MediaStream, hardware output muted",
+  "provider": {
+    "tts": "Mistral Realtime",
+    "model": "voxtral-mini-tts-3-0",
+    "voice": "voice_3132",
+    "format": "Float32 LE converted to PCM16 LE, 24000 Hz"
+  },
+  "paired": {
+    "llm": "fixed streamed answers, same text in each pair",
+    "runs": [
+      {
+        "variant": "neutral",
+        "title": "warm",
+        "repetition": 1,
+        "errors": [],
+        "stt": "Сегодня мы выпустили первую версию приложения. Это наш самый первый запуск.",
+        "response": "Поздравляю, первый запуск состоялся! Как всё прошло?",
+        "browserMs": 856,
+        "llmMs": 3,
+        "firstPcmMs": 316,
+        "intent": "neutral",
+        "intentStatus": "selected",
+        "recipe": "ordinary",
+        "llmRequests": 1,
+        "ttsRequests": 2,
+        "stutters": 0,
+        "done": true,
+        "model": "z-ai/glm-5.3-flash",
+        "callId": "71a5a2d1-9360-40bd-8399-5adc86707c71",
+        "output": "output/playwright/tatiana-expression/neutral-warm-1.wav"
+      },
+      {
+        "variant": "delivery",
+        "title": "warm",
+        "repetition": 1,
+        "errors": [],
+        "stt": "Сегодня мы выпустили первую версию приложения. Это наш самый первый запуск.",
+        "response": "Поздравляю, первый запуск состоялся! Как всё прошло?",
+        "browserMs": 1060,
+        "llmMs": 0,
+        "firstPcmMs": 421,
+        "intent": "warm",
+        "intentStatus": "selected",
+        "recipe": "mistral.warm",
+        "llmRequests": 1,
+        "ttsRequests": 2,
+        "stutters": 0,
+        "done": true,
+        "model": "z-ai/glm-5.3-flash",
+        "callId": "bfccac7f-db9b-4ee4-a6e8-770d1baab26a",
+        "output": "output/playwright/tatiana-expression/delivery-warm-1.wav"
+      },
+      {
+        "variant": "delivery",
+        "title": "curious",
+        "repetition": 1,
+        "errors": [],
+        "stt": "Я недавно увлекся астрономией и вчера первый раз посмотрел в телескоп.",
+        "response": "Здорово, что ты увлёкся астрономией. Что первым увидел в телескоп?",
+        "browserMs": 866,
+        "llmMs": 7,
+        "firstPcmMs": 277,
+        "intent": "curious",
+        "intentStatus": "selected",
+        "recipe": "mistral.curious",
+        "llmRequests": 1,
+        "ttsRequests": 2,
+        "stutters": 0,
+        "done": true,
+        "model": "z-ai/glm-5.3-flash",
+        "callId": "3888d989-34f3-48fc-92e1-b90f9c0bb950",
+        "output": "output/playwright/tatiana-expression/delivery-curious-1.wav"
+      },
+      {
+        "variant": "neutral",
+        "title": "curious",
+        "repetition": 1,
+        "errors": [],
+        "stt": "Я недавно увлёкся астрономией и вчера первый раз посмотрел в телескоп.",
+        "response": "Здорово, что ты увлёкся астрономией. Что первым увидел в телескоп?",
+        "browserMs": 874,
+        "llmMs": 1,
+        "firstPcmMs": 351,
+        "intent": "neutral",
+        "intentStatus": "selected",
+        "recipe": "ordinary",
+        "llmRequests": 1,
+        "ttsRequests": 2,
+        "stutters": 0,
+        "done": true,
+        "model": "z-ai/glm-5.3-flash",
+        "callId": "313c6ccd-045d-4313-abd9-ca81b1154c0d",
+        "output": "output/playwright/tatiana-expression/neutral-curious-1.wav"
+      },
+      {
+        "variant": "neutral",
+        "title": "amused",
+        "repetition": 1,
+        "errors": [],
+        "stt": "Мой кот решил, что он начальник, и уснул прямо на клавиатуре во время совещания.",
+        "response": "Похоже, кот назначил себя главным по перерывам.",
+        "browserMs": 1012,
+        "llmMs": 3,
+        "firstPcmMs": 300,
+        "intent": "neutral",
+        "intentStatus": "selected",
+        "recipe": "ordinary",
+        "llmRequests": 1,
+        "ttsRequests": 1,
+        "stutters": 0,
+        "done": true,
+        "model": "z-ai/glm-5.3-flash",
+        "callId": "e4296082-7b68-4380-9cab-a53e4fef562b",
+        "output": "output/playwright/tatiana-expression/neutral-amused-1.wav"
+      },
+      {
+        "variant": "delivery",
+        "title": "amused",
+        "repetition": 1,
+        "errors": [],
+        "stt": "Мой кот решил, что он начальник, и уснул прямо на клавиатуре во время совещания.",
+        "response": "Похоже, кот назначил себя главным по перерывам.",
+        "browserMs": 833,
+        "llmMs": 2,
+        "firstPcmMs": 324,
+        "intent": "amused",
+        "intentStatus": "selected",
+        "recipe": "mistral.amused",
+        "llmRequests": 1,
+        "ttsRequests": 1,
+        "stutters": 0,
+        "done": true,
+        "model": "z-ai/glm-5.3-flash",
+        "callId": "7793e79d-b503-491b-8651-d0f761127ec1",
+        "output": "output/playwright/tatiana-expression/delivery-amused-1.wav"
+      }
+    ]
+  },
+  "live": {
+    "llm": "GLM 5.3 Flash through Wafer, production app",
+    "runs": [
+      {
+        "variant": "live",
+        "title": "warm",
+        "repetition": 1,
+        "errors": [],
+        "stt": "Сегодня мы выпустили первую версию приложения. Это наш самый первый запуск.",
+        "response": "Поздравляю! Первый запуск — это всегда особенный момент. Как ощущения после релиза?",
+        "browserMs": 2856,
+        "llmMs": 1885,
+        "firstPcmMs": 351,
+        "intent": "warm",
+        "intentStatus": "selected",
+        "recipe": "mistral.warm",
+        "llmRequests": 1,
+        "ttsRequests": 2,
+        "stutters": 0,
+        "done": true,
+        "model": "z-ai/glm-5.3-flash",
+        "callId": "143d2a75-45ed-4724-bbeb-8213338bfbbb",
+        "output": "output/playwright/tatiana-expression/live-warm-1.wav"
+      },
+      {
+        "variant": "live",
+        "title": "empathy",
+        "repetition": 1,
+        "errors": [],
+        "stt": "Сегодня я получил плохие новости и теперь совсем не могу сосредоточиться на работе.",
+        "response": "Сочувствую, плохие новости действительно выбивают из колеи. Хочешь рассказать, что случилось?",
+        "browserMs": 2371,
+        "llmMs": 1496,
+        "firstPcmMs": 360,
+        "intent": "empathetic",
+        "intentStatus": "selected",
+        "recipe": "ordinary",
+        "llmRequests": 1,
+        "ttsRequests": 2,
+        "stutters": 0,
+        "done": true,
+        "model": "z-ai/glm-5.3-flash",
+        "callId": "055fdb53-4ceb-41d9-b400-793616d85c31",
+        "output": "output/playwright/tatiana-expression/live-empathy-1.wav"
+      },
+      {
+        "variant": "live",
+        "title": "curious",
+        "repetition": 1,
+        "errors": [],
+        "stt": "Я недавно увлёкся астрономией, вчера первый раз посмотрел в телескоп.",
+        "response": "А что довелось увидеть? Луна или что-то подальше?",
+        "browserMs": 2487,
+        "llmMs": 1679,
+        "firstPcmMs": 325,
+        "intent": "curious",
+        "intentStatus": "selected",
+        "recipe": "mistral.curious",
+        "llmRequests": 1,
+        "ttsRequests": 2,
+        "stutters": 0,
+        "done": true,
+        "model": "z-ai/glm-5.3-flash",
+        "callId": "daf8ce92-3edc-46f1-97c1-2fa5f824cf4d",
+        "output": "output/playwright/tatiana-expression/live-curious-1.wav"
+      }
+    ]
+  },
+  "verification": {
+    "tests": {
+      "web": 23,
+      "api": 334,
+      "failed": 0
+    },
+    "typecheck": "pass",
+    "sdd": "pass"
+  },
+  "limitations": [
+    "Three pairs, one repeat per case, no claim of statistically established latency improvement",
+    "Russian emotion strength needs human evaluation of attached A/B audio",
+    "Tatiana has no approved production Jev clips, these runs contained no Jev playback"
+  ],
+  "sourceSha256": {
+    "services/voice-api/src/call.ts": "6a792cdd594ec7e53ee2f265c3b330b51e504a896be43b4f51665133c9cf68a8",
+    "services/voice-api/src/voice-capabilities.ts": "907ba1aa795f994292ced831d4206f8077247a8c5830a0c8ede6f25c0c595b43",
+    "services/voice-api/src/voice-delivery.ts": "dcc29d2649e16c59c73eb2a81f32c870f203a8337adadec1d04d360797a11b99",
+    "services/voice-api/src/providers/mistral-tts.ts": "1b26c6e55d8a7ea61ba42ee7765cc3a5303204913acaee4b7c1c7584cd49b3a2",
+    "services/voice-api/tests/expression-call.test.ts": "479349d6f196c8b085b40282703544056ce3ad67a89851c43435fada4e1b8952",
+    "services/voice-api/tests/mistral-tts.test.ts": "4a90a07140fb744f19bb5a0e9322e6ddaff9b531c29d16f45df56773210c1076",
+    "services/voice-api/tests/tts-capabilities.test.ts": "fe2bf243ff5d730049ea6373cad5548ef2afd9b9dd1685b8d53aa9c5acbbf4d6"
+  },
+  "audioSha256": {
+    "output/playwright/tatiana-expression/neutral-warm-1.wav": "b7dd99745790c204360fe7b7ba34ebedbddb1a8cf197ecd2e671dadbac94684d",
+    "output/playwright/tatiana-expression/delivery-warm-1.wav": "9c926c386cbe212e393874fee9f952a41328df0f556096267872cb60ff86717f",
+    "output/playwright/tatiana-expression/delivery-curious-1.wav": "77d291d74cd123193ca33076f2706fcacaed9e1860871ad0e466f732b032a526",
+    "output/playwright/tatiana-expression/neutral-curious-1.wav": "ab85f2ffca0136bc5bed59a26226a377c8ea8fcc90e9c8bcb92e68b2482e53b2",
+    "output/playwright/tatiana-expression/neutral-amused-1.wav": "0fa433e8b8e1204c677d5c70d6938d11e093f11da515f81fa7cc9e509e6e40a1",
+    "output/playwright/tatiana-expression/delivery-amused-1.wav": "3462b98b724131052e21a2388602e1ba4fe8edb7c60779400fb8d9c28cf66c14",
+    "output/playwright/tatiana-expression/live-warm-1.wav": "9c05ad6a8f49349d30622e7c9f4c8eba634680e107f263ba7ff4bdf53a0b8a63",
+    "output/playwright/tatiana-expression/live-empathy-1.wav": "282351d2d10a007b8c85052626c5cfc4a4dffc69d808525c1d9e3e372c62fac6",
+    "output/playwright/tatiana-expression/live-curious-1.wav": "02d99ed42c7142d214ada7608c566846b24fe6f4927b76b7bf8df515ea23cc3f"
+  },
+  "speechCheck": [
+    {
+      "file": "delivery-warm-1.wav",
+      "transcription": "Поздравляю, первый запуск состоялся. Как всё прошло?"
+    },
+    {
+      "file": "delivery-curious-1.wav",
+      "transcription": "Здорово, что ты увлекся астрономией. Что первым увидел в телескоп?"
+    },
+    {
+      "file": "delivery-amused-1.wav",
+      "transcription": "Похоже, кот назначил себя главным по перерывам."
+    },
+    {
+      "file": "live-empathy-1.wav",
+      "transcription": "Сочувствую, плохие новости действительно выбивают из колеи. Хочешь рассказать, что случилось?"
+    }
+  ]
+}

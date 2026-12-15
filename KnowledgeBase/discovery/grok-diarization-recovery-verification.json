@@ -1,0 +1,88 @@
+{
+  "verifiedAt": "2026-12-07T07:24:06.479767+00:00",
+  "change": "natural-conversation",
+  "tasks": [
+    "T-002",
+    "T-018"
+  ],
+  "status": "implemented_automated_checks_passed_live_acceptance_pending",
+  "failureEvidence": {
+    "callId": "ffc4c432-79e6-4be1-8d67-072fbf5cd4af",
+    "startedAt": "2026-12-07T07:05:21.245Z",
+    "snapshot": "output/playwright/diarization-interruption/latest-described.json",
+    "events": 874,
+    "dropped": 0,
+    "vadStartMs": 15619,
+    "pauseMs": 15808,
+    "pauseAckMs": 15809,
+    "firstWordsMs": 16339,
+    "resumeMs": 16820,
+    "resumeAckMs": 16821,
+    "vadStopMs": 17422,
+    "finalAcceptedMs": 23641,
+    "acceptedUserFinals": 3,
+    "audioRecordingAvailable": false,
+    "laterSnapshotDropped": 479
+  },
+  "behavior": {
+    "rawVadRecoveryAfterQuietMs": 1200,
+    "recognizedSpeechFinalWindowMs": 6000,
+    "noFreshTextContinuousVadWatchdogMs": 8000,
+    "endpointAddressDeadlineMs": 2000,
+    "normalRecoveryUnchangedMs": 700,
+    "earlyBackground": "resume without closing input",
+    "earlyUncertain": "hold until final resolution or bounded recovery",
+    "earlyAssistant": "cancel only current output; final endpoint owns new reply"
+  },
+  "verification": {
+    "red": {
+      "failed": 9,
+      "log": "output/playwright/diarization-interruption/red-recovery.log"
+    },
+    "web": 23,
+    "api": 231,
+    "python": 66,
+    "total": 320,
+    "check": "passed",
+    "build": "passed",
+    "sdd": "passed",
+    "sessionRealIntervalTest": "passed",
+    "testsLog": "output/playwright/diarization-interruption/tests-recovery.log",
+    "voiceTestsLog": "output/playwright/diarization-interruption/voice-tests-recovery.log"
+  },
+  "runtime": {
+    "url": "http://127.0.0.1:4320/",
+    "listenerPid": 27953,
+    "sessionId": 94467,
+    "ready": true,
+    "activeCallsAtRestart": 0,
+    "log": "output/playwright/diarization-interruption/server-recovery.log"
+  },
+  "sourceHashes": {
+    "services/voice-api/src/call.ts": "a2c47b7701435eb90ed8dbe31dd82df8f9110e60db276d7e0cfbd0a81e9dab08",
+    "services/voice-api/src/conversation-policy.ts": "84646875a21c8a3941efb0afd5556d1f66250d3b0028924a45472ba76d5d30c0",
+    "services/voice-api/src/speaker-routing.ts": "30c064c4aa1c8ab8000e5f8ec7ae4afffaef51ee16e45bbdca7e469bad3af4c3",
+    "services/voice-api/tests/conversation-policy.test.ts": "b2c4a58e6e60bf9bae88ca6ab4cd16dbaaf3a294d76f71a32297fc810d3114ad",
+    "services/voice-api/tests/diarized-recovery.test.ts": "bb358b93ca6ae1aedd2ee876c47f1d22bb6ad0fe8da4439228fdf7a99a547a8c",
+    "services/voice-api/tests/diarized-interruption.test.ts": "b8b059b2abbeb6fb14d061d28f6b39b85276352e486aadcfcaeb28b14a28ab29"
+  },
+  "sources": [
+    "https://docs.livekit.io/agents/logic/turns/",
+    "https://github.com/huggingface/speech-to-speech/blob/main/src/speech_to_speech/api/openai_realtime/README.md#false-interruption-recovery---min_interruption_words"
+  ],
+  "remaining": [
+    "Human live-microphone interruption across a hesitation; verify no premature resume and one accepted final.",
+    "Background voice and noise live acceptance remain open.",
+    "No claim of acoustically complete recognition without microphone recording."
+  ],
+  "unchanged": [
+    "Grok STT",
+    "GLM/Wafer low",
+    "Jev",
+    "Grok Carina",
+    "VAD thresholds",
+    "PCM",
+    "normal mode",
+    "public protocol"
+  ]
+}

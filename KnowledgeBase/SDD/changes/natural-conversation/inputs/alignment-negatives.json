@@ -1,0 +1,35 @@
+{
+  "scope": "real CPU model, actual Sulafat RU fixture, 3 second cursor; no manual boundary assessment",
+  "cases": [
+    {
+      "case": "silence",
+      "elapsedMs": 154,
+      "prefix": "",
+      "boundaryMs": 0,
+      "uncertain": "Зимой снег отражает солнечный свет. Отдельные снежинки состоят из маленьких кристаллов льда, а между ними остаётся воздух.",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 0,
+      "status": "uncertain"
+    },
+    {
+      "case": "wrong_text",
+      "elapsedMs": 135,
+      "prefix": "",
+      "boundaryMs": 0,
+      "uncertain": "Кошка сидит на крыше и наблюдает за птицами.",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 0,
+      "status": "uncertain"
+    },
+    {
+      "case": "matching",
+      "elapsedMs": 146,
+      "prefix": "Зимой снег отражает солнечный свет",
+      "boundaryMs": 2480,
+      "uncertain": ". Отдельные снежинки состоят из маленьких кристаллов льда, а между ними остаётся воздух.",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 5,
+      "status": "aligned"
+    }
+  ]
+}

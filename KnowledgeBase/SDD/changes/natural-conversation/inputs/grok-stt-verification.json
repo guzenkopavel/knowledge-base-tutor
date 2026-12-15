@@ -1,0 +1,160 @@
+{
+  "date": "2026-12-06",
+  "scope": "T-011, direct Grok streaming STT; GLM/Jev/Sulafat preserved",
+  "environment": {
+    "host": "Apple M2 Pro, 16 GB",
+    "browser": "Chromium, Playwright CLI, headless",
+    "input": "Known 24kHz mono PCM WAV injected through a WebAudio MediaStream; real capture worklet, server pipeline, xAI, GLM and TTS",
+    "playback": "Real WebAudio playback progress/done; OS audio muted, no human listening claim",
+    "models": {
+      "engine": "pipecat",
+      "turnModel": "smart-turn-v3.2-cpu",
+      "pipecat": "1.10.0",
+      "stt": "grok-voice-transcribe-2.0",
+      "sttProvider": "Grok",
+      "llm": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+      "tts": "google/gemini-3.8-flash-lite-tts",
+      "voice": "Sulafat",
+      "project": "voice-demo",
+      "persona": "companion",
+      "glmVoiceOutput": "stream",
+      "convfillMode": "off",
+      "jev": "typesafe/jev-1.14",
+      "jevMode": "active"
+    }
+  },
+  "checks": {
+    "grokAuthenticatedReady": true,
+    "npm run check": {
+      "exitCode": 0
+    },
+    "npm test": {
+      "exitCode": 0,
+      "webPassed": 23,
+      "apiPassed": 179
+    },
+    "uv run --locked --directory services/voice-input pytest -q": {
+      "exitCode": 0,
+      "passed": 56
+    },
+    "npm run build": {
+      "exitCode": 0
+    },
+    "xaiKeyAbsentFromClientBundleAndRecordedDiagnostics": true,
+    "python3 workflow/check_sdd.py KnowledgeBase/SDD/changes/natural-conversation": {
+      "exitCode": 0
+    },
+    "git diff --check": {
+      "exitCode": 0
+    },
+    "selectedSourceDocWhitespaceMarkdownTargetsAndJson": {
+      "exitCode": 0
+    }
+  },
+  "browser": {
+    "cases": [
+      {
+        "name": "english",
+        "expected": "Could you check the pull request and restart the voice service, please?",
+        "recognized": "Could you check the pull request and restart the voice service, please?",
+        "acceptedFinals": 1,
+        "endpoints": 1,
+        "vadStopReceivedToEndpointReceivedMs": 1040,
+        "browserPlaybackDone": true,
+        "acceptedTurnToFirstContentPlaybackMs": 6092,
+        "fixtureSha256": "982d41baf9e643408031b8a2e97dc6f6b7ee5556e675b953075db6808d1d9b12"
+      },
+      {
+        "name": "anglicisms",
+        "expected": "Давай задеплоим бэкенд, проверим вебхук и закроем баг в продакшене.",
+        "recognized": "Давай задеплоим бэкэнд. Проверим вебхук и закроем баг в продакшене.",
+        "acceptedFinals": 1,
+        "endpoints": 1,
+        "vadStopReceivedToEndpointReceivedMs": 1060,
+        "browserPlaybackDone": true,
+        "acceptedTurnToFirstContentPlaybackMs": 3350,
+        "fixtureSha256": "bbec4c823ed8ec2c509a4716dbddd0fe0c630982e9acafb1a295e805ee863542",
+        "wavEndToAcceptedFinalReceivedMs": 1020,
+        "audioChunks": 258
+      },
+      {
+        "name": "mixed-terms",
+        "expected": "Проверь WebSocket, OpenRouter и API key. Потом обнови README и создай pull request.",
+        "recognized": "Проверь WebSocket, OpenRouter и APK. Потом обнови README и создай pull request.",
+        "acceptedFinals": 1,
+        "endpoints": 1,
+        "vadStopReceivedToEndpointReceivedMs": 929,
+        "browserPlaybackDone": true,
+        "acceptedTurnToFirstContentPlaybackMs": 4177,
+        "fixtureSha256": "9850c4fb2e069ee54d54efc3afba0dce3a81140f86db7168c605a1738204c86c",
+        "wavEndToAcceptedFinalReceivedMs": 905,
+        "audioChunks": 339
+      },
+      {
+        "name": "mixed-sentences",
+        "expected": "У меня не работает микрофон. Can we switch to English and check the connection?",
+        "recognized": "У меня не работает микрофон. Can we switch to English and check the connection?",
+        "acceptedFinals": 1,
+        "endpoints": 1,
+        "vadStopReceivedToEndpointReceivedMs": 921,
+        "browserPlaybackDone": true,
+        "acceptedTurnToFirstContentPlaybackMs": 3891,
+        "fixtureSha256": "4dbc16236fd0a0d50c5a94cb4a2b61b4a9f3831a6daeb84e68b6c46c85752a39",
+        "wavEndToAcceptedFinalReceivedMs": 898,
+        "audioChunks": 247
+      },
+      {
+        "name": "english-after-unmute",
+        "expected": "Could you check the pull request and restart the voice service, please?",
+        "recognized": "Could you check the pull request and restart the voice service, please?",
+        "acceptedFinals": 1,
+        "endpoints": 1,
+        "vadStopReceivedToEndpointReceivedMs": 931,
+        "browserPlaybackDone": true,
+        "acceptedTurnToFirstContentPlaybackMs": 3389,
+        "fixtureSha256": "982d41baf9e643408031b8a2e97dc6f6b7ee5556e675b953075db6808d1d9b12",
+        "wavEndToAcceptedFinalReceivedMs": 938
+      }
+    ],
+    "providerOrAudioErrors": 0,
+    "diagnosticEventsDropped": 0,
+    "muteUnmute": {
+      "uiPressedStateVerified": true,
+      "newCloudEpochAcceptsCompleteEnglishUtterance": true,
+      "fiveSecondsSilentAfterReplyNoExtraUserFinals": true
+    },
+    "end": {
+      "latestQaReason": "user",
+      "healthActiveCallsImmediatelyAfterQaCleanup": 0,
+      "healthActiveCallsAtReceipt": 1,
+      "note": "Immediately after the QA browser closed health reported 0 active calls. A later new call was already running when the receipt was prepared; it was left untouched.",
+      "ready": true
+    }
+  },
+  "limitations": [
+    "Only known synthetic clean recordings; not a test of the user microphone, background noise, cross-talk, or real accents.",
+    "API key was recognized as APK even with keyterm hints; no post-ASR substitution.",
+    "Five recognized user turns across three calls are not a production concurrency/accuracy benchmark.",
+    "The observed 0.9-1.0 seconds from WAV end to accepted text excludes GLM and TTS.",
+    "Other unfinished natural-conversation acceptance remains open."
+  ],
+  "sourceSha256": {
+    "services/voice-input/voice_input/grok_stt.py": "064ad111684a12ebd88129ac006131907b13d10af05a4ea62213261a5da87033",
+    "services/voice-input/voice_input/pipeline.py": "c6f6164bc26178efd169ce6c304f668e76e3a1f2a0ef3055063fba352e774e26",
+    "services/voice-input/voice_input/__main__.py": "a0400898e8fdc167bb2ef26494c0345a9628878b9e1b768fde12a7641c93195a",
+    "services/voice-input/tests/test_grok_stt.py": "23ac9c88f59a362c7ae79c3343e2c52e57351818da6ae94292b7aa22149f608e",
+    "services/voice-api/src/config.ts": "1b0e29cb51b3c7c956aac50de8c53668f7f41b57266a99abd469883de4b514ef",
+    "services/voice-api/src/providers/stt.ts": "4b8071ddc9256e0bd0e25f48ef258a404e2688ca17452852ee5b73a338c17129",
+    "services/voice-api/tests/stt-provider.test.ts": "c1795d51ad68dfc3f4801389c93da1bbb26dd3dfcde95ffbbd41389a210de33a",
+    "scripts/start-local.sh": "6662e20a18fbef3a63b72dc966ac75f5f1813349c0e396bf9085c59f59251f2b",
+    "package.json": "b5e2a807adb9356d134af297c084490aa256513ce4af58ff79e311d68d794a79",
+    "projects/voice-demo/project.json": "be5f7b223c63e6acc1b233790bb8dde09ff2064db13dd1aff5064ab0ac9608e7"
+  },
+  "localArtifacts": [
+    "output/playwright/grok-stt/browser-english-journal.json",
+    "output/playwright/grok-stt/browser-cases.json",
+    "output/playwright/grok-stt/browser-unmute.json",
+    "output/playwright/grok-stt/pipeline-native-results.json"
+  ],
+  "repeatWhen": "Rerun the affected tests when the adapter, transcript assembly, readiness or cancellation changes; rerun language browser examples when provider/model/endpointing changes. Live microphone, noisy speech and production concurrency need separate evidence."
+}

@@ -1,0 +1,3039 @@
+{
+  "mainAt": 3862.7999999821186,
+  "injectedAt": 7363.799999982119,
+  "sent": [
+    {
+      "type": "start",
+      "mode": "voice",
+      "sampleRate": 24000,
+      "personaId": "companion",
+      "listenerFeedback": true,
+      "playbackFlowControl": true,
+      "playbackTelemetry": 1,
+      "greeting": "Зимой снег отражает солнечный свет. Отдельные снежинки состоят из маленьких кристаллов льда, а между ними остаётся воздух.",
+      "at": 1068.199999988079
+    },
+    {
+      "type": "mute",
+      "muted": false,
+      "at": 1068.4000000059605
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 1,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 127,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 3946.0999999940395
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 5,
+      "at": 3946.4000000059605
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 2,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 767,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 3971.699999988079
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 32,
+      "at": 3971.7999999821186
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 3,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 1429,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4003.699999988079
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 64,
+      "at": 4003.7999999821186
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 4,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 1535,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4003.9000000059605
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 5,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 2175,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4030.199999988079
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 90,
+      "at": 4030.199999988079
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 6,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 2815,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4057.5999999940395
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 117,
+      "at": 4057.699999988079
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 7,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 3583,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4088.7999999821186
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 149,
+      "at": 4088.7999999821186
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 8,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 4095,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4114
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 170,
+      "at": 4114.0999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 9,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 4177,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4115.5999999940395
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 176,
+      "at": 4115.5999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 10,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 4863,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4142.299999982119
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 202,
+      "at": 4142.4000000059605
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 11,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 5278,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4163.699999988079
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 224,
+      "at": 4163.799999982119
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 12,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 6015,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4190.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 250,
+      "at": 4190.5
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 13,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 6059,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4195.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 256,
+      "at": 4195.5
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 14,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 6741,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4222.199999988079
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 282,
+      "at": 4222.199999988079
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 15,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 7551,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4254.199999988079
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 314,
+      "at": 4254.299999982119
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 16,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 7595,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4259.4000000059605
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 316,
+      "at": 4259.5
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 17,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 8319,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4286.299999982119
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 346,
+      "at": 4286.4000000059605
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 18,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 9087,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4318.299999982119
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 378,
+      "at": 4318.299999982119
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 19,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 9215,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4324.0999999940395
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 384,
+      "at": 4324.0999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 20,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 9855,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4350.299999982119
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 410,
+      "at": 4350.299999982119
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 21,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 10111,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4364.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 421,
+      "at": 4364.5999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 22,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 10497,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4382.299999982119
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 442,
+      "at": 4382.4000000059605
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 23,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 11109,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4403.5999999940395
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 464,
+      "at": 4403.699999988079
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 24,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 11903,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4435.5999999940395
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 496,
+      "at": 4435.699999988079
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 25,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 12203,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4451.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 512,
+      "at": 4451.5999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 26,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 12885,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4478.299999982119
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 538,
+      "at": 4478.4000000059605
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 27,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 13569,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4510.0999999940395
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 570,
+      "at": 4510.299999982119
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 28,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 13739,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4515.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 576,
+      "at": 4515.5999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 29,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 13823,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4515.5999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 30,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 14421,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4542.0999999940395
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 602,
+      "at": 4542.199999988079
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 31,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 15105,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4574.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 634,
+      "at": 4574.699999988079
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 32,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 15275,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4579.5999999940395
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 640,
+      "at": 4579.5999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 33,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 15957,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4606.199999988079
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 666,
+      "at": 4606.299999982119
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 34,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 16127,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4615.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 672,
+      "at": 4615.5
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 35,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 16641,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4638.4000000059605
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 698,
+      "at": 4638.5
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 36,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 17096,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4654.199999988079
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 714,
+      "at": 4654.199999988079
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 37,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 17151,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4654.299999982119
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 38,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 17787,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4680.799999982119
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 741,
+      "at": 4680.9000000059605
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 39,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 18347,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4707.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 768,
+      "at": 4707.5999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 40,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 19029,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4734.199999988079
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 794,
+      "at": 4734.199999988079
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 41,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 19158,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4739.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 798,
+      "at": 4739.5
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 42,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 19840,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4766.4000000059605
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 826,
+      "at": 4766.5
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 43,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 19883,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4771.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 828,
+      "at": 4771.5999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 44,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 20565,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4798.4000000059605
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 858,
+      "at": 4798.5999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 45,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 21192,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4825
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 885,
+      "at": 4825.0999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 46,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 21503,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4835.4000000059605
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 896,
+      "at": 4835.5
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 47,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 22015,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4857.4000000059605
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 917,
+      "at": 4857.5
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 48,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 22143,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4864.799999982119
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 922,
+      "at": 4864.799999982119
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 49,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 22946,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4899.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 960,
+      "at": 4899.5
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 50,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 24482,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 4963.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 1024,
+      "at": 4963.5999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 51,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 25394,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 5000.799999982119
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 1061,
+      "at": 5000.799999982119
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 52,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 25471,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 5000.9000000059605
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 53,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 26018,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 5027.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 1088,
+      "at": 5027.5
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 54,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 27542,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 5091.5999999940395
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 1152,
+      "at": 5091.699999988079
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 55,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 27647,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 5091.799999982119
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 56,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 28159,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 5114.5999999940395
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 1173,
+      "at": 5114.5999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 57,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 29099,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 5155.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 1216,
+      "at": 5155.5999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 58,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 30410,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 5208.799999982119
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 1269,
+      "at": 5208.9000000059605
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 59,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 30463,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 5208.9000000059605
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 60,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 32171,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 5283.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 1344,
+      "at": 5283.5999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 61,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 33791,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 5347.5999999940395
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 1408,
+      "at": 5347.5999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 62,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 34175,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 5365
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 1424,
+      "at": 5365.0999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 63,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 35243,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 5411.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 1472,
+      "at": 5411.699999988079
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 64,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 35912,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 5438.0999999940395
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 1498,
+      "at": 5438.199999988079
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 65,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 35967,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 5438.199999988079
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 66,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 36779,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 5475.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 1536,
+      "at": 5475.5999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 67,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 38306,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 5539.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 1600,
+      "at": 5539.5999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 68,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 38543,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 5550.0999999940395
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 1610,
+      "at": 5550.199999988079
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 69,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 39236,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 5576.799999982119
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 1637,
+      "at": 5576.9000000059605
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 70,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 39851,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 5603.699999988079
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 1664,
+      "at": 5603.799999982119
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 71,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 39935,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 5603.799999982119
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 72,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 40191,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 5614.199999988079
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 1674,
+      "at": 5614.299999982119
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 73,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 41471,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 5667.5999999940395
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 1728,
+      "at": 5667.699999988079
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 74,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 42134,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 5699.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 1760,
+      "at": 5699.5999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 75,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 43007,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 5731.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 1792,
+      "at": 5731.5
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 76,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 44287,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 5784.9000000059605
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 1845,
+      "at": 5784.9000000059605
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 77,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 46079,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 5864.799999982119
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 1925,
+      "at": 5864.799999982119
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 78,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 46344,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 5875.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 1936,
+      "at": 5875.5999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 79,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 46975,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 5896.799999982119
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 1957,
+      "at": 5896.9000000059605
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 80,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 48978,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 5982.199999988079
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 2042,
+      "at": 5982.299999982119
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 81,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 50303,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 6035.5999999940395
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 2096,
+      "at": 6035.699999988079
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 82,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 52095,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 6114.5999999940395
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 2170,
+      "at": 6114.699999988079
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 83,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 52437,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 6126.199999988079
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 2186,
+      "at": 6126.299999982119
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 84,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 52479,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 6126.299999982119
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 85,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 54655,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 6216.799999982119
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 2277,
+      "at": 6216.9000000059605
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 86,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 55167,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 6238.0999999940395
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 2298,
+      "at": 6238.199999988079
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 87,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 55211,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 6243.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 2304,
+      "at": 6243.5999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 88,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 56831,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 6307.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 2368,
+      "at": 6307.5
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 89,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 58111,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 6364.699999988079
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 2421,
+      "at": 6364.699999988079
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 90,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 59147,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 6408.799999982119
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 2469,
+      "at": 6408.9000000059605
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 91,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 60672,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 6467.5999999940395
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 2528,
+      "at": 6467.699999988079
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 92,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 62079,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 6526.0999999940395
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 2586,
+      "at": 6526.199999988079
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 93,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 63615,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 6592
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 2650,
+      "at": 6592.0999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 94,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 64127,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 6616.4000000059605
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 2672,
+      "at": 6616.4000000059605
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 95,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 64427,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 6627.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 2688,
+      "at": 6627.5999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 96,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 66943,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 6728.799999982119
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 2789,
+      "at": 6728.9000000059605
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 97,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 67583,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 6755.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 2816,
+      "at": 6755.5
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 98,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 69026,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 6819.4000000059605
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 2880,
+      "at": 6819.5
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 99,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 70143,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 6865.0999999940395
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 2922,
+      "at": 6865.199999988079
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 100,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 70571,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 6883.699999988079
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 2944,
+      "at": 6883.799999982119
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 101,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 71480,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 6921
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 2981,
+      "at": 6921.0999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 102,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 73787,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 7016.9000000059605
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 3077,
+      "at": 7017
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 103,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 75263,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 7075.5999999940395
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 3136,
+      "at": 7075.5999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 104,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 76159,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 7114.0999999940395
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 3173,
+      "at": 7114.199999988079
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 105,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 76792,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 7139.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 3200,
+      "at": 7139.5999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 106,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 76799,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 7139.5999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 107,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 77183,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 7155.5999999940395
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 3216,
+      "at": 7155.699999988079
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 108,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 79615,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 7257.4000000059605
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 3317,
+      "at": 7257.4000000059605
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 109,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 79999,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 7272.799999982119
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 3333,
+      "at": 7272.9000000059605
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 110,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 81407,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 7331.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 3392,
+      "at": 7331.5999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 111,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 82175,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 7363.799999982119
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 3424,
+      "at": 7363.9000000059605
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 112,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 83235,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 7411.4000000059605
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 3472,
+      "at": 7411.5
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 113,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 85635,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 7513
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 3573,
+      "at": 7513.0999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 114,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 88035,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 7608.799999982119
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 3669,
+      "at": 7608.9000000059605
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 115,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 88092,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 7614.199999988079
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 3674,
+      "at": 7614.199999988079
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 116,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 88191,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 7614.299999982119
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 117,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 88994,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 7651.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 3712,
+      "at": 7651.5
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 118,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 90806,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 7726.0999999940395
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 3786,
+      "at": 7726.199999988079
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 119,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 92075,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 7779.4000000059605
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 3840,
+      "at": 7779.5
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 120,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 94207,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 7865.9000000059605
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 3925,
+      "at": 7865.9000000059605
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 121,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 94475,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 7880.699999988079
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 3941,
+      "at": 7880.799999982119
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 122,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 95138,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 7907.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 3968,
+      "at": 7907.5
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 123,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 96252,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 7950.0999999940395
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 4010,
+      "at": 7950.199999988079
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 124,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 96383,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 7955.4000000059605
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 4016,
+      "at": 7955.5
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 125,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 98219,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 8035.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 4096,
+      "at": 8035.5999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 126,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 99666,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 8094.199999988079
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 4154,
+      "at": 8094.199999988079
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 127,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 99746,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 8099.4000000059605
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 4160,
+      "at": 8099.5
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 128,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 100223,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 8115.5999999940395
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 4176,
+      "at": 8115.5999999940395
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 129,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 101119,
+      "sampleRate": 24000,
+      "reason": "pause",
+      "at": 8153.9000000059605
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 4213,
+      "at": 8154.299999982119
+    },
+    {
+      "type": "playback_control_ack",
+      "turnId": 1,
+      "controlId": 1,
+      "action": "pause",
+      "queuedSamples": 116995,
+      "at": 8154.699999988079
+    },
+    {
+      "type": "playback_control_ack",
+      "turnId": 1,
+      "controlId": 2,
+      "action": "resume",
+      "queuedSamples": 119395,
+      "at": 8921.5
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 130,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 101374,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 9011.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 4223,
+      "at": 9011.59999999404
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 131,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 102827,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 9075.799999982119
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 4287,
+      "at": 9075.90000000596
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 132,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 103807,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 9115.90000000596
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 4325,
+      "at": 9116.09999999404
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 133,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 104447,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 9139.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 4351,
+      "at": 9139.59999999404
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 134,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 104477,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 9144.90000000596
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 4357,
+      "at": 9144.90000000596
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 135,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 105893,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 9203.59999999404
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 4415,
+      "at": 9203.699999988079
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 136,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 105983,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 9205.199999988079
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 137,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 107519,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 9267.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 4479,
+      "at": 9267.59999999404
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 138,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 109055,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 9331.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 4543,
+      "at": 9331.5
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 139,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 109823,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 9364.90000000596
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 4575,
+      "at": 9364.90000000596
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 140,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 110498,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 9395.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 4607,
+      "at": 9395.5
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 141,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 112034,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 9459.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 4671,
+      "at": 9459.5
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 142,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 112835,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 9491.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 4703,
+      "at": 9491.5
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 143,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 113663,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 9524
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 4735,
+      "at": 9524.09999999404
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 144,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 115199,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 9587.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 4799,
+      "at": 9587.59999999404
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 145,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 115839,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 9616
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 4826,
+      "at": 9616.09999999404
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 146,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 117631,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 9688.799999982119
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 4901,
+      "at": 9688.90000000596
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 147,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 119295,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 9758.09999999404
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 4970,
+      "at": 9758.299999982119
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 148,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 121640,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 9859.5
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 5071,
+      "at": 9859.5
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 149,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 121855,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 9864.699999988079
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 5077,
+      "at": 9864.799999982119
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 150,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 124040,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 9960.90000000596
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 5173,
+      "at": 9960.90000000596
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 151,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 126463,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 10057.199999988079
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 5269,
+      "at": 10057.199999988079
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 152,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 127429,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 10099.59999999404
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 5311,
+      "at": 10099.59999999404
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 153,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 127743,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 10115.09999999404
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 5322,
+      "at": 10115.09999999404
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 154,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 129829,
+      "sampleRate": 24000,
+      "reason": "progress",
+      "at": 10200.799999982119
+    },
+    {
+      "type": "playback_progress",
+      "turnId": 1,
+      "playedMs": 5413,
+      "at": 10200.799999982119
+    },
+    {
+      "type": "playback_cursor",
+      "seq": 155,
+      "source": {
+        "kind": "reply",
+        "turnId": 1,
+        "segmentId": 0
+      },
+      "playedSamples": 132095,
+      "sampleRate": 24000,
+      "reason": "cancel",
+      "at": 10293.59999999404
+    }
+  ],
+  "received": [
+    {
+      "type": "call_info",
+      "callId": "77639f30-b23a-48fc-8754-77a3790ed552",
+      "at": 1069.199999988079
+    },
+    {
+      "type": "state",
+      "state": "connecting",
+      "at": 1070.2999999821186
+    },
+    {
+      "type": "conversation",
+      "status": "normal",
+      "at": 1070.9000000059605
+    },
+    {
+      "type": "state",
+      "state": "listening",
+      "at": 1178
+    },
+    {
+      "type": "interrupt",
+      "turnId": 1,
+      "at": 1178.5
+    },
+    {
+      "type": "state",
+      "state": "processing",
+      "at": 1178.9000000059605
+    },
+    {
+      "type": "transcript",
+      "role": "assistant",
+      "text": "Зимой снег отражает солнечный свет. Отдельные снежинки состоят из маленьких кристаллов льда, а между ними остаётся воздух.",
+      "final": true,
+      "turnId": 1,
+      "at": 1179
+    },
+    {
+      "type": "state",
+      "state": "speaking",
+      "at": 3861.5
+    },
+    {
+      "type": "metric",
+      "name": "tts_first_audio_ms",
+      "value": 2683,
+      "turnId": 1,
+      "at": 3862.199999988079
+    },
+    {
+      "type": "playback_control",
+      "action": "pause",
+      "turnId": 1,
+      "controlId": 1,
+      "reason": "candidate",
+      "at": 8153.199999988079
+    },
+    {
+      "type": "conversation",
+      "status": "candidate",
+      "at": 8154.799999982119
+    },
+    {
+      "type": "playback_control",
+      "action": "resume",
+      "turnId": 1,
+      "controlId": 2,
+      "reason": "false_candidate",
+      "at": 8920.59999999404
+    },
+    {
+      "type": "conversation",
+      "status": "normal",
+      "at": 8921.90000000596
+    },
+    {
+      "type": "segment_end",
+      "turnId": 1,
+      "segmentId": 0,
+      "text": "Зимой снег отражает солнечный свет. Отдельные снежинки состоят из маленьких кристаллов льда, а между ними остаётся воздух.",
+      "at": 9204.699999988079
+    },
+    {
+      "type": "audio_end",
+      "turnId": 1,
+      "at": 9205.299999982119
+    },
+    {
+      "type": "transcript",
+      "role": "user",
+      "text": "Стоп!",
+      "final": false,
+      "at": 10293
+    },
+    {
+      "type": "interrupt",
+      "turnId": 2,
+      "at": 10293.5
+    },
+    {
+      "type": "state",
+      "state": "listening",
+      "at": 10293.59999999404
+    },
+    {
+      "type": "conversation",
+      "status": "normal",
+      "at": 11207
+    },
+    {
+      "type": "conversation",
+      "status": "normal",
+      "at": 11207.09999999404
+    },
+    {
+      "type": "state",
+      "state": "listening",
+      "at": 11207.09999999404
+    },
+    {
+      "type": "transcript",
+      "role": "user",
+      "text": "Стоп!",
+      "final": true,
+      "at": 11207.299999982119
+    },
+    {
+      "type": "conversation",
+      "status": "waiting",
+      "at": 11207.90000000596
+    }
+  ]
+}

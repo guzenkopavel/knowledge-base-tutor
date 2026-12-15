@@ -1,0 +1,1336 @@
+{
+  "date": "2026-12-06",
+  "request": "Compare Carina vs Sulafat latency after Jev",
+  "scope": "Existing-runtime measurement only; no product code, SDD requirements, or selected voice changed",
+  "method": {
+    "controlledPairs": 6,
+    "livePairs": 3,
+    "order": "AB/BA alternating by case and repetition",
+    "sequentialCalls": true,
+    "concurrentLoadTest": false,
+    "browser": "actual Chrome/Chromium headless, AudioContext running, hardware output muted",
+    "STT": "bypassed with silent fake voice input; questions submitted through text field in voice call",
+    "controlledLLM": "fixed identical 2-sentence answers, first content at 1500/2500/3500ms, second chunk +260ms, finish +50ms",
+    "controlledJev": "fixed explain decision after 300ms; production coordinator and actual cached audio",
+    "liveLLMAndJev": "real configured Chutes GLM low and OpenRouter Jev",
+    "tts": "real production Grok and OpenRouter adapters and provider APIs, no TTS stubs",
+    "gapBasis": "browser playback.started(main) minus playback.segment_played(Jev), matched turn; first PCM not acoustic onset",
+    "greeting": "real TTS before each trial, excluded from reply metrics",
+    "clipDurationSeconds": {
+      "carina": 1.257125,
+      "sulafat": 1.6
+    },
+    "maxBrowserServerGapDifferenceMs": 2
+  },
+  "checks": {
+    "replies": 18,
+    "replySegments": 36,
+    "http200Segments": 36,
+    "failures": 0,
+    "droppedEvents": 0,
+    "sameControlledAnswers": true,
+    "sameControlledTone": "neutral"
+  },
+  "summary": {
+    "controlled": {
+      "voices": {
+        "carina": {
+          "attempts": 6,
+          "failures": 0,
+          "withJev": 6,
+          "llmMs": 2501.0,
+          "ttsMs": 759.0,
+          "playerMs": 89.0,
+          "jevGapMs": 1725.5,
+          "jevClipMs": 1248.5,
+          "mainMs": 3766.0
+        },
+        "sulafat": {
+          "attempts": 6,
+          "failures": 0,
+          "withJev": 6,
+          "llmMs": 2501.5,
+          "ttsMs": 1639.0,
+          "playerMs": 91.0,
+          "jevGapMs": 2237.0,
+          "jevClipMs": 1590.0,
+          "mainMs": 4617.0
+        }
+      },
+      "pairs": [
+        {
+          "rep": 1,
+          "case": "api",
+          "carinaId": 5,
+          "sulafatId": 6,
+          "bothSuccess": true,
+          "llmMsSaved": 0,
+          "ttsMsSaved": 910,
+          "jevGapMsSaved": 566,
+          "mainMsSaved": 911
+        },
+        {
+          "rep": 1,
+          "case": "snow",
+          "carinaId": 1,
+          "sulafatId": 2,
+          "bothSuccess": true,
+          "llmMsSaved": -2,
+          "ttsMsSaved": 2184,
+          "jevGapMsSaved": 1847,
+          "mainMsSaved": 2185
+        },
+        {
+          "rep": 1,
+          "case": "trip",
+          "carinaId": 4,
+          "sulafatId": 3,
+          "bothSuccess": true,
+          "llmMsSaved": 1,
+          "ttsMsSaved": 474,
+          "jevGapMsSaved": 137,
+          "mainMsSaved": 478
+        },
+        {
+          "rep": 2,
+          "case": "api",
+          "carinaId": 12,
+          "sulafatId": 11,
+          "bothSuccess": true,
+          "llmMsSaved": 1,
+          "ttsMsSaved": 665,
+          "jevGapMsSaved": 328,
+          "mainMsSaved": 671
+        },
+        {
+          "rep": 2,
+          "case": "snow",
+          "carinaId": 8,
+          "sulafatId": 7,
+          "bothSuccess": true,
+          "llmMsSaved": 0,
+          "ttsMsSaved": 1095,
+          "jevGapMsSaved": 757,
+          "mainMsSaved": 1097
+        },
+        {
+          "rep": 2,
+          "case": "trip",
+          "carinaId": 9,
+          "sulafatId": 10,
+          "bothSuccess": true,
+          "llmMsSaved": 0,
+          "ttsMsSaved": 850,
+          "jevGapMsSaved": 510,
+          "mainMsSaved": 851
+        }
+      ],
+      "pairedMedianSavedMs": {
+        "llmMs": 0.0,
+        "ttsMs": 880.0,
+        "jevGapMs": 538.0,
+        "mainMs": 881.0
+      }
+    },
+    "live": {
+      "voices": {
+        "carina": {
+          "attempts": 3,
+          "failures": 0,
+          "withJev": 2,
+          "llmMs": 2000,
+          "ttsMs": 741,
+          "playerMs": 89,
+          "jevGapMs": 951.5,
+          "jevClipMs": 1248.5,
+          "mainMs": 3014
+        },
+        "sulafat": {
+          "attempts": 3,
+          "failures": 0,
+          "withJev": 2,
+          "llmMs": 1534,
+          "ttsMs": 1496,
+          "playerMs": 89,
+          "jevGapMs": 1423.0,
+          "jevClipMs": 1591.5,
+          "mainMs": 3322
+        }
+      },
+      "pairs": [
+        {
+          "rep": 1,
+          "case": "api",
+          "carinaId": 17,
+          "sulafatId": 18,
+          "bothSuccess": true,
+          "llmMsSaved": 255,
+          "ttsMsSaved": 1139,
+          "jevGapMsSaved": 1209,
+          "mainMsSaved": 1552
+        },
+        {
+          "rep": 1,
+          "case": "snow",
+          "carinaId": 13,
+          "sulafatId": 14,
+          "bothSuccess": true,
+          "llmMsSaved": -295,
+          "ttsMsSaved": 519,
+          "jevGapMsSaved": -266,
+          "mainMsSaved": 75
+        },
+        {
+          "rep": 1,
+          "case": "trip",
+          "carinaId": 16,
+          "sulafatId": 15,
+          "bothSuccess": true,
+          "llmMsSaved": -3881,
+          "ttsMsSaved": 876,
+          "mainMsSaved": -2860
+        }
+      ],
+      "pairedMedianSavedMs": {
+        "llmMs": -295,
+        "ttsMs": 876,
+        "jevGapMs": 471.5,
+        "mainMs": 75
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": 1,
+      "mode": "controlled",
+      "rep": 1,
+      "case": "snow",
+      "persona": "companion",
+      "voice": "carina",
+      "question": "Давай разберёмся, почему снег белый. Ответь ровно двумя короткими предложениями.",
+      "callId": "368799a8-c37d-44d2-8c49-9ec8857aaadd",
+      "models": {
+        "engine": "pipecat",
+        "turnModel": "text-input-benchmark-STT-bypassed",
+        "pipecat": "1.10.0",
+        "stt": "grok-voice-transcribe-2.0",
+        "sttProvider": "Grok",
+        "llm": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+        "tts": "grok-voice-tts",
+        "voice": "carina",
+        "project": "voice-demo",
+        "persona": "companion",
+        "glmVoiceOutput": "stream",
+        "preemptiveMode": "off",
+        "convfillMode": "off",
+        "jev": "typesafe/jev-1.14",
+        "jevMode": "active"
+      },
+      "times": {
+        "llm": 7474,
+        "first": 8977,
+        "group": 9240,
+        "request": 9242,
+        "pcm": 9943,
+        "started": 10033,
+        "clipStart": 8266,
+        "clipEnd": 9514
+      },
+      "llmMs": 1503,
+      "groupMs": 263,
+      "ttsMs": 701,
+      "playerMs": 90,
+      "mainMs": 2559,
+      "jevClipMs": 1248,
+      "jevGapMs": 519,
+      "browserJevGapMs": 520,
+      "clip": {
+        "turnId": 2,
+        "action": "explain",
+        "text": "Давай разберёмся.",
+        "reason": "jev"
+      },
+      "delivery": "neutral",
+      "http": [
+        200,
+        200
+      ],
+      "segments": [
+        0,
+        1
+      ],
+      "errors": [],
+      "answer": "Снег рассеивает свет во всех направлениях. Поэтому вместе мы видим белый цвет.",
+      "dropped": 0
+    },
+    {
+      "id": 2,
+      "mode": "controlled",
+      "rep": 1,
+      "case": "snow",
+      "persona": "sulafat",
+      "voice": "sulafat",
+      "question": "Давай разберёмся, почему снег белый. Ответь ровно двумя короткими предложениями.",
+      "callId": "8cd3dfb1-7b08-4316-9bf8-d53d3348ca64",
+      "models": {
+        "engine": "pipecat",
+        "turnModel": "text-input-benchmark-STT-bypassed",
+        "pipecat": "1.10.0",
+        "stt": "grok-voice-transcribe-2.0",
+        "sttProvider": "Grok",
+        "llm": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+        "tts": "google/gemini-3.8-flash-lite-tts",
+        "voice": "Sulafat",
+        "project": "voice-demo",
+        "persona": "sulafat",
+        "glmVoiceOutput": "stream",
+        "preemptiveMode": "off",
+        "convfillMode": "off",
+        "jev": "typesafe/jev-1.14",
+        "jevMode": "active"
+      },
+      "times": {
+        "llm": 5759,
+        "first": 7260,
+        "group": 7523,
+        "request": 7526,
+        "pcm": 10411,
+        "started": 10503,
+        "clipStart": 6548,
+        "clipEnd": 8137
+      },
+      "llmMs": 1501,
+      "groupMs": 263,
+      "ttsMs": 2885,
+      "playerMs": 92,
+      "mainMs": 4744,
+      "jevClipMs": 1589,
+      "jevGapMs": 2366,
+      "browserJevGapMs": 2366,
+      "clip": {
+        "turnId": 2,
+        "action": "explain",
+        "text": "Давай разберёмся.",
+        "reason": "jev"
+      },
+      "delivery": "neutral",
+      "http": [
+        200,
+        200
+      ],
+      "segments": [
+        0,
+        1
+      ],
+      "errors": [],
+      "answer": "Снег рассеивает свет во всех направлениях. Поэтому вместе мы видим белый цвет.",
+      "dropped": 0
+    },
+    {
+      "id": 3,
+      "mode": "controlled",
+      "rep": 1,
+      "case": "trip",
+      "persona": "sulafat",
+      "voice": "sulafat",
+      "question": "Сравни поездку по плану и спонтанное путешествие. Ответь ровно двумя короткими предложениями.",
+      "callId": "1073225c-88c4-43b6-a587-39816a127dbe",
+      "models": {
+        "engine": "pipecat",
+        "turnModel": "text-input-benchmark-STT-bypassed",
+        "pipecat": "1.10.0",
+        "stt": "grok-voice-transcribe-2.0",
+        "sttProvider": "Grok",
+        "llm": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+        "tts": "google/gemini-3.8-flash-lite-tts",
+        "voice": "Sulafat",
+        "project": "voice-demo",
+        "persona": "sulafat",
+        "glmVoiceOutput": "stream",
+        "preemptiveMode": "off",
+        "convfillMode": "off",
+        "jev": "typesafe/jev-1.14",
+        "jevMode": "active"
+      },
+      "times": {
+        "llm": 5585,
+        "first": 8087,
+        "group": 8350,
+        "request": 8350,
+        "pcm": 9865,
+        "started": 9956,
+        "clipStart": 6377,
+        "clipEnd": 7966
+      },
+      "llmMs": 2502,
+      "groupMs": 263,
+      "ttsMs": 1515,
+      "playerMs": 91,
+      "mainMs": 4371,
+      "jevClipMs": 1589,
+      "jevGapMs": 1990,
+      "browserJevGapMs": 1990,
+      "clip": {
+        "turnId": 2,
+        "action": "explain",
+        "text": "Давай разберёмся.",
+        "reason": "jev"
+      },
+      "delivery": "neutral",
+      "http": [
+        200,
+        200
+      ],
+      "segments": [
+        0,
+        1
+      ],
+      "errors": [],
+      "answer": "Планирование помогает заранее оценить расходы. Спонтанная поездка даёт больше свободы для новых впечатлений.",
+      "dropped": 0
+    },
+    {
+      "id": 4,
+      "mode": "controlled",
+      "rep": 1,
+      "case": "trip",
+      "persona": "companion",
+      "voice": "carina",
+      "question": "Сравни поездку по плану и спонтанное путешествие. Ответь ровно двумя короткими предложениями.",
+      "callId": "b1ea7971-4977-42e6-997b-1d304a1bffab",
+      "models": {
+        "engine": "pipecat",
+        "turnModel": "text-input-benchmark-STT-bypassed",
+        "pipecat": "1.10.0",
+        "stt": "grok-voice-transcribe-2.0",
+        "sttProvider": "Grok",
+        "llm": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+        "tts": "grok-voice-tts",
+        "voice": "carina",
+        "project": "voice-demo",
+        "persona": "companion",
+        "glmVoiceOutput": "stream",
+        "preemptiveMode": "off",
+        "convfillMode": "off",
+        "jev": "typesafe/jev-1.14",
+        "jevMode": "active"
+      },
+      "times": {
+        "llm": 3207,
+        "first": 5708,
+        "group": 5969,
+        "request": 5969,
+        "pcm": 7010,
+        "started": 7100,
+        "clipStart": 3997,
+        "clipEnd": 5247
+      },
+      "llmMs": 2501,
+      "groupMs": 261,
+      "ttsMs": 1041,
+      "playerMs": 90,
+      "mainMs": 3893,
+      "jevClipMs": 1250,
+      "jevGapMs": 1853,
+      "browserJevGapMs": 1851,
+      "clip": {
+        "turnId": 2,
+        "action": "explain",
+        "text": "Давай разберёмся.",
+        "reason": "jev"
+      },
+      "delivery": "neutral",
+      "http": [
+        200,
+        200
+      ],
+      "segments": [
+        0,
+        1
+      ],
+      "errors": [],
+      "answer": "Планирование помогает заранее оценить расходы. Спонтанная поездка даёт больше свободы для новых впечатлений.",
+      "dropped": 0
+    },
+    {
+      "id": 5,
+      "mode": "controlled",
+      "rep": 1,
+      "case": "api",
+      "persona": "companion",
+      "voice": "carina",
+      "question": "Давай разберёмся с WebSocket API и latency. Объясни простыми словами ровно в двух коротких предложениях.",
+      "callId": "a7186cc9-105b-4f43-b855-544abf0f068c",
+      "models": {
+        "engine": "pipecat",
+        "turnModel": "text-input-benchmark-STT-bypassed",
+        "pipecat": "1.10.0",
+        "stt": "grok-voice-transcribe-2.0",
+        "sttProvider": "Grok",
+        "llm": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+        "tts": "grok-voice-tts",
+        "voice": "carina",
+        "project": "voice-demo",
+        "persona": "companion",
+        "glmVoiceOutput": "stream",
+        "preemptiveMode": "off",
+        "convfillMode": "off",
+        "jev": "typesafe/jev-1.14",
+        "jevMode": "active"
+      },
+      "times": {
+        "llm": 3291,
+        "first": 6792,
+        "group": 7053,
+        "request": 7053,
+        "pcm": 7783,
+        "started": 7871,
+        "clipStart": 4081,
+        "clipEnd": 5328
+      },
+      "llmMs": 3501,
+      "groupMs": 261,
+      "ttsMs": 730,
+      "playerMs": 88,
+      "mainMs": 4580,
+      "jevClipMs": 1247,
+      "jevGapMs": 2543,
+      "browserJevGapMs": 2543,
+      "clip": {
+        "turnId": 2,
+        "action": "explain",
+        "text": "Давай разберёмся.",
+        "reason": "jev"
+      },
+      "delivery": "neutral",
+      "http": [
+        200,
+        200
+      ],
+      "segments": [
+        0,
+        1
+      ],
+      "errors": [],
+      "answer": "WebSocket поддерживает постоянное соединение с сервером. Это помогает быстрее передавать сообщения и уменьшает задержку.",
+      "dropped": 0
+    },
+    {
+      "id": 6,
+      "mode": "controlled",
+      "rep": 1,
+      "case": "api",
+      "persona": "sulafat",
+      "voice": "sulafat",
+      "question": "Давай разберёмся с WebSocket API и latency. Объясни простыми словами ровно в двух коротких предложениях.",
+      "callId": "e203e8b4-348a-437b-b7c1-8630b658dc12",
+      "models": {
+        "engine": "pipecat",
+        "turnModel": "text-input-benchmark-STT-bypassed",
+        "pipecat": "1.10.0",
+        "stt": "grok-voice-transcribe-2.0",
+        "sttProvider": "Grok",
+        "llm": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+        "tts": "google/gemini-3.8-flash-lite-tts",
+        "voice": "Sulafat",
+        "project": "voice-demo",
+        "persona": "sulafat",
+        "glmVoiceOutput": "stream",
+        "preemptiveMode": "off",
+        "convfillMode": "off",
+        "jev": "typesafe/jev-1.14",
+        "jevMode": "active"
+      },
+      "times": {
+        "llm": 4743,
+        "first": 8244,
+        "group": 8505,
+        "request": 8505,
+        "pcm": 10145,
+        "started": 10234,
+        "clipStart": 5531,
+        "clipEnd": 7125
+      },
+      "llmMs": 3501,
+      "groupMs": 261,
+      "ttsMs": 1640,
+      "playerMs": 89,
+      "mainMs": 5491,
+      "jevClipMs": 1594,
+      "jevGapMs": 3109,
+      "browserJevGapMs": 3109,
+      "clip": {
+        "turnId": 2,
+        "action": "explain",
+        "text": "Давай разберёмся.",
+        "reason": "jev"
+      },
+      "delivery": "neutral",
+      "http": [
+        200,
+        200
+      ],
+      "segments": [
+        0,
+        1
+      ],
+      "errors": [],
+      "answer": "WebSocket поддерживает постоянное соединение с сервером. Это помогает быстрее передавать сообщения и уменьшает задержку.",
+      "dropped": 0
+    },
+    {
+      "id": 7,
+      "mode": "controlled",
+      "rep": 2,
+      "case": "snow",
+      "persona": "sulafat",
+      "voice": "sulafat",
+      "question": "Давай разберёмся, почему снег белый. Ответь ровно двумя короткими предложениями.",
+      "callId": "259799a0-9691-4099-8af8-3b2284bca51d",
+      "models": {
+        "engine": "pipecat",
+        "turnModel": "text-input-benchmark-STT-bypassed",
+        "pipecat": "1.10.0",
+        "stt": "grok-voice-transcribe-2.0",
+        "sttProvider": "Grok",
+        "llm": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+        "tts": "google/gemini-3.8-flash-lite-tts",
+        "voice": "Sulafat",
+        "project": "voice-demo",
+        "persona": "sulafat",
+        "glmVoiceOutput": "stream",
+        "preemptiveMode": "off",
+        "convfillMode": "off",
+        "jev": "typesafe/jev-1.14",
+        "jevMode": "active"
+      },
+      "times": {
+        "llm": 4448,
+        "first": 5949,
+        "group": 6209,
+        "request": 6210,
+        "pcm": 7884,
+        "started": 7975,
+        "clipStart": 5239,
+        "clipEnd": 6827
+      },
+      "llmMs": 1501,
+      "groupMs": 260,
+      "ttsMs": 1674,
+      "playerMs": 91,
+      "mainMs": 3527,
+      "jevClipMs": 1588,
+      "jevGapMs": 1148,
+      "browserJevGapMs": 1149,
+      "clip": {
+        "turnId": 2,
+        "action": "explain",
+        "text": "Давай разберёмся.",
+        "reason": "jev"
+      },
+      "delivery": "neutral",
+      "http": [
+        200,
+        200
+      ],
+      "segments": [
+        0,
+        1
+      ],
+      "errors": [],
+      "answer": "Снег рассеивает свет во всех направлениях. Поэтому вместе мы видим белый цвет.",
+      "dropped": 0
+    },
+    {
+      "id": 8,
+      "mode": "controlled",
+      "rep": 2,
+      "case": "snow",
+      "persona": "companion",
+      "voice": "carina",
+      "question": "Давай разберёмся, почему снег белый. Ответь ровно двумя короткими предложениями.",
+      "callId": "7727836a-219c-44c8-bcb4-4618c5849046",
+      "models": {
+        "engine": "pipecat",
+        "turnModel": "text-input-benchmark-STT-bypassed",
+        "pipecat": "1.10.0",
+        "stt": "grok-voice-transcribe-2.0",
+        "sttProvider": "Grok",
+        "llm": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+        "tts": "grok-voice-tts",
+        "voice": "carina",
+        "project": "voice-demo",
+        "persona": "companion",
+        "glmVoiceOutput": "stream",
+        "preemptiveMode": "off",
+        "convfillMode": "off",
+        "jev": "typesafe/jev-1.14",
+        "jevMode": "active"
+      },
+      "times": {
+        "llm": 2928,
+        "first": 4429,
+        "group": 4689,
+        "request": 4690,
+        "pcm": 5269,
+        "started": 5358,
+        "clipStart": 3718,
+        "clipEnd": 4967
+      },
+      "llmMs": 1501,
+      "groupMs": 260,
+      "ttsMs": 579,
+      "playerMs": 89,
+      "mainMs": 2430,
+      "jevClipMs": 1249,
+      "jevGapMs": 391,
+      "browserJevGapMs": 392,
+      "clip": {
+        "turnId": 2,
+        "action": "explain",
+        "text": "Давай разберёмся.",
+        "reason": "jev"
+      },
+      "delivery": "neutral",
+      "http": [
+        200,
+        200
+      ],
+      "segments": [
+        0,
+        1
+      ],
+      "errors": [],
+      "answer": "Снег рассеивает свет во всех направлениях. Поэтому вместе мы видим белый цвет.",
+      "dropped": 0
+    },
+    {
+      "id": 9,
+      "mode": "controlled",
+      "rep": 2,
+      "case": "trip",
+      "persona": "companion",
+      "voice": "carina",
+      "question": "Сравни поездку по плану и спонтанное путешествие. Ответь ровно двумя короткими предложениями.",
+      "callId": "a6712be1-de1e-4a21-9914-1468c52ebaa0",
+      "models": {
+        "engine": "pipecat",
+        "turnModel": "text-input-benchmark-STT-bypassed",
+        "pipecat": "1.10.0",
+        "stt": "grok-voice-transcribe-2.0",
+        "sttProvider": "Grok",
+        "llm": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+        "tts": "grok-voice-tts",
+        "voice": "carina",
+        "project": "voice-demo",
+        "persona": "companion",
+        "glmVoiceOutput": "stream",
+        "preemptiveMode": "off",
+        "convfillMode": "off",
+        "jev": "typesafe/jev-1.14",
+        "jevMode": "active"
+      },
+      "times": {
+        "llm": 3499,
+        "first": 6000,
+        "group": 6261,
+        "request": 6261,
+        "pcm": 7049,
+        "started": 7138,
+        "clipStart": 4289,
+        "clipEnd": 5540
+      },
+      "llmMs": 2501,
+      "groupMs": 261,
+      "ttsMs": 788,
+      "playerMs": 89,
+      "mainMs": 3639,
+      "jevClipMs": 1251,
+      "jevGapMs": 1598,
+      "browserJevGapMs": 1598,
+      "clip": {
+        "turnId": 2,
+        "action": "explain",
+        "text": "Давай разберёмся.",
+        "reason": "jev"
+      },
+      "delivery": "neutral",
+      "http": [
+        200,
+        200
+      ],
+      "segments": [
+        0,
+        1
+      ],
+      "errors": [],
+      "answer": "Планирование помогает заранее оценить расходы. Спонтанная поездка даёт больше свободы для новых впечатлений.",
+      "dropped": 0
+    },
+    {
+      "id": 10,
+      "mode": "controlled",
+      "rep": 2,
+      "case": "trip",
+      "persona": "sulafat",
+      "voice": "sulafat",
+      "question": "Сравни поездку по плану и спонтанное путешествие. Ответь ровно двумя короткими предложениями.",
+      "callId": "bb1e0838-667a-46fa-b8be-cdda0468bf18",
+      "models": {
+        "engine": "pipecat",
+        "turnModel": "text-input-benchmark-STT-bypassed",
+        "pipecat": "1.10.0",
+        "stt": "grok-voice-transcribe-2.0",
+        "sttProvider": "Grok",
+        "llm": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+        "tts": "google/gemini-3.8-flash-lite-tts",
+        "voice": "Sulafat",
+        "project": "voice-demo",
+        "persona": "sulafat",
+        "glmVoiceOutput": "stream",
+        "preemptiveMode": "off",
+        "convfillMode": "off",
+        "jev": "typesafe/jev-1.14",
+        "jevMode": "active"
+      },
+      "times": {
+        "llm": 4708,
+        "first": 7209,
+        "group": 7469,
+        "request": 7470,
+        "pcm": 9108,
+        "started": 9198,
+        "clipStart": 5497,
+        "clipEnd": 7090
+      },
+      "llmMs": 2501,
+      "groupMs": 260,
+      "ttsMs": 1638,
+      "playerMs": 90,
+      "mainMs": 4490,
+      "jevClipMs": 1593,
+      "jevGapMs": 2108,
+      "browserJevGapMs": 2109,
+      "clip": {
+        "turnId": 2,
+        "action": "explain",
+        "text": "Давай разберёмся.",
+        "reason": "jev"
+      },
+      "delivery": "neutral",
+      "http": [
+        200,
+        200
+      ],
+      "segments": [
+        0,
+        1
+      ],
+      "errors": [],
+      "answer": "Планирование помогает заранее оценить расходы. Спонтанная поездка даёт больше свободы для новых впечатлений.",
+      "dropped": 0
+    },
+    {
+      "id": 11,
+      "mode": "controlled",
+      "rep": 2,
+      "case": "api",
+      "persona": "sulafat",
+      "voice": "sulafat",
+      "question": "Давай разберёмся с WebSocket API и latency. Объясни простыми словами ровно в двух коротких предложениях.",
+      "callId": "9be189be-ebfb-4368-8353-36d02b0ddcf1",
+      "models": {
+        "engine": "pipecat",
+        "turnModel": "text-input-benchmark-STT-bypassed",
+        "pipecat": "1.10.0",
+        "stt": "grok-voice-transcribe-2.0",
+        "sttProvider": "Grok",
+        "llm": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+        "tts": "google/gemini-3.8-flash-lite-tts",
+        "voice": "Sulafat",
+        "project": "voice-demo",
+        "persona": "sulafat",
+        "glmVoiceOutput": "stream",
+        "preemptiveMode": "off",
+        "convfillMode": "off",
+        "jev": "typesafe/jev-1.14",
+        "jevMode": "active"
+      },
+      "times": {
+        "llm": 4179,
+        "first": 7681,
+        "group": 7942,
+        "request": 7942,
+        "pcm": 9456,
+        "started": 9547,
+        "clipStart": 4968,
+        "clipEnd": 6559
+      },
+      "llmMs": 3502,
+      "groupMs": 261,
+      "ttsMs": 1514,
+      "playerMs": 91,
+      "mainMs": 5368,
+      "jevClipMs": 1591,
+      "jevGapMs": 2988,
+      "browserJevGapMs": 2988,
+      "clip": {
+        "turnId": 2,
+        "action": "explain",
+        "text": "Давай разберёмся.",
+        "reason": "jev"
+      },
+      "delivery": "neutral",
+      "http": [
+        200,
+        200
+      ],
+      "segments": [
+        0,
+        1
+      ],
+      "errors": [],
+      "answer": "WebSocket поддерживает постоянное соединение с сервером. Это помогает быстрее передавать сообщения и уменьшает задержку.",
+      "dropped": 0
+    },
+    {
+      "id": 12,
+      "mode": "controlled",
+      "rep": 2,
+      "case": "api",
+      "persona": "companion",
+      "voice": "carina",
+      "question": "Давай разберёмся с WebSocket API и latency. Объясни простыми словами ровно в двух коротких предложениях.",
+      "callId": "aee43fa1-0e63-453a-bd1d-ae83c6bd2a74",
+      "models": {
+        "engine": "pipecat",
+        "turnModel": "text-input-benchmark-STT-bypassed",
+        "pipecat": "1.10.0",
+        "stt": "grok-voice-transcribe-2.0",
+        "sttProvider": "Grok",
+        "llm": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+        "tts": "grok-voice-tts",
+        "voice": "carina",
+        "project": "voice-demo",
+        "persona": "companion",
+        "glmVoiceOutput": "stream",
+        "preemptiveMode": "off",
+        "convfillMode": "off",
+        "jev": "typesafe/jev-1.14",
+        "jevMode": "active"
+      },
+      "times": {
+        "llm": 3331,
+        "first": 6832,
+        "group": 7092,
+        "request": 7092,
+        "pcm": 7941,
+        "started": 8028,
+        "clipStart": 4120,
+        "clipEnd": 5368
+      },
+      "llmMs": 3501,
+      "groupMs": 260,
+      "ttsMs": 849,
+      "playerMs": 87,
+      "mainMs": 4697,
+      "jevClipMs": 1248,
+      "jevGapMs": 2660,
+      "browserJevGapMs": 2660,
+      "clip": {
+        "turnId": 2,
+        "action": "explain",
+        "text": "Давай разберёмся.",
+        "reason": "jev"
+      },
+      "delivery": "neutral",
+      "http": [
+        200,
+        200
+      ],
+      "segments": [
+        0,
+        1
+      ],
+      "errors": [],
+      "answer": "WebSocket поддерживает постоянное соединение с сервером. Это помогает быстрее передавать сообщения и уменьшает задержку.",
+      "dropped": 0
+    },
+    {
+      "id": 13,
+      "mode": "live",
+      "rep": 1,
+      "case": "snow",
+      "persona": "companion",
+      "voice": "carina",
+      "question": "Давай разберёмся, почему снег белый. Ответь ровно двумя короткими предложениями.",
+      "callId": "e2a76b9c-04dd-4709-b8b9-56e359e73561",
+      "models": {
+        "engine": "pipecat",
+        "turnModel": "text-input-benchmark-STT-bypassed",
+        "pipecat": "1.10.0",
+        "stt": "grok-voice-transcribe-2.0",
+        "sttProvider": "Grok",
+        "llm": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+        "tts": "grok-voice-tts",
+        "voice": "carina",
+        "project": "voice-demo",
+        "persona": "companion",
+        "glmVoiceOutput": "stream",
+        "preemptiveMode": "off",
+        "convfillMode": "off",
+        "jev": "typesafe/jev-1.14",
+        "jevMode": "active"
+      },
+      "times": {
+        "llm": 3084,
+        "first": 4862,
+        "group": 5176,
+        "request": 5176,
+        "pcm": 6008,
+        "started": 6098,
+        "clipStart": 3875,
+        "clipEnd": 5124
+      },
+      "llmMs": 1778,
+      "groupMs": 314,
+      "ttsMs": 832,
+      "playerMs": 90,
+      "mainMs": 3014,
+      "jevClipMs": 1249,
+      "jevGapMs": 974,
+      "browserJevGapMs": 974,
+      "clip": {
+        "turnId": 2,
+        "action": "explain",
+        "text": "Давай разберёмся.",
+        "reason": "jev"
+      },
+      "delivery": "neutral",
+      "http": [
+        200,
+        200
+      ],
+      "segments": [
+        0,
+        1
+      ],
+      "errors": [],
+      "answer": "Снежинки состоят из множества прозрачных кристалликов льда. Свет в них многократно отражается и рассеивается во все стороны, смешиваясь в белый цвет.",
+      "dropped": 0
+    },
+    {
+      "id": 14,
+      "mode": "live",
+      "rep": 1,
+      "case": "snow",
+      "persona": "sulafat",
+      "voice": "sulafat",
+      "question": "Давай разберёмся, почему снег белый. Ответь ровно двумя короткими предложениями.",
+      "callId": "c86e9c51-7a92-48bb-b54d-615b0190e846",
+      "models": {
+        "engine": "pipecat",
+        "turnModel": "text-input-benchmark-STT-bypassed",
+        "pipecat": "1.10.0",
+        "stt": "grok-voice-transcribe-2.0",
+        "sttProvider": "Grok",
+        "llm": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+        "tts": "google/gemini-3.8-flash-lite-tts",
+        "voice": "Sulafat",
+        "project": "voice-demo",
+        "persona": "sulafat",
+        "glmVoiceOutput": "stream",
+        "preemptiveMode": "off",
+        "convfillMode": "off",
+        "jev": "typesafe/jev-1.14",
+        "jevMode": "active"
+      },
+      "times": {
+        "llm": 4393,
+        "first": 5876,
+        "group": 6041,
+        "request": 6041,
+        "pcm": 7392,
+        "started": 7482,
+        "clipStart": 5182,
+        "clipEnd": 6774
+      },
+      "llmMs": 1483,
+      "groupMs": 165,
+      "ttsMs": 1351,
+      "playerMs": 90,
+      "mainMs": 3089,
+      "jevClipMs": 1592,
+      "jevGapMs": 708,
+      "browserJevGapMs": 707,
+      "clip": {
+        "turnId": 2,
+        "action": "explain",
+        "text": "Давай разберёмся.",
+        "reason": "jev"
+      },
+      "delivery": "neutral",
+      "http": [
+        200,
+        200
+      ],
+      "segments": [
+        0,
+        1
+      ],
+      "errors": [],
+      "answer": "Снежинки состоят из множества прозрачных кристалликов льда. Свет в них многократно отражается и рассеивается во все стороны, смешиваясь в белый цвет.",
+      "dropped": 0
+    },
+    {
+      "id": 15,
+      "mode": "live",
+      "rep": 1,
+      "case": "trip",
+      "persona": "sulafat",
+      "voice": "sulafat",
+      "question": "Сравни поездку по плану и спонтанное путешествие. Ответь ровно двумя короткими предложениями.",
+      "callId": "66f5cd3e-aad3-40f1-bf4d-5a0318e2e638",
+      "models": {
+        "engine": "pipecat",
+        "turnModel": "text-input-benchmark-STT-bypassed",
+        "pipecat": "1.10.0",
+        "stt": "grok-voice-transcribe-2.0",
+        "sttProvider": "Grok",
+        "llm": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+        "tts": "google/gemini-3.8-flash-lite-tts",
+        "voice": "Sulafat",
+        "project": "voice-demo",
+        "persona": "sulafat",
+        "glmVoiceOutput": "stream",
+        "preemptiveMode": "off",
+        "convfillMode": "off",
+        "jev": "typesafe/jev-1.14",
+        "jevMode": "active"
+      },
+      "times": {
+        "llm": 4826,
+        "first": 6360,
+        "group": 6563,
+        "request": 6563,
+        "pcm": 8059,
+        "started": 8148
+      },
+      "llmMs": 1534,
+      "groupMs": 203,
+      "ttsMs": 1496,
+      "playerMs": 89,
+      "mainMs": 3322,
+      "jevClipMs": null,
+      "jevGapMs": null,
+      "browserJevGapMs": null,
+      "delivery": "neutral",
+      "http": [
+        200,
+        200
+      ],
+      "segments": [
+        0,
+        1
+      ],
+      "errors": [],
+      "answer": "По плану спокойнее: всё предсказуемо и ничего не упустишь. Спонтанность дарит неожиданности, но требует гибкости и терпения.",
+      "dropped": 0
+    },
+    {
+      "id": 16,
+      "mode": "live",
+      "rep": 1,
+      "case": "trip",
+      "persona": "companion",
+      "voice": "carina",
+      "question": "Сравни поездку по плану и спонтанное путешествие. Ответь ровно двумя короткими предложениями.",
+      "callId": "bd6be60e-e449-422d-a80e-e61515596421",
+      "models": {
+        "engine": "pipecat",
+        "turnModel": "text-input-benchmark-STT-bypassed",
+        "pipecat": "1.10.0",
+        "stt": "grok-voice-transcribe-2.0",
+        "sttProvider": "Grok",
+        "llm": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+        "tts": "grok-voice-tts",
+        "voice": "carina",
+        "project": "voice-demo",
+        "persona": "companion",
+        "glmVoiceOutput": "stream",
+        "preemptiveMode": "off",
+        "convfillMode": "off",
+        "jev": "typesafe/jev-1.14",
+        "jevMode": "active"
+      },
+      "times": {
+        "llm": 3398,
+        "first": 8813,
+        "group": 8871,
+        "request": 8871,
+        "pcm": 9491,
+        "started": 9580
+      },
+      "llmMs": 5415,
+      "groupMs": 58,
+      "ttsMs": 620,
+      "playerMs": 89,
+      "mainMs": 6182,
+      "jevClipMs": null,
+      "jevGapMs": null,
+      "browserJevGapMs": null,
+      "delivery": "neutral",
+      "http": [
+        200,
+        200
+      ],
+      "segments": [
+        0,
+        1
+      ],
+      "errors": [],
+      "answer": "По плану — спокойнее и предсказуемее, ничего важного не пропустишь. Спонтанно — больше неожиданностей и свободы, но выше риск устать или потратить лишнее.",
+      "dropped": 0
+    },
+    {
+      "id": 17,
+      "mode": "live",
+      "rep": 1,
+      "case": "api",
+      "persona": "companion",
+      "voice": "carina",
+      "question": "Давай разберёмся с WebSocket API и latency. Объясни простыми словами ровно в двух коротких предложениях.",
+      "callId": "c0b8f780-2f70-4eea-afa3-b032b0979598",
+      "models": {
+        "engine": "pipecat",
+        "turnModel": "text-input-benchmark-STT-bypassed",
+        "pipecat": "1.10.0",
+        "stt": "grok-voice-transcribe-2.0",
+        "sttProvider": "Grok",
+        "llm": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+        "tts": "grok-voice-tts",
+        "voice": "carina",
+        "project": "voice-demo",
+        "persona": "companion",
+        "glmVoiceOutput": "stream",
+        "preemptiveMode": "off",
+        "convfillMode": "off",
+        "jev": "typesafe/jev-1.14",
+        "jevMode": "active"
+      },
+      "times": {
+        "llm": 3258,
+        "first": 5258,
+        "group": 5396,
+        "request": 5396,
+        "pcm": 6137,
+        "started": 6226,
+        "clipStart": 4049,
+        "clipEnd": 5297
+      },
+      "llmMs": 2000,
+      "groupMs": 138,
+      "ttsMs": 741,
+      "playerMs": 89,
+      "mainMs": 2968,
+      "jevClipMs": 1248,
+      "jevGapMs": 929,
+      "browserJevGapMs": 930,
+      "clip": {
+        "turnId": 2,
+        "action": "explain",
+        "text": "Давай разберёмся.",
+        "reason": "jev"
+      },
+      "delivery": "neutral",
+      "http": [
+        200,
+        200
+      ],
+      "segments": [
+        0,
+        1
+      ],
+      "errors": [],
+      "answer": "WebSocket держит постоянное соединение, поэтому сервер отправляет данные сразу, без нового рукопожатия на каждое сообщение. Это убирает лишние задержки по сравнению с обычными HTTP-запросами.",
+      "dropped": 0
+    },
+    {
+      "id": 18,
+      "mode": "live",
+      "rep": 1,
+      "case": "api",
+      "persona": "sulafat",
+      "voice": "sulafat",
+      "question": "Давай разберёмся с WebSocket API и latency. Объясни простыми словами ровно в двух коротких предложениях.",
+      "callId": "d8d886d2-b088-4c36-abde-80c3be5d90d9",
+      "models": {
+        "engine": "pipecat",
+        "turnModel": "text-input-benchmark-STT-bypassed",
+        "pipecat": "1.10.0",
+        "stt": "grok-voice-transcribe-2.0",
+        "sttProvider": "Grok",
+        "llm": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+        "tts": "google/gemini-3.8-flash-lite-tts",
+        "voice": "Sulafat",
+        "project": "voice-demo",
+        "persona": "sulafat",
+        "glmVoiceOutput": "stream",
+        "preemptiveMode": "off",
+        "convfillMode": "off",
+        "jev": "typesafe/jev-1.14",
+        "jevMode": "active"
+      },
+      "times": {
+        "llm": 4146,
+        "first": 6401,
+        "group": 6697,
+        "request": 6697,
+        "pcm": 8577,
+        "started": 8666,
+        "clipStart": 4937,
+        "clipEnd": 6528
+      },
+      "llmMs": 2255,
+      "groupMs": 296,
+      "ttsMs": 1880,
+      "playerMs": 89,
+      "mainMs": 4520,
+      "jevClipMs": 1591,
+      "jevGapMs": 2138,
+      "browserJevGapMs": 2137,
+      "clip": {
+        "turnId": 2,
+        "action": "explain",
+        "text": "Давай разберёмся.",
+        "reason": "jev"
+      },
+      "delivery": "neutral",
+      "http": [
+        200,
+        200
+      ],
+      "segments": [
+        0,
+        1
+      ],
+      "errors": [],
+      "answer": "WebSocket держит постоянное соединение, поэтому не нужно каждый раз открывать его заново и передавать заголовки. Это убирает лишние задержки, и данные ходят туда-обратно почти мгновенно.",
+      "dropped": 0
+    }
+  ],
+  "sourcesSha256": {
+    "services/voice-api/src/call.ts": "47b92c4958573f9be84b2508118b8e0894b9705e3e6600d7185e8ad320e3cc5c",
+    "services/voice-api/src/providers/grok-tts.ts": "bba3ad1a1c88b5814f94acc14e743779fc0464a522d90f99ba065caf4b9ab245",
+    "services/voice-api/src/providers/openrouter.ts": "d364d33838d72738db949f5edda05a95c7f54dab3783b3fc172096178c69fc95",
+    "services/voice-api/src/providers/chutes-reply.ts": "e32ccb08d3d5bc7a0b97b21dafa5b99d35dc015c742852588de65cca0d338003",
+    "services/voice-api/src/voice-delivery.ts": "22567ca65b2bdc84023e5f13db919e49238534556b3a6b1c6cff2c8fba60bedd",
+    "services/voice-api/src/reaction-pack.ts": "10fe6a47a0f26489e6092972bd0929ec910530a97471f843e07548b4f9731e50",
+    "apps/voice-web/src/audio.ts": "296e9e1618b2d4f8e8738f47398a86aa195e6b5e5addd4e401fac6c58121ca3a",
+    "apps/voice-web/src/call-session.ts": "51a50af2b402e3342044576c4f71344c607887819e0bfe98ef6f10d4522dcebc",
+    "projects/voice-demo/project.json": "ccd2a71e5fa9e8b0abe49b00984790cd7e78e26f14738c8bac102d0b3437a3da",
+    "output/playwright/carina-sulafat-ab/server.mts": "1daa98d685beeb7a0d2e6136a09c0493b588fc770a584cf164c7527c37ba61a9",
+    "output/playwright/carina-sulafat-ab/browser.cjs": "8389f976d422cdec2eb77f9d8ae61d9631d3e009c896b1d1342367e942350512",
+    "output/playwright/carina-sulafat-ab/analyze.py": "dadc15050736c6183d60d6fb04da477a455226994f9dad73a5e7c58d0dad0cfd"
+  }
+}

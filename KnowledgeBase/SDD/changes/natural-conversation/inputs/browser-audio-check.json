@@ -1,0 +1,49 @@
+{
+  "scope": "real browser post-gain output PCM; OS muted; decoding/energy only, no subjective listening or inferred response latency",
+  "recordings": [
+    {
+      "file": "output/playwright/natural-load-0-0.webm",
+      "bytes": 433232,
+      "completeContainer": true,
+      "decodeExit": 0,
+      "seconds": 89.88,
+      "audible20msFrames": 745,
+      "frames": 4494,
+      "peak": 27183,
+      "decoderError": ""
+    },
+    {
+      "file": "output/playwright/natural-load-1-0.webm",
+      "bytes": 269807,
+      "completeContainer": true,
+      "decodeExit": 0,
+      "seconds": 89.94,
+      "audible20msFrames": 473,
+      "frames": 4497,
+      "peak": 30828,
+      "decoderError": ""
+    },
+    {
+      "file": "output/playwright/natural-load-2-0.webm",
+      "bytes": 248551,
+      "completeContainer": true,
+      "decodeExit": 0,
+      "seconds": 89.94,
+      "audible20msFrames": 378,
+      "frames": 4497,
+      "peak": 32768,
+      "decoderError": ""
+    },
+    {
+      "file": "output/playwright/natural-prefix-0.webm",
+      "bytes": 108145,
+      "completeContainer": true,
+      "decodeExit": 0,
+      "seconds": 13.62,
+      "audible20msFrames": 237,
+      "frames": 681,
+      "peak": 29201,
+      "decoderError": ""
+    }
+  ]
+}

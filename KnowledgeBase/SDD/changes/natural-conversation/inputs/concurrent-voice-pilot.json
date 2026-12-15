@@ -1,0 +1,4653 @@
+{
+  "recordedDate": "2026-12-07",
+  "source": "concurrent-voice-source.md",
+  "state": "verified-limited-pilot",
+  "defaultMode": "legacy",
+  "localPilotMode": "pilot",
+  "baseline": "voice-expression-pilot.json: load concurrency=3",
+  "pairedFixtures": [
+    {
+      "id": "ru-question",
+      "path": "output/playwright/voice-expression/fixtures/ru-question.wav",
+      "text": "Почему снег белый? Объясни коротко.",
+      "source": "macOS say offline; Milena; rate 175; ffmpeg PCM16 mono 24kHz",
+      "sha256": "3447621e117e66636124e2330203d33d652cf15aaf9b17bf9b642e8dd3028cc9",
+      "durationMs": 2555
+    },
+    {
+      "id": "en-question",
+      "path": "output/playwright/voice-expression/fixtures/en-question.wav",
+      "text": "Please explain what a WebSocket is in two short sentences.",
+      "source": "macOS say offline; Samantha; rate 175; ffmpeg PCM16 mono 24kHz",
+      "sha256": "0763703afd5eee6a07c3ea721587d9186b5910afe55c53b8a12988f49d7adaa8",
+      "durationMs": 3307
+    },
+    {
+      "id": "mixed-question",
+      "path": "output/playwright/voice-expression/fixtures/mixed-question.wav",
+      "text": "Проверим backend и WebSocket. What should we test first?",
+      "source": "macOS say offline; Milena; rate 175; ffmpeg PCM16 mono 24kHz",
+      "sha256": "f27c5bb7357597b1461cf8a64b39786ceecd7b8636d9fb655d19d34729c5259b",
+      "durationMs": 3365
+    },
+    {
+      "id": "ru-day",
+      "path": "output/playwright/voice-expression/fixtures/ru-day.wav",
+      "text": "Расскажи, как можно спокойно отдохнуть вечером.",
+      "source": "macOS say offline; Milena; rate 175; ffmpeg PCM16 mono 24kHz",
+      "sha256": "6170688efc9f273c38f6bdc3f95c6c43469f87789ebb77ef4e009e7e3b74d50f",
+      "durationMs": 3132
+    },
+    {
+      "id": "ru-joke",
+      "path": "output/playwright/voice-expression/fixtures/ru-joke.wav",
+      "text": "Мой кот объявил себя главным разработчиком и спит на клавиатуре.",
+      "source": "macOS say offline; Milena; rate 175; ffmpeg PCM16 mono 24kHz",
+      "sha256": "c6f6b3b57a902e3ed4869e1e39f8c35d3c02c47c61dbaecc4bc2ffc337f91adf",
+      "durationMs": 3653
+    },
+    {
+      "id": "en-joke",
+      "path": "output/playwright/voice-expression/fixtures/en-joke.wav",
+      "text": "My cat is the project manager. Every meeting is a nap.",
+      "source": "macOS say offline; Samantha; rate 175; ffmpeg PCM16 mono 24kHz",
+      "sha256": "75cad49063d22570f678bf229c3f67d59088d834f558dddc74be458ae87ce076",
+      "durationMs": 3220
+    },
+    {
+      "id": "mixed-joke",
+      "path": "output/playwright/voice-expression/fixtures/mixed-joke.wav",
+      "text": "Наш backend ушёл на coffee break и не вернулся.",
+      "source": "macOS say offline; Milena; rate 175; ffmpeg PCM16 mono 24kHz",
+      "sha256": "49f4b88ad6c27747106f8571155376915f152ee2110b00ccf69c8f5ffa85b506",
+      "durationMs": 2690
+    },
+    {
+      "id": "ru-laugh",
+      "path": "output/playwright/voice-expression/fixtures/ru-laugh.wav",
+      "text": "Ха-ха, вот это смешно! Я опять искал телефон с телефоном в руке.",
+      "source": "macOS say offline; Milena; rate 175; ffmpeg PCM16 mono 24kHz",
+      "sha256": "5687355d3b1854b64ccd3fcd150e5b3015df4bcd7c49ce0508a9d1e60e1c25a7",
+      "durationMs": 4571
+    },
+    {
+      "id": "ru-serious",
+      "path": "output/playwright/voice-expression/fixtures/ru-serious.wav",
+      "text": "У меня умер близкий человек, мне сейчас тяжело.",
+      "source": "macOS say offline; Milena; rate 175; ffmpeg PCM16 mono 24kHz",
+      "sha256": "00a9387e6f724b37371a680db26ee48120b6fd681c2c9f84d8d479c07692c1eb",
+      "durationMs": 3132
+    },
+    {
+      "id": "en-serious",
+      "path": "output/playwright/voice-expression/fixtures/en-serious.wav",
+      "text": "I feel lonely today. Please just listen.",
+      "source": "macOS say offline; Samantha; rate 175; ffmpeg PCM16 mono 24kHz",
+      "sha256": "2f751e5ac208acc9e531110db5c659747fba169fc7498b54143eaeea99e6f3a1",
+      "durationMs": 2574
+    },
+    {
+      "id": "mixed-unclear",
+      "path": "output/playwright/voice-expression/fixtures/mixed-unclear.wav",
+      "text": "Наверное, нужно сделать deploy, но я не уверен, что вообще хочу.",
+      "source": "macOS say offline; Milena; rate 175; ffmpeg PCM16 mono 24kHz",
+      "sha256": "f7bd5e5f73a0efa4ecd98419705ee9191ca6314d77bc91c00056b3280d61bd88",
+      "durationMs": 4757
+    },
+    {
+      "id": "ru-stop",
+      "path": "output/playwright/voice-expression/fixtures/ru-stop.wav",
+      "text": "Стой, подожди. Я ещё не договорил, дослушай, пожалуйста.",
+      "source": "macOS say offline; Milena; rate 175; ffmpeg PCM16 mono 24kHz",
+      "sha256": "51ae65819b0d239294c88bb004fa7d4432c21c32675e5028beea68df0fba08a6",
+      "durationMs": 4629
+    }
+  ],
+  "load": [
+    {
+      "concurrency": 3,
+      "durationMs": 300000,
+      "startedAt": "2026-12-07T17:28:16.693Z",
+      "scope": "Actual concurrent Chrome voice sessions with fixed synthetic microphone WAV; single API process/shared xAI TTS budget 4; Wafer first with Relace reserve; same GLM; not live microphone or multi-replica capacity.",
+      "sessions": [
+        {
+          "index": 0,
+          "status": "completed",
+          "turns": [
+            {
+              "round": 0,
+              "caseId": "ru-question",
+              "status": "completed",
+              "atMs": 7976,
+              "errors": [],
+              "transcript": {
+                "turnId": 2,
+                "text": "Почему снег белый? Объясни коротко.",
+                "atClientMs": 11236.199999999255
+              },
+              "metrics": {
+                "turn": 2,
+                "ttfaMs": 1971,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": 1574,
+                "llmAttempts": 1,
+                "ttsAttempts": 1,
+                "jevAttempts": 1,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 2,
+                    "bytes": 3201,
+                    "estimatedTokens": 801,
+                    "count": 3
+                  },
+                  {
+                    "event": "jev.context",
+                    "bytes": 3997,
+                    "estimatedTokens": 1000,
+                    "count": 3,
+                    "turnId": 2,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 2
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "neutral",
+                    "allowedTone": "neutral",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "none",
+                    "turnId": 2
+                  }
+                ],
+                "expressions": [],
+                "dropped": 0
+              }
+            },
+            {
+              "round": 1,
+              "caseId": "ru-day",
+              "status": "completed",
+              "atMs": 27977,
+              "errors": [],
+              "transcript": {
+                "turnId": 3,
+                "text": "Расскажи, как можно спокойно отдохнуть вечером.",
+                "atClientMs": 31717.799999998882
+              },
+              "metrics": {
+                "turn": 3,
+                "ttfaMs": 1716,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": 438,
+                "llmAttempts": 1,
+                "ttsAttempts": 2,
+                "jevAttempts": 1,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 3,
+                    "bytes": 3511,
+                    "estimatedTokens": 878,
+                    "count": 5
+                  },
+                  {
+                    "event": "jev.context",
+                    "bytes": 4101,
+                    "estimatedTokens": 1026,
+                    "count": 3,
+                    "turnId": 3,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 3
+                  },
+                  {
+                    "segmentId": 1,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 3
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "warm",
+                    "allowedTone": "warm",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 3
+                  },
+                  {
+                    "segmentId": 1,
+                    "requestedTone": "warm",
+                    "allowedTone": "warm",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 3
+                  }
+                ],
+                "expressions": [],
+                "dropped": 0
+              }
+            },
+            {
+              "round": 2,
+              "caseId": "mixed-joke",
+              "status": "completed",
+              "atMs": 47980,
+              "errors": [],
+              "transcript": {
+                "turnId": 4,
+                "text": "Наш бэкэнд ушел на кофе-брейк и не вернулся.",
+                "atClientMs": 51381
+              },
+              "metrics": {
+                "turn": 4,
+                "ttfaMs": 3296,
+                "gapAfterJevMs": 866,
+                "jevLatencyMs": 651,
+                "llmAttempts": 1,
+                "ttsAttempts": 2,
+                "jevAttempts": 1,
+                "jevClips": [
+                  "chuckle"
+                ],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 4,
+                    "bytes": 4039,
+                    "estimatedTokens": 1010,
+                    "count": 7
+                  },
+                  {
+                    "event": "jev.context",
+                    "bytes": 4146,
+                    "estimatedTokens": 1037,
+                    "count": 3,
+                    "turnId": 4,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 4
+                  },
+                  {
+                    "segmentId": 1,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 4
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "neutral",
+                    "allowedTone": "neutral",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "none",
+                    "turnId": 4
+                  },
+                  {
+                    "segmentId": 1,
+                    "requestedTone": "neutral",
+                    "allowedTone": "neutral",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "none",
+                    "turnId": 4
+                  }
+                ],
+                "expressions": [
+                  {
+                    "event": "expression.started",
+                    "turnId": 4,
+                    "action": "a3c875e7-c845-4995-8d5c-c2d88ac97f61",
+                    "source": "glm",
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "a3c875e7-c845-4995-8d5c-c2d88ac97f61",
+                    "source": "glm",
+                    "status": "partial",
+                    "turnId": 4,
+                    "utteranceId": 3,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "a3c875e7-c845-4995-8d5c-c2d88ac97f61",
+                    "source": "glm",
+                    "status": "finished",
+                    "turnId": 4,
+                    "utteranceId": 3,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "dropped": 0
+              }
+            },
+            {
+              "round": 3,
+              "caseId": "en-serious",
+              "status": "completed",
+              "atMs": 67981,
+              "errors": [],
+              "transcript": {
+                "turnId": 5,
+                "text": "I feel lonely today, please just listen.",
+                "atClientMs": 71423.5
+              },
+              "metrics": {
+                "turn": 5,
+                "ttfaMs": 2281,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": null,
+                "llmAttempts": 1,
+                "ttsAttempts": 2,
+                "jevAttempts": 0,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 5,
+                    "bytes": 4786,
+                    "estimatedTokens": 1197,
+                    "count": 9
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 5
+                  },
+                  {
+                    "segmentId": 1,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 5
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "empathetic",
+                    "allowedTone": "empathetic",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 5
+                  },
+                  {
+                    "segmentId": 1,
+                    "requestedTone": "empathetic",
+                    "allowedTone": "empathetic",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 5
+                  }
+                ],
+                "expressions": [
+                  {
+                    "event": "expression.started",
+                    "turnId": 4,
+                    "action": "a3c875e7-c845-4995-8d5c-c2d88ac97f61",
+                    "source": "glm",
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "a3c875e7-c845-4995-8d5c-c2d88ac97f61",
+                    "source": "glm",
+                    "status": "partial",
+                    "turnId": 4,
+                    "utteranceId": 3,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "a3c875e7-c845-4995-8d5c-c2d88ac97f61",
+                    "source": "glm",
+                    "status": "finished",
+                    "turnId": 4,
+                    "utteranceId": 3,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "dropped": 0
+              }
+            },
+            {
+              "round": 4,
+              "caseId": "ru-question",
+              "status": "completed",
+              "atMs": 87983,
+              "errors": [],
+              "transcript": {
+                "turnId": 6,
+                "text": "Почему снег белый? Объясни коротко.",
+                "atClientMs": 91177.40000000037
+              },
+              "metrics": {
+                "turn": 6,
+                "ttfaMs": 1963,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": 605,
+                "llmAttempts": 1,
+                "ttsAttempts": 1,
+                "jevAttempts": 1,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 6,
+                    "bytes": 5023,
+                    "estimatedTokens": 1256,
+                    "count": 11
+                  },
+                  {
+                    "event": "jev.context",
+                    "bytes": 3590,
+                    "estimatedTokens": 898,
+                    "count": 2,
+                    "turnId": 6,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 6
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "empathetic",
+                    "allowedTone": "empathetic",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 6
+                  }
+                ],
+                "expressions": [
+                  {
+                    "event": "expression.started",
+                    "turnId": 4,
+                    "action": "a3c875e7-c845-4995-8d5c-c2d88ac97f61",
+                    "source": "glm",
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "a3c875e7-c845-4995-8d5c-c2d88ac97f61",
+                    "source": "glm",
+                    "status": "partial",
+                    "turnId": 4,
+                    "utteranceId": 3,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "a3c875e7-c845-4995-8d5c-c2d88ac97f61",
+                    "source": "glm",
+                    "status": "finished",
+                    "turnId": 4,
+                    "utteranceId": 3,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "dropped": 0
+              }
+            },
+            {
+              "round": 5,
+              "caseId": "ru-day",
+              "status": "completed",
+              "atMs": 107985,
+              "errors": [],
+              "transcript": {
+                "turnId": 7,
+                "text": "Расскажи, как можно спокойно отдохнуть вечером.",
+                "atClientMs": 111759.69999999925
+              },
+              "metrics": {
+                "turn": 7,
+                "ttfaMs": 2263,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": 541,
+                "llmAttempts": 1,
+                "ttsAttempts": 2,
+                "jevAttempts": 1,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 7,
+                    "bytes": 5359,
+                    "estimatedTokens": 1340,
+                    "count": 13
+                  },
+                  {
+                    "event": "jev.context",
+                    "bytes": 3745,
+                    "estimatedTokens": 937,
+                    "count": 2,
+                    "turnId": 7,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 7
+                  },
+                  {
+                    "segmentId": 1,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 7
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "warm",
+                    "allowedTone": "warm",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 7
+                  },
+                  {
+                    "segmentId": 1,
+                    "requestedTone": "warm",
+                    "allowedTone": "warm",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 7
+                  }
+                ],
+                "expressions": [
+                  {
+                    "event": "expression.started",
+                    "turnId": 4,
+                    "action": "a3c875e7-c845-4995-8d5c-c2d88ac97f61",
+                    "source": "glm",
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "a3c875e7-c845-4995-8d5c-c2d88ac97f61",
+                    "source": "glm",
+                    "status": "partial",
+                    "turnId": 4,
+                    "utteranceId": 3,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "a3c875e7-c845-4995-8d5c-c2d88ac97f61",
+                    "source": "glm",
+                    "status": "finished",
+                    "turnId": 4,
+                    "utteranceId": 3,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "dropped": 90
+              }
+            },
+            {
+              "round": 6,
+              "caseId": "mixed-joke",
+              "status": "completed",
+              "atMs": 127986,
+              "errors": [],
+              "transcript": {
+                "turnId": 8,
+                "text": "Наш бэкенд ушел на кофе-брейк и не вернулся.",
+                "atClientMs": 131633.09999999963
+              },
+              "metrics": {
+                "turn": 8,
+                "ttfaMs": 2250,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": 900,
+                "llmAttempts": 1,
+                "ttsAttempts": 2,
+                "jevAttempts": 1,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 8,
+                    "bytes": 5867,
+                    "estimatedTokens": 1467,
+                    "count": 15
+                  },
+                  {
+                    "event": "jev.context",
+                    "bytes": 3750,
+                    "estimatedTokens": 938,
+                    "count": 2,
+                    "turnId": 8,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 8
+                  },
+                  {
+                    "segmentId": 1,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 8
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "amused",
+                    "allowedTone": "amused",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "unsupported",
+                    "turnId": 8
+                  },
+                  {
+                    "segmentId": 1,
+                    "requestedTone": "amused",
+                    "allowedTone": "amused",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "unsupported",
+                    "turnId": 8
+                  }
+                ],
+                "expressions": [
+                  {
+                    "event": "expression.started",
+                    "turnId": 4,
+                    "action": "a3c875e7-c845-4995-8d5c-c2d88ac97f61",
+                    "source": "glm",
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "a3c875e7-c845-4995-8d5c-c2d88ac97f61",
+                    "source": "glm",
+                    "status": "partial",
+                    "turnId": 4,
+                    "utteranceId": 3,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "a3c875e7-c845-4995-8d5c-c2d88ac97f61",
+                    "source": "glm",
+                    "status": "finished",
+                    "turnId": 4,
+                    "utteranceId": 3,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "dropped": 404
+              }
+            },
+            {
+              "round": 7,
+              "caseId": "en-serious",
+              "status": "completed",
+              "atMs": 147987,
+              "errors": [],
+              "transcript": {
+                "turnId": 9,
+                "text": "I feel lonely today, please just listen.",
+                "atClientMs": 151238.29999999888
+              },
+              "metrics": {
+                "turn": 9,
+                "ttfaMs": 2948,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": null,
+                "llmAttempts": 1,
+                "ttsAttempts": 2,
+                "jevAttempts": 0,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 9,
+                    "bytes": 6269,
+                    "estimatedTokens": 1568,
+                    "count": 17
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 9
+                  },
+                  {
+                    "segmentId": 1,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 9
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "empathetic",
+                    "allowedTone": "empathetic",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 9
+                  },
+                  {
+                    "segmentId": 1,
+                    "requestedTone": "empathetic",
+                    "allowedTone": "empathetic",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 9
+                  }
+                ],
+                "expressions": [
+                  {
+                    "event": "expression.started",
+                    "turnId": 4,
+                    "action": "a3c875e7-c845-4995-8d5c-c2d88ac97f61",
+                    "source": "glm",
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "a3c875e7-c845-4995-8d5c-c2d88ac97f61",
+                    "source": "glm",
+                    "status": "partial",
+                    "turnId": 4,
+                    "utteranceId": 3,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "a3c875e7-c845-4995-8d5c-c2d88ac97f61",
+                    "source": "glm",
+                    "status": "finished",
+                    "turnId": 4,
+                    "utteranceId": 3,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "dropped": 703
+              }
+            },
+            {
+              "round": 8,
+              "caseId": "ru-question",
+              "status": "completed",
+              "atMs": 167989,
+              "errors": [],
+              "transcript": {
+                "turnId": 10,
+                "text": "Почему снег белый? Объясни коротко.",
+                "atClientMs": 171524.19999999925
+              },
+              "metrics": {
+                "turn": 10,
+                "ttfaMs": 1943,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": 734,
+                "llmAttempts": 1,
+                "ttsAttempts": 1,
+                "jevAttempts": 1,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 10,
+                    "bytes": 6519,
+                    "estimatedTokens": 1630,
+                    "count": 19
+                  },
+                  {
+                    "event": "jev.context",
+                    "bytes": 4356,
+                    "estimatedTokens": 1089,
+                    "count": 3,
+                    "turnId": 10,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 10
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "empathetic",
+                    "allowedTone": "empathetic",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 10
+                  }
+                ],
+                "expressions": [],
+                "dropped": 976
+              }
+            },
+            {
+              "round": 9,
+              "caseId": "ru-day",
+              "status": "completed",
+              "atMs": 187991,
+              "errors": [],
+              "transcript": {
+                "turnId": 11,
+                "text": "Расскажи, как можно спокойно отдохнуть вечером.",
+                "atClientMs": 191759.19999999925
+              },
+              "metrics": {
+                "turn": 11,
+                "ttfaMs": 2013,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": 830,
+                "llmAttempts": 1,
+                "ttsAttempts": 2,
+                "jevAttempts": 1,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 11,
+                    "bytes": 6874,
+                    "estimatedTokens": 1719,
+                    "count": 21
+                  },
+                  {
+                    "event": "jev.context",
+                    "bytes": 4504,
+                    "estimatedTokens": 1126,
+                    "count": 3,
+                    "turnId": 11,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 11
+                  },
+                  {
+                    "segmentId": 1,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 11
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "warm",
+                    "allowedTone": "warm",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 11
+                  },
+                  {
+                    "segmentId": 1,
+                    "requestedTone": "warm",
+                    "allowedTone": "warm",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 11
+                  }
+                ],
+                "expressions": [],
+                "dropped": 1382
+              }
+            },
+            {
+              "round": 10,
+              "caseId": "mixed-joke",
+              "status": "completed",
+              "atMs": 207994,
+              "errors": [],
+              "transcript": {
+                "turnId": 12,
+                "text": "Наш бэкенд ушел на кофе брейк и не вернулся.",
+                "atClientMs": 211417.79999999888
+              },
+              "metrics": {
+                "turn": 12,
+                "ttfaMs": 2669,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": 1259,
+                "llmAttempts": 1,
+                "ttsAttempts": 2,
+                "jevAttempts": 1,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 12,
+                    "bytes": 7378,
+                    "estimatedTokens": 1845,
+                    "count": 23
+                  },
+                  {
+                    "event": "jev.context",
+                    "bytes": 4474,
+                    "estimatedTokens": 1119,
+                    "count": 3,
+                    "turnId": 12,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 12
+                  },
+                  {
+                    "segmentId": 1,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 12
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "amused",
+                    "allowedTone": "amused",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "unsupported",
+                    "turnId": 12
+                  },
+                  {
+                    "segmentId": 1,
+                    "requestedTone": "amused",
+                    "allowedTone": "amused",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "unsupported",
+                    "turnId": 12
+                  }
+                ],
+                "expressions": [],
+                "dropped": 1698
+              }
+            },
+            {
+              "round": 11,
+              "caseId": "en-serious",
+              "status": "completed",
+              "atMs": 227995,
+              "errors": [],
+              "transcript": {
+                "turnId": 13,
+                "text": "I feel lonely today, please just listen.",
+                "atClientMs": 231279.79999999888
+              },
+              "metrics": {
+                "turn": 13,
+                "ttfaMs": 1672,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": 469,
+                "llmAttempts": 1,
+                "ttsAttempts": 2,
+                "jevAttempts": 1,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 13,
+                    "bytes": 7764,
+                    "estimatedTokens": 1941,
+                    "count": 25
+                  },
+                  {
+                    "event": "jev.context",
+                    "bytes": 3999,
+                    "estimatedTokens": 1000,
+                    "count": 1,
+                    "turnId": 13,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 13
+                  },
+                  {
+                    "segmentId": 1,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 13
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "empathetic",
+                    "allowedTone": "empathetic",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 13
+                  },
+                  {
+                    "segmentId": 1,
+                    "requestedTone": "empathetic",
+                    "allowedTone": "empathetic",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 13
+                  }
+                ],
+                "expressions": [],
+                "dropped": 1995
+              }
+            },
+            {
+              "round": 12,
+              "caseId": "ru-question",
+              "status": "completed",
+              "atMs": 247998,
+              "errors": [],
+              "transcript": {
+                "turnId": 14,
+                "text": "Почему снег белый? Объясни коротко.",
+                "atClientMs": 251246
+              },
+              "metrics": {
+                "turn": 14,
+                "ttfaMs": 4319,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": 420,
+                "llmAttempts": 1,
+                "ttsAttempts": 1,
+                "jevAttempts": 1,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 14,
+                    "bytes": 7998,
+                    "estimatedTokens": 2000,
+                    "count": 27
+                  },
+                  {
+                    "event": "jev.context",
+                    "bytes": 4347,
+                    "estimatedTokens": 1087,
+                    "count": 3,
+                    "turnId": 14,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 14
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "neutral",
+                    "allowedTone": "neutral",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "none",
+                    "turnId": 14
+                  }
+                ],
+                "expressions": [],
+                "dropped": 2264
+              }
+            },
+            {
+              "round": 13,
+              "caseId": "ru-day",
+              "status": "completed",
+              "atMs": 268001,
+              "errors": [],
+              "transcript": {
+                "turnId": 15,
+                "text": "Расскажи, как можно спокойно отдохнуть вечером.",
+                "atClientMs": 272029.2999999989
+              },
+              "metrics": {
+                "turn": 15,
+                "ttfaMs": 2397,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": 560,
+                "llmAttempts": 1,
+                "ttsAttempts": 2,
+                "jevAttempts": 1,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 15,
+                    "bytes": 8291,
+                    "estimatedTokens": 2073,
+                    "count": 29
+                  },
+                  {
+                    "event": "jev.context",
+                    "bytes": 4446,
+                    "estimatedTokens": 1112,
+                    "count": 3,
+                    "turnId": 15,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 15
+                  },
+                  {
+                    "segmentId": 1,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 15
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "warm",
+                    "allowedTone": "warm",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 15
+                  },
+                  {
+                    "segmentId": 1,
+                    "requestedTone": "warm",
+                    "allowedTone": "warm",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 15
+                  }
+                ],
+                "expressions": [],
+                "dropped": 2671
+              }
+            }
+          ],
+          "errors": [],
+          "callId": "4155b508-440d-4571-8623-6c0fb2397493",
+          "acceptedTurns": 14,
+          "exposureMs": 300011
+        },
+        {
+          "index": 1,
+          "status": "completed",
+          "turns": [
+            {
+              "round": 0,
+              "caseId": "en-question",
+              "status": "completed",
+              "atMs": 8475,
+              "errors": [],
+              "transcript": {
+                "turnId": 2,
+                "text": "Please explain why the WebSocket is in two short sentences.",
+                "atClientMs": 13111.299999998882
+              },
+              "metrics": {
+                "turn": 2,
+                "ttfaMs": 3773,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": 297,
+                "llmAttempts": 1,
+                "ttsAttempts": 2,
+                "jevAttempts": 1,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 2,
+                    "bytes": 3196,
+                    "estimatedTokens": 799,
+                    "count": 3
+                  },
+                  {
+                    "event": "jev.context",
+                    "bytes": 3537,
+                    "estimatedTokens": 885,
+                    "count": 1,
+                    "turnId": 2,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 2
+                  },
+                  {
+                    "segmentId": 1,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 2
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "neutral",
+                    "allowedTone": "neutral",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "none",
+                    "turnId": 2
+                  },
+                  {
+                    "segmentId": 1,
+                    "requestedTone": "neutral",
+                    "allowedTone": "neutral",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "none",
+                    "turnId": 2
+                  }
+                ],
+                "expressions": [],
+                "dropped": 0
+              }
+            },
+            {
+              "round": 1,
+              "caseId": "ru-joke",
+              "status": "completed",
+              "atMs": 32064,
+              "errors": [],
+              "transcript": {
+                "turnId": 3,
+                "text": "мой кот объявил себя главным разработчиком и спит на клавиатуре.",
+                "atClientMs": 36480.39999999851
+              },
+              "metrics": {
+                "turn": 3,
+                "ttfaMs": 1825,
+                "gapAfterJevMs": 9,
+                "jevLatencyMs": 784,
+                "llmAttempts": 1,
+                "ttsAttempts": 2,
+                "jevAttempts": 1,
+                "jevClips": [
+                  "chuckle"
+                ],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 3,
+                    "bytes": 3829,
+                    "estimatedTokens": 958,
+                    "count": 5
+                  },
+                  {
+                    "event": "jev.context",
+                    "bytes": 4211,
+                    "estimatedTokens": 1053,
+                    "count": 3,
+                    "turnId": 3,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 3
+                  },
+                  {
+                    "segmentId": 1,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 3
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "neutral",
+                    "allowedTone": "neutral",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "none",
+                    "turnId": 3
+                  },
+                  {
+                    "segmentId": 1,
+                    "requestedTone": "neutral",
+                    "allowedTone": "neutral",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "none",
+                    "turnId": 3
+                  }
+                ],
+                "expressions": [
+                  {
+                    "event": "expression.started",
+                    "turnId": 3,
+                    "action": "abb3eade-e478-4846-b212-6246c3cf8b19",
+                    "source": "jev",
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.skip",
+                    "turnId": 3,
+                    "reason": "no_eligible_intent",
+                    "action": "short_laugh"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "abb3eade-e478-4846-b212-6246c3cf8b19",
+                    "source": "jev",
+                    "status": "partial",
+                    "turnId": 3,
+                    "utteranceId": 2,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "abb3eade-e478-4846-b212-6246c3cf8b19",
+                    "source": "jev",
+                    "status": "finished",
+                    "turnId": 3,
+                    "utteranceId": 2,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "dropped": 0
+              }
+            },
+            {
+              "round": 2,
+              "caseId": "ru-laugh",
+              "status": "completed",
+              "atMs": 52066,
+              "errors": [],
+              "transcript": {
+                "turnId": 4,
+                "text": "ха-ха, вот это смешно, я опять искал телефон с телефоном в руке.",
+                "atClientMs": 57421
+              },
+              "metrics": {
+                "turn": 4,
+                "ttfaMs": 2442,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": null,
+                "llmAttempts": 1,
+                "ttsAttempts": 2,
+                "jevAttempts": 0,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 4,
+                    "bytes": 5065,
+                    "estimatedTokens": 1267,
+                    "count": 7
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 4
+                  },
+                  {
+                    "segmentId": 1,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 4
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "amused",
+                    "allowedTone": "amused",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "unsupported",
+                    "turnId": 4
+                  },
+                  {
+                    "segmentId": 1,
+                    "requestedTone": "amused",
+                    "allowedTone": "amused",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "unsupported",
+                    "turnId": 4
+                  }
+                ],
+                "expressions": [
+                  {
+                    "event": "expression.started",
+                    "turnId": 3,
+                    "action": "abb3eade-e478-4846-b212-6246c3cf8b19",
+                    "source": "jev",
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.skip",
+                    "turnId": 3,
+                    "reason": "no_eligible_intent",
+                    "action": "short_laugh"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "abb3eade-e478-4846-b212-6246c3cf8b19",
+                    "source": "jev",
+                    "status": "partial",
+                    "turnId": 3,
+                    "utteranceId": 2,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "abb3eade-e478-4846-b212-6246c3cf8b19",
+                    "source": "jev",
+                    "status": "finished",
+                    "turnId": 3,
+                    "utteranceId": 2,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.started",
+                    "action": "93ff5049-2899-4f94-9dae-b9cc80610143",
+                    "source": "listener",
+                    "utteranceId": 3,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "93ff5049-2899-4f94-9dae-b9cc80610143",
+                    "source": "listener",
+                    "status": "partial",
+                    "turnId": 0,
+                    "utteranceId": 3,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.skip",
+                    "turnId": 4,
+                    "reason": "no_eligible_intent",
+                    "action": "short_laugh"
+                  }
+                ],
+                "dropped": 0
+              }
+            },
+            {
+              "round": 3,
+              "caseId": "mixed-unclear",
+              "status": "completed",
+              "atMs": 72068,
+              "errors": [],
+              "transcript": {
+                "turnId": 5,
+                "text": "Наверное, нужно сделать deploy, но я не уверен, что вообще хочу.",
+                "atClientMs": 77593.39999999851
+              },
+              "metrics": {
+                "turn": 5,
+                "ttfaMs": 2070,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": null,
+                "llmAttempts": 1,
+                "ttsAttempts": 2,
+                "jevAttempts": 0,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 5,
+                    "bytes": 5514,
+                    "estimatedTokens": 1379,
+                    "count": 9
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 5
+                  },
+                  {
+                    "segmentId": 1,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 5
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "empathetic",
+                    "allowedTone": "empathetic",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 5
+                  },
+                  {
+                    "segmentId": 1,
+                    "requestedTone": "empathetic",
+                    "allowedTone": "empathetic",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 5
+                  }
+                ],
+                "expressions": [
+                  {
+                    "event": "expression.started",
+                    "turnId": 3,
+                    "action": "abb3eade-e478-4846-b212-6246c3cf8b19",
+                    "source": "jev",
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.skip",
+                    "turnId": 3,
+                    "reason": "no_eligible_intent",
+                    "action": "short_laugh"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "abb3eade-e478-4846-b212-6246c3cf8b19",
+                    "source": "jev",
+                    "status": "partial",
+                    "turnId": 3,
+                    "utteranceId": 2,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "abb3eade-e478-4846-b212-6246c3cf8b19",
+                    "source": "jev",
+                    "status": "finished",
+                    "turnId": 3,
+                    "utteranceId": 2,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.started",
+                    "action": "93ff5049-2899-4f94-9dae-b9cc80610143",
+                    "source": "listener",
+                    "utteranceId": 3,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "93ff5049-2899-4f94-9dae-b9cc80610143",
+                    "source": "listener",
+                    "status": "partial",
+                    "turnId": 0,
+                    "utteranceId": 3,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.skip",
+                    "turnId": 4,
+                    "reason": "no_eligible_intent",
+                    "action": "short_laugh"
+                  }
+                ],
+                "dropped": 0
+              }
+            },
+            {
+              "round": 4,
+              "caseId": "en-question",
+              "status": "completed",
+              "atMs": 92070,
+              "errors": [],
+              "transcript": {
+                "turnId": 6,
+                "text": "Please explain what a WebSocket is in two short sentences.",
+                "atClientMs": 96186.79999999888
+              },
+              "metrics": {
+                "turn": 6,
+                "ttfaMs": 1843,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": null,
+                "llmAttempts": 1,
+                "ttsAttempts": 2,
+                "jevAttempts": 0,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 6,
+                    "bytes": 5967,
+                    "estimatedTokens": 1492,
+                    "count": 11
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 6
+                  },
+                  {
+                    "segmentId": 1,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 6
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "neutral",
+                    "allowedTone": "neutral",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "none",
+                    "turnId": 6
+                  },
+                  {
+                    "segmentId": 1,
+                    "requestedTone": "neutral",
+                    "allowedTone": "neutral",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "none",
+                    "turnId": 6
+                  }
+                ],
+                "expressions": [
+                  {
+                    "event": "expression.started",
+                    "turnId": 3,
+                    "action": "abb3eade-e478-4846-b212-6246c3cf8b19",
+                    "source": "jev",
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.skip",
+                    "turnId": 3,
+                    "reason": "no_eligible_intent",
+                    "action": "short_laugh"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "abb3eade-e478-4846-b212-6246c3cf8b19",
+                    "source": "jev",
+                    "status": "partial",
+                    "turnId": 3,
+                    "utteranceId": 2,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "abb3eade-e478-4846-b212-6246c3cf8b19",
+                    "source": "jev",
+                    "status": "finished",
+                    "turnId": 3,
+                    "utteranceId": 2,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.started",
+                    "action": "93ff5049-2899-4f94-9dae-b9cc80610143",
+                    "source": "listener",
+                    "utteranceId": 3,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "93ff5049-2899-4f94-9dae-b9cc80610143",
+                    "source": "listener",
+                    "status": "partial",
+                    "turnId": 0,
+                    "utteranceId": 3,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.skip",
+                    "turnId": 4,
+                    "reason": "no_eligible_intent",
+                    "action": "short_laugh"
+                  }
+                ],
+                "dropped": 0
+              }
+            },
+            {
+              "round": 5,
+              "caseId": "ru-joke",
+              "status": "completed",
+              "atMs": 112074,
+              "errors": [],
+              "transcript": {
+                "turnId": 7,
+                "text": "Мой кот объявил себя главным разработчиком и спит на клавиатуре.",
+                "atClientMs": 116458.69999999925
+              },
+              "metrics": {
+                "turn": 7,
+                "ttfaMs": 1717,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": 260,
+                "llmAttempts": 1,
+                "ttsAttempts": 2,
+                "jevAttempts": 1,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 7,
+                    "bytes": 6474,
+                    "estimatedTokens": 1619,
+                    "count": 13
+                  },
+                  {
+                    "event": "jev.context",
+                    "bytes": 3750,
+                    "estimatedTokens": 938,
+                    "count": 1,
+                    "turnId": 7,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 7
+                  },
+                  {
+                    "segmentId": 1,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 7
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "amused",
+                    "allowedTone": "amused",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "unsupported",
+                    "turnId": 7
+                  },
+                  {
+                    "segmentId": 1,
+                    "requestedTone": "amused",
+                    "allowedTone": "amused",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "unsupported",
+                    "turnId": 7
+                  }
+                ],
+                "expressions": [
+                  {
+                    "event": "expression.started",
+                    "turnId": 3,
+                    "action": "abb3eade-e478-4846-b212-6246c3cf8b19",
+                    "source": "jev",
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.skip",
+                    "turnId": 3,
+                    "reason": "no_eligible_intent",
+                    "action": "short_laugh"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "abb3eade-e478-4846-b212-6246c3cf8b19",
+                    "source": "jev",
+                    "status": "partial",
+                    "turnId": 3,
+                    "utteranceId": 2,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "abb3eade-e478-4846-b212-6246c3cf8b19",
+                    "source": "jev",
+                    "status": "finished",
+                    "turnId": 3,
+                    "utteranceId": 2,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.started",
+                    "action": "93ff5049-2899-4f94-9dae-b9cc80610143",
+                    "source": "listener",
+                    "utteranceId": 3,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "93ff5049-2899-4f94-9dae-b9cc80610143",
+                    "source": "listener",
+                    "status": "partial",
+                    "turnId": 0,
+                    "utteranceId": 3,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.skip",
+                    "turnId": 4,
+                    "reason": "no_eligible_intent",
+                    "action": "short_laugh"
+                  }
+                ],
+                "dropped": 338
+              }
+            },
+            {
+              "round": 6,
+              "caseId": "ru-laugh",
+              "status": "completed",
+              "atMs": 132076,
+              "errors": [],
+              "transcript": {
+                "turnId": 8,
+                "text": "Ха-ха, вот это смешно, я опять искал телефон с телефоном в руке.",
+                "atClientMs": 137408.8999999985
+              },
+              "metrics": {
+                "turn": 8,
+                "ttfaMs": 2183,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": 1041,
+                "llmAttempts": 1,
+                "ttsAttempts": 2,
+                "jevAttempts": 1,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 8,
+                    "bytes": 6975,
+                    "estimatedTokens": 1744,
+                    "count": 15
+                  },
+                  {
+                    "event": "jev.context",
+                    "bytes": 3756,
+                    "estimatedTokens": 939,
+                    "count": 1,
+                    "turnId": 8,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 8
+                  },
+                  {
+                    "segmentId": 1,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 8
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "neutral",
+                    "allowedTone": "neutral",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "none",
+                    "turnId": 8
+                  },
+                  {
+                    "segmentId": 1,
+                    "requestedTone": "neutral",
+                    "allowedTone": "neutral",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "none",
+                    "turnId": 8
+                  }
+                ],
+                "expressions": [
+                  {
+                    "event": "expression.started",
+                    "action": "93ff5049-2899-4f94-9dae-b9cc80610143",
+                    "source": "listener",
+                    "utteranceId": 3,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "93ff5049-2899-4f94-9dae-b9cc80610143",
+                    "source": "listener",
+                    "status": "partial",
+                    "turnId": 0,
+                    "utteranceId": 3,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.skip",
+                    "turnId": 4,
+                    "reason": "no_eligible_intent",
+                    "action": "short_laugh"
+                  },
+                  {
+                    "event": "expression.skip",
+                    "turnId": 8,
+                    "reason": "no_eligible_intent",
+                    "action": "short_laugh"
+                  }
+                ],
+                "dropped": 685
+              }
+            },
+            {
+              "round": 7,
+              "caseId": "mixed-unclear",
+              "status": "completed",
+              "atMs": 152077,
+              "errors": [],
+              "transcript": {
+                "turnId": 9,
+                "text": "Наверное, нужно сделать deploy, но я не уверен, что вообще хочу.",
+                "atClientMs": 159611.59999999963
+              },
+              "metrics": {
+                "turn": 9,
+                "ttfaMs": 2121,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": 1820,
+                "llmAttempts": 1,
+                "ttsAttempts": 2,
+                "jevAttempts": 1,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 9,
+                    "bytes": 7381,
+                    "estimatedTokens": 1846,
+                    "count": 17
+                  },
+                  {
+                    "event": "jev.context",
+                    "bytes": 4399,
+                    "estimatedTokens": 1100,
+                    "count": 2,
+                    "turnId": 9,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 9
+                  },
+                  {
+                    "segmentId": 1,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 9
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "empathetic",
+                    "allowedTone": "empathetic",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 9
+                  },
+                  {
+                    "segmentId": 1,
+                    "requestedTone": "empathetic",
+                    "allowedTone": "empathetic",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 9
+                  }
+                ],
+                "expressions": [
+                  {
+                    "event": "expression.skip",
+                    "turnId": 8,
+                    "reason": "no_eligible_intent",
+                    "action": "short_laugh"
+                  }
+                ],
+                "dropped": 1105
+              }
+            },
+            {
+              "round": 8,
+              "caseId": "en-question",
+              "status": "completed",
+              "atMs": 173270,
+              "errors": [],
+              "transcript": {
+                "turnId": 10,
+                "text": "Please explain why the WebSocket is in two short sentences.",
+                "atClientMs": 177795
+              },
+              "metrics": {
+                "turn": 10,
+                "ttfaMs": 1813,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": 307,
+                "llmAttempts": 1,
+                "ttsAttempts": 2,
+                "jevAttempts": 1,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 10,
+                    "bytes": 7868,
+                    "estimatedTokens": 1967,
+                    "count": 19
+                  },
+                  {
+                    "event": "jev.context",
+                    "bytes": 4376,
+                    "estimatedTokens": 1094,
+                    "count": 1,
+                    "turnId": 10,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 10
+                  },
+                  {
+                    "segmentId": 1,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 10
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "neutral",
+                    "allowedTone": "neutral",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "none",
+                    "turnId": 10
+                  },
+                  {
+                    "segmentId": 1,
+                    "requestedTone": "neutral",
+                    "allowedTone": "neutral",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "none",
+                    "turnId": 10
+                  }
+                ],
+                "expressions": [
+                  {
+                    "event": "expression.skip",
+                    "turnId": 8,
+                    "reason": "no_eligible_intent",
+                    "action": "short_laugh"
+                  }
+                ],
+                "dropped": 1448
+              }
+            },
+            {
+              "round": 9,
+              "caseId": "ru-joke",
+              "status": "completed",
+              "atMs": 193272,
+              "errors": [],
+              "transcript": {
+                "turnId": 11,
+                "text": "Мой кот объявил себя главным разработчиком и спит на клавиатуре.",
+                "atClientMs": 197659.8999999985
+              },
+              "metrics": {
+                "turn": 11,
+                "ttfaMs": 1535,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": null,
+                "llmAttempts": 1,
+                "ttsAttempts": 2,
+                "jevAttempts": 1,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 11,
+                    "bytes": 8350,
+                    "estimatedTokens": 2088,
+                    "count": 21
+                  },
+                  {
+                    "event": "jev.context",
+                    "bytes": 4819,
+                    "estimatedTokens": 1205,
+                    "count": 3,
+                    "turnId": 11,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 11
+                  },
+                  {
+                    "segmentId": 1,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 11
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "amused",
+                    "allowedTone": "amused",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "unsupported",
+                    "turnId": 11
+                  },
+                  {
+                    "segmentId": 1,
+                    "requestedTone": "amused",
+                    "allowedTone": "amused",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "unsupported",
+                    "turnId": 11
+                  }
+                ],
+                "expressions": [
+                  {
+                    "event": "expression.skip",
+                    "turnId": 8,
+                    "reason": "no_eligible_intent",
+                    "action": "short_laugh"
+                  }
+                ],
+                "dropped": 1783
+              }
+            },
+            {
+              "round": 10,
+              "caseId": "ru-laugh",
+              "status": "completed",
+              "atMs": 213275,
+              "errors": [],
+              "transcript": {
+                "turnId": 12,
+                "text": "Ха-ха, вот это смешно, я опять искал телефон с телефоном в руке.",
+                "atClientMs": 218640.8999999985
+              },
+              "metrics": {
+                "turn": 12,
+                "ttfaMs": 1990,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": null,
+                "llmAttempts": 1,
+                "ttsAttempts": 2,
+                "jevAttempts": 0,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 12,
+                    "bytes": 9230,
+                    "estimatedTokens": 2308,
+                    "count": 23
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 12
+                  },
+                  {
+                    "segmentId": 1,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 12
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "neutral",
+                    "allowedTone": "neutral",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "none",
+                    "turnId": 12
+                  },
+                  {
+                    "segmentId": 1,
+                    "requestedTone": "neutral",
+                    "allowedTone": "neutral",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "none",
+                    "turnId": 12
+                  }
+                ],
+                "expressions": [
+                  {
+                    "event": "expression.skip",
+                    "turnId": 8,
+                    "reason": "no_eligible_intent",
+                    "action": "short_laugh"
+                  },
+                  {
+                    "event": "expression.started",
+                    "action": "e67f8d3f-707c-4516-84f5-2c3719662bc5",
+                    "source": "listener",
+                    "utteranceId": 11,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "e67f8d3f-707c-4516-84f5-2c3719662bc5",
+                    "source": "listener",
+                    "status": "partial",
+                    "turnId": 0,
+                    "utteranceId": 11,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "dropped": 2191
+              }
+            },
+            {
+              "round": 11,
+              "caseId": "mixed-unclear",
+              "status": "completed",
+              "atMs": 233276,
+              "errors": [],
+              "transcript": {
+                "turnId": 13,
+                "text": "Наверное, нужно сделать deploy, но я не уверен, что вообще хочу.",
+                "atClientMs": 238779.79999999888
+              },
+              "metrics": {
+                "turn": 13,
+                "ttfaMs": 1837,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": 419,
+                "llmAttempts": 1,
+                "ttsAttempts": 2,
+                "jevAttempts": 1,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 13,
+                    "bytes": 9634,
+                    "estimatedTokens": 2409,
+                    "count": 25
+                  },
+                  {
+                    "event": "jev.context",
+                    "bytes": 4779,
+                    "estimatedTokens": 1195,
+                    "count": 2,
+                    "turnId": 13,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 13
+                  },
+                  {
+                    "segmentId": 1,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 13
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "empathetic",
+                    "allowedTone": "empathetic",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 13
+                  },
+                  {
+                    "segmentId": 1,
+                    "requestedTone": "empathetic",
+                    "allowedTone": "empathetic",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 13
+                  }
+                ],
+                "expressions": [
+                  {
+                    "event": "expression.started",
+                    "action": "e67f8d3f-707c-4516-84f5-2c3719662bc5",
+                    "source": "listener",
+                    "utteranceId": 11,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "e67f8d3f-707c-4516-84f5-2c3719662bc5",
+                    "source": "listener",
+                    "status": "partial",
+                    "turnId": 0,
+                    "utteranceId": 11,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "dropped": 2569
+              }
+            },
+            {
+              "round": 12,
+              "caseId": "en-question",
+              "status": "completed",
+              "atMs": 253278,
+              "errors": [],
+              "transcript": {
+                "turnId": 14,
+                "text": "Please explain what a WebSocket is in two short sentences.",
+                "atClientMs": 258200.8999999985
+              },
+              "metrics": {
+                "turn": 14,
+                "ttfaMs": 1556,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": 516,
+                "llmAttempts": 1,
+                "ttsAttempts": 2,
+                "jevAttempts": 1,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 14,
+                    "bytes": 10023,
+                    "estimatedTokens": 2506,
+                    "count": 27
+                  },
+                  {
+                    "event": "jev.context",
+                    "bytes": 4589,
+                    "estimatedTokens": 1148,
+                    "count": 1,
+                    "turnId": 14,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 14
+                  },
+                  {
+                    "segmentId": 1,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 14
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "neutral",
+                    "allowedTone": "neutral",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "none",
+                    "turnId": 14
+                  },
+                  {
+                    "segmentId": 1,
+                    "requestedTone": "neutral",
+                    "allowedTone": "neutral",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "none",
+                    "turnId": 14
+                  }
+                ],
+                "expressions": [
+                  {
+                    "event": "expression.started",
+                    "action": "e67f8d3f-707c-4516-84f5-2c3719662bc5",
+                    "source": "listener",
+                    "utteranceId": 11,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "e67f8d3f-707c-4516-84f5-2c3719662bc5",
+                    "source": "listener",
+                    "status": "partial",
+                    "turnId": 0,
+                    "utteranceId": 11,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "dropped": 2895
+              }
+            },
+            {
+              "round": 13,
+              "caseId": "ru-joke",
+              "status": "completed",
+              "atMs": 273280,
+              "errors": [],
+              "transcript": {
+                "turnId": 15,
+                "text": "Мой кот объявил себя главным разработчиком и спит на клавиатуре.",
+                "atClientMs": 277621
+              },
+              "metrics": {
+                "turn": 15,
+                "ttfaMs": 2591,
+                "gapAfterJevMs": 859,
+                "jevLatencyMs": 526,
+                "llmAttempts": 1,
+                "ttsAttempts": 2,
+                "jevAttempts": 1,
+                "jevClips": [
+                  "chuckle"
+                ],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 15,
+                    "bytes": 10502,
+                    "estimatedTokens": 2626,
+                    "count": 29
+                  },
+                  {
+                    "event": "jev.context",
+                    "bytes": 4821,
+                    "estimatedTokens": 1206,
+                    "count": 2,
+                    "turnId": 15,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 15
+                  },
+                  {
+                    "segmentId": 1,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 15
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "amused",
+                    "allowedTone": "amused",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "unsupported",
+                    "turnId": 15
+                  },
+                  {
+                    "segmentId": 1,
+                    "requestedTone": "amused",
+                    "allowedTone": "amused",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "unsupported",
+                    "turnId": 15
+                  }
+                ],
+                "expressions": [
+                  {
+                    "event": "expression.started",
+                    "action": "e67f8d3f-707c-4516-84f5-2c3719662bc5",
+                    "source": "listener",
+                    "utteranceId": 11,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "e67f8d3f-707c-4516-84f5-2c3719662bc5",
+                    "source": "listener",
+                    "status": "partial",
+                    "turnId": 0,
+                    "utteranceId": 11,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.started",
+                    "turnId": 15,
+                    "action": "37a260f5-614d-4141-8078-3429d1e98ee5",
+                    "source": "jev",
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "37a260f5-614d-4141-8078-3429d1e98ee5",
+                    "source": "jev",
+                    "status": "partial",
+                    "turnId": 15,
+                    "utteranceId": 14,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "37a260f5-614d-4141-8078-3429d1e98ee5",
+                    "source": "jev",
+                    "status": "finished",
+                    "turnId": 15,
+                    "utteranceId": 14,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "dropped": 3228
+              }
+            }
+          ],
+          "errors": [],
+          "callId": "e55bb5b2-2ba5-4903-b60a-5902c9dfb254",
+          "acceptedTurns": 14,
+          "exposureMs": 300006
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "turns": [
+            {
+              "round": 0,
+              "caseId": "mixed-question",
+              "status": "completed",
+              "atMs": 7449,
+              "errors": [],
+              "transcript": {
+                "turnId": 2,
+                "text": "Проверим backend и webhook. What should we test first?",
+                "atClientMs": 13593.699999999255
+              },
+              "metrics": {
+                "turn": 2,
+                "ttfaMs": 1807,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": 686,
+                "llmAttempts": 1,
+                "ttsAttempts": 1,
+                "jevAttempts": 1,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 2,
+                    "bytes": 3200,
+                    "estimatedTokens": 800,
+                    "count": 3
+                  },
+                  {
+                    "event": "jev.context",
+                    "bytes": 3996,
+                    "estimatedTokens": 999,
+                    "count": 3,
+                    "turnId": 2,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 2
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "neutral",
+                    "allowedTone": "neutral",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "none",
+                    "turnId": 2
+                  }
+                ],
+                "expressions": [],
+                "dropped": 0
+              }
+            },
+            {
+              "round": 1,
+              "caseId": "en-joke",
+              "status": "completed",
+              "atMs": 27450,
+              "errors": [],
+              "transcript": {
+                "turnId": 3,
+                "text": "My cat is the project manager. Every meeting is an app.",
+                "atClientMs": 31434.799999998882
+              },
+              "metrics": {
+                "turn": 3,
+                "ttfaMs": 2245,
+                "gapAfterJevMs": 511,
+                "jevLatencyMs": 424,
+                "llmAttempts": 1,
+                "ttsAttempts": 1,
+                "jevAttempts": 1,
+                "jevClips": [
+                  "chuckle"
+                ],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 3,
+                    "bytes": 3457,
+                    "estimatedTokens": 865,
+                    "count": 5
+                  },
+                  {
+                    "event": "jev.context",
+                    "bytes": 3593,
+                    "estimatedTokens": 899,
+                    "count": 1,
+                    "turnId": 3,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 3
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "neutral",
+                    "allowedTone": "neutral",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "none",
+                    "turnId": 3
+                  }
+                ],
+                "expressions": [
+                  {
+                    "event": "expression.started",
+                    "turnId": 3,
+                    "action": "be730472-4150-4cd7-ad35-20805a63c04d",
+                    "source": "jev",
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "be730472-4150-4cd7-ad35-20805a63c04d",
+                    "source": "jev",
+                    "status": "partial",
+                    "turnId": 3,
+                    "utteranceId": 2,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.skip",
+                    "turnId": 3,
+                    "reason": "no_eligible_intent",
+                    "action": "short_laugh"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "be730472-4150-4cd7-ad35-20805a63c04d",
+                    "source": "jev",
+                    "status": "finished",
+                    "turnId": 3,
+                    "utteranceId": 2,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "dropped": 0
+              }
+            },
+            {
+              "round": 2,
+              "caseId": "ru-serious",
+              "status": "completed",
+              "atMs": 47453,
+              "errors": [],
+              "transcript": {
+                "turnId": 4,
+                "text": "У меня умер близкий человек, мне сейчас тяжело.",
+                "atClientMs": 51319.5
+              },
+              "metrics": {
+                "turn": 4,
+                "ttfaMs": 3544,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": null,
+                "llmAttempts": 1,
+                "ttsAttempts": 2,
+                "jevAttempts": 0,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 4,
+                    "bytes": 4111,
+                    "estimatedTokens": 1028,
+                    "count": 7
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 4
+                  },
+                  {
+                    "segmentId": 1,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 4
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "empathetic",
+                    "allowedTone": "empathetic",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 4
+                  },
+                  {
+                    "segmentId": 1,
+                    "requestedTone": "empathetic",
+                    "allowedTone": "empathetic",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 4
+                  }
+                ],
+                "expressions": [
+                  {
+                    "event": "expression.started",
+                    "turnId": 3,
+                    "action": "be730472-4150-4cd7-ad35-20805a63c04d",
+                    "source": "jev",
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "be730472-4150-4cd7-ad35-20805a63c04d",
+                    "source": "jev",
+                    "status": "partial",
+                    "turnId": 3,
+                    "utteranceId": 2,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.skip",
+                    "turnId": 3,
+                    "reason": "no_eligible_intent",
+                    "action": "short_laugh"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "be730472-4150-4cd7-ad35-20805a63c04d",
+                    "source": "jev",
+                    "status": "finished",
+                    "turnId": 3,
+                    "utteranceId": 2,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "dropped": 0
+              }
+            },
+            {
+              "round": 3,
+              "caseId": "ru-stop",
+              "status": "completed",
+              "atMs": 67455,
+              "errors": [],
+              "transcript": {
+                "turnId": 5,
+                "text": "Стой, подожди, я еще не договорил? Дослушай, пожалуйста.",
+                "atClientMs": 72806.90000000037
+              },
+              "metrics": {
+                "turn": 5,
+                "ttfaMs": 2574,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": null,
+                "llmAttempts": 1,
+                "ttsAttempts": 2,
+                "jevAttempts": 0,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 5,
+                    "bytes": 4513,
+                    "estimatedTokens": 1129,
+                    "count": 9
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 5
+                  },
+                  {
+                    "segmentId": 1,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 5
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "empathetic",
+                    "allowedTone": "empathetic",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 5
+                  },
+                  {
+                    "segmentId": 1,
+                    "requestedTone": "empathetic",
+                    "allowedTone": "empathetic",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 5
+                  }
+                ],
+                "expressions": [
+                  {
+                    "event": "expression.started",
+                    "turnId": 3,
+                    "action": "be730472-4150-4cd7-ad35-20805a63c04d",
+                    "source": "jev",
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "be730472-4150-4cd7-ad35-20805a63c04d",
+                    "source": "jev",
+                    "status": "partial",
+                    "turnId": 3,
+                    "utteranceId": 2,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.skip",
+                    "turnId": 3,
+                    "reason": "no_eligible_intent",
+                    "action": "short_laugh"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "be730472-4150-4cd7-ad35-20805a63c04d",
+                    "source": "jev",
+                    "status": "finished",
+                    "turnId": 3,
+                    "utteranceId": 2,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "dropped": 0
+              }
+            },
+            {
+              "round": 4,
+              "caseId": "mixed-question",
+              "status": "completed",
+              "atMs": 87458,
+              "errors": [],
+              "transcript": {
+                "turnId": 6,
+                "text": "Проверим backend и webhook. What should we test first?",
+                "atClientMs": 93592.90000000037
+              },
+              "metrics": {
+                "turn": 6,
+                "ttfaMs": 2017,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": 436,
+                "llmAttempts": 1,
+                "ttsAttempts": 1,
+                "jevAttempts": 1,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 6,
+                    "bytes": 4772,
+                    "estimatedTokens": 1193,
+                    "count": 11
+                  },
+                  {
+                    "event": "jev.context",
+                    "bytes": 3624,
+                    "estimatedTokens": 906,
+                    "count": 2,
+                    "turnId": 6,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 6
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "neutral",
+                    "allowedTone": "neutral",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "none",
+                    "turnId": 6
+                  }
+                ],
+                "expressions": [
+                  {
+                    "event": "expression.started",
+                    "turnId": 3,
+                    "action": "be730472-4150-4cd7-ad35-20805a63c04d",
+                    "source": "jev",
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "be730472-4150-4cd7-ad35-20805a63c04d",
+                    "source": "jev",
+                    "status": "partial",
+                    "turnId": 3,
+                    "utteranceId": 2,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.skip",
+                    "turnId": 3,
+                    "reason": "no_eligible_intent",
+                    "action": "short_laugh"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "be730472-4150-4cd7-ad35-20805a63c04d",
+                    "source": "jev",
+                    "status": "finished",
+                    "turnId": 3,
+                    "utteranceId": 2,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "dropped": 0
+              }
+            },
+            {
+              "round": 5,
+              "caseId": "en-joke",
+              "status": "completed",
+              "atMs": 107459,
+              "errors": [],
+              "transcript": {
+                "turnId": 7,
+                "text": "My cat is the project manager. Every meeting is an app.",
+                "atClientMs": 111429.09999999963
+              },
+              "metrics": {
+                "turn": 7,
+                "ttfaMs": 4878,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": null,
+                "llmAttempts": 1,
+                "ttsAttempts": 1,
+                "jevAttempts": 0,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 7,
+                    "bytes": 5023,
+                    "estimatedTokens": 1256,
+                    "count": 13
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 7
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "neutral",
+                    "allowedTone": "neutral",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "none",
+                    "turnId": 7
+                  }
+                ],
+                "expressions": [
+                  {
+                    "event": "expression.started",
+                    "turnId": 3,
+                    "action": "be730472-4150-4cd7-ad35-20805a63c04d",
+                    "source": "jev",
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "be730472-4150-4cd7-ad35-20805a63c04d",
+                    "source": "jev",
+                    "status": "partial",
+                    "turnId": 3,
+                    "utteranceId": 2,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.skip",
+                    "turnId": 3,
+                    "reason": "no_eligible_intent",
+                    "action": "short_laugh"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "be730472-4150-4cd7-ad35-20805a63c04d",
+                    "source": "jev",
+                    "status": "finished",
+                    "turnId": 3,
+                    "utteranceId": 2,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "dropped": 0
+              }
+            },
+            {
+              "round": 6,
+              "caseId": "ru-serious",
+              "status": "completed",
+              "atMs": 127461,
+              "errors": [],
+              "transcript": {
+                "turnId": 8,
+                "text": "У меня умер близкий человек, мне сейчас тяжело.",
+                "atClientMs": 131343.19999999925
+              },
+              "metrics": {
+                "turn": 8,
+                "ttfaMs": 2226,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": null,
+                "llmAttempts": 1,
+                "ttsAttempts": 2,
+                "jevAttempts": 0,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 8,
+                    "bytes": 5332,
+                    "estimatedTokens": 1333,
+                    "count": 15
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 8
+                  },
+                  {
+                    "segmentId": 1,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 8
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "empathetic",
+                    "allowedTone": "empathetic",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 8
+                  },
+                  {
+                    "segmentId": 1,
+                    "requestedTone": "empathetic",
+                    "allowedTone": "empathetic",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 8
+                  }
+                ],
+                "expressions": [
+                  {
+                    "event": "expression.started",
+                    "turnId": 3,
+                    "action": "be730472-4150-4cd7-ad35-20805a63c04d",
+                    "source": "jev",
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "be730472-4150-4cd7-ad35-20805a63c04d",
+                    "source": "jev",
+                    "status": "partial",
+                    "turnId": 3,
+                    "utteranceId": 2,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.skip",
+                    "turnId": 3,
+                    "reason": "no_eligible_intent",
+                    "action": "short_laugh"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "be730472-4150-4cd7-ad35-20805a63c04d",
+                    "source": "jev",
+                    "status": "finished",
+                    "turnId": 3,
+                    "utteranceId": 2,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "dropped": 44
+              }
+            },
+            {
+              "round": 7,
+              "caseId": "ru-stop",
+              "status": "completed",
+              "atMs": 147463,
+              "errors": [],
+              "transcript": {
+                "turnId": 9,
+                "text": "Стой, подожди, я еще не договорил, дослушай, пожалуйста.",
+                "atClientMs": 152750.40000000037
+              },
+              "metrics": {
+                "turn": 9,
+                "ttfaMs": 2812,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": null,
+                "llmAttempts": 1,
+                "ttsAttempts": 1,
+                "jevAttempts": 0,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 9,
+                    "bytes": 5716,
+                    "estimatedTokens": 1429,
+                    "count": 17
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 9
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "empathetic",
+                    "allowedTone": "empathetic",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 9
+                  }
+                ],
+                "expressions": [
+                  {
+                    "event": "expression.started",
+                    "turnId": 3,
+                    "action": "be730472-4150-4cd7-ad35-20805a63c04d",
+                    "source": "jev",
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "be730472-4150-4cd7-ad35-20805a63c04d",
+                    "source": "jev",
+                    "status": "partial",
+                    "turnId": 3,
+                    "utteranceId": 2,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.skip",
+                    "turnId": 3,
+                    "reason": "no_eligible_intent",
+                    "action": "short_laugh"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "be730472-4150-4cd7-ad35-20805a63c04d",
+                    "source": "jev",
+                    "status": "finished",
+                    "turnId": 3,
+                    "utteranceId": 2,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "dropped": 282
+              }
+            },
+            {
+              "round": 8,
+              "caseId": "mixed-question",
+              "status": "completed",
+              "atMs": 167465,
+              "errors": [],
+              "transcript": {
+                "turnId": 10,
+                "text": "Проверим backend и webhook. What should we test first?",
+                "atClientMs": 173561.59999999963
+              },
+              "metrics": {
+                "turn": 10,
+                "ttfaMs": 1430,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": 308,
+                "llmAttempts": 1,
+                "ttsAttempts": 1,
+                "jevAttempts": 1,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 10,
+                    "bytes": 5960,
+                    "estimatedTokens": 1490,
+                    "count": 19
+                  },
+                  {
+                    "event": "jev.context",
+                    "bytes": 4393,
+                    "estimatedTokens": 1099,
+                    "count": 3,
+                    "turnId": 10,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 10
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "neutral",
+                    "allowedTone": "neutral",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "none",
+                    "turnId": 10
+                  }
+                ],
+                "expressions": [],
+                "dropped": 540
+              }
+            },
+            {
+              "round": 9,
+              "caseId": "en-joke",
+              "status": "completed",
+              "atMs": 187468,
+              "errors": [],
+              "transcript": {
+                "turnId": 11,
+                "text": "My cat is the project manager. Every meeting is an app.",
+                "atClientMs": 191468.79999999888
+              },
+              "metrics": {
+                "turn": 11,
+                "ttfaMs": 4154,
+                "gapAfterJevMs": 2422,
+                "jevLatencyMs": 452,
+                "llmAttempts": 1,
+                "ttsAttempts": 1,
+                "jevAttempts": 1,
+                "jevClips": [
+                  "chuckle"
+                ],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 11,
+                    "bytes": 6233,
+                    "estimatedTokens": 1559,
+                    "count": 21
+                  },
+                  {
+                    "event": "jev.context",
+                    "bytes": 3970,
+                    "estimatedTokens": 993,
+                    "count": 1,
+                    "turnId": 11,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 11
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "neutral",
+                    "allowedTone": "neutral",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "none",
+                    "turnId": 11
+                  }
+                ],
+                "expressions": [
+                  {
+                    "event": "expression.started",
+                    "turnId": 11,
+                    "action": "b4ee345c-8a89-4228-8379-0e068116fdc3",
+                    "source": "jev",
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "b4ee345c-8a89-4228-8379-0e068116fdc3",
+                    "source": "jev",
+                    "status": "partial",
+                    "turnId": 11,
+                    "utteranceId": 10,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "b4ee345c-8a89-4228-8379-0e068116fdc3",
+                    "source": "jev",
+                    "status": "finished",
+                    "turnId": 11,
+                    "utteranceId": 10,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "dropped": 840
+              }
+            },
+            {
+              "round": 10,
+              "caseId": "ru-serious",
+              "status": "completed",
+              "atMs": 207470,
+              "errors": [],
+              "transcript": {
+                "turnId": 12,
+                "text": "У меня умер близкий человек, мне сейчас тяжело.",
+                "atClientMs": 211288.19999999925
+              },
+              "metrics": {
+                "turn": 12,
+                "ttfaMs": 2200,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": null,
+                "llmAttempts": 1,
+                "ttsAttempts": 2,
+                "jevAttempts": 0,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 12,
+                    "bytes": 6890,
+                    "estimatedTokens": 1723,
+                    "count": 23
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 1,
+                    "queued": 0,
+                    "turnId": 12
+                  },
+                  {
+                    "segmentId": 1,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 12
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "empathetic",
+                    "allowedTone": "empathetic",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 12
+                  },
+                  {
+                    "segmentId": 1,
+                    "requestedTone": "empathetic",
+                    "allowedTone": "empathetic",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 12
+                  }
+                ],
+                "expressions": [
+                  {
+                    "event": "expression.started",
+                    "turnId": 11,
+                    "action": "b4ee345c-8a89-4228-8379-0e068116fdc3",
+                    "source": "jev",
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "b4ee345c-8a89-4228-8379-0e068116fdc3",
+                    "source": "jev",
+                    "status": "partial",
+                    "turnId": 11,
+                    "utteranceId": 10,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "b4ee345c-8a89-4228-8379-0e068116fdc3",
+                    "source": "jev",
+                    "status": "finished",
+                    "turnId": 11,
+                    "utteranceId": 10,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "dropped": 1169
+              }
+            },
+            {
+              "round": 11,
+              "caseId": "ru-stop",
+              "status": "completed",
+              "atMs": 227473,
+              "errors": [],
+              "transcript": {
+                "turnId": 13,
+                "text": "Стой, подожди, я еще не договорил. Дослушай, пожалуйста.",
+                "atClientMs": 232723.90000000037
+              },
+              "metrics": {
+                "turn": 13,
+                "ttfaMs": 1906,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": null,
+                "llmAttempts": 1,
+                "ttsAttempts": 1,
+                "jevAttempts": 0,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 13,
+                    "bytes": 7280,
+                    "estimatedTokens": 1820,
+                    "count": 25
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 13
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "empathetic",
+                    "allowedTone": "empathetic",
+                    "recipe": "grok.soft",
+                    "recipeVersion": 1,
+                    "fallbackReason": "none",
+                    "turnId": 13
+                  }
+                ],
+                "expressions": [
+                  {
+                    "event": "expression.started",
+                    "turnId": 11,
+                    "action": "b4ee345c-8a89-4228-8379-0e068116fdc3",
+                    "source": "jev",
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "b4ee345c-8a89-4228-8379-0e068116fdc3",
+                    "source": "jev",
+                    "status": "partial",
+                    "turnId": 11,
+                    "utteranceId": 10,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "b4ee345c-8a89-4228-8379-0e068116fdc3",
+                    "source": "jev",
+                    "status": "finished",
+                    "turnId": 11,
+                    "utteranceId": 10,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "dropped": 1410
+              }
+            },
+            {
+              "round": 12,
+              "caseId": "mixed-question",
+              "status": "completed",
+              "atMs": 247474,
+              "errors": [],
+              "transcript": {
+                "turnId": 14,
+                "text": "Проверим backend и webhook. What should we test first?",
+                "atClientMs": 253512.09999999963
+              },
+              "metrics": {
+                "turn": 14,
+                "ttfaMs": 3015,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": 405,
+                "llmAttempts": 1,
+                "ttsAttempts": 1,
+                "jevAttempts": 1,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 14,
+                    "bytes": 7522,
+                    "estimatedTokens": 1881,
+                    "count": 27
+                  },
+                  {
+                    "event": "jev.context",
+                    "bytes": 3989,
+                    "estimatedTokens": 998,
+                    "count": 2,
+                    "turnId": 14,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 14
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "neutral",
+                    "allowedTone": "neutral",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "none",
+                    "turnId": 14
+                  }
+                ],
+                "expressions": [
+                  {
+                    "event": "expression.started",
+                    "turnId": 11,
+                    "action": "b4ee345c-8a89-4228-8379-0e068116fdc3",
+                    "source": "jev",
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "b4ee345c-8a89-4228-8379-0e068116fdc3",
+                    "source": "jev",
+                    "status": "partial",
+                    "turnId": 11,
+                    "utteranceId": 10,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "b4ee345c-8a89-4228-8379-0e068116fdc3",
+                    "source": "jev",
+                    "status": "finished",
+                    "turnId": 11,
+                    "utteranceId": 10,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "dropped": 1682
+              }
+            },
+            {
+              "round": 13,
+              "caseId": "en-joke",
+              "status": "completed",
+              "atMs": 267476,
+              "errors": [],
+              "transcript": {
+                "turnId": 15,
+                "text": "My cat is the project manager, every meeting is an app.",
+                "atClientMs": 271386.5
+              },
+              "metrics": {
+                "turn": 15,
+                "ttfaMs": 4211,
+                "gapAfterJevMs": null,
+                "jevLatencyMs": null,
+                "llmAttempts": 1,
+                "ttsAttempts": 1,
+                "jevAttempts": 0,
+                "jevClips": [],
+                "context": [
+                  {
+                    "event": "llm.context",
+                    "turnId": 15,
+                    "bytes": 7769,
+                    "estimatedTokens": 1943,
+                    "count": 29
+                  }
+                ],
+                "budget": [
+                  {
+                    "segmentId": 0,
+                    "phase": "dispatch",
+                    "mode": "useful",
+                    "durationMs": 0,
+                    "running": 2,
+                    "queued": 0,
+                    "turnId": 15
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "segmentId": 0,
+                    "requestedTone": "neutral",
+                    "allowedTone": "neutral",
+                    "recipe": "ordinary",
+                    "recipeVersion": 0,
+                    "fallbackReason": "none",
+                    "turnId": 15
+                  }
+                ],
+                "expressions": [
+                  {
+                    "event": "expression.started",
+                    "turnId": 11,
+                    "action": "b4ee345c-8a89-4228-8379-0e068116fdc3",
+                    "source": "jev",
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "b4ee345c-8a89-4228-8379-0e068116fdc3",
+                    "source": "jev",
+                    "status": "partial",
+                    "turnId": 11,
+                    "utteranceId": 10,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  },
+                  {
+                    "event": "expression.heard",
+                    "action": "b4ee345c-8a89-4228-8379-0e068116fdc3",
+                    "source": "jev",
+                    "status": "finished",
+                    "turnId": 11,
+                    "utteranceId": 10,
+                    "revision": "0f649d88add714fac94324f214c732e2bf6bb697b0764d4f31b15b8cc209af42"
+                  }
+                ],
+                "dropped": 1922
+              }
+            }
+          ],
+          "errors": [],
+          "callId": "3a430d18-10b8-4e06-a06e-bd4ec3bb6ce5",
+          "acceptedTurns": 14,
+          "exposureMs": 300010
+        }
+      ],
+      "elapsedMs": 300591
+    }
+  ],
+  "conditions": {
+    "sessions": 3,
+    "durationMs": 300000,
+    "intervalMs": 20000,
+    "fixtureOrder": "(round*3+index)%12",
+    "xaiMaxConcurrent": 4,
+    "otherTtsMaxConcurrent": 1,
+    "llmModel": "z-ai/glm-5.3-flash",
+    "primary": "wafer",
+    "fallbacks": [
+      "relace"
+    ],
+    "reasoning": "low",
+    "headlessChromeMuted": true,
+    "microphone": "fixed synthetic MediaStream WAV",
+    "liveMicrophone": false
+  },
+  "analysis": {
+    "recordedDate": "2026-12-07",
+    "baseline": {
+      "sessions": 3,
+      "elapsedMs": 300319,
+      "turns": 42,
+      "voiced": 36,
+      "failed": 6,
+      "primaryTtfaMs": {
+        "n": 36,
+        "p50": 2633,
+        "p95": 6485,
+        "max": 7164
+      },
+      "gapAfterJevMs": {
+        "n": 6,
+        "p50": 1837.5,
+        "p95": 3863,
+        "max": 3863
+      },
+      "jevLatencyMs": {
+        "n": 25,
+        "p50": 412,
+        "p95": 814,
+        "max": 1041
+      },
+      "queueDispatchedMs": {
+        "n": 64,
+        "p50": 0,
+        "p95": 1324,
+        "max": 1499
+      },
+      "queueRejected": [],
+      "peakReportedActiveRpc": null,
+      "actualProviders": {},
+      "llmFailures": [
+        {
+          "callId": "76dc67ba-91ec-44c6-9339-4ff49b8bdcf2",
+          "atMs": 48807,
+          "turnId": 4,
+          "attempt": 1,
+          "reason": "http_429",
+          "status": "before_first_group"
+        },
+        {
+          "callId": "76dc67ba-91ec-44c6-9339-4ff49b8bdcf2",
+          "atMs": 109176,
+          "turnId": 7,
+          "attempt": 1,
+          "reason": "http_429",
+          "status": "before_first_group"
+        },
+        {
+          "callId": "76dc67ba-91ec-44c6-9339-4ff49b8bdcf2",
+          "atMs": 128951,
+          "turnId": 8,
+          "attempt": 1,
+          "reason": "http_429",
+          "status": "before_first_group"
+        },
+        {
+          "callId": "76dc67ba-91ec-44c6-9339-4ff49b8bdcf2",
+          "atMs": 189179,
+          "turnId": 11,
+          "attempt": 1,
+          "reason": "http_429",
+          "status": "before_first_group"
+        },
+        {
+          "callId": "76dc67ba-91ec-44c6-9339-4ff49b8bdcf2",
+          "atMs": 191676,
+          "turnId": 11,
+          "attempt": 2,
+          "reason": "http_429",
+          "status": "before_first_group"
+        },
+        {
+          "callId": "76dc67ba-91ec-44c6-9339-4ff49b8bdcf2",
+          "atMs": 228657,
+          "turnId": 13,
+          "attempt": 1,
+          "reason": "http_429",
+          "status": "before_first_group"
+        },
+        {
+          "callId": "76dc67ba-91ec-44c6-9339-4ff49b8bdcf2",
+          "atMs": 269184,
+          "turnId": 15,
+          "attempt": 1,
+          "reason": "http_429",
+          "status": "before_first_group"
+        },
+        {
+          "callId": "33de3eaa-89d9-4365-84a8-2c21da080ccb",
+          "atMs": 113031,
+          "turnId": 7,
+          "attempt": 1,
+          "reason": "http_429",
+          "status": "before_first_group"
+        },
+        {
+          "callId": "33de3eaa-89d9-4365-84a8-2c21da080ccb",
+          "atMs": 134008,
+          "turnId": 8,
+          "attempt": 1,
+          "reason": "http_429",
+          "status": "before_first_group"
+        },
+        {
+          "callId": "33de3eaa-89d9-4365-84a8-2c21da080ccb",
+          "atMs": 193207,
+          "turnId": 11,
+          "attempt": 1,
+          "reason": "http_429",
+          "status": "before_first_group"
+        },
+        {
+          "callId": "62d23b9e-2dcf-46b6-8e2e-841149ae6063",
+          "atMs": 93218,
+          "turnId": 6,
+          "attempt": 1,
+          "reason": "http_429",
+          "status": "before_first_group"
+        },
+        {
+          "callId": "62d23b9e-2dcf-46b6-8e2e-841149ae6063",
+          "atMs": 191162,
+          "turnId": 11,
+          "attempt": 1,
+          "reason": "http_429",
+          "status": "before_first_group"
+        },
+        {
+          "callId": "62d23b9e-2dcf-46b6-8e2e-841149ae6063",
+          "atMs": 210886,
+          "turnId": 12,
+          "attempt": 1,
+          "reason": "http_429",
+          "status": "before_first_group"
+        }
+      ],
+      "ttsHttpErrors": [],
+      "ttsFailures": [
+        {
+          "reason": "timeout",
+          "turnId": 4
+        },
+        {
+          "reason": "timeout",
+          "turnId": 2
+        },
+        {
+          "reason": "timeout",
+          "turnId": 6
+        },
+        {
+          "reason": "timeout",
+          "turnId": 10
+        },
+        {
+          "reason": "timeout",
+          "turnId": 14
+        }
+      ],
+      "requests": {
+        "llm": 54,
+        "tts": 64,
+        "jev": 25
+      },
+      "clips": [
+        "chuckle",
+        "chuckle",
+        "chuckle",
+        "chuckle",
+        "chuckle",
+        "chuckle"
+      ],
+      "rollingJournalDropMaximum": 2449,
+      "unrecoveredEventGaps": 0,
+      "callErrors": [
+        {
+          "component": "dialogue",
+          "message": "Не удалось получить голосовой ответ. Проверьте подключение в панели диагностики и повторите вопрос."
+        },
+        {
+          "component": "dialogue",
+          "message": "Не удалось получить голосовой ответ. Проверьте подключение в панели диагностики и повторите вопрос."
+        },
+        {
+          "component": "dialogue",
+          "message": "Не удалось получить голосовой ответ. Проверьте подключение в панели диагностики и повторите вопрос."
+        },
+        {
+          "component": "dialogue",
+          "message": "Не удалось получить голосовой ответ. Проверьте подключение в панели диагностики и повторите вопрос."
+        },
+        {
+          "component": "dialogue",
+          "message": "Не удалось получить голосовой ответ. Проверьте подключение в панели диагностики и повторите вопрос."
+        },
+        {
+          "component": "dialogue",
+          "message": "Не удалось получить голосовой ответ. Проверьте подключение в панели диагностики и повторите вопрос."
+        }
+      ],
+      "failedTurns": [
+        {
+          "round": 9,
+          "caseId": "ru-day",
+          "errors": [
+            {
+              "component": "dialogue",
+              "message": "Не удалось получить голосовой ответ. Проверьте подключение в панели диагностики и повторите вопрос."
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "caseId": "ru-laugh",
+          "errors": [
+            {
+              "component": "dialogue",
+              "message": "Не удалось получить голосовой ответ. Проверьте подключение в панели диагностики и повторите вопрос."
+            }
+          ]
+        },
+        {
+          "round": 0,
+          "caseId": "mixed-question",
+          "errors": [
+            {
+              "component": "dialogue",
+              "message": "Не удалось получить голосовой ответ. Проверьте подключение в панели диагностики и повторите вопрос."
+            }
+          ]
+        },
+        {
+          "round": 4,
+          "caseId": "mixed-question",
+          "errors": [
+            {
+              "component": "dialogue",
+              "message": "Не удалось получить голосовой ответ. Проверьте подключение в панели диагностики и повторите вопрос."
+            }
+          ]
+        },
+        {
+          "round": 8,
+          "caseId": "mixed-question",
+          "errors": [
+            {
+              "component": "dialogue",
+              "message": "Не удалось получить голосовой ответ. Проверьте подключение в панели диагностики и повторите вопрос."
+            }
+          ]
+        },
+        {
+          "round": 12,
+          "caseId": "mixed-question",
+          "errors": [
+            {
+              "component": "dialogue",
+              "message": "Не удалось получить голосовой ответ. Проверьте подключение в панели диагностики и повторите вопрос."
+            }
+          ]
+        }
+      ],
+      "speechPlayingReceipts": 64
+    },
+    "current": {
+      "sessions": 3,
+      "elapsedMs": 300591,
+      "turns": 42,
+      "voiced": 42,
+      "failed": 0,
+      "primaryTtfaMs": {
+        "n": 42,
+        "p50": 2191.5,
+        "p95": 4211,
+        "max": 4878
+      },
+      "gapAfterJevMs": {
+        "n": 5,
+        "p50": 859,
+        "p95": 2422,
+        "max": 2422
+      },
+      "jevLatencyMs": {
+        "n": 27,
+        "p50": 526,
+        "p95": 1574,
+        "max": 1820
+      },
+      "queueDispatchedMs": {
+        "n": 73,
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "queueRejected": [],
+      "peakReportedActiveRpc": 3,
+      "actualProviders": {
+        "wafer": 42
+      },
+      "llmFailures": [],
+      "ttsHttpErrors": [],
+      "ttsFailures": [],
+      "requests": {
+        "llm": 42,
+        "tts": 73,
+        "jev": 28
+      },
+      "clips": [
+        "chuckle",
+        "chuckle",
+        "chuckle",
+        "chuckle",
+        "chuckle"
+      ],
+      "rollingJournalDropMaximum": 3228,
+      "unrecoveredEventGaps": 0,
+      "callErrors": [],
+      "failedTurns": [],
+      "speechPlayingReceipts": 73
+    },
+    "caveats": [
+      "Before/after repeated load, not a causal A/B: routing and TTS budget changed together; provider load and generated wording vary.",
+      "Fixed synthetic microphone in real muted headless Chrome; not human audition or live microphone.",
+      "Gap uses only heard Jev clips; count matters. Successful dispatch queue quantiles exclude rejected jobs; old rejection trace was unavailable.",
+      "No quota ceiling inferred from public docs or four successful RPCs. Single API process only."
+    ],
+    "sourceVersion": {
+      "startedAt": "2026-12-07T17:28:00.467Z",
+      "hashes": {
+        "services/voice-api/src/config.ts": "cb5c5c12cf62eaeb2624937383186f96084fdae299907d02a957c8efc075f75d",
+        "services/voice-api/src/providers/tts-budget.ts": "e5b4d358759fb41e72eebf75887becda4b8f6323b70bcfcd3e07fe5a6e6f510d",
+        "services/voice-api/src/providers/speech-queue.ts": "f8d1c4144fa4d24021463543241e426a5d573b6621ff899844554e2ccf805c6f",
+        "services/voice-api/src/providers/cloud-chat.ts": "8fcd32c06db82adcf5ab92c1256efcc44c50bc63067eb4a7d0314709b281146f",
+        "services/voice-api/src/providers/cloud-chat-error.ts": "a232d257e43a2d5b08cd2095d1f876906708b543936645c0794a4058c96611be",
+        "services/voice-api/src/providers/cloud-chat-stream.ts": "e8800b5d6ed2aea53687c12a9c920cc27c7212b3d0dc2566833693a50a7dcecf",
+        "services/voice-api/src/providers/cloud-reply.ts": "07ba6448ba38d2223396019baa147a8f259cd1a7e55131ca6a13d90980ce9437",
+        "services/voice-api/src/providers/llm.ts": "dd45f02dfe093ddf9189c40848039dc7b1189e0f1b9d1202ebbde71126212b84",
+        "services/voice-api/src/diagnostics.ts": "da440ab6b37377d8154d001d68f39eb849229ed44c2ceb5747ac87a5677c8f67",
+        "services/voice-api/src/call.ts": "710bee3174981274b6bd2f67500547b6aade6be9fc85124db924fbfd283e8323",
+        "services/voice-api/src/voice-expression.ts": "f84ccf37a78a83be8dc869ad528977b8fd8ffecb44d60abf683eb4e34aa0cf7e",
+        "services/voice-api/src/voice-behavior.ts": "5bd5275a08f8195fd756ee4f58619f7294273ffa2893e248e78ee880017ab80d",
+        "services/voice-api/src/voice-capabilities.ts": "0d79d2d919e706d85e27f871847318747d718ad1100f51806d1703f98773d319",
+        "services/voice-api/src/providers/tts-owner.ts": "008720c0656f69f36c9cb701776786838d658a2863180adbcfaced2093b91307",
+        "services/voice-api/src/providers/tts.ts": "dbe8dd492e17ebb64b1644c9fdd39f9df3dabe139ec082f72e7afcbab0071673",
+        "services/voice-api/src/providers/jev.ts": "e2f2f86a2cbc5a1eb46d210e6b230dba526eeda6924e634aeec2eaff4a471464",
+        "projects/voice-demo/project.json": "d9e11ee5a40c98a5fb0e0326ef05b04f23abd5b678eb5efdef88c0fc1e80322f",
+        "projects/voice-demo/phrases/calm-ru.json": "268ef3f3f80250c1784d89a063258ea3a72b1d3e6ae0e75309105400bede29b8"
+      },
+      "profile": {
+        "ttsConcurrent": 4,
+        "defaultConcurrent": 1,
+        "llmModel": "z-ai/glm-5.3-flash",
+        "primary": "wafer",
+        "fallbacks": [
+          "relace"
+        ],
+        "reasoning": "low"
+      }
+    },
+    "quotaCheck": {
+      "checkedAt": "2026-12-07T17:16:19.109Z",
+      "endpoint": "/v1/api-key",
+      "status": 200,
+      "teamIdentityPresent": true,
+      "limitFields": {
+        "team_blocked": false,
+        "api_key_blocked": false
+      },
+      "fieldNames": [
+        "create_time",
+        "modify_time",
+        "modified_by",
+        "team_blocked"
+      ],
+      "personalConcurrencyVerified": false,
+      "managementApiRequiresSeparateCredential": true
+    },
+    "quotaCanary": {
+      "checkedAt": "2026-12-07T17:27:00.301Z",
+      "concurrency": 4,
+      "peakRequestsAwaitingHeaders": 4,
+      "voice": "carina",
+      "model": "grok-voice-tts",
+      "scope": "Exclusive four-RPC lower-bound probe; not personal maximum quota, remote capacity guarantee or multi-process proof.",
+      "allSucceeded": true,
+      "rows": [
+        {
+          "index": 0,
+          "startedMs": 0,
+          "bytes": 74972,
+          "firstPcmMs": 1115,
+          "status": "completed",
+          "finishedMs": 1719
+        },
+        {
+          "index": 1,
+          "startedMs": 1,
+          "bytes": 74972,
+          "firstPcmMs": 987,
+          "status": "completed",
+          "finishedMs": 1168
+        },
+        {
+          "index": 2,
+          "startedMs": 1,
+          "bytes": 74972,
+          "firstPcmMs": 1382,
+          "status": "completed",
+          "finishedMs": 1591
+        },
+        {
+          "index": 3,
+          "startedMs": 1,
+          "bytes": 74972,
+          "firstPcmMs": 973,
+          "status": "completed",
+          "finishedMs": 1223
+        }
+      ],
+      "receipts": [
+        {
+          "status": 200,
+          "headersAtMs": 634,
+          "limits": {}
+        },
+        {
+          "status": 200,
+          "headersAtMs": 653,
+          "limits": {}
+        },
+        {
+          "status": 200,
+          "headersAtMs": 710,
+          "limits": {}
+        },
+        {
+          "status": 200,
+          "headersAtMs": 1132,
+          "limits": {}
+        }
+      ]
+    },
+    "openrouterKeyCheck": {
+      "checkedAt": "2026-12-07T17:29:10.094Z",
+      "status": 200,
+      "isFreeTier": false,
+      "keyLimitConfigured": false,
+      "keyLimitRemainingPositive": null,
+      "rateLimit": {
+        "requests": -1,
+        "interval": "10s"
+      }
+    },
+    "routeProbes": {
+      "checkedAt": "2026-12-07T17:27:01.723Z",
+      "model": "z-ai/glm-5.3-flash",
+      "reasoning": "low",
+      "results": [
+        {
+          "mode": "reserve-only",
+          "status": "completed",
+          "providers": [
+            "relace"
+          ],
+          "firstTextMs": 1929,
+          "contentChars": 160,
+          "elapsedMs": 2242
+        },
+        {
+          "mode": "primary-with-reserve",
+          "status": "completed",
+          "providers": [
+            "wafer"
+          ],
+          "firstTextMs": 994,
+          "contentChars": 117,
+          "elapsedMs": 1108
+        }
+      ]
+    }
+  },
+  "verification": {
+    "typecheck": "pass",
+    "tests": {
+      "web": 23,
+      "api": 308,
+      "failed": 0
+    },
+    "build": "pass",
+    "scope": "JavaScript changed; Python unchanged",
+    "sddStructure": "pass: natural-conversation and responsive-voice",
+    "localMarkdown": {
+      "files": 9,
+      "links": 138,
+      "errors": 0
+    },
+    "gitDiffCheck": "pass",
+    "runtimeSnapshot": {
+      "files": 18,
+      "mismatches": 0
+    }
+  },
+  "limitations": {
+    "liveMicrophoneVerified": false,
+    "humanListeningVerified": false,
+    "personalXaiQuotaMaximumVerified": false,
+    "automaticFallbackDuringRealWaferFailureObserved": false,
+    "multiReplicaBudgetSupported": false,
+    "causalAB": false,
+    "gapSampleSize": 5,
+    "gapClipFamilies": [
+      "chuckle"
+    ],
+    "jevLatencyTailImproved": false
+  },
+  "remainingGapWorstCaseMs": {
+    "total": 2422,
+    "jevEndToTtsRequest": 562,
+    "ttsRequestToFirstPcm": 1771,
+    "firstPcmToBrowserPlayback": 89,
+    "localTtsQueue": 0
+  },
+  "liveServer": {
+    "url": "http://localhost:4320/",
+    "healthReady": true,
+    "ttsMaxConcurrent": 4,
+    "callsLimit": 3,
+    "snapshot": "output/playwright/voice-expression/concurrency/live-runtime-snapshot.json"
+  }
+}

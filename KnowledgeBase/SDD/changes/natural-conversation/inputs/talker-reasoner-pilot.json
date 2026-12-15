@@ -1,0 +1,1671 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-08T14:48:15.821Z",
+  "hashes": {
+    "services/voice-api/src/call.ts": "7c02bf654396345fc363c722d783e8e7bd59fa8098c3a4b0c23b05dea7d4a007",
+    "services/voice-api/src/talker-reply.ts": "86bb7349f2b2c1fb37dcc23baefeec4ebdb14d1a2a893e7e31513363ba1564c2",
+    "services/voice-api/src/providers/talker.ts": "ccacafefa1660c73008b724b62cd34ea2f1a7b0de53bbbf87be7a90ce6374dc6",
+    "services/voice-api/src/voice-expression.ts": "f84ccf37a78a83be8dc869ad528977b8fd8ffecb44d60abf683eb4e34aa0cf7e",
+    "services/voice-api/src/voice-behavior.ts": "5bd5275a08f8195fd756ee4f58619f7294273ffa2893e248e78ee880017ab80d",
+    "services/voice-api/src/voice-capabilities.ts": "0d79d2d919e706d85e27f871847318747d718ad1100f51806d1703f98773d319",
+    "services/voice-api/src/providers/tts-owner.ts": "008720c0656f69f36c9cb701776786838d658a2863180adbcfaced2093b91307",
+    "services/voice-api/src/providers/tts.ts": "dbe8dd492e17ebb64b1644c9fdd39f9df3dabe139ec082f72e7afcbab0071673",
+    "services/voice-api/src/providers/jev.ts": "e2f2f86a2cbc5a1eb46d210e6b230dba526eeda6924e634aeec2eaff4a471464",
+    "projects/voice-demo/project.json": "d9e11ee5a40c98a5fb0e0326ef05b04f23abd5b678eb5efdef88c0fc1e80322f",
+    "projects/voice-demo/phrases/calm-ru.json": "268ef3f3f80250c1784d89a063258ea3a72b1d3e6ae0e75309105400bede29b8",
+    "services/voice-api/src/config.ts": "217d217913618ad72d7e20aa0d2e45f1d18559360d90e67ceef1123513aaa461",
+    "services/voice-api/src/index.ts": "5b617f3ac74778d0ca04b6863383a4ec4630fa4935bc990f3ae820d1d7a12ba4",
+    "services/voice-api/src/diagnostics.ts": "da440ab6b37377d8154d001d68f39eb849229ed44c2ceb5747ac87a5677c8f67",
+    "services/voice-api/src/providers/cloud-chat.ts": "8fcd32c06db82adcf5ab92c1256efcc44c50bc63067eb4a7d0314709b281146f",
+    "services/voice-api/src/providers/cloud-reply.ts": "07ba6448ba38d2223396019baa147a8f259cd1a7e55131ca6a13d90980ce9437"
+  },
+  "recordedAt": "2026-12-08T14:55:25.642Z",
+  "environment": {
+    "cpu": "Apple M2 Pro",
+    "ramGiB": 16,
+    "macOS": "26.5.1",
+    "chrome": "158.0.8127.108",
+    "node": "22.23.1",
+    "ollama": "0.33.3",
+    "talker": "qwen3:1.7b",
+    "modelId": "0f45bae8cd2f",
+    "quantization": "Q4_K_M",
+    "ollamaParallel": 3,
+    "talkerBudgetMs": 900,
+    "wavRateHz": 24000,
+    "wavEncoding": "PCM16 mono",
+    "source": "macOS say rate 175, ffmpeg",
+    "grokStt": "grok-voice-transcribe-2.0",
+    "glm": "z-ai/glm-5.3-flash",
+    "openRouter": [
+      "wafer",
+      "relace"
+    ],
+    "thinking": "low",
+    "jev": "typesafe/jev-1.14 active",
+    "tts": "grok-voice-tts Carina",
+    "ttsConcurrency": 4,
+    "ttsSpeed": 1.05,
+    "ttsLatency": 1,
+    "persona": "voice-demo/companion",
+    "voiceExpression": "pilot",
+    "speakerRouting": false,
+    "browserOutput": "muted real WebAudio"
+  },
+  "definition": {
+    "fromWavEndMs": "Scheduled end of browser MediaStream WAV to first playback.started for segmentId >= 0 in same browser clock",
+    "ttfaMs": "Final accepted user transcript received to same first playback",
+    "afterJevMs": "Main playback.started minus browser segment_played(-1), where present",
+    "valid": "Playback completed within test harness deadline, no UI errors, and only one accepted STT turn",
+    "waveRepetitions": "1 isolated pair per WAV and 2 pairs per WAV in synchronized 3-call batches",
+    "firstAudioPair": "Only matched normalized STT text and audible-start telemetry in both modes. Finishing the entire reply is recorded separately.",
+    "fullReplyDeadlineMs": 35000
+  },
+  "fixtures": [
+    {
+      "id": "greeting",
+      "input": "Доброе утро!",
+      "sha256": "afd5fb7a903895ad3d4febfb190bab71cedb36982826971e241d8d62a95f3267",
+      "engine": "Milena"
+    },
+    {
+      "id": "english",
+      "input": "How are you?",
+      "sha256": "2a92ea3f843a8eef59d1f09a8113040bbd87b060832f2298dd6a4941ff34ff6b",
+      "engine": "Samantha"
+    },
+    {
+      "id": "mood",
+      "input": "У меня хорошее настроение.",
+      "sha256": "1c46f35885d0471d726a03e66b6c3d4d4dd2816900b3eb1ef2773916caa8b5e0",
+      "engine": "Milena"
+    },
+    {
+      "id": "snow",
+      "input": "Объясни, почему снег кажется белым.",
+      "sha256": "cf5c4b49d8326622b7bda28271c6012d8c7f3330f40cf00984bb5bf14185d70f",
+      "engine": "Milena"
+    },
+    {
+      "id": "english-why",
+      "input": "Why does snow make a city quieter?",
+      "sha256": "22228e836f22dca9091ff83437eb4658f96b8f4a282ff5abbde7b294751c7f13",
+      "engine": "Samantha"
+    },
+    {
+      "id": "api",
+      "input": "Чем эй пи ай отличается от вебхука? Объясни коротко.",
+      "sha256": "15136cc87b7726709f725f73790843142004a4138214bf7653a89fdeef1585ec",
+      "engine": "Milena"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "greeting",
+      "load": 1,
+      "round": 1,
+      "kind": "simple",
+      "sameStt": true,
+      "startObserved": true,
+      "offMs": 2965,
+      "pilotMs": 2543
+    },
+    {
+      "id": "english",
+      "load": 1,
+      "round": 1,
+      "kind": "simple",
+      "sameStt": true,
+      "startObserved": true,
+      "offMs": 3809,
+      "pilotMs": 2435
+    },
+    {
+      "id": "mood",
+      "load": 1,
+      "round": 1,
+      "kind": "simple",
+      "sameStt": true,
+      "startObserved": true,
+      "offMs": 3133,
+      "pilotMs": 2393
+    },
+    {
+      "id": "snow",
+      "load": 1,
+      "round": 1,
+      "kind": "complex",
+      "sameStt": true,
+      "startObserved": true,
+      "offMs": 3393,
+      "pilotMs": 3630
+    },
+    {
+      "id": "english-why",
+      "load": 1,
+      "round": 1,
+      "kind": "complex",
+      "sameStt": true,
+      "startObserved": true,
+      "offMs": 3378,
+      "pilotMs": 2955
+    },
+    {
+      "id": "api",
+      "load": 1,
+      "round": 1,
+      "kind": "complex",
+      "sameStt": false,
+      "startObserved": true,
+      "offMs": 3032,
+      "pilotMs": 3082
+    },
+    {
+      "id": "greeting",
+      "load": 3,
+      "round": 1,
+      "kind": "simple",
+      "sameStt": true,
+      "startObserved": true,
+      "offMs": 2737,
+      "pilotMs": 2997
+    },
+    {
+      "id": "mood",
+      "load": 3,
+      "round": 1,
+      "kind": "simple",
+      "sameStt": true,
+      "startObserved": true,
+      "offMs": 2553,
+      "pilotMs": 2669
+    },
+    {
+      "id": "english",
+      "load": 3,
+      "round": 1,
+      "kind": "simple",
+      "sameStt": true,
+      "startObserved": true,
+      "offMs": 3006,
+      "pilotMs": 3968
+    },
+    {
+      "id": "api",
+      "load": 3,
+      "round": 1,
+      "kind": "complex",
+      "sameStt": true,
+      "startObserved": true,
+      "offMs": 2982,
+      "pilotMs": 2910
+    },
+    {
+      "id": "english-why",
+      "load": 3,
+      "round": 1,
+      "kind": "complex",
+      "sameStt": true,
+      "startObserved": true,
+      "offMs": 2892,
+      "pilotMs": 3128
+    },
+    {
+      "id": "snow",
+      "load": 3,
+      "round": 1,
+      "kind": "complex",
+      "sameStt": true,
+      "startObserved": true,
+      "offMs": 2806,
+      "pilotMs": 3580
+    },
+    {
+      "id": "english",
+      "load": 3,
+      "round": 2,
+      "kind": "simple",
+      "sameStt": true,
+      "startObserved": true,
+      "offMs": 3052,
+      "pilotMs": 2600
+    },
+    {
+      "id": "greeting",
+      "load": 3,
+      "round": 2,
+      "kind": "simple",
+      "sameStt": true,
+      "startObserved": true,
+      "offMs": 2764,
+      "pilotMs": 2616
+    },
+    {
+      "id": "mood",
+      "load": 3,
+      "round": 2,
+      "kind": "simple",
+      "sameStt": true,
+      "startObserved": true,
+      "offMs": 2731,
+      "pilotMs": 2624
+    },
+    {
+      "id": "api",
+      "load": 3,
+      "round": 2,
+      "kind": "complex",
+      "sameStt": false,
+      "startObserved": true,
+      "offMs": 2867,
+      "pilotMs": 2704
+    },
+    {
+      "id": "english-why",
+      "load": 3,
+      "round": 2,
+      "kind": "complex",
+      "sameStt": true,
+      "startObserved": true,
+      "offMs": 3422,
+      "pilotMs": 2996
+    },
+    {
+      "id": "snow",
+      "load": 3,
+      "round": 2,
+      "kind": "complex",
+      "sameStt": true,
+      "startObserved": true,
+      "offMs": 2838,
+      "pilotMs": 2833
+    }
+  ],
+  "rows": [
+    {
+      "id": "greeting",
+      "kind": "simple",
+      "mode": "off",
+      "load": 1,
+      "round": 1,
+      "inputSha256": "afd5fb7a903895ad3d4febfb190bab71cedb36982826971e241d8d62a95f3267",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "Доброе утро.",
+      "answer": "Доброе утро! Как спалось?",
+      "ttfaMs": 1864,
+      "fromWavEndMs": 2965,
+      "afterJevMs": 7,
+      "finished": true,
+      "dropped": 0,
+      "requestCount": 1,
+      "providers": [
+        "wafer"
+      ],
+      "ttsRequests": 2,
+      "groupMs": 820,
+      "ttsRequestMs": 825,
+      "firstPcmMs": 1693,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200,
+        200
+      ],
+      "underruns": [],
+      "valid": true,
+      "clip": {
+        "choice": "quiet",
+        "status": "low_confidence",
+        "latencyMs": 439
+      }
+    },
+    {
+      "id": "greeting",
+      "kind": "simple",
+      "mode": "pilot",
+      "load": 1,
+      "round": 1,
+      "inputSha256": "afd5fb7a903895ad3d4febfb190bab71cedb36982826971e241d8d62a95f3267",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "Доброе утро.",
+      "answer": "Доброе утро, как и всегда.",
+      "ttfaMs": 1300,
+      "fromWavEndMs": 2543,
+      "afterJevMs": null,
+      "finished": true,
+      "dropped": 0,
+      "talker": {
+        "turnId": 2,
+        "status": "reply",
+        "latencyMs": 407
+      },
+      "requestCount": 0,
+      "providers": [],
+      "ttsRequests": 1,
+      "groupMs": null,
+      "ttsRequestMs": 408,
+      "firstPcmMs": 1211,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200
+      ],
+      "underruns": [],
+      "valid": true,
+      "clip": {
+        "choice": "quiet",
+        "status": "low_confidence",
+        "latencyMs": 427
+      }
+    },
+    {
+      "id": "english",
+      "kind": "simple",
+      "mode": "pilot",
+      "load": 1,
+      "round": 1,
+      "inputSha256": "2a92ea3f843a8eef59d1f09a8113040bbd87b060832f2298dd6a4941ff34ff6b",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "How are you?",
+      "answer": "I'm doing well, thanks.",
+      "ttfaMs": 1243,
+      "fromWavEndMs": 2435,
+      "afterJevMs": null,
+      "finished": true,
+      "dropped": 0,
+      "talker": {
+        "turnId": 2,
+        "status": "reply",
+        "latencyMs": 280
+      },
+      "requestCount": 0,
+      "providers": [],
+      "ttsRequests": 1,
+      "groupMs": null,
+      "ttsRequestMs": 281,
+      "firstPcmMs": 1156,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200
+      ],
+      "underruns": [],
+      "valid": true,
+      "clip": {
+        "choice": "quiet",
+        "status": "low_confidence",
+        "latencyMs": 493
+      }
+    },
+    {
+      "id": "english",
+      "kind": "simple",
+      "mode": "off",
+      "load": 1,
+      "round": 1,
+      "inputSha256": "2a92ea3f843a8eef59d1f09a8113040bbd87b060832f2298dd6a4941ff34ff6b",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "How are you?",
+      "answer": "I'm doing well, thanks — calm day, nothing to complain about. How about you?",
+      "ttfaMs": 2604,
+      "fromWavEndMs": 3809,
+      "afterJevMs": null,
+      "finished": true,
+      "dropped": 0,
+      "requestCount": 1,
+      "providers": [
+        "wafer"
+      ],
+      "ttsRequests": 2,
+      "groupMs": 1319,
+      "ttsRequestMs": 1319,
+      "firstPcmMs": 2516,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200,
+        200
+      ],
+      "underruns": [],
+      "valid": true,
+      "clip": {
+        "choice": "quiet",
+        "status": "low_confidence",
+        "latencyMs": 425
+      }
+    },
+    {
+      "id": "mood",
+      "kind": "simple",
+      "mode": "off",
+      "load": 1,
+      "round": 1,
+      "inputSha256": "1c46f35885d0471d726a03e66b6c3d4d4dd2816900b3eb1ef2773916caa8b5e0",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "У меня хорошее настроение.",
+      "answer": "Здорово! А с чем оно связано?",
+      "ttfaMs": 1941,
+      "fromWavEndMs": 3133,
+      "afterJevMs": null,
+      "finished": true,
+      "dropped": 0,
+      "requestCount": 1,
+      "providers": [
+        "wafer"
+      ],
+      "ttsRequests": 2,
+      "groupMs": 800,
+      "ttsRequestMs": 801,
+      "firstPcmMs": 1854,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200,
+        200
+      ],
+      "underruns": [
+        125
+      ],
+      "valid": true,
+      "clip": {
+        "choice": "quiet",
+        "status": "eligible",
+        "latencyMs": 416
+      }
+    },
+    {
+      "id": "mood",
+      "kind": "simple",
+      "mode": "pilot",
+      "load": 1,
+      "round": 1,
+      "inputSha256": "1c46f35885d0471d726a03e66b6c3d4d4dd2816900b3eb1ef2773916caa8b5e0",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "У меня хорошее настроение.",
+      "answer": "Я тоже настроена на позитив.",
+      "ttfaMs": 1209,
+      "fromWavEndMs": 2393,
+      "afterJevMs": null,
+      "finished": true,
+      "dropped": 0,
+      "talker": {
+        "turnId": 2,
+        "status": "reply",
+        "latencyMs": 343
+      },
+      "requestCount": 0,
+      "providers": [],
+      "ttsRequests": 1,
+      "groupMs": null,
+      "ttsRequestMs": 345,
+      "firstPcmMs": 1121,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200
+      ],
+      "underruns": [],
+      "valid": true,
+      "clip": {
+        "choice": "quiet",
+        "status": "eligible",
+        "latencyMs": 401
+      }
+    },
+    {
+      "id": "snow",
+      "kind": "complex",
+      "mode": "pilot",
+      "load": 1,
+      "round": 1,
+      "inputSha256": "cf5c4b49d8326622b7bda28271c6012d8c7f3330f40cf00984bb5bf14185d70f",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "Объясни, почему снег кажется белым.",
+      "answer": "Снег состоит из ледяных кристаллов, которые отражают свет всех длин волн примерно одинаково. Когда все цвета смешиваются равномерно, глаз видит белый. Отдельная ледяная частица почти прозрачна, но их миллионы с разными гранями, и свет многократно преломляется и рассеивается во все стороны.",
+      "ttfaMs": 2418,
+      "fromWavEndMs": 3630,
+      "afterJevMs": null,
+      "finished": true,
+      "dropped": 0,
+      "requestCount": 1,
+      "providers": [
+        "wafer"
+      ],
+      "ttsRequests": 2,
+      "groupMs": 1517,
+      "ttsRequestMs": 1517,
+      "firstPcmMs": 2330,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200,
+        200
+      ],
+      "underruns": [],
+      "valid": true,
+      "clip": {
+        "choice": "quiet",
+        "status": "low_confidence",
+        "latencyMs": 418
+      }
+    },
+    {
+      "id": "snow",
+      "kind": "complex",
+      "mode": "off",
+      "load": 1,
+      "round": 1,
+      "inputSha256": "cf5c4b49d8326622b7bda28271c6012d8c7f3330f40cf00984bb5bf14185d70f",
+      "failure": "page.waitForFunction: Timeout 35000ms exceeded.",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "Объясни, почему снег кажется белым.",
+      "answer": "Снег белый, потому что состоящие из него снежинки отражают почти весь падающий на них свет, не поглощая его. Каждая снежинка — это кристалл льда с множеством граней, и свет, попадая на них, многократно отражается и рассеивается во всех направлениях. Поскольку лёд сам по себе прозрачен и почти не выбирает, какие длины волн поглощать, рассеянный свет сохраняет весь спектр, а смесь всех цветов видимого света наш глаз воспринимает как белый. Интересный момент: по той же причине снег не совсем белый в реальности — у него есть слабый голубоватый оттенок, так как красный свет немного глубже проникает в лёд и поглощается. Но этого едва заметно, поэтому визуально снег именно белый, а не прозрачный, как можно было бы ожидать от льда.",
+      "ttfaMs": 2038,
+      "fromWavEndMs": 3393,
+      "afterJevMs": null,
+      "finished": false,
+      "dropped": 0,
+      "requestCount": 1,
+      "providers": [
+        "wafer"
+      ],
+      "ttsRequests": 4,
+      "groupMs": 1046,
+      "ttsRequestMs": 1046,
+      "firstPcmMs": 1949,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "underruns": [],
+      "valid": false,
+      "clip": {
+        "choice": "quiet",
+        "status": "low_confidence",
+        "latencyMs": 375
+      }
+    },
+    {
+      "id": "english-why",
+      "kind": "complex",
+      "mode": "off",
+      "load": 1,
+      "round": 1,
+      "inputSha256": "22228e836f22dca9091ff83437eb4658f96b8f4a282ff5abbde7b294751c7f13",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "Why does snow make a city quieter?",
+      "answer": "Свежий снег работает как звукоизоляция — его пористая структура поглощает звук. Тоже поэтому после снегопада в городе так уютно и тишина особенная.",
+      "ttfaMs": 2133,
+      "fromWavEndMs": 3378,
+      "afterJevMs": null,
+      "finished": true,
+      "dropped": 0,
+      "requestCount": 1,
+      "providers": [
+        "wafer"
+      ],
+      "ttsRequests": 2,
+      "groupMs": 1376,
+      "ttsRequestMs": 1377,
+      "firstPcmMs": 2043,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200,
+        200
+      ],
+      "underruns": [],
+      "valid": true,
+      "clip": {
+        "choice": "quiet",
+        "status": "low_confidence",
+        "latencyMs": 446
+      }
+    },
+    {
+      "id": "english-why",
+      "kind": "complex",
+      "mode": "pilot",
+      "load": 1,
+      "round": 1,
+      "inputSha256": "22228e836f22dca9091ff83437eb4658f96b8f4a282ff5abbde7b294751c7f13",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "Why does snow make a city quieter?",
+      "answer": "Свежий снег рыхлый и пористый, он поглощает звук, как губка. Поэтому шаги, машины и эхо слышны глуше — город словно затихает.",
+      "ttfaMs": 1737,
+      "fromWavEndMs": 2955,
+      "afterJevMs": null,
+      "finished": true,
+      "dropped": 0,
+      "requestCount": 1,
+      "providers": [
+        "wafer"
+      ],
+      "ttsRequests": 2,
+      "groupMs": 900,
+      "ttsRequestMs": 900,
+      "firstPcmMs": 1649,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200,
+        200
+      ],
+      "underruns": [],
+      "valid": true,
+      "clip": {
+        "choice": "quiet",
+        "status": "low_confidence",
+        "latencyMs": 382
+      }
+    },
+    {
+      "id": "api",
+      "kind": "complex",
+      "mode": "pilot",
+      "load": 1,
+      "round": 1,
+      "inputSha256": "15136cc87b7726709f725f73790843142004a4138214bf7653a89fdeef1585ec",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "Чем API отличается от webhook? Объясни коротко.",
+      "answer": "API — ты сама запрашиваешь данные, webhook — сервер сам присылает их тебе, когда что-то случилось.",
+      "ttfaMs": 1927,
+      "fromWavEndMs": 3082,
+      "afterJevMs": null,
+      "finished": true,
+      "dropped": 0,
+      "requestCount": 1,
+      "providers": [
+        "wafer"
+      ],
+      "ttsRequests": 1,
+      "groupMs": 925,
+      "ttsRequestMs": 925,
+      "firstPcmMs": 1839,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200
+      ],
+      "underruns": [],
+      "valid": true,
+      "clip": {
+        "choice": "compare",
+        "status": "low_confidence",
+        "latencyMs": 417
+      }
+    },
+    {
+      "id": "api",
+      "kind": "complex",
+      "mode": "off",
+      "load": 1,
+      "round": 1,
+      "inputSha256": "15136cc87b7726709f725f73790843142004a4138214bf7653a89fdeef1585ec",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "Чем API отличается от вебхука? Объясни коротко.",
+      "answer": "API — это когда ты сам спрашиваешь данные у сервиса. Вебхук — наоборот, сервис сам присылает их тебе, когда что-то происходит.",
+      "ttfaMs": 1888,
+      "fromWavEndMs": 3032,
+      "afterJevMs": null,
+      "finished": true,
+      "dropped": 0,
+      "requestCount": 1,
+      "providers": [
+        "wafer"
+      ],
+      "ttsRequests": 2,
+      "groupMs": 756,
+      "ttsRequestMs": 757,
+      "firstPcmMs": 1800,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200,
+        200
+      ],
+      "underruns": [],
+      "valid": true,
+      "clip": {
+        "choice": "compare",
+        "status": "low_confidence",
+        "latencyMs": 427
+      }
+    },
+    {
+      "id": "greeting",
+      "kind": "simple",
+      "mode": "pilot",
+      "load": 3,
+      "round": 1,
+      "inputSha256": "afd5fb7a903895ad3d4febfb190bab71cedb36982826971e241d8d62a95f3267",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "Доброе утро.",
+      "answer": "Доброе утро, как и всегда.",
+      "ttfaMs": 1791,
+      "fromWavEndMs": 2997,
+      "afterJevMs": null,
+      "finished": true,
+      "dropped": 0,
+      "talker": {
+        "turnId": 2,
+        "status": "reply",
+        "latencyMs": 746
+      },
+      "requestCount": 0,
+      "providers": [],
+      "ttsRequests": 1,
+      "groupMs": null,
+      "ttsRequestMs": 746,
+      "firstPcmMs": 1703,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200
+      ],
+      "underruns": [],
+      "valid": true,
+      "clip": {
+        "choice": "quiet",
+        "status": "low_confidence",
+        "latencyMs": 441
+      }
+    },
+    {
+      "id": "mood",
+      "kind": "simple",
+      "mode": "pilot",
+      "load": 3,
+      "round": 1,
+      "inputSha256": "1c46f35885d0471d726a03e66b6c3d4d4dd2816900b3eb1ef2773916caa8b5e0",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "У меня хорошее настроение.",
+      "answer": "Я тоже настроена на позитив.",
+      "ttfaMs": 1497,
+      "fromWavEndMs": 2669,
+      "afterJevMs": null,
+      "finished": true,
+      "dropped": 0,
+      "talker": {
+        "turnId": 2,
+        "status": "reply",
+        "latencyMs": 313
+      },
+      "requestCount": 0,
+      "providers": [],
+      "ttsRequests": 1,
+      "groupMs": null,
+      "ttsRequestMs": 313,
+      "firstPcmMs": 1410,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200
+      ],
+      "underruns": [],
+      "valid": true,
+      "clip": {
+        "choice": "quiet",
+        "status": "eligible",
+        "latencyMs": 299
+      }
+    },
+    {
+      "id": "english",
+      "kind": "simple",
+      "mode": "pilot",
+      "load": 3,
+      "round": 1,
+      "inputSha256": "2a92ea3f843a8eef59d1f09a8113040bbd87b060832f2298dd6a4941ff34ff6b",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "How are you?",
+      "answer": "I'm doing well, thank you — how are you doing today?",
+      "ttfaMs": 2757,
+      "fromWavEndMs": 3968,
+      "afterJevMs": null,
+      "finished": true,
+      "dropped": 0,
+      "talker": {
+        "turnId": 2,
+        "status": "fallback",
+        "reason": "timeout",
+        "latencyMs": 903
+      },
+      "requestCount": 1,
+      "providers": [
+        "wafer"
+      ],
+      "ttsRequests": 1,
+      "groupMs": 1870,
+      "ttsRequestMs": 1870,
+      "firstPcmMs": 2669,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200
+      ],
+      "underruns": [],
+      "valid": true,
+      "clip": {
+        "choice": "quiet",
+        "status": "low_confidence",
+        "latencyMs": 483
+      }
+    },
+    {
+      "id": "greeting",
+      "kind": "simple",
+      "mode": "off",
+      "load": 3,
+      "round": 1,
+      "inputSha256": "afd5fb7a903895ad3d4febfb190bab71cedb36982826971e241d8d62a95f3267",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "Доброе утро.",
+      "answer": "Доброе утро! Как спалось?",
+      "ttfaMs": 1521,
+      "fromWavEndMs": 2737,
+      "afterJevMs": null,
+      "finished": true,
+      "dropped": 0,
+      "requestCount": 1,
+      "providers": [
+        "wafer"
+      ],
+      "ttsRequests": 2,
+      "groupMs": 767,
+      "ttsRequestMs": 767,
+      "firstPcmMs": 1434,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200,
+        200
+      ],
+      "underruns": [],
+      "valid": true,
+      "clip": {
+        "choice": "quiet",
+        "status": "low_confidence",
+        "latencyMs": 403
+      }
+    },
+    {
+      "id": "mood",
+      "kind": "simple",
+      "mode": "off",
+      "load": 3,
+      "round": 1,
+      "inputSha256": "1c46f35885d0471d726a03e66b6c3d4d4dd2816900b3eb1ef2773916caa8b5e0",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "У меня хорошее настроение.",
+      "answer": "Здорово! Расскажешь, что радует?",
+      "ttfaMs": 1348,
+      "fromWavEndMs": 2553,
+      "afterJevMs": null,
+      "finished": true,
+      "dropped": 0,
+      "requestCount": 1,
+      "providers": [
+        "wafer"
+      ],
+      "ttsRequests": 2,
+      "groupMs": 531,
+      "ttsRequestMs": 531,
+      "firstPcmMs": 1260,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200,
+        200
+      ],
+      "underruns": [],
+      "valid": true,
+      "clip": {
+        "choice": "quiet",
+        "status": "eligible",
+        "latencyMs": 301
+      }
+    },
+    {
+      "id": "english",
+      "kind": "simple",
+      "mode": "off",
+      "load": 3,
+      "round": 1,
+      "inputSha256": "2a92ea3f843a8eef59d1f09a8113040bbd87b060832f2298dd6a4941ff34ff6b",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "How are you?",
+      "answer": "I'm doing well, thanks — calm and glad to chat. How are you?",
+      "ttfaMs": 1809,
+      "fromWavEndMs": 3006,
+      "afterJevMs": null,
+      "finished": true,
+      "dropped": 0,
+      "requestCount": 1,
+      "providers": [
+        "wafer"
+      ],
+      "ttsRequests": 2,
+      "groupMs": 988,
+      "ttsRequestMs": 988,
+      "firstPcmMs": 1721,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200,
+        200
+      ],
+      "underruns": [],
+      "valid": true,
+      "clip": {
+        "choice": "quiet",
+        "status": "low_confidence",
+        "latencyMs": 387
+      }
+    },
+    {
+      "id": "api",
+      "kind": "complex",
+      "mode": "off",
+      "load": 3,
+      "round": 1,
+      "inputSha256": "15136cc87b7726709f725f73790843142004a4138214bf7653a89fdeef1585ec",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "Чем API отличается от webhook? Объясни коротко.",
+      "answer": "API — вы сами запрашиваете данные, когда нужно. Webhook — сервер сам присылает вам уведомление, когда что-то произошло. То есть API — «спросить», webhook — «получить автоматически».",
+      "ttfaMs": 1776,
+      "fromWavEndMs": 2982,
+      "afterJevMs": null,
+      "finished": true,
+      "dropped": 0,
+      "requestCount": 1,
+      "providers": [
+        "wafer"
+      ],
+      "ttsRequests": 2,
+      "groupMs": 1009,
+      "ttsRequestMs": 1009,
+      "firstPcmMs": 1689,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200,
+        200
+      ],
+      "underruns": [],
+      "valid": true,
+      "clip": {
+        "choice": "compare",
+        "status": "low_confidence",
+        "latencyMs": 239
+      }
+    },
+    {
+      "id": "english-why",
+      "kind": "complex",
+      "mode": "off",
+      "load": 3,
+      "round": 1,
+      "inputSha256": "22228e836f22dca9091ff83437eb4658f96b8f4a282ff5abbde7b294751c7f13",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "Why does snow make a city quieter?",
+      "answer": "That's a lovely little physics question. Fresh snow is actually quite porous and fluffy, so it absorbs sound waves instead of reflecting them — acting like a natural acoustic blanket. On top of that, fewer people are out and about when it snows, and cars drive more slowly, so there's simply less noise being made in the first place.",
+      "ttfaMs": 1659,
+      "fromWavEndMs": 2892,
+      "afterJevMs": null,
+      "finished": true,
+      "dropped": 0,
+      "requestCount": 1,
+      "providers": [
+        "wafer"
+      ],
+      "ttsRequests": 2,
+      "groupMs": 818,
+      "ttsRequestMs": 818,
+      "firstPcmMs": 1571,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200,
+        200
+      ],
+      "underruns": [],
+      "valid": true,
+      "clip": {
+        "choice": "quiet",
+        "status": "low_confidence",
+        "latencyMs": 494
+      }
+    },
+    {
+      "id": "snow",
+      "kind": "complex",
+      "mode": "off",
+      "load": 3,
+      "round": 1,
+      "inputSha256": "cf5c4b49d8326622b7bda28271c6012d8c7f3330f40cf00984bb5bf14185d70f",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "Объясни, почему снег кажется белым.",
+      "answer": "Снежинки — это крошечные кристаллики льда с множеством граней. Свет, попадая в снег, многократно отражается и рассеивается на этих гранях во все стороны. Лед сам по себе прозрачен и не поглощает цвета — он отражает весь свет равномерно. А когда все цвета солнечного света смешиваются и рассеиваются вместе, глаз воспринимает это как белый. Поэтому глубоко в сугробе или в трещине лёд может казаться голубоватым — там свет проходит длиннее и рассеивается иначе.",
+      "ttfaMs": 1624,
+      "fromWavEndMs": 2806,
+      "afterJevMs": null,
+      "finished": true,
+      "dropped": 0,
+      "requestCount": 1,
+      "providers": [
+        "wafer"
+      ],
+      "ttsRequests": 3,
+      "groupMs": 724,
+      "ttsRequestMs": 725,
+      "firstPcmMs": 1536,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200,
+        200,
+        200
+      ],
+      "underruns": [],
+      "valid": true,
+      "clip": {
+        "choice": "quiet",
+        "status": "low_confidence",
+        "latencyMs": 461
+      }
+    },
+    {
+      "id": "api",
+      "kind": "complex",
+      "mode": "pilot",
+      "load": 3,
+      "round": 1,
+      "inputSha256": "15136cc87b7726709f725f73790843142004a4138214bf7653a89fdeef1585ec",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "Чем API отличается от webhook? Объясни коротко.",
+      "answer": "API — вы сами запрашиваете данные. Webhook — данные сами приходят к вам при событии.",
+      "ttfaMs": 1714,
+      "fromWavEndMs": 2910,
+      "afterJevMs": null,
+      "finished": true,
+      "dropped": 0,
+      "requestCount": 1,
+      "providers": [
+        "wafer"
+      ],
+      "ttsRequests": 2,
+      "groupMs": 937,
+      "ttsRequestMs": 937,
+      "firstPcmMs": 1627,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200,
+        200
+      ],
+      "underruns": [],
+      "valid": true,
+      "clip": {
+        "choice": "compare",
+        "status": "low_confidence",
+        "latencyMs": 228
+      }
+    },
+    {
+      "id": "english-why",
+      "kind": "complex",
+      "mode": "pilot",
+      "load": 3,
+      "round": 1,
+      "inputSha256": "22228e836f22dca9091ff83437eb4658f96b8f4a282ff5abbde7b294751c7f13",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "Why does snow make a city quieter?",
+      "answer": "Свежий снег — мягкий и пористый, он поглощает звук, как толстый ковёр над городом. Шум от машин и шагов просто застревает в снежных слоях вместо того, чтобы отражаться. Поэтому после снегопада такая особая тишина.",
+      "ttfaMs": 1894,
+      "fromWavEndMs": 3128,
+      "afterJevMs": null,
+      "finished": true,
+      "dropped": 0,
+      "requestCount": 1,
+      "providers": [
+        "wafer"
+      ],
+      "ttsRequests": 2,
+      "groupMs": 938,
+      "ttsRequestMs": 939,
+      "firstPcmMs": 1808,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200,
+        200
+      ],
+      "underruns": [],
+      "valid": true,
+      "clip": {
+        "choice": "quiet",
+        "status": "low_confidence",
+        "latencyMs": 524
+      }
+    },
+    {
+      "id": "snow",
+      "kind": "complex",
+      "mode": "pilot",
+      "load": 3,
+      "round": 1,
+      "inputSha256": "cf5c4b49d8326622b7bda28271c6012d8c7f3330f40cf00984bb5bf14185d70f",
+      "failure": "page.waitForFunction: Timeout 35000ms exceeded.",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "Объясни, почему снег кажется белым.",
+      "answer": "Снег кажется белым, потому что его кристаллы отражают весь свет равномерно. Свет солнца, хотя кажется белым, содержит все цвета радуги. Каждая снежинка — маленький кристалл льда с множеством граней. Когда свет попадает на снег, он рассеивается и отражается от тысяч этих граней во все стороны, не поглощая какой-то один цвет. Все цвета смешиваются обратно в белый — поэтому наши глаза видят снег именно таким.\n\nКстати, если бы снег состоял из крупных прозрачных кусков льда, он бы выглядел прозрачным, как стекло. Но из-за множества мелких кристалликов и воздуха между ними свет отражается хаотично, и получается белый.",
+      "ttfaMs": 2337,
+      "fromWavEndMs": 3580,
+      "afterJevMs": null,
+      "finished": false,
+      "dropped": 0,
+      "requestCount": 1,
+      "providers": [
+        "wafer"
+      ],
+      "ttsRequests": 4,
+      "groupMs": 680,
+      "ttsRequestMs": 680,
+      "firstPcmMs": 2249,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "underruns": [],
+      "valid": false,
+      "clip": {
+        "choice": "quiet",
+        "status": "low_confidence",
+        "latencyMs": 494
+      }
+    },
+    {
+      "id": "greeting",
+      "kind": "simple",
+      "mode": "off",
+      "load": 3,
+      "round": 2,
+      "inputSha256": "afd5fb7a903895ad3d4febfb190bab71cedb36982826971e241d8d62a95f3267",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "Доброе утро.",
+      "answer": "Доброе утро! Как оно вам сегодня — бодрое?",
+      "ttfaMs": 1585,
+      "fromWavEndMs": 2764,
+      "afterJevMs": null,
+      "finished": true,
+      "dropped": 0,
+      "requestCount": 1,
+      "providers": [
+        "wafer"
+      ],
+      "ttsRequests": 2,
+      "groupMs": 743,
+      "ttsRequestMs": 743,
+      "firstPcmMs": 1497,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200,
+        200
+      ],
+      "underruns": [],
+      "valid": true,
+      "clip": {
+        "choice": "quiet",
+        "status": "low_confidence",
+        "latencyMs": 401
+      }
+    },
+    {
+      "id": "english",
+      "kind": "simple",
+      "mode": "off",
+      "load": 3,
+      "round": 2,
+      "inputSha256": "2a92ea3f843a8eef59d1f09a8113040bbd87b060832f2298dd6a4941ff34ff6b",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "How are you?",
+      "answer": "I'm doing well, thanks — just happy to chat. How are you today?",
+      "ttfaMs": 1848,
+      "fromWavEndMs": 3052,
+      "afterJevMs": null,
+      "finished": true,
+      "dropped": 0,
+      "requestCount": 1,
+      "providers": [
+        "wafer"
+      ],
+      "ttsRequests": 2,
+      "groupMs": 1112,
+      "ttsRequestMs": 1112,
+      "firstPcmMs": 1759,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200,
+        200
+      ],
+      "underruns": [],
+      "valid": true,
+      "clip": {
+        "choice": "quiet",
+        "status": "low_confidence",
+        "latencyMs": 398
+      }
+    },
+    {
+      "id": "mood",
+      "kind": "simple",
+      "mode": "off",
+      "load": 3,
+      "round": 2,
+      "inputSha256": "1c46f35885d0471d726a03e66b6c3d4d4dd2816900b3eb1ef2773916caa8b5e0",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "У меня хорошее настроение.",
+      "answer": "Здорово, люблю такие дни! А что его подогрело?",
+      "ttfaMs": 1537,
+      "fromWavEndMs": 2731,
+      "afterJevMs": 101,
+      "finished": true,
+      "dropped": 0,
+      "requestCount": 1,
+      "providers": [
+        "wafer"
+      ],
+      "ttsRequests": 2,
+      "groupMs": 628,
+      "ttsRequestMs": 628,
+      "firstPcmMs": 1449,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200,
+        200
+      ],
+      "underruns": [
+        94
+      ],
+      "valid": true,
+      "clip": {
+        "choice": "ugu",
+        "status": "eligible",
+        "latencyMs": 264
+      }
+    },
+    {
+      "id": "english",
+      "kind": "simple",
+      "mode": "pilot",
+      "load": 3,
+      "round": 2,
+      "inputSha256": "2a92ea3f843a8eef59d1f09a8113040bbd87b060832f2298dd6a4941ff34ff6b",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "How are you?",
+      "answer": "I'm doing well, thanks.",
+      "ttfaMs": 1414,
+      "fromWavEndMs": 2600,
+      "afterJevMs": null,
+      "finished": true,
+      "dropped": 0,
+      "talker": {
+        "turnId": 2,
+        "status": "reply",
+        "latencyMs": 644
+      },
+      "requestCount": 0,
+      "providers": [],
+      "ttsRequests": 1,
+      "groupMs": null,
+      "ttsRequestMs": 645,
+      "firstPcmMs": 1327,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200
+      ],
+      "underruns": [],
+      "valid": true,
+      "clip": {
+        "choice": "quiet",
+        "status": "low_confidence",
+        "latencyMs": 460
+      }
+    },
+    {
+      "id": "greeting",
+      "kind": "simple",
+      "mode": "pilot",
+      "load": 3,
+      "round": 2,
+      "inputSha256": "afd5fb7a903895ad3d4febfb190bab71cedb36982826971e241d8d62a95f3267",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "Доброе утро.",
+      "answer": "Доброе утро, как и всегда.",
+      "ttfaMs": 1502,
+      "fromWavEndMs": 2616,
+      "afterJevMs": null,
+      "finished": true,
+      "dropped": 0,
+      "talker": {
+        "turnId": 2,
+        "status": "reply",
+        "latencyMs": 595
+      },
+      "requestCount": 0,
+      "providers": [],
+      "ttsRequests": 1,
+      "groupMs": null,
+      "ttsRequestMs": 596,
+      "firstPcmMs": 1414,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200
+      ],
+      "underruns": [],
+      "valid": true,
+      "clip": {
+        "choice": "quiet",
+        "status": "low_confidence",
+        "latencyMs": 411
+      }
+    },
+    {
+      "id": "mood",
+      "kind": "simple",
+      "mode": "pilot",
+      "load": 3,
+      "round": 2,
+      "inputSha256": "1c46f35885d0471d726a03e66b6c3d4d4dd2816900b3eb1ef2773916caa8b5e0",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "У меня хорошее настроение.",
+      "answer": "Я тоже настроена на позитив.",
+      "ttfaMs": 1442,
+      "fromWavEndMs": 2624,
+      "afterJevMs": 8,
+      "finished": true,
+      "dropped": 0,
+      "talker": {
+        "turnId": 2,
+        "status": "reply",
+        "latencyMs": 349
+      },
+      "requestCount": 0,
+      "providers": [],
+      "ttsRequests": 1,
+      "groupMs": null,
+      "ttsRequestMs": 350,
+      "firstPcmMs": 1122,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200
+      ],
+      "underruns": [],
+      "valid": true,
+      "clip": {
+        "choice": "ugu",
+        "status": "eligible",
+        "latencyMs": 229
+      }
+    },
+    {
+      "id": "api",
+      "kind": "complex",
+      "mode": "pilot",
+      "load": 3,
+      "round": 2,
+      "inputSha256": "15136cc87b7726709f725f73790843142004a4138214bf7653a89fdeef1585ec",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "Чем API отличается от webhook? Объясни коротко.",
+      "answer": "API — вы сами спрашиваете данные, а webhook — сами к вам приходят, когда что-то случилось.",
+      "ttfaMs": 1479,
+      "fromWavEndMs": 2704,
+      "afterJevMs": null,
+      "finished": true,
+      "dropped": 0,
+      "requestCount": 1,
+      "providers": [
+        "wafer"
+      ],
+      "ttsRequests": 1,
+      "groupMs": 756,
+      "ttsRequestMs": 756,
+      "firstPcmMs": 1392,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200
+      ],
+      "underruns": [],
+      "valid": true,
+      "clip": {
+        "choice": "compare",
+        "status": "low_confidence",
+        "latencyMs": 252
+      }
+    },
+    {
+      "id": "english-why",
+      "kind": "complex",
+      "mode": "pilot",
+      "load": 3,
+      "round": 2,
+      "inputSha256": "22228e836f22dca9091ff83437eb4658f96b8f4a282ff5abbde7b294751c7f13",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "Why does snow make a city quieter?",
+      "answer": "Fresh snow absorbs sound — its fluffy, porous structure traps echoes, so the city feels hushed right after a snowfall.",
+      "ttfaMs": 1751,
+      "fromWavEndMs": 2996,
+      "afterJevMs": null,
+      "finished": true,
+      "dropped": 0,
+      "requestCount": 1,
+      "providers": [
+        "wafer"
+      ],
+      "ttsRequests": 1,
+      "groupMs": 901,
+      "ttsRequestMs": 901,
+      "firstPcmMs": 1663,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200
+      ],
+      "underruns": [],
+      "valid": true,
+      "clip": {
+        "choice": "quiet",
+        "status": "low_confidence",
+        "latencyMs": 415
+      }
+    },
+    {
+      "id": "snow",
+      "kind": "complex",
+      "mode": "pilot",
+      "load": 3,
+      "round": 2,
+      "inputSha256": "cf5c4b49d8326622b7bda28271c6012d8c7f3330f40cf00984bb5bf14185d70f",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "Объясни, почему снег кажется белым.",
+      "answer": "Снег состоит из множества кристалликов льда, и свет, попадая на них, рассеивается во все стороны одинаково. Поскольку этот рассеянный свет содержит все длины волн видимого спектра, наши глаза воспринимают смесь как белый цвет.",
+      "ttfaMs": 1568,
+      "fromWavEndMs": 2833,
+      "afterJevMs": null,
+      "finished": true,
+      "dropped": 0,
+      "requestCount": 1,
+      "providers": [
+        "wafer"
+      ],
+      "ttsRequests": 2,
+      "groupMs": 794,
+      "ttsRequestMs": 794,
+      "firstPcmMs": 1481,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200,
+        200
+      ],
+      "underruns": [
+        108
+      ],
+      "valid": true,
+      "clip": {
+        "choice": "quiet",
+        "status": "low_confidence",
+        "latencyMs": 398
+      }
+    },
+    {
+      "id": "api",
+      "kind": "complex",
+      "mode": "off",
+      "load": 3,
+      "round": 2,
+      "inputSha256": "15136cc87b7726709f725f73790843142004a4138214bf7653a89fdeef1585ec",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "Чем API отличается от вебхука? Объясни коротко.",
+      "answer": "API — это когда ты сам спрашиваешь данные у сервера, вебхук — когда сервер сам присылает их тебе, когда что-то случилось.",
+      "ttfaMs": 1691,
+      "fromWavEndMs": 2867,
+      "afterJevMs": null,
+      "finished": true,
+      "dropped": 0,
+      "requestCount": 1,
+      "providers": [
+        "wafer"
+      ],
+      "ttsRequests": 1,
+      "groupMs": 795,
+      "ttsRequestMs": 795,
+      "firstPcmMs": 1603,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200
+      ],
+      "underruns": [],
+      "valid": true,
+      "clip": {
+        "choice": "compare",
+        "status": "low_confidence",
+        "latencyMs": 445
+      }
+    },
+    {
+      "id": "snow",
+      "kind": "complex",
+      "mode": "off",
+      "load": 3,
+      "round": 2,
+      "inputSha256": "cf5c4b49d8326622b7bda28271c6012d8c7f3330f40cf00984bb5bf14185d70f",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "Объясни, почему снег кажется белым.",
+      "answer": "Снег состоит из множества кристалликов льда, которые рассеивают свет во все стороны. Все цвета вместе дают белый, поэтому нам снег и кажется белым.",
+      "ttfaMs": 1522,
+      "fromWavEndMs": 2838,
+      "afterJevMs": null,
+      "finished": true,
+      "dropped": 0,
+      "requestCount": 1,
+      "providers": [
+        "wafer"
+      ],
+      "ttsRequests": 2,
+      "groupMs": 646,
+      "ttsRequestMs": 646,
+      "firstPcmMs": 1434,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200,
+        200
+      ],
+      "underruns": [],
+      "valid": true,
+      "clip": {
+        "choice": "quiet",
+        "status": "low_confidence",
+        "latencyMs": 430
+      }
+    },
+    {
+      "id": "english-why",
+      "kind": "complex",
+      "mode": "off",
+      "load": 3,
+      "round": 2,
+      "inputSha256": "22228e836f22dca9091ff83437eb4658f96b8f4a282ff5abbde7b294751c7f13",
+      "errors": [],
+      "sttTurns": 1,
+      "stt": "Why does snow make a city quieter?",
+      "answer": "Свежий снег работает как звукопоглотитель — он рыхлый и пористый, поэтому шум в него «впитывается», вместо того чтобы отражаться от асфальта. Плюсfallback: когда падает снег, меньше машин и пешеходов, так что тише ещё и оттого, что город просто спокойнее живёт.",
+      "ttfaMs": 2186,
+      "fromWavEndMs": 3422,
+      "afterJevMs": null,
+      "finished": true,
+      "dropped": 0,
+      "requestCount": 1,
+      "providers": [
+        "wafer"
+      ],
+      "ttsRequests": 2,
+      "groupMs": 1306,
+      "ttsRequestMs": 1306,
+      "firstPcmMs": 2097,
+      "jevRequested": true,
+      "ttsStatuses": [
+        200,
+        200
+      ],
+      "underruns": [],
+      "valid": true,
+      "clip": {
+        "choice": "quiet",
+        "status": "low_confidence",
+        "latencyMs": 421
+      }
+    }
+  ],
+  "smoke": {
+    "scope": "Earlier larger prompt prototype, excluded from comparison",
+    "rows": [
+      {
+        "mode": "off",
+        "ttfaMs": 1810,
+        "requestCount": 1,
+        "valid": true
+      },
+      {
+        "mode": "pilot",
+        "ttfaMs": 2638,
+        "talker": {
+          "turnId": 2,
+          "status": "fallback",
+          "reason": "timeout",
+          "latencyMs": 903
+        },
+        "requestCount": 1,
+        "valid": true
+      }
+    ]
+  }
+}

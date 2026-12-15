@@ -1,0 +1,5556 @@
+{
+  "scope": "61 RSS snapshots across 602 seconds overlapping the three-browser run and its completion. RSS includes mapped/shared pages; sums are not unique physical RAM; no before-change RAM baseline.",
+  "samples": [
+    {
+      "elapsedMs": 24,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2171453440,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 408158208,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 109101056,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 17858560,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 189513728,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 196476928,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 195739648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 66928640,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 79036416,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28082176,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 10059,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2177400832,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 453410816,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 115916800,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 17874944,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 200261632,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 186138624,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 194543616,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 67043328,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 70238208,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28082176,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 20096,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2189328384,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 453656576,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 118013952,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 17891328,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 202899456,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 195903488,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 208142336,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 67305472,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 78561280,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28082176,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 30130,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2190344192,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 453656576,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 118489088,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 17891328,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 197492736,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 191594496,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 197230592,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 67747840,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 65781760,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28082176,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 40165,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2194931712,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 453656576,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 123781120,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 17891328,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 197672960,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 197689344,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 205471744,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 67944448,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 74563584,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28082176,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 50204,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2195013632,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 455016448,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 128843776,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 17891328,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 194887680,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 192086016,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 199999488,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68386816,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 65699840,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28082176,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 60241,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2201370624,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 455016448,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 129187840,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 17907712,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 197427200,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 191791104,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 206094336,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68550656,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 70025216,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28082176,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 70283,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2202271744,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 455016448,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 130220032,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 17907712,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 204619776,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 192249856,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 210436096,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68763648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 74301440,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28098560,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 80315,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2202583040,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 460554240,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 130318336,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 17907712,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 197361664,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 192299008,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 204750848,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68812800,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 65732608,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28098560,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 90361,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2205564928,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 460554240,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 130547712,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 17907712,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 206880768,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 198361088,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 210993152,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68780032,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 78561280,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28098560,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 100393,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2205876224,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 460554240,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 130646016,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 17924096,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 201949184,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 192413696,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 205045760,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68796416,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 65699840,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28098560,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 110428,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2210578432,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 460554240,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 131022848,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 17924096,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 207585280,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 198492160,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 205176832,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68763648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 74088448,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28098560,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 120462,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2210611200,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 460554240,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 132513792,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 17940480,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 203145216,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 199311360,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 206077952,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68763648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 65716224,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28098560,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 130498,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2217951232,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 460554240,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 132628480,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 17956864,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 208650240,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 202162176,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 205717504,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68763648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 70041600,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28098560,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 140531,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2218835968,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 460554240,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 146391040,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 17956864,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 209551360,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 202604544,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 212189184,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68763648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 78577664,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28098560,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 150560,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2218950656,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 460554240,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 147357696,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 17956864,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 209420288,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 202637312,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 212795392,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68763648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 65748992,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28098560,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 160597,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2219098112,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 460554240,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 147685376,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 17973248,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 215498752,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 207912960,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 219168768,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68763648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 78594048,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28098560,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 170631,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2219098112,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 460554240,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 148668416,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 17973248,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 210501632,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 202113024,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 213450752,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68780032,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 65716224,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28098560,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 180666,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2219245568,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 460554240,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 148733952,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 17973248,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 216530944,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 202407936,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 213090304,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68780032,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 70090752,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28098560,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 190705,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2219229184,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 460554240,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 148881408,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18006016,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 216907776,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 202833920,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 213221376,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68780032,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 69992448,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28098560,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 200740,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2220867584,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 460554240,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 149012480,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18022400,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 210075648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 202915840,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 219398144,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68780032,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 70057984,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28098560,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 210780,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2220654592,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 460554240,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 149110784,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18038784,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 215908352,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 209043456,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 219955200,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68780032,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 78577664,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28098560,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 220816,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2220949504,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 460554240,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 149569536,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18038784,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 210796544,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 203046912,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 214089728,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68796416,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 65716224,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28098560,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 230856,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2222718976,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 460554240,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 149618688,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18038784,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 210616320,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 208568320,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 214532096,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68796416,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 70057984,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28098560,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 240897,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2222800896,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 460554240,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 149798912,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18055168,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 211156992,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 203358208,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 214597632,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68796416,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 65732608,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28098560,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 250928,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2222899200,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 460554240,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 149880832,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18055168,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 211156992,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 202817536,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 220905472,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68796416,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 74055680,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28098560,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 260958,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2222997504,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 460554240,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 150618112,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18087936,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 217366528,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 209223680,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 221790208,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68796416,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 78577664,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28098560,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 270993,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2223177728,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 460554240,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 150683648,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18087936,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 210583552,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 203522048,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 215269376,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68796416,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 65765376,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28098560,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 281033,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2223390720,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 460652544,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 150847488,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18104320,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 216760320,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 209010688,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 221167616,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68796416,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 78594048,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28098560,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 291068,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2223489024,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 460652544,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 151224320,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18104320,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 211877888,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 203522048,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 214433792,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68796416,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 65683456,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28098560,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 301107,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2223718400,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 460652544,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 151289856,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18120704,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 230391808,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 203063296,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 214827008,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68796416,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 70287360,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28098560,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 311135,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2223734784,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 460652544,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 151666688,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18120704,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 230981632,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 203227136,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 214745088,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68796416,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 69992448,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28098560,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 321164,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2223783936,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 460652544,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 151715840,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18137088,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 224231424,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 202719232,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 214843392,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68796416,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 65748992,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28098560,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 331203,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2223783936,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 460652544,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 151732224,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18137088,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 230309888,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 206340096,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 221249536,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68796416,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 74317824,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28098560,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 341236,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2223996928,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 463028224,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 151977984,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18137088,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 230473728,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 225689600,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 221364224,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68796416,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 78610432,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28098560,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 351271,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2226667520,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 463028224,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 151977984,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18186240,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 224903168,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 230424576,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 216006656,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68796416,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 74530816,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28098560,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 361315,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2226716672,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 463028224,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 152420352,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18202624,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 225427456,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 224657408,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 215449600,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68796416,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 65683456,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28114944,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 371351,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2226831360,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 463028224,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 152420352,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18202624,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 225705984,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 230817792,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 222281728,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68796416,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 70090752,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28114944,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 381390,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2226880512,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 463028224,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 152469504,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18202624,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 231620608,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 225099776,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 229064704,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68796416,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 74317824,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28114944,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 391421,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2226995200,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 463028224,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 152469504,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18202624,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 225689600,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 224591872,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 235208704,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68796416,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 70057984,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28114944,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 401464,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2228404224,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 463175680,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 152551424,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18202624,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 233144320,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 231194624,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 235094016,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68796416,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 78610432,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28131328,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 411493,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2228469760,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 463175680,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 152600576,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18219008,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 227328000,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 225247232,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 229294080,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 68812800,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 65781760,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28131328,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 421529,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2228764672,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 463175680,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 152600576,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18219008,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 227328000,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 231522304,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 229638144,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 69025792,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 70270976,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28131328,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 431564,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2228764672,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 463175680,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 152633344,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18219008,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 233619456,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 225460224,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 229523456,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 69025792,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 70025216,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28131328,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 441600,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2228797440,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 463175680,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 152715264,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18235392,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 227000320,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 231014400,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 235700224,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 69025792,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 74301440,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28131328,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 451642,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2228912128,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 463175680,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 153108480,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18251776,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 232898560,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 231620608,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 235896832,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 69025792,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 78610432,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28131328,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 461674,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2228994048,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 463175680,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 125009920,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18251776,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 227377152,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 225574912,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 230080512,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 69025792,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 65716224,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28131328,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 471710,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2229141504,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 463175680,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 126173184,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18251776,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 227065856,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 231620608,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 235978752,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 69025792,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 74334208,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28131328,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 481740,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2229207040,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 463175680,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 127729664,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18284544,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 227475456,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 225640448,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 230162432,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 69042176,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 65748992,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28131328,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 491778,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2229370880,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 463175680,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 127893504,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18284544,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 233472000,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 225411072,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 229457920,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 69042176,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 70090752,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28131328,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 501814,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2229420032,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 463175680,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 131514368,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18284544,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 233848832,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 225476608,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 230031360,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 69042176,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 70041600,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28131328,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 511849,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2229665792,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 463175680,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 131514368,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18284544,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 227819520,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 225558528,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 230211584,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 69042176,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 65716224,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28131328,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 521891,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2229764096,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 463175680,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 131678208,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18300928,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 233865216,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 231030784,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 235716608,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 69042176,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 78577664,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28131328,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 531926,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2229878784,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 463290368,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 131940352,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18300928,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 227590144,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 225345536,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 229703680,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 69058560,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 65748992,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28131328,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 541957,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2229977088,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 463290368,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 132104192,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18317312,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 233734144,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 225198080,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 229769216,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 69058560,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 70041600,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28131328,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 552001,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2229977088,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 463290368,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 139116544,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18317312,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 233144320,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 225411072,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 230506496,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 69140480,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 70041600,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28131328,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 562037,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2230173696,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 463290368,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 139149312,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18333696,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 233324544,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 225427456,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 230555648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 69091328,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 70074368,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28131328,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 572073,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2231025664,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 463290368,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 139952128,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18382848,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 234061824,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 231817216,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23707648,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 236584960,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 69091328,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 78577664,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 28147712,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 582122,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2230534144,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 463290368,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 139968512,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18382848,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 231915520,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 229490688,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23691264,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 234504192,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 69091328,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 78921728,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 27361280,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 592161,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2230534144,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 463290368,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 139968512,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18382848,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 225574912,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 223100928,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23560192,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 228081664,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 69140480,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 65044480,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 27361280,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    },
+    {
+      "elapsedMs": 602203,
+      "api": [
+        {
+          "pid": 90827,
+          "parent": 90772,
+          "rssBytes": 32899072,
+          "process": "uv"
+        },
+        {
+          "pid": 90828,
+          "parent": 90827,
+          "rssBytes": 2230009856,
+          "process": "Python"
+        },
+        {
+          "pid": 90800,
+          "parent": 90772,
+          "rssBytes": 30801920,
+          "process": "uv"
+        },
+        {
+          "pid": 90801,
+          "parent": 90800,
+          "rssBytes": 463290368,
+          "process": "Python"
+        },
+        {
+          "pid": 90835,
+          "parent": 90828,
+          "rssBytes": 17563648,
+          "process": "Python"
+        },
+        {
+          "pid": 90772,
+          "parent": 90629,
+          "rssBytes": 139968512,
+          "process": "node"
+        },
+        {
+          "pid": 90773,
+          "parent": 90772,
+          "rssBytes": 18399232,
+          "process": "esbuild"
+        }
+      ],
+      "browser": [
+        {
+          "pid": 90953,
+          "parent": 72297,
+          "rssBytes": 231342080,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 78445,
+          "parent": 72297,
+          "rssBytes": 230424576,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72969,
+          "parent": 72297,
+          "rssBytes": 23560192,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 90952,
+          "parent": 72297,
+          "rssBytes": 232734720,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72297,
+          "parent": 72295,
+          "rssBytes": 75694080,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72301,
+          "parent": 72297,
+          "rssBytes": 65044480,
+          "process": "chrome-headless-shell"
+        },
+        {
+          "pid": 72302,
+          "parent": 72297,
+          "rssBytes": 27361280,
+          "process": "chrome-headless-shell"
+        }
+      ]
+    }
+  ]
+}

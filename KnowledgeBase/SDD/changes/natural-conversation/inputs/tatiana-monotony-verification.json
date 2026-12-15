@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-09",
+  "status": "runtime_verified_listening_pending",
+  "scope": "Tatiana recipe expressiveness after negative monotony feedback",
+  "runtimeHashes": {
+    "services/voice-api/src/providers/mistral-tts.ts": "36591f996b79a4f357d7de7cfeb5b5b557d7e7c7ceeec8dc7d237a5b4f261d13",
+    "services/voice-api/src/voice-capabilities.ts": "b7f1695e9c7be15260f1b25a3f31589be5324c71910ad89d3a85a6da638dd947",
+    "services/voice-api/tests/mistral-tts.test.ts": "0f88e84fea518f3bfbc0137cc128023cd5592ea1182ea69a08192bdd6089dd1f"
+  },
+  "diagnosis": {
+    "lastRealCall": "f6cc24db-4e8b-4d52-ae55-a068118d042f",
+    "controlPath": "curious/amused/warm recipes reached Voxtral without fallback",
+    "checkpoint": "voxtral-mini-tts-3-0-13",
+    "serverDefaultExpressiveness": 2,
+    "testedAndAcknowledged": 3,
+    "audibleImprovement": "not established; A/B sent to user"
+  },
+  "directPairs": {
+    "count": 6,
+    "firstPcmMedianMs": {
+      "2": 275.5,
+      "3": 273.5
+    },
+    "artifact": "output/playwright/tatiana-monotony/scales.json"
+  },
+  "browser": {
+    "environment": "Chrome headless, main localhost:4320, Pipecat/Grok active, typed input in voice call, microphone muted, hardware muted",
+    "tts": "real Mistral Realtime",
+    "llm": "real GLM via Wafer",
+    "results": [
+      {
+        "label": "Меня взяли на работу мечты, я так рада! Ответь одной короткой фразой.",
+        "live": true,
+        "name": "live-0",
+        "ttsFirstPcmMs": 372,
+        "firstGroupMs": 1000,
+        "playbackMs": 2337,
+        "applied": {
+          "segmentId": 0,
+          "requestedTone": "happy",
+          "allowedTone": "happy",
+          "recipe": "mistral.happy",
+          "recipeVersion": 2,
+          "fallbackReason": "none",
+          "turnId": 2
+        },
+        "session": {
+          "mode": "responsive",
+          "name": "expressiveness",
+          "value": 3,
+          "turnId": 2
+        },
+        "errors": [],
+        "audioMs": 1760,
+        "answer": "Как здорово, поздравляю!"
+      },
+      {
+        "label": "Мой кот сам открыл запертую дверь! Представляешь? Ответь одним коротким предложением.",
+        "live": true,
+        "name": "live-1",
+        "ttsFirstPcmMs": 356,
+        "firstGroupMs": 1088,
+        "playbackMs": 1962,
+        "applied": {
+          "segmentId": 0,
+          "requestedTone": "surprised",
+          "allowedTone": "surprised",
+          "recipe": "mistral.surprised",
+          "recipeVersion": 2,
+          "fallbackReason": "none",
+          "turnId": 3
+        },
+        "session": {
+          "mode": "responsive",
+          "name": "expressiveness",
+          "value": 3,
+          "turnId": 3
+        },
+        "errors": [],
+        "audioMs": 4000,
+        "answer": "Серьёзно, сам справился с защёлкой — у вас дома живёт взломщик!"
+      },
+      {
+        "label": "Мне тяжело и одиноко сегодня. Просто поддержи меня одной короткой фразой.",
+        "live": true,
+        "name": "live-2",
+        "ttsFirstPcmMs": 339,
+        "firstGroupMs": 987,
+        "playbackMs": 1908,
+        "applied": {
+          "segmentId": 0,
+          "requestedTone": "empathetic",
+          "allowedTone": "empathetic",
+          "recipe": "mistral.empathetic",
+          "recipeVersion": 1,
+          "fallbackReason": "none",
+          "turnId": 4
+        },
+        "session": {
+          "mode": "responsive",
+          "name": "expressiveness",
+          "value": 2,
+          "turnId": 4
+        },
+        "errors": [],
+        "audioMs": 3840,
+        "answer": "Мне очень жаль, что тебе сегодня так тяжело, я рядом."
+      }
+    ],
+    "artifact": "output/playwright/tatiana-monotony/browser/results.json",
+    "claimsExcluded": [
+      "live microphone quality",
+      "audible naturalness",
+      "load latency SLO",
+      "approved Jev clips"
+    ]
+  },
+  "checks": [
+    {
+      "command": "node --import tsx --test --test-name-pattern=Tatiana streams services/voice-api/tests/mistral-tts.test.ts",
+      "stage": "before fix",
+      "exitCode": 1,
+      "result": "3 expected failures: missing expressiveness"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "result": "web 23/23, API 361/361",
+      "log": "output/playwright/tatiana-monotony/tests.log"
+    },
+    {
+      "command": "npm run check",
+      "exitCode": 0,
+      "result": "web/API types pass",
+      "log": "output/playwright/tatiana-monotony/check.log"
+    },
+    {
+      "command": "npm run start:grok",
+      "result": "startup rebuilt web successfully; main server ready",
+      "log": "output/playwright/tatiana-monotony/main-server.log"
+    }
+  ],
+  "review": "Reviewed exact recipe identity/version validation, policy clamp, neutral/empathetic defaults, configuration ack, quota release, cancellation, unchanged group scheduling. No additional confirmed defect in the bounded patch.",
+  "repeatWhen": "voice/model/native recipe changes, provider no longer acknowledges settings, user rejects new A/B"
+}

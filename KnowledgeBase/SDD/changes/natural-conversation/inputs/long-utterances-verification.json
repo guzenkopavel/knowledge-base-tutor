@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-09",
+  "status": "passed",
+  "source": "SRC-18",
+  "case": {
+    "callId": "a156c899-5513-487e-a9d2-ee52018785e8",
+    "inputMs": 265708,
+    "vadToEndpointMs": 266773,
+    "acceptedChars": 5106,
+    "acceptedSha256": "74cb84f982209d090ab5a01eebdf463be0f2bad839c57587d1ce4ed53ae7f80f",
+    "llmInput": {
+      "turnId": 2,
+      "textLength": 5106,
+      "textSha256": "74cb84f982209d090ab5a01eebdf463be0f2bad839c57587d1ce4ed53ae7f80f"
+    },
+    "acceptedTurns": 1,
+    "llmRequests": 1,
+    "errors": [],
+    "playbackDone": 2,
+    "answer": "Проект называется «Маяк», демонстрация будет в городе Одесса, а день встречи — пятница. Я запомнила, что Одесса — это место проведения, а не название модели или голоса, и что пятница — день встречи, а не дата выпуска программы.",
+    "models": {
+      "engine": "pipecat",
+      "turnModel": "smart-turn-v3.2-cpu",
+      "pipecat": "1.10.0",
+      "stt": "grok-voice-transcribe-2.0",
+      "sttProvider": "Grok",
+      "llm": "z-ai/glm-5.3-flash",
+      "tts": "voxtral-mini-tts-3-0",
+      "voice": "voice_3132",
+      "project": "voice-demo",
+      "persona": "tatiana",
+      "glmVoiceOutput": "stream",
+      "preemptiveMode": "off",
+      "convfillMode": "off",
+      "talker": "mistralai/ministral-3b-2512",
+      "jev": "typesafe/jev-1.14",
+      "jevMode": "active"
+    }
+  },
+  "checks": {
+    "javascript": {
+      "web": 23,
+      "api": 349,
+      "failed": 0
+    },
+    "python": {
+      "passed": 80,
+      "failed": 0
+    },
+    "types": "passed",
+    "build": "passed (start:grok final build)"
+  },
+  "limits": {
+    "utteranceUtf16": 65536,
+    "pendingUtf16": 131072,
+    "contextUtf16": 196608,
+    "internalWebSocketBytes": 1048576,
+    "upstreamGrokBytes": 4194304
+  },
+  "limitations": [
+    "Synthetic Russian WAV through real Chrome microphone MediaStream; not a live human microphone",
+    "Hardware playback muted; complete browser playback verified, no subjective listening claim",
+    "ASR may misrecognize individual words; comparison proves accepted recognized text reaches GLM unchanged",
+    "Full accepted current input is retained; finite model window evicts whole older messages",
+    "Initial VAD from early journal snapshot because bounded journal evicted earlier events",
+    "Long run preceded the final cancellation-order regression fix and upstream packet increase; affected branches covered by final tests and post-restart smoke"
+  ],
+  "codeSha256": {
+    "packages/voice-protocol/input-limits.ts": "88dc98837145207de7eac109b4e2fffa4819e65714a01a01643da7a71396bc5a",
+    "packages/voice-protocol/protocol.ts": "f6ea750668360d5c576fd79d685e5fbb01d9974677860dc33efc36622f6276e0",
+    "packages/voice-protocol/package.json": "2e5d9befeb860e63b9a90f24e754a8ccec732e74c730072e98885676261c585d",
+    "services/voice-api/src/call.ts": "d002796193f4863adfbff57ee3bdca20f14f39b50eb5da12d2ad0464be71d7f7",
+    "services/voice-api/src/conversation-policy.ts": "fd9268b4d0ea93a6b6668b9369c8aaa8740b3404e8b3ec6a06ee2a48df9379c4",
+    "services/voice-api/src/voice-input.ts": "54a1b0fd78622c3084568fa5ace2db974495846e1243ebf59053261d3acf737e",
+    "services/voice-api/src/index.ts": "7f660ff303f4cd5c2c329ca35696ab994cf3eb144e2d4b7b95c85cb830ddef79",
+    "services/voice-api/src/diagnostics.ts": "2e6d076ca2a0331a26216dd69213fbac2483a958742ba6ae1caa68ece12e205f",
+    "services/voice-input/voice_input/limits.py": "a21dbc51ab4ff80dba8f234e7742f2f0c1e09459f8a7eb7f1e21cf0ee5281834",
+    "services/voice-input/voice_input/protocol.py": "c3f33204297e975cd0faedc21167a7209f96e9c33729e93a918526fcc4f0f04c",
+    "services/voice-input/voice_input/pipeline.py": "94ee627d76a8c2777835a3f2bc400c3314bdeb8819a9f4bbc69e67b83f3ea685",
+    "services/voice-input/voice_input/hypothesis.py": "2fd2831ffa3b9b35bacac04782de085ef1ba794f21788665071522a6547bbd3d",
+    "services/voice-input/voice_input/grok_stt.py": "c13a3d6b0f67279b5e98e39a9b02a1f8ad3da1129e937e831429317b9a638341",
+    "services/voice-input/voice_input/__main__.py": "9150fd6cadc20e20918cbb94e278fbb2da78fd128c8a991e8962b4908be26cfe",
+    "apps/voice-web/src/App.tsx": "3d1c013d10fce50a427cd59c3fb6ceeaecf1eb840b6e241802e07565bf85c364"
+  },
+  "artifacts": {
+    "output/playwright/full-utterance/input.txt": "46771fc259e05d3a7bbc9da40fae96962d420f856a1bf346ecd2325771d34289",
+    "output/playwright/full-utterance/input.wav": "a4c94032f912789fb72e0aa198644a8db66df8dc817fb3e624b343124f335881",
+    "output/playwright/full-utterance/browser.cjs": "773f422180d5670f0a26e5773d4eb216e1a8e94fbcc849dad4a6946993f165d8",
+    "output/playwright/full-utterance/result.json": "ae987815b306fd6a91365548cea851181de4e1cc26d1043d397f951b17643035",
+    "output/playwright/full-utterance/verified-call.json": "6a08e4b16eaf54e40b776def8ba7d525f7340fde0d8350eaa537f3824a3607ff",
+    "output/playwright/full-utterance/initial-call.json": "a6a1ff00ad85cc4972116e5830960bc85de55645c04762d5942f924f363cf37b",
+    "output/playwright/full-utterance/answer.wav": "b72738f22415881abb97959aa8be304cf8d433abf53aed699322540ae5d72d55",
+    "output/playwright/full-utterance/verified.png": "7ad6c390ba001689c07ba1f844216d1160543a38b4b616bfbc246ac08a5177e8",
+    "output/playwright/full-utterance/test-all.log": "ea2f6358e86ffbaef9209267eb26deba41cce524449fb67c448f9e4f60afa4d9",
+    "output/playwright/full-utterance/python-final.log": "b960e992225b519b32e6b650594ed52d892a50be812273768ff3a0c13adc579f",
+    "output/playwright/full-utterance/check.log": "fad7622705acb2c1f87b1de0f12f59b1271ad19f911dc322b9992efb1047ff8c",
+    "output/playwright/full-utterance/smoke-final.json": "7a82aa2415bb3ba61f1d9a29f001dc92c297f6bd6977a8ba6e0b0a24057eebfc"
+  },
+  "postRestartSmoke": {
+    "status": "passed",
+    "callId": "aa52a3e5-4239-4713-ad77-57f0da700bf6",
+    "inputChars": 5123,
+    "proof": {
+      "turnId": 2,
+      "textLength": 5123,
+      "textSha256": "46771fc259e05d3a7bbc9da40fae96962d420f856a1bf346ecd2325771d34289"
+    },
+    "inputMode": "typed into voice call in Chrome",
+    "playbackDone": 2,
+    "maxLength": 65536
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "recordedAtUtc": "2026-12-05T16:08:03.247857+00:00",
+  "scope": "Observed checks during this implementation; hashes identify the current relevant sources. No claim of live microphone or subjective listening.",
+  "commands": [
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "webPassed": 23,
+      "apiPassed": 173
+    },
+    {
+      "command": "npm run test:voice",
+      "exitCode": 0,
+      "passed": 48
+    },
+    {
+      "command": "npm run test:analysis",
+      "exitCode": 0,
+      "passed": 7
+    },
+    {
+      "command": "npm run check",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0
+    }
+  ],
+  "sourceSha256": {
+    "services/voice-api/src/call.ts": "63440654c1ec19298cf8ef10d6d6f4877af2282cba34d0ae9df684d2ae7e0d18",
+    "services/voice-api/src/conversation-policy.ts": "f95aa00463a71a8e90c111817c543c0fdceb2f2b0c7405f01052abf027589474",
+    "services/voice-api/src/draft-reply.ts": "c54398153ba845f3d3de8da257e954d7f4a571722f7650238bd2ca1dd656a5e9",
+    "services/voice-api/src/playback-telemetry.ts": "a6225e3e4569a980339185b8e00778de713b324a2dfd336d56144faf03aca051",
+    "services/voice-api/src/playback-alignment.ts": "e35c4a78f37e1a8d731f1a49ea7de56e506ffadee7d79efe7761a2a16ba81ae2",
+    "services/voice-api/src/voice-input.ts": "fa87a1eb88410bb94db8cd2c796942b4b5cadf2c89ddfd0d7c7bd08f9d977c7b",
+    "services/voice-api/src/config.ts": "9c4f6b956fdd3ac3af370155880c66aac03300fd2139f18e020adc71235d8a1e",
+    "services/voice-api/src/index.ts": "aaf800e247befd96d98daebaddd54c926d12e1897cc73a1dc025fd047d86c986",
+    "apps/voice-web/src/audio.ts": "296e9e1618b2d4f8e8738f47398a86aa195e6b5e5addd4e401fac6c58121ca3a",
+    "apps/voice-web/public/capture-worklet.js": "ceae16141b763f08a888d15dc33fa9595ea109cd25672b0d1ad2b9c48062071a",
+    "packages/voice-protocol/protocol.ts": "2b2d4b49d1690e37aac28b58fe9b9bb2c73a6f4cfa6428f243fab1f085a1c2b1",
+    "services/voice-input/voice_input/whisper_stt.py": "52c45c3ebf879615455631e28ffa1aeb968447de0a79cf14f8e69e11c62d2f2f",
+    "services/voice-input/voice_input/pipeline.py": "2e0fd10e3ec37ca419fb6cb5c0f299d3e1813290d44727a27f31805c939fe8f8",
+    "services/voice-input/voice_input/turn_stop.py": "9179a7a3656b758873557c96202681aaafa055d676f26c1b40efca63b816157e",
+    "services/voice-input/voice_input/hypothesis.py": "71091ba66908da2c94bb81adb58220f6e4da09a0bafc5cd2a5c2011ffef16495",
+    "services/voice-input/voice_input/protocol.py": "cbed551ee1bb6acbc2bbbb4814a5529a667650657c6c33dca2cbac5bb8b8c5a8",
+    "services/voice-input/voice_input/__main__.py": "d3472a6f854ce108e715ba3c54094283604a7c3fd9cdf823abbbf3a64d849d8a",
+    "services/voice-analysis/voice_analysis/aligner.py": "a78a6cd30b58a51045c9f8703099b38d386399e1a16208b5e75efdf721b94ee1",
+    "services/voice-analysis/voice_analysis/worker.py": "78cc7ce8e911e73e91489580553c96fc0813b996dfc44095a765b9de7d3a2555",
+    "services/voice-analysis/voice_analysis/protocol.py": "f089ab2f00fddf492797a6f5462c44b921d34540c70531f5ec16d67ddff97f07",
+    "services/voice-analysis/voice_analysis/prepare.py": "22aecc8942e96bd2b1eb6b1715b8e5bc2f2e41ece17d82ff43ef1b6b4d4e1a74",
+    "services/voice-analysis/voice_analysis/__main__.py": "1559b6f8fc24b440826cbae3d78947122b5105d638acb1695cc4d245f8b79bef",
+    "scripts/run-voice.ts": "85b18f39f9ec29d3e1aa4b9d34739aefbd1e4cac6e3260c616db75791c725271",
+    "apps/voice-web/src/call-session.ts": "51a50af2b402e3342044576c4f71344c607887819e0bfe98ef6f10d4522dcebc"
+  },
+  "repeatWhen": "Repeat the affected check when source/config/model/contract changes or a new failure/concern appears; documentation-only summaries do not invalidate unchanged audio runs.",
+  "documentChecks": [
+    {
+      "command": "python3 workflow/check_sdd.py KnowledgeBase/SDD/changes/natural-conversation",
+      "exitCode": 0
+    },
+    {
+      "command": "python3 workflow/check_sdd.py KnowledgeBase/SDD/changes/responsive-voice",
+      "exitCode": 0
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0
+    },
+    {
+      "command": "local Markdown link/whitespace check",
+      "files": 17,
+      "errors": []
+    }
+  ]
+}

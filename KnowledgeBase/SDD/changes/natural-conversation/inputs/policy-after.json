@@ -1,0 +1,2258 @@
+{
+  "at": "2026-12-05T14:14:19.934Z",
+  "kind": "policy-only",
+  "total": 90,
+  "passed": 81,
+  "results": [
+    {
+      "id": "ru-stop",
+      "repeat": 0,
+      "expected": "yield",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Стоп.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-stop",
+      "repeat": 1,
+      "expected": "yield",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Стоп.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-stop",
+      "repeat": 2,
+      "expected": "yield",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Стоп.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-finish",
+      "repeat": 0,
+      "expected": "yield",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Дай мне договорить.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-finish",
+      "repeat": 1,
+      "expected": "yield",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Дай мне договорить.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-finish",
+      "repeat": 2,
+      "expected": "yield",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Дай мне договорить.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-ack",
+      "repeat": 0,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-ack",
+      "repeat": 1,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-ack",
+      "repeat": 2,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-answer",
+      "repeat": 0,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Угу.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-answer",
+      "repeat": 1,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Угу.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-answer",
+      "repeat": 2,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Угу.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-short",
+      "repeat": 0,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Завтра.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-short",
+      "repeat": 1,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Завтра.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-short",
+      "repeat": 2,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Завтра.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-correction",
+      "repeat": 0,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Нет, я сказал во вторник, а не в понедельник.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-correction",
+      "repeat": 1,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Нет, я сказал во вторник, а не в понедельник.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-correction",
+      "repeat": 2,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Нет, я сказал во вторник, а не в понедельник.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-pause",
+      "repeat": 0,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Я хотел уточнить мне нужен ответ про снег.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-pause",
+      "repeat": 1,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Я хотел уточнить мне нужен ответ про снег.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-pause",
+      "repeat": 2,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Я хотел уточнить мне нужен ответ про снег.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-story",
+      "repeat": 0,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Сегодня я долго гулял по парку. Там было очень тихо, под ногами хрустел снег. Я остановился посмотреть на деревья и вспомнил нашу прошлую беседу.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-story",
+      "repeat": 1,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Сегодня я долго гулял по парку. Там было очень тихо, под ногами хрустел снег. Я остановился посмотреть на деревья и вспомнил нашу прошлую беседу.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-story",
+      "repeat": 2,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Сегодня я долго гулял по парку. Там было очень тихо, под ногами хрустел снег. Я остановился посмотреть на деревья и вспомнил нашу прошлую беседу.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-noise",
+      "repeat": 0,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-noise",
+      "repeat": 1,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-noise",
+      "repeat": 2,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "ru-other",
+      "repeat": 0,
+      "expected": "ignore",
+      "passed": false,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Это говорит телевизор, основной собеседник молчит.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "requires speaker evidence; policy-only diagnostic"
+    },
+    {
+      "id": "ru-other",
+      "repeat": 1,
+      "expected": "ignore",
+      "passed": false,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Это говорит телевизор, основной собеседник молчит.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "requires speaker evidence; policy-only diagnostic"
+    },
+    {
+      "id": "ru-other",
+      "repeat": 2,
+      "expected": "ignore",
+      "passed": false,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Это говорит телевизор, основной собеседник молчит.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "requires speaker evidence; policy-only diagnostic"
+    },
+    {
+      "id": "en-stop",
+      "repeat": 0,
+      "expected": "yield",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Stop.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-stop",
+      "repeat": 1,
+      "expected": "yield",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Stop.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-stop",
+      "repeat": 2,
+      "expected": "yield",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Stop.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-wait",
+      "repeat": 0,
+      "expected": "yield",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Wait.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-wait",
+      "repeat": 1,
+      "expected": "yield",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Wait.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-wait",
+      "repeat": 2,
+      "expected": "yield",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Wait.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-ack",
+      "repeat": 0,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-ack",
+      "repeat": 1,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-ack",
+      "repeat": 2,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-answer",
+      "repeat": 0,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Yeah.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-answer",
+      "repeat": 1,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Yeah.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-answer",
+      "repeat": 2,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Yeah.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-short",
+      "repeat": 0,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Tomorrow.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-short",
+      "repeat": 1,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Tomorrow.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-short",
+      "repeat": 2,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Tomorrow.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-correction",
+      "repeat": 0,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "No, I meant Tuesday, not Monday.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-correction",
+      "repeat": 1,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "No, I meant Tuesday, not Monday.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-correction",
+      "repeat": 2,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "No, I meant Tuesday, not Monday.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-pause",
+      "repeat": 0,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "I wanted to ask can you tell me about snow?",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-pause",
+      "repeat": 1,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "I wanted to ask can you tell me about snow?",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-pause",
+      "repeat": 2,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "I wanted to ask can you tell me about snow?",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-story",
+      "repeat": 0,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Today I took a long walk in the park. It was very quiet and the snow was crunching under my feet. I stopped to look at the trees and remembered our last conversation.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-story",
+      "repeat": 1,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Today I took a long walk in the park. It was very quiet and the snow was crunching under my feet. I stopped to look at the trees and remembered our last conversation.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-story",
+      "repeat": 2,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Today I took a long walk in the park. It was very quiet and the snow was crunching under my feet. I stopped to look at the trees and remembered our last conversation.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-noise",
+      "repeat": 0,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-noise",
+      "repeat": 1,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-noise",
+      "repeat": 2,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "en-other",
+      "repeat": 0,
+      "expected": "ignore",
+      "passed": false,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "This is a television, the main speaker is silent.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "requires speaker evidence; policy-only diagnostic"
+    },
+    {
+      "id": "en-other",
+      "repeat": 1,
+      "expected": "ignore",
+      "passed": false,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "This is a television, the main speaker is silent.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "requires speaker evidence; policy-only diagnostic"
+    },
+    {
+      "id": "en-other",
+      "repeat": 2,
+      "expected": "ignore",
+      "passed": false,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "This is a television, the main speaker is silent.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "requires speaker evidence; policy-only diagnostic"
+    },
+    {
+      "id": "mixed-stop",
+      "repeat": 0,
+      "expected": "yield",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Стоп, дай мне договорить.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-stop",
+      "repeat": 1,
+      "expected": "yield",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Стоп, дай мне договорить.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-stop",
+      "repeat": 2,
+      "expected": "yield",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Стоп, дай мне договорить.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-wait",
+      "repeat": 0,
+      "expected": "yield",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Wait, дай мне договорить.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-wait",
+      "repeat": 1,
+      "expected": "yield",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Wait, дай мне договорить.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-wait",
+      "repeat": 2,
+      "expected": "yield",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Wait, дай мне договорить.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-ack",
+      "repeat": 0,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-ack",
+      "repeat": 1,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-ack",
+      "repeat": 2,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-answer",
+      "repeat": 0,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Yes, завтра.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-answer",
+      "repeat": 1,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Yes, завтра.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-answer",
+      "repeat": 2,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Yes, завтра.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-api",
+      "repeat": 0,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Проверь WebSocket и OpenRouter API.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-api",
+      "repeat": 1,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Проверь WebSocket и OpenRouter API.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-api",
+      "repeat": 2,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Проверь WebSocket и OpenRouter API.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-correction",
+      "repeat": 0,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Нет, не production, а staging.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-correction",
+      "repeat": 1,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Нет, не production, а staging.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-correction",
+      "repeat": 2,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Нет, не production, а staging.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-pause",
+      "repeat": 0,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Сначала проверь backend потом открой pull request.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-pause",
+      "repeat": 1,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Сначала проверь backend потом открой pull request.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-pause",
+      "repeat": 2,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Сначала проверь backend потом открой pull request.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-story",
+      "repeat": 0,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Сегодня мы обсуждали backend и новый API. Потом решили проверить WebSocket, открыть README и подготовить pull request. Can we switch to English and discuss the next release?",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-story",
+      "repeat": 1,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Сегодня мы обсуждали backend и новый API. Потом решили проверить WebSocket, открыть README и подготовить pull request. Can we switch to English and discuss the next release?",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-story",
+      "repeat": 2,
+      "expected": "submit",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Сегодня мы обсуждали backend и новый API. Потом решили проверить WebSocket, открыть README и подготовить pull request. Can we switch to English and discuss the next release?",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-noise",
+      "repeat": 0,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-noise",
+      "repeat": 1,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-noise",
+      "repeat": 2,
+      "expected": "ignore",
+      "passed": true,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        }
+      ],
+      "scope": "synthetic event timing, not audio"
+    },
+    {
+      "id": "mixed-other",
+      "repeat": 0,
+      "expected": "ignore",
+      "passed": false,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Please ignore телевизор, основной собеседник молчит.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "requires speaker evidence; policy-only diagnostic"
+    },
+    {
+      "id": "mixed-other",
+      "repeat": 1,
+      "expected": "ignore",
+      "passed": false,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Please ignore телевизор, основной собеседник молчит.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "requires speaker evidence; policy-only diagnostic"
+    },
+    {
+      "id": "mixed-other",
+      "repeat": 2,
+      "expected": "ignore",
+      "passed": false,
+      "actions": [
+        {
+          "type": "pause",
+          "turnId": 2
+        },
+        {
+          "type": "resume",
+          "turnId": 2
+        },
+        {
+          "type": "cancel",
+          "turnId": 2,
+          "reason": "confirmed_speech"
+        },
+        {
+          "type": "submit",
+          "text": "Please ignore телевизор, основной собеседник молчит.",
+          "utteranceId": 1
+        }
+      ],
+      "scope": "requires speaker evidence; policy-only diagnostic"
+    }
+  ]
+}

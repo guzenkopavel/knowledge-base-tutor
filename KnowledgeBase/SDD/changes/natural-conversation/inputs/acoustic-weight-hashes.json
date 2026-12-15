@@ -1,0 +1,14 @@
+{
+  "NOTICE": "ba1e5e484ac8f8f9f1fb5de3c911ceda9776a3547ce0c33f9a4e07cdb98c8c67",
+  "README.md": "69e987bc82d941edd539ce14e2a5368bce5e6f2506f1e24266b7f94063b5d9bf",
+  ".gitattributes": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+  "pvad.onnx": "2114fd3c3fa87b560eaf4cad6a6e1a0a73aefba08da05521a27bfe2382ef4bdd",
+  "spkrec-ecapa-voxceleb/config.json": "15ff7afad09adec0936c31493a7397c13f855914f4579a8393fe82649778a664",
+  "spkrec-ecapa-voxceleb/label_encoder.txt": "e13c3a167bb4112685670ee896d20e2b565af16b3a4ceeaa8689fa4d22adb8b9",
+  "spkrec-ecapa-voxceleb/mean_var_norm_emb.ckpt": "cd70225b05b37be64fc5a95e24395d804231d43f74b2e1e5a513db7b69b34c33",
+  "spkrec-ecapa-voxceleb/label_encoder.ckpt": "e13c3a167bb4112685670ee896d20e2b565af16b3a4ceeaa8689fa4d22adb8b9",
+  "spkrec-ecapa-voxceleb/README.md": "00f58c3cbd7a7510de9374080da0e82a4c4e8f4df567f7338fe6efe108be705a",
+  "spkrec-ecapa-voxceleb/embedding_model.ckpt": "0575cb64845e6b9a10db9bcb74d5ac32b326b8dc90352671d345e2ee3d0126a2",
+  "spkrec-ecapa-voxceleb/classifier.ckpt": "fd9e3634fe68bd0a427c95e354c0c677374f62b3f434e45b78599950d860d535",
+  "spkrec-ecapa-voxceleb/hyperparams.yaml": "6034ae94473acc6700761a1bcc96b91f828df6d58e27f8ce7bcb923aaa53fdbc"
+}

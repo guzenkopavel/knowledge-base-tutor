@@ -1,0 +1,3914 @@
+{
+  "manifest": {
+    "voice": "Sulafat",
+    "model": "google/gemini-3.8-flash-lite-tts",
+    "fixtures": [
+      {
+        "id": "ru",
+        "text": "Зимой снег отражает солнечный свет. Отдельные снежинки состоят из маленьких кристаллов льда, а между ними остаётся воздух.",
+        "sha256": "5b20fee2b504837ce96118c59a5cf23a5976a2d9c30ab4e666b9e205dad47467"
+      },
+      {
+        "id": "en",
+        "text": "Fresh snow reflects the sunlight. Each snowflake is made of tiny ice crystals, with small pockets of air between them.",
+        "sha256": "056f3d5f4c21146589abb695757675a29544c39219a911e4cc6162e94dae488c"
+      },
+      {
+        "id": "mixed",
+        "text": "Сначала проверим backend и WebSocket. Then we can review the API, prepare a pull request и обсудить следующий релиз.",
+        "sha256": "da823322efe3d8983376aeb18475ee546648b66a6dd19200809d730ffd31c5a5"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "ru",
+      "attempt": 0,
+      "cut": 1.2,
+      "ms": 166,
+      "prefix": "Зимой снег",
+      "boundaryMs": 1040,
+      "uncertain": "отражает солнечный свет. Отдельные снежинки состоят из маленьких кристаллов льда, а между ними остаётся воздух.",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 2,
+      "status": "aligned",
+      "words": [
+        {
+          "word": " Зимой",
+          "start": 0.0,
+          "end": 0.66,
+          "probability": 0.8401796221733093
+        },
+        {
+          "word": " снег",
+          "start": 0.66,
+          "end": 1.04,
+          "probability": 0.8681785762310028
+        },
+        {
+          "word": " отражает",
+          "start": 1.04,
+          "end": 1.62,
+          "probability": 0.952785869439443
+        },
+        {
+          "word": " солнечный",
+          "start": 1.62,
+          "end": 2.24,
+          "probability": 0.9693525433540344
+        },
+        {
+          "word": " свет",
+          "start": 2.24,
+          "end": 2.48,
+          "probability": 0.9517273902893066
+        },
+        {
+          "word": ".",
+          "start": 2.48,
+          "end": 3.24,
+          "probability": 0.8462718725204468
+        },
+        {
+          "word": " Отдельные",
+          "start": 3.24,
+          "end": 3.68,
+          "probability": 0.7714988738298416
+        },
+        {
+          "word": " снежинки",
+          "start": 3.68,
+          "end": 4.14,
+          "probability": 0.9271191159884135
+        },
+        {
+          "word": " состоят",
+          "start": 4.14,
+          "end": 4.68,
+          "probability": 0.9142649173736572
+        },
+        {
+          "word": " из",
+          "start": 4.68,
+          "end": 4.84,
+          "probability": 0.9963852167129517
+        },
+        {
+          "word": " маленьких",
+          "start": 4.84,
+          "end": 5.28,
+          "probability": 0.9894878268241882
+        },
+        {
+          "word": " кристаллов",
+          "start": 5.28,
+          "end": 5.82,
+          "probability": 0.8429469466209412
+        },
+        {
+          "word": " льда",
+          "start": 5.82,
+          "end": 6.16,
+          "probability": 0.7891004284222921
+        },
+        {
+          "word": ",",
+          "start": 6.16,
+          "end": 6.58,
+          "probability": 0.8940231800079346
+        },
+        {
+          "word": " а",
+          "start": 6.58,
+          "end": 6.64,
+          "probability": 0.9360259175300598
+        },
+        {
+          "word": " между",
+          "start": 6.64,
+          "end": 6.88,
+          "probability": 0.9955660700798035
+        },
+        {
+          "word": " ними",
+          "start": 6.88,
+          "end": 7.16,
+          "probability": 0.9968693852424622
+        },
+        {
+          "word": " остаётся",
+          "start": 7.16,
+          "end": 7.66,
+          "probability": 0.6739897355437279
+        },
+        {
+          "word": " воздух",
+          "start": 7.66,
+          "end": 8.24,
+          "probability": 0.974634200334549
+        },
+        {
+          "word": ".",
+          "start": 8.24,
+          "end": 8.46,
+          "probability": 0.9605724215507507
+        }
+      ]
+    },
+    {
+      "id": "ru",
+      "attempt": 0,
+      "cut": 3.8,
+      "ms": 149,
+      "prefix": "Зимой снег отражает солнечный свет. Отдельные",
+      "boundaryMs": 3680,
+      "uncertain": "снежинки состоят из маленьких кристаллов льда, а между ними остаётся воздух.",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 6,
+      "status": "aligned",
+      "words": [
+        {
+          "word": " Зимой",
+          "start": 0.0,
+          "end": 0.66,
+          "probability": 0.8401796221733093
+        },
+        {
+          "word": " снег",
+          "start": 0.66,
+          "end": 1.04,
+          "probability": 0.8681785762310028
+        },
+        {
+          "word": " отражает",
+          "start": 1.04,
+          "end": 1.62,
+          "probability": 0.952785869439443
+        },
+        {
+          "word": " солнечный",
+          "start": 1.62,
+          "end": 2.24,
+          "probability": 0.9693525433540344
+        },
+        {
+          "word": " свет",
+          "start": 2.24,
+          "end": 2.48,
+          "probability": 0.9517273902893066
+        },
+        {
+          "word": ".",
+          "start": 2.48,
+          "end": 3.24,
+          "probability": 0.8462718725204468
+        },
+        {
+          "word": " Отдельные",
+          "start": 3.24,
+          "end": 3.68,
+          "probability": 0.7714988738298416
+        },
+        {
+          "word": " снежинки",
+          "start": 3.68,
+          "end": 4.14,
+          "probability": 0.9271191159884135
+        },
+        {
+          "word": " состоят",
+          "start": 4.14,
+          "end": 4.68,
+          "probability": 0.9142649173736572
+        },
+        {
+          "word": " из",
+          "start": 4.68,
+          "end": 4.84,
+          "probability": 0.9963852167129517
+        },
+        {
+          "word": " маленьких",
+          "start": 4.84,
+          "end": 5.28,
+          "probability": 0.9894878268241882
+        },
+        {
+          "word": " кристаллов",
+          "start": 5.28,
+          "end": 5.82,
+          "probability": 0.8429469466209412
+        },
+        {
+          "word": " льда",
+          "start": 5.82,
+          "end": 6.16,
+          "probability": 0.7891004284222921
+        },
+        {
+          "word": ",",
+          "start": 6.16,
+          "end": 6.58,
+          "probability": 0.8940231800079346
+        },
+        {
+          "word": " а",
+          "start": 6.58,
+          "end": 6.64,
+          "probability": 0.9360259175300598
+        },
+        {
+          "word": " между",
+          "start": 6.64,
+          "end": 6.88,
+          "probability": 0.9955660700798035
+        },
+        {
+          "word": " ними",
+          "start": 6.88,
+          "end": 7.16,
+          "probability": 0.9968693852424622
+        },
+        {
+          "word": " остаётся",
+          "start": 7.16,
+          "end": 7.66,
+          "probability": 0.6739897355437279
+        },
+        {
+          "word": " воздух",
+          "start": 7.66,
+          "end": 8.24,
+          "probability": 0.974634200334549
+        },
+        {
+          "word": ".",
+          "start": 8.24,
+          "end": 8.46,
+          "probability": 0.9605724215507507
+        }
+      ]
+    },
+    {
+      "id": "ru",
+      "attempt": 0,
+      "cut": 6.6,
+      "ms": 146,
+      "prefix": "Зимой снег отражает солнечный свет. Отдельные снежинки состоят из маленьких кристаллов льда",
+      "boundaryMs": 6160,
+      "uncertain": ", а между ними остаётся воздух.",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 12,
+      "status": "aligned",
+      "words": [
+        {
+          "word": " Зимой",
+          "start": 0.0,
+          "end": 0.66,
+          "probability": 0.8401796221733093
+        },
+        {
+          "word": " снег",
+          "start": 0.66,
+          "end": 1.04,
+          "probability": 0.8681785762310028
+        },
+        {
+          "word": " отражает",
+          "start": 1.04,
+          "end": 1.62,
+          "probability": 0.952785869439443
+        },
+        {
+          "word": " солнечный",
+          "start": 1.62,
+          "end": 2.24,
+          "probability": 0.9693525433540344
+        },
+        {
+          "word": " свет",
+          "start": 2.24,
+          "end": 2.48,
+          "probability": 0.9517273902893066
+        },
+        {
+          "word": ".",
+          "start": 2.48,
+          "end": 3.24,
+          "probability": 0.8462718725204468
+        },
+        {
+          "word": " Отдельные",
+          "start": 3.24,
+          "end": 3.68,
+          "probability": 0.7714988738298416
+        },
+        {
+          "word": " снежинки",
+          "start": 3.68,
+          "end": 4.14,
+          "probability": 0.9271191159884135
+        },
+        {
+          "word": " состоят",
+          "start": 4.14,
+          "end": 4.68,
+          "probability": 0.9142649173736572
+        },
+        {
+          "word": " из",
+          "start": 4.68,
+          "end": 4.84,
+          "probability": 0.9963852167129517
+        },
+        {
+          "word": " маленьких",
+          "start": 4.84,
+          "end": 5.28,
+          "probability": 0.9894878268241882
+        },
+        {
+          "word": " кристаллов",
+          "start": 5.28,
+          "end": 5.82,
+          "probability": 0.8429469466209412
+        },
+        {
+          "word": " льда",
+          "start": 5.82,
+          "end": 6.16,
+          "probability": 0.7891004284222921
+        },
+        {
+          "word": ",",
+          "start": 6.16,
+          "end": 6.58,
+          "probability": 0.8940231800079346
+        },
+        {
+          "word": " а",
+          "start": 6.58,
+          "end": 6.64,
+          "probability": 0.9360259175300598
+        },
+        {
+          "word": " между",
+          "start": 6.64,
+          "end": 6.88,
+          "probability": 0.9955660700798035
+        },
+        {
+          "word": " ними",
+          "start": 6.88,
+          "end": 7.16,
+          "probability": 0.9968693852424622
+        },
+        {
+          "word": " остаётся",
+          "start": 7.16,
+          "end": 7.66,
+          "probability": 0.6739897355437279
+        },
+        {
+          "word": " воздух",
+          "start": 7.66,
+          "end": 8.24,
+          "probability": 0.974634200334549
+        },
+        {
+          "word": ".",
+          "start": 8.24,
+          "end": 8.46,
+          "probability": 0.9605724215507507
+        }
+      ]
+    },
+    {
+      "id": "ru",
+      "attempt": 1,
+      "cut": 1.2,
+      "ms": 144,
+      "prefix": "Зимой снег",
+      "boundaryMs": 1040,
+      "uncertain": "отражает солнечный свет. Отдельные снежинки состоят из маленьких кристаллов льда, а между ними остаётся воздух.",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 2,
+      "status": "aligned",
+      "words": [
+        {
+          "word": " Зимой",
+          "start": 0.0,
+          "end": 0.66,
+          "probability": 0.8401796221733093
+        },
+        {
+          "word": " снег",
+          "start": 0.66,
+          "end": 1.04,
+          "probability": 0.8681785762310028
+        },
+        {
+          "word": " отражает",
+          "start": 1.04,
+          "end": 1.62,
+          "probability": 0.952785869439443
+        },
+        {
+          "word": " солнечный",
+          "start": 1.62,
+          "end": 2.24,
+          "probability": 0.9693525433540344
+        },
+        {
+          "word": " свет",
+          "start": 2.24,
+          "end": 2.48,
+          "probability": 0.9517273902893066
+        },
+        {
+          "word": ".",
+          "start": 2.48,
+          "end": 3.24,
+          "probability": 0.8462718725204468
+        },
+        {
+          "word": " Отдельные",
+          "start": 3.24,
+          "end": 3.68,
+          "probability": 0.7714988738298416
+        },
+        {
+          "word": " снежинки",
+          "start": 3.68,
+          "end": 4.14,
+          "probability": 0.9271191159884135
+        },
+        {
+          "word": " состоят",
+          "start": 4.14,
+          "end": 4.68,
+          "probability": 0.9142649173736572
+        },
+        {
+          "word": " из",
+          "start": 4.68,
+          "end": 4.84,
+          "probability": 0.9963852167129517
+        },
+        {
+          "word": " маленьких",
+          "start": 4.84,
+          "end": 5.28,
+          "probability": 0.9894878268241882
+        },
+        {
+          "word": " кристаллов",
+          "start": 5.28,
+          "end": 5.82,
+          "probability": 0.8429469466209412
+        },
+        {
+          "word": " льда",
+          "start": 5.82,
+          "end": 6.16,
+          "probability": 0.7891004284222921
+        },
+        {
+          "word": ",",
+          "start": 6.16,
+          "end": 6.58,
+          "probability": 0.8940231800079346
+        },
+        {
+          "word": " а",
+          "start": 6.58,
+          "end": 6.64,
+          "probability": 0.9360259175300598
+        },
+        {
+          "word": " между",
+          "start": 6.64,
+          "end": 6.88,
+          "probability": 0.9955660700798035
+        },
+        {
+          "word": " ними",
+          "start": 6.88,
+          "end": 7.16,
+          "probability": 0.9968693852424622
+        },
+        {
+          "word": " остаётся",
+          "start": 7.16,
+          "end": 7.66,
+          "probability": 0.6739897355437279
+        },
+        {
+          "word": " воздух",
+          "start": 7.66,
+          "end": 8.24,
+          "probability": 0.974634200334549
+        },
+        {
+          "word": ".",
+          "start": 8.24,
+          "end": 8.46,
+          "probability": 0.9605724215507507
+        }
+      ]
+    },
+    {
+      "id": "ru",
+      "attempt": 1,
+      "cut": 3.8,
+      "ms": 147,
+      "prefix": "Зимой снег отражает солнечный свет. Отдельные",
+      "boundaryMs": 3680,
+      "uncertain": "снежинки состоят из маленьких кристаллов льда, а между ними остаётся воздух.",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 6,
+      "status": "aligned",
+      "words": [
+        {
+          "word": " Зимой",
+          "start": 0.0,
+          "end": 0.66,
+          "probability": 0.8401796221733093
+        },
+        {
+          "word": " снег",
+          "start": 0.66,
+          "end": 1.04,
+          "probability": 0.8681785762310028
+        },
+        {
+          "word": " отражает",
+          "start": 1.04,
+          "end": 1.62,
+          "probability": 0.952785869439443
+        },
+        {
+          "word": " солнечный",
+          "start": 1.62,
+          "end": 2.24,
+          "probability": 0.9693525433540344
+        },
+        {
+          "word": " свет",
+          "start": 2.24,
+          "end": 2.48,
+          "probability": 0.9517273902893066
+        },
+        {
+          "word": ".",
+          "start": 2.48,
+          "end": 3.24,
+          "probability": 0.8462718725204468
+        },
+        {
+          "word": " Отдельные",
+          "start": 3.24,
+          "end": 3.68,
+          "probability": 0.7714988738298416
+        },
+        {
+          "word": " снежинки",
+          "start": 3.68,
+          "end": 4.14,
+          "probability": 0.9271191159884135
+        },
+        {
+          "word": " состоят",
+          "start": 4.14,
+          "end": 4.68,
+          "probability": 0.9142649173736572
+        },
+        {
+          "word": " из",
+          "start": 4.68,
+          "end": 4.84,
+          "probability": 0.9963852167129517
+        },
+        {
+          "word": " маленьких",
+          "start": 4.84,
+          "end": 5.28,
+          "probability": 0.9894878268241882
+        },
+        {
+          "word": " кристаллов",
+          "start": 5.28,
+          "end": 5.82,
+          "probability": 0.8429469466209412
+        },
+        {
+          "word": " льда",
+          "start": 5.82,
+          "end": 6.16,
+          "probability": 0.7891004284222921
+        },
+        {
+          "word": ",",
+          "start": 6.16,
+          "end": 6.58,
+          "probability": 0.8940231800079346
+        },
+        {
+          "word": " а",
+          "start": 6.58,
+          "end": 6.64,
+          "probability": 0.9360259175300598
+        },
+        {
+          "word": " между",
+          "start": 6.64,
+          "end": 6.88,
+          "probability": 0.9955660700798035
+        },
+        {
+          "word": " ними",
+          "start": 6.88,
+          "end": 7.16,
+          "probability": 0.9968693852424622
+        },
+        {
+          "word": " остаётся",
+          "start": 7.16,
+          "end": 7.66,
+          "probability": 0.6739897355437279
+        },
+        {
+          "word": " воздух",
+          "start": 7.66,
+          "end": 8.24,
+          "probability": 0.974634200334549
+        },
+        {
+          "word": ".",
+          "start": 8.24,
+          "end": 8.46,
+          "probability": 0.9605724215507507
+        }
+      ]
+    },
+    {
+      "id": "ru",
+      "attempt": 1,
+      "cut": 6.6,
+      "ms": 148,
+      "prefix": "Зимой снег отражает солнечный свет. Отдельные снежинки состоят из маленьких кристаллов льда",
+      "boundaryMs": 6160,
+      "uncertain": ", а между ними остаётся воздух.",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 12,
+      "status": "aligned",
+      "words": [
+        {
+          "word": " Зимой",
+          "start": 0.0,
+          "end": 0.66,
+          "probability": 0.8401796221733093
+        },
+        {
+          "word": " снег",
+          "start": 0.66,
+          "end": 1.04,
+          "probability": 0.8681785762310028
+        },
+        {
+          "word": " отражает",
+          "start": 1.04,
+          "end": 1.62,
+          "probability": 0.952785869439443
+        },
+        {
+          "word": " солнечный",
+          "start": 1.62,
+          "end": 2.24,
+          "probability": 0.9693525433540344
+        },
+        {
+          "word": " свет",
+          "start": 2.24,
+          "end": 2.48,
+          "probability": 0.9517273902893066
+        },
+        {
+          "word": ".",
+          "start": 2.48,
+          "end": 3.24,
+          "probability": 0.8462718725204468
+        },
+        {
+          "word": " Отдельные",
+          "start": 3.24,
+          "end": 3.68,
+          "probability": 0.7714988738298416
+        },
+        {
+          "word": " снежинки",
+          "start": 3.68,
+          "end": 4.14,
+          "probability": 0.9271191159884135
+        },
+        {
+          "word": " состоят",
+          "start": 4.14,
+          "end": 4.68,
+          "probability": 0.9142649173736572
+        },
+        {
+          "word": " из",
+          "start": 4.68,
+          "end": 4.84,
+          "probability": 0.9963852167129517
+        },
+        {
+          "word": " маленьких",
+          "start": 4.84,
+          "end": 5.28,
+          "probability": 0.9894878268241882
+        },
+        {
+          "word": " кристаллов",
+          "start": 5.28,
+          "end": 5.82,
+          "probability": 0.8429469466209412
+        },
+        {
+          "word": " льда",
+          "start": 5.82,
+          "end": 6.16,
+          "probability": 0.7891004284222921
+        },
+        {
+          "word": ",",
+          "start": 6.16,
+          "end": 6.58,
+          "probability": 0.8940231800079346
+        },
+        {
+          "word": " а",
+          "start": 6.58,
+          "end": 6.64,
+          "probability": 0.9360259175300598
+        },
+        {
+          "word": " между",
+          "start": 6.64,
+          "end": 6.88,
+          "probability": 0.9955660700798035
+        },
+        {
+          "word": " ними",
+          "start": 6.88,
+          "end": 7.16,
+          "probability": 0.9968693852424622
+        },
+        {
+          "word": " остаётся",
+          "start": 7.16,
+          "end": 7.66,
+          "probability": 0.6739897355437279
+        },
+        {
+          "word": " воздух",
+          "start": 7.66,
+          "end": 8.24,
+          "probability": 0.974634200334549
+        },
+        {
+          "word": ".",
+          "start": 8.24,
+          "end": 8.46,
+          "probability": 0.9605724215507507
+        }
+      ]
+    },
+    {
+      "id": "ru",
+      "attempt": 2,
+      "cut": 1.2,
+      "ms": 147,
+      "prefix": "Зимой снег",
+      "boundaryMs": 1040,
+      "uncertain": "отражает солнечный свет. Отдельные снежинки состоят из маленьких кристаллов льда, а между ними остаётся воздух.",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 2,
+      "status": "aligned",
+      "words": [
+        {
+          "word": " Зимой",
+          "start": 0.0,
+          "end": 0.66,
+          "probability": 0.8401796221733093
+        },
+        {
+          "word": " снег",
+          "start": 0.66,
+          "end": 1.04,
+          "probability": 0.8681785762310028
+        },
+        {
+          "word": " отражает",
+          "start": 1.04,
+          "end": 1.62,
+          "probability": 0.952785869439443
+        },
+        {
+          "word": " солнечный",
+          "start": 1.62,
+          "end": 2.24,
+          "probability": 0.9693525433540344
+        },
+        {
+          "word": " свет",
+          "start": 2.24,
+          "end": 2.48,
+          "probability": 0.9517273902893066
+        },
+        {
+          "word": ".",
+          "start": 2.48,
+          "end": 3.24,
+          "probability": 0.8462718725204468
+        },
+        {
+          "word": " Отдельные",
+          "start": 3.24,
+          "end": 3.68,
+          "probability": 0.7714988738298416
+        },
+        {
+          "word": " снежинки",
+          "start": 3.68,
+          "end": 4.14,
+          "probability": 0.9271191159884135
+        },
+        {
+          "word": " состоят",
+          "start": 4.14,
+          "end": 4.68,
+          "probability": 0.9142649173736572
+        },
+        {
+          "word": " из",
+          "start": 4.68,
+          "end": 4.84,
+          "probability": 0.9963852167129517
+        },
+        {
+          "word": " маленьких",
+          "start": 4.84,
+          "end": 5.28,
+          "probability": 0.9894878268241882
+        },
+        {
+          "word": " кристаллов",
+          "start": 5.28,
+          "end": 5.82,
+          "probability": 0.8429469466209412
+        },
+        {
+          "word": " льда",
+          "start": 5.82,
+          "end": 6.16,
+          "probability": 0.7891004284222921
+        },
+        {
+          "word": ",",
+          "start": 6.16,
+          "end": 6.58,
+          "probability": 0.8940231800079346
+        },
+        {
+          "word": " а",
+          "start": 6.58,
+          "end": 6.64,
+          "probability": 0.9360259175300598
+        },
+        {
+          "word": " между",
+          "start": 6.64,
+          "end": 6.88,
+          "probability": 0.9955660700798035
+        },
+        {
+          "word": " ними",
+          "start": 6.88,
+          "end": 7.16,
+          "probability": 0.9968693852424622
+        },
+        {
+          "word": " остаётся",
+          "start": 7.16,
+          "end": 7.66,
+          "probability": 0.6739897355437279
+        },
+        {
+          "word": " воздух",
+          "start": 7.66,
+          "end": 8.24,
+          "probability": 0.974634200334549
+        },
+        {
+          "word": ".",
+          "start": 8.24,
+          "end": 8.46,
+          "probability": 0.9605724215507507
+        }
+      ]
+    },
+    {
+      "id": "ru",
+      "attempt": 2,
+      "cut": 3.8,
+      "ms": 145,
+      "prefix": "Зимой снег отражает солнечный свет. Отдельные",
+      "boundaryMs": 3680,
+      "uncertain": "снежинки состоят из маленьких кристаллов льда, а между ними остаётся воздух.",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 6,
+      "status": "aligned",
+      "words": [
+        {
+          "word": " Зимой",
+          "start": 0.0,
+          "end": 0.66,
+          "probability": 0.8401796221733093
+        },
+        {
+          "word": " снег",
+          "start": 0.66,
+          "end": 1.04,
+          "probability": 0.8681785762310028
+        },
+        {
+          "word": " отражает",
+          "start": 1.04,
+          "end": 1.62,
+          "probability": 0.952785869439443
+        },
+        {
+          "word": " солнечный",
+          "start": 1.62,
+          "end": 2.24,
+          "probability": 0.9693525433540344
+        },
+        {
+          "word": " свет",
+          "start": 2.24,
+          "end": 2.48,
+          "probability": 0.9517273902893066
+        },
+        {
+          "word": ".",
+          "start": 2.48,
+          "end": 3.24,
+          "probability": 0.8462718725204468
+        },
+        {
+          "word": " Отдельные",
+          "start": 3.24,
+          "end": 3.68,
+          "probability": 0.7714988738298416
+        },
+        {
+          "word": " снежинки",
+          "start": 3.68,
+          "end": 4.14,
+          "probability": 0.9271191159884135
+        },
+        {
+          "word": " состоят",
+          "start": 4.14,
+          "end": 4.68,
+          "probability": 0.9142649173736572
+        },
+        {
+          "word": " из",
+          "start": 4.68,
+          "end": 4.84,
+          "probability": 0.9963852167129517
+        },
+        {
+          "word": " маленьких",
+          "start": 4.84,
+          "end": 5.28,
+          "probability": 0.9894878268241882
+        },
+        {
+          "word": " кристаллов",
+          "start": 5.28,
+          "end": 5.82,
+          "probability": 0.8429469466209412
+        },
+        {
+          "word": " льда",
+          "start": 5.82,
+          "end": 6.16,
+          "probability": 0.7891004284222921
+        },
+        {
+          "word": ",",
+          "start": 6.16,
+          "end": 6.58,
+          "probability": 0.8940231800079346
+        },
+        {
+          "word": " а",
+          "start": 6.58,
+          "end": 6.64,
+          "probability": 0.9360259175300598
+        },
+        {
+          "word": " между",
+          "start": 6.64,
+          "end": 6.88,
+          "probability": 0.9955660700798035
+        },
+        {
+          "word": " ними",
+          "start": 6.88,
+          "end": 7.16,
+          "probability": 0.9968693852424622
+        },
+        {
+          "word": " остаётся",
+          "start": 7.16,
+          "end": 7.66,
+          "probability": 0.6739897355437279
+        },
+        {
+          "word": " воздух",
+          "start": 7.66,
+          "end": 8.24,
+          "probability": 0.974634200334549
+        },
+        {
+          "word": ".",
+          "start": 8.24,
+          "end": 8.46,
+          "probability": 0.9605724215507507
+        }
+      ]
+    },
+    {
+      "id": "ru",
+      "attempt": 2,
+      "cut": 6.6,
+      "ms": 146,
+      "prefix": "Зимой снег отражает солнечный свет. Отдельные снежинки состоят из маленьких кристаллов льда",
+      "boundaryMs": 6160,
+      "uncertain": ", а между ними остаётся воздух.",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 12,
+      "status": "aligned",
+      "words": [
+        {
+          "word": " Зимой",
+          "start": 0.0,
+          "end": 0.66,
+          "probability": 0.8401796221733093
+        },
+        {
+          "word": " снег",
+          "start": 0.66,
+          "end": 1.04,
+          "probability": 0.8681785762310028
+        },
+        {
+          "word": " отражает",
+          "start": 1.04,
+          "end": 1.62,
+          "probability": 0.952785869439443
+        },
+        {
+          "word": " солнечный",
+          "start": 1.62,
+          "end": 2.24,
+          "probability": 0.9693525433540344
+        },
+        {
+          "word": " свет",
+          "start": 2.24,
+          "end": 2.48,
+          "probability": 0.9517273902893066
+        },
+        {
+          "word": ".",
+          "start": 2.48,
+          "end": 3.24,
+          "probability": 0.8462718725204468
+        },
+        {
+          "word": " Отдельные",
+          "start": 3.24,
+          "end": 3.68,
+          "probability": 0.7714988738298416
+        },
+        {
+          "word": " снежинки",
+          "start": 3.68,
+          "end": 4.14,
+          "probability": 0.9271191159884135
+        },
+        {
+          "word": " состоят",
+          "start": 4.14,
+          "end": 4.68,
+          "probability": 0.9142649173736572
+        },
+        {
+          "word": " из",
+          "start": 4.68,
+          "end": 4.84,
+          "probability": 0.9963852167129517
+        },
+        {
+          "word": " маленьких",
+          "start": 4.84,
+          "end": 5.28,
+          "probability": 0.9894878268241882
+        },
+        {
+          "word": " кристаллов",
+          "start": 5.28,
+          "end": 5.82,
+          "probability": 0.8429469466209412
+        },
+        {
+          "word": " льда",
+          "start": 5.82,
+          "end": 6.16,
+          "probability": 0.7891004284222921
+        },
+        {
+          "word": ",",
+          "start": 6.16,
+          "end": 6.58,
+          "probability": 0.8940231800079346
+        },
+        {
+          "word": " а",
+          "start": 6.58,
+          "end": 6.64,
+          "probability": 0.9360259175300598
+        },
+        {
+          "word": " между",
+          "start": 6.64,
+          "end": 6.88,
+          "probability": 0.9955660700798035
+        },
+        {
+          "word": " ними",
+          "start": 6.88,
+          "end": 7.16,
+          "probability": 0.9968693852424622
+        },
+        {
+          "word": " остаётся",
+          "start": 7.16,
+          "end": 7.66,
+          "probability": 0.6739897355437279
+        },
+        {
+          "word": " воздух",
+          "start": 7.66,
+          "end": 8.24,
+          "probability": 0.974634200334549
+        },
+        {
+          "word": ".",
+          "start": 8.24,
+          "end": 8.46,
+          "probability": 0.9605724215507507
+        }
+      ]
+    },
+    {
+      "id": "en",
+      "attempt": 0,
+      "cut": 1.2,
+      "ms": 133,
+      "prefix": "Fresh snow",
+      "boundaryMs": 880,
+      "uncertain": "reflects the sunlight. Each snowflake is made of tiny ice crystals, with small pockets of air between them.",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 2,
+      "status": "aligned",
+      "words": [
+        {
+          "word": " Fresh",
+          "start": 0.0,
+          "end": 0.52,
+          "probability": 0.8190123438835144
+        },
+        {
+          "word": " snow",
+          "start": 0.52,
+          "end": 0.88,
+          "probability": 0.9396265149116516
+        },
+        {
+          "word": " reflects",
+          "start": 0.88,
+          "end": 1.4,
+          "probability": 0.9930440783500671
+        },
+        {
+          "word": " the",
+          "start": 1.4,
+          "end": 1.74,
+          "probability": 0.0013121813560132978
+        },
+        {
+          "word": " sunlight",
+          "start": 1.74,
+          "end": 2.12,
+          "probability": 0.9707345962524414
+        },
+        {
+          "word": ".",
+          "start": 2.12,
+          "end": 2.7,
+          "probability": 0.6670364141464233
+        },
+        {
+          "word": " Each",
+          "start": 2.7,
+          "end": 3.02,
+          "probability": 0.9945801496505737
+        },
+        {
+          "word": " snowflake",
+          "start": 3.02,
+          "end": 3.76,
+          "probability": 0.9852525293827057
+        },
+        {
+          "word": " is",
+          "start": 3.76,
+          "end": 3.9,
+          "probability": 0.9981702566146851
+        },
+        {
+          "word": " made",
+          "start": 3.9,
+          "end": 4.08,
+          "probability": 0.9986591339111328
+        },
+        {
+          "word": " of",
+          "start": 4.08,
+          "end": 4.26,
+          "probability": 0.9964849948883057
+        },
+        {
+          "word": " tiny",
+          "start": 4.26,
+          "end": 4.74,
+          "probability": 0.32914022022547823
+        },
+        {
+          "word": " ice",
+          "start": 4.74,
+          "end": 5.08,
+          "probability": 0.9329728484153748
+        },
+        {
+          "word": " crystals",
+          "start": 5.08,
+          "end": 5.5,
+          "probability": 0.9934394955635071
+        },
+        {
+          "word": ",",
+          "start": 5.5,
+          "end": 5.96,
+          "probability": 0.3576546013355255
+        },
+        {
+          "word": " with",
+          "start": 5.96,
+          "end": 6.16,
+          "probability": 0.9687176942825317
+        },
+        {
+          "word": " small",
+          "start": 6.16,
+          "end": 6.52,
+          "probability": 0.9926871061325073
+        },
+        {
+          "word": " pockets",
+          "start": 6.52,
+          "end": 6.9,
+          "probability": 0.9949125051498413
+        },
+        {
+          "word": " of",
+          "start": 6.9,
+          "end": 7.1,
+          "probability": 0.992929995059967
+        },
+        {
+          "word": " air",
+          "start": 7.1,
+          "end": 7.24,
+          "probability": 0.9846184849739075
+        },
+        {
+          "word": " between",
+          "start": 7.24,
+          "end": 7.56,
+          "probability": 0.9803652763366699
+        },
+        {
+          "word": " them",
+          "start": 7.56,
+          "end": 7.78,
+          "probability": 0.016894780172151513
+        },
+        {
+          "word": ".",
+          "start": 7.78,
+          "end": 8.14,
+          "probability": 0.9417568445205688
+        }
+      ]
+    },
+    {
+      "id": "en",
+      "attempt": 0,
+      "cut": 3.8,
+      "ms": 134,
+      "prefix": "Fresh snow reflects",
+      "boundaryMs": 1400,
+      "uncertain": "the sunlight. Each snowflake is made of tiny ice crystals, with small pockets of air between them.",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 3,
+      "status": "aligned",
+      "words": [
+        {
+          "word": " Fresh",
+          "start": 0.0,
+          "end": 0.52,
+          "probability": 0.8190123438835144
+        },
+        {
+          "word": " snow",
+          "start": 0.52,
+          "end": 0.88,
+          "probability": 0.9396265149116516
+        },
+        {
+          "word": " reflects",
+          "start": 0.88,
+          "end": 1.4,
+          "probability": 0.9930440783500671
+        },
+        {
+          "word": " the",
+          "start": 1.4,
+          "end": 1.74,
+          "probability": 0.0013121813560132978
+        },
+        {
+          "word": " sunlight",
+          "start": 1.74,
+          "end": 2.12,
+          "probability": 0.9707345962524414
+        },
+        {
+          "word": ".",
+          "start": 2.12,
+          "end": 2.7,
+          "probability": 0.6670364141464233
+        },
+        {
+          "word": " Each",
+          "start": 2.7,
+          "end": 3.02,
+          "probability": 0.9945801496505737
+        },
+        {
+          "word": " snowflake",
+          "start": 3.02,
+          "end": 3.76,
+          "probability": 0.9852525293827057
+        },
+        {
+          "word": " is",
+          "start": 3.76,
+          "end": 3.9,
+          "probability": 0.9981702566146851
+        },
+        {
+          "word": " made",
+          "start": 3.9,
+          "end": 4.08,
+          "probability": 0.9986591339111328
+        },
+        {
+          "word": " of",
+          "start": 4.08,
+          "end": 4.26,
+          "probability": 0.9964849948883057
+        },
+        {
+          "word": " tiny",
+          "start": 4.26,
+          "end": 4.74,
+          "probability": 0.32914022022547823
+        },
+        {
+          "word": " ice",
+          "start": 4.74,
+          "end": 5.08,
+          "probability": 0.9329728484153748
+        },
+        {
+          "word": " crystals",
+          "start": 5.08,
+          "end": 5.5,
+          "probability": 0.9934394955635071
+        },
+        {
+          "word": ",",
+          "start": 5.5,
+          "end": 5.96,
+          "probability": 0.3576546013355255
+        },
+        {
+          "word": " with",
+          "start": 5.96,
+          "end": 6.16,
+          "probability": 0.9687176942825317
+        },
+        {
+          "word": " small",
+          "start": 6.16,
+          "end": 6.52,
+          "probability": 0.9926871061325073
+        },
+        {
+          "word": " pockets",
+          "start": 6.52,
+          "end": 6.9,
+          "probability": 0.9949125051498413
+        },
+        {
+          "word": " of",
+          "start": 6.9,
+          "end": 7.1,
+          "probability": 0.992929995059967
+        },
+        {
+          "word": " air",
+          "start": 7.1,
+          "end": 7.24,
+          "probability": 0.9846184849739075
+        },
+        {
+          "word": " between",
+          "start": 7.24,
+          "end": 7.56,
+          "probability": 0.9803652763366699
+        },
+        {
+          "word": " them",
+          "start": 7.56,
+          "end": 7.78,
+          "probability": 0.016894780172151513
+        },
+        {
+          "word": ".",
+          "start": 7.78,
+          "end": 8.14,
+          "probability": 0.9417568445205688
+        }
+      ]
+    },
+    {
+      "id": "en",
+      "attempt": 0,
+      "cut": 6.6,
+      "ms": 138,
+      "prefix": "Fresh snow reflects",
+      "boundaryMs": 1400,
+      "uncertain": "the sunlight. Each snowflake is made of tiny ice crystals, with small pockets of air between them.",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 3,
+      "status": "aligned",
+      "words": [
+        {
+          "word": " Fresh",
+          "start": 0.0,
+          "end": 0.52,
+          "probability": 0.8190123438835144
+        },
+        {
+          "word": " snow",
+          "start": 0.52,
+          "end": 0.88,
+          "probability": 0.9396265149116516
+        },
+        {
+          "word": " reflects",
+          "start": 0.88,
+          "end": 1.4,
+          "probability": 0.9930440783500671
+        },
+        {
+          "word": " the",
+          "start": 1.4,
+          "end": 1.74,
+          "probability": 0.0013121813560132978
+        },
+        {
+          "word": " sunlight",
+          "start": 1.74,
+          "end": 2.12,
+          "probability": 0.9707345962524414
+        },
+        {
+          "word": ".",
+          "start": 2.12,
+          "end": 2.7,
+          "probability": 0.6670364141464233
+        },
+        {
+          "word": " Each",
+          "start": 2.7,
+          "end": 3.02,
+          "probability": 0.9945801496505737
+        },
+        {
+          "word": " snowflake",
+          "start": 3.02,
+          "end": 3.76,
+          "probability": 0.9852525293827057
+        },
+        {
+          "word": " is",
+          "start": 3.76,
+          "end": 3.9,
+          "probability": 0.9981702566146851
+        },
+        {
+          "word": " made",
+          "start": 3.9,
+          "end": 4.08,
+          "probability": 0.9986591339111328
+        },
+        {
+          "word": " of",
+          "start": 4.08,
+          "end": 4.26,
+          "probability": 0.9964849948883057
+        },
+        {
+          "word": " tiny",
+          "start": 4.26,
+          "end": 4.74,
+          "probability": 0.32914022022547823
+        },
+        {
+          "word": " ice",
+          "start": 4.74,
+          "end": 5.08,
+          "probability": 0.9329728484153748
+        },
+        {
+          "word": " crystals",
+          "start": 5.08,
+          "end": 5.5,
+          "probability": 0.9934394955635071
+        },
+        {
+          "word": ",",
+          "start": 5.5,
+          "end": 5.96,
+          "probability": 0.3576546013355255
+        },
+        {
+          "word": " with",
+          "start": 5.96,
+          "end": 6.16,
+          "probability": 0.9687176942825317
+        },
+        {
+          "word": " small",
+          "start": 6.16,
+          "end": 6.52,
+          "probability": 0.9926871061325073
+        },
+        {
+          "word": " pockets",
+          "start": 6.52,
+          "end": 6.9,
+          "probability": 0.9949125051498413
+        },
+        {
+          "word": " of",
+          "start": 6.9,
+          "end": 7.1,
+          "probability": 0.992929995059967
+        },
+        {
+          "word": " air",
+          "start": 7.1,
+          "end": 7.24,
+          "probability": 0.9846184849739075
+        },
+        {
+          "word": " between",
+          "start": 7.24,
+          "end": 7.56,
+          "probability": 0.9803652763366699
+        },
+        {
+          "word": " them",
+          "start": 7.56,
+          "end": 7.78,
+          "probability": 0.016894780172151513
+        },
+        {
+          "word": ".",
+          "start": 7.78,
+          "end": 8.14,
+          "probability": 0.9417568445205688
+        }
+      ]
+    },
+    {
+      "id": "en",
+      "attempt": 1,
+      "cut": 1.2,
+      "ms": 136,
+      "prefix": "Fresh snow",
+      "boundaryMs": 880,
+      "uncertain": "reflects the sunlight. Each snowflake is made of tiny ice crystals, with small pockets of air between them.",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 2,
+      "status": "aligned",
+      "words": [
+        {
+          "word": " Fresh",
+          "start": 0.0,
+          "end": 0.52,
+          "probability": 0.8190123438835144
+        },
+        {
+          "word": " snow",
+          "start": 0.52,
+          "end": 0.88,
+          "probability": 0.9396265149116516
+        },
+        {
+          "word": " reflects",
+          "start": 0.88,
+          "end": 1.4,
+          "probability": 0.9930440783500671
+        },
+        {
+          "word": " the",
+          "start": 1.4,
+          "end": 1.74,
+          "probability": 0.0013121813560132978
+        },
+        {
+          "word": " sunlight",
+          "start": 1.74,
+          "end": 2.12,
+          "probability": 0.9707345962524414
+        },
+        {
+          "word": ".",
+          "start": 2.12,
+          "end": 2.7,
+          "probability": 0.6670364141464233
+        },
+        {
+          "word": " Each",
+          "start": 2.7,
+          "end": 3.02,
+          "probability": 0.9945801496505737
+        },
+        {
+          "word": " snowflake",
+          "start": 3.02,
+          "end": 3.76,
+          "probability": 0.9852525293827057
+        },
+        {
+          "word": " is",
+          "start": 3.76,
+          "end": 3.9,
+          "probability": 0.9981702566146851
+        },
+        {
+          "word": " made",
+          "start": 3.9,
+          "end": 4.08,
+          "probability": 0.9986591339111328
+        },
+        {
+          "word": " of",
+          "start": 4.08,
+          "end": 4.26,
+          "probability": 0.9964849948883057
+        },
+        {
+          "word": " tiny",
+          "start": 4.26,
+          "end": 4.74,
+          "probability": 0.32914022022547823
+        },
+        {
+          "word": " ice",
+          "start": 4.74,
+          "end": 5.08,
+          "probability": 0.9329728484153748
+        },
+        {
+          "word": " crystals",
+          "start": 5.08,
+          "end": 5.5,
+          "probability": 0.9934394955635071
+        },
+        {
+          "word": ",",
+          "start": 5.5,
+          "end": 5.96,
+          "probability": 0.3576546013355255
+        },
+        {
+          "word": " with",
+          "start": 5.96,
+          "end": 6.16,
+          "probability": 0.9687176942825317
+        },
+        {
+          "word": " small",
+          "start": 6.16,
+          "end": 6.52,
+          "probability": 0.9926871061325073
+        },
+        {
+          "word": " pockets",
+          "start": 6.52,
+          "end": 6.9,
+          "probability": 0.9949125051498413
+        },
+        {
+          "word": " of",
+          "start": 6.9,
+          "end": 7.1,
+          "probability": 0.992929995059967
+        },
+        {
+          "word": " air",
+          "start": 7.1,
+          "end": 7.24,
+          "probability": 0.9846184849739075
+        },
+        {
+          "word": " between",
+          "start": 7.24,
+          "end": 7.56,
+          "probability": 0.9803652763366699
+        },
+        {
+          "word": " them",
+          "start": 7.56,
+          "end": 7.78,
+          "probability": 0.016894780172151513
+        },
+        {
+          "word": ".",
+          "start": 7.78,
+          "end": 8.14,
+          "probability": 0.9417568445205688
+        }
+      ]
+    },
+    {
+      "id": "en",
+      "attempt": 1,
+      "cut": 3.8,
+      "ms": 137,
+      "prefix": "Fresh snow reflects",
+      "boundaryMs": 1400,
+      "uncertain": "the sunlight. Each snowflake is made of tiny ice crystals, with small pockets of air between them.",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 3,
+      "status": "aligned",
+      "words": [
+        {
+          "word": " Fresh",
+          "start": 0.0,
+          "end": 0.52,
+          "probability": 0.8190123438835144
+        },
+        {
+          "word": " snow",
+          "start": 0.52,
+          "end": 0.88,
+          "probability": 0.9396265149116516
+        },
+        {
+          "word": " reflects",
+          "start": 0.88,
+          "end": 1.4,
+          "probability": 0.9930440783500671
+        },
+        {
+          "word": " the",
+          "start": 1.4,
+          "end": 1.74,
+          "probability": 0.0013121813560132978
+        },
+        {
+          "word": " sunlight",
+          "start": 1.74,
+          "end": 2.12,
+          "probability": 0.9707345962524414
+        },
+        {
+          "word": ".",
+          "start": 2.12,
+          "end": 2.7,
+          "probability": 0.6670364141464233
+        },
+        {
+          "word": " Each",
+          "start": 2.7,
+          "end": 3.02,
+          "probability": 0.9945801496505737
+        },
+        {
+          "word": " snowflake",
+          "start": 3.02,
+          "end": 3.76,
+          "probability": 0.9852525293827057
+        },
+        {
+          "word": " is",
+          "start": 3.76,
+          "end": 3.9,
+          "probability": 0.9981702566146851
+        },
+        {
+          "word": " made",
+          "start": 3.9,
+          "end": 4.08,
+          "probability": 0.9986591339111328
+        },
+        {
+          "word": " of",
+          "start": 4.08,
+          "end": 4.26,
+          "probability": 0.9964849948883057
+        },
+        {
+          "word": " tiny",
+          "start": 4.26,
+          "end": 4.74,
+          "probability": 0.32914022022547823
+        },
+        {
+          "word": " ice",
+          "start": 4.74,
+          "end": 5.08,
+          "probability": 0.9329728484153748
+        },
+        {
+          "word": " crystals",
+          "start": 5.08,
+          "end": 5.5,
+          "probability": 0.9934394955635071
+        },
+        {
+          "word": ",",
+          "start": 5.5,
+          "end": 5.96,
+          "probability": 0.3576546013355255
+        },
+        {
+          "word": " with",
+          "start": 5.96,
+          "end": 6.16,
+          "probability": 0.9687176942825317
+        },
+        {
+          "word": " small",
+          "start": 6.16,
+          "end": 6.52,
+          "probability": 0.9926871061325073
+        },
+        {
+          "word": " pockets",
+          "start": 6.52,
+          "end": 6.9,
+          "probability": 0.9949125051498413
+        },
+        {
+          "word": " of",
+          "start": 6.9,
+          "end": 7.1,
+          "probability": 0.992929995059967
+        },
+        {
+          "word": " air",
+          "start": 7.1,
+          "end": 7.24,
+          "probability": 0.9846184849739075
+        },
+        {
+          "word": " between",
+          "start": 7.24,
+          "end": 7.56,
+          "probability": 0.9803652763366699
+        },
+        {
+          "word": " them",
+          "start": 7.56,
+          "end": 7.78,
+          "probability": 0.016894780172151513
+        },
+        {
+          "word": ".",
+          "start": 7.78,
+          "end": 8.14,
+          "probability": 0.9417568445205688
+        }
+      ]
+    },
+    {
+      "id": "en",
+      "attempt": 1,
+      "cut": 6.6,
+      "ms": 135,
+      "prefix": "Fresh snow reflects",
+      "boundaryMs": 1400,
+      "uncertain": "the sunlight. Each snowflake is made of tiny ice crystals, with small pockets of air between them.",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 3,
+      "status": "aligned",
+      "words": [
+        {
+          "word": " Fresh",
+          "start": 0.0,
+          "end": 0.52,
+          "probability": 0.8190123438835144
+        },
+        {
+          "word": " snow",
+          "start": 0.52,
+          "end": 0.88,
+          "probability": 0.9396265149116516
+        },
+        {
+          "word": " reflects",
+          "start": 0.88,
+          "end": 1.4,
+          "probability": 0.9930440783500671
+        },
+        {
+          "word": " the",
+          "start": 1.4,
+          "end": 1.74,
+          "probability": 0.0013121813560132978
+        },
+        {
+          "word": " sunlight",
+          "start": 1.74,
+          "end": 2.12,
+          "probability": 0.9707345962524414
+        },
+        {
+          "word": ".",
+          "start": 2.12,
+          "end": 2.7,
+          "probability": 0.6670364141464233
+        },
+        {
+          "word": " Each",
+          "start": 2.7,
+          "end": 3.02,
+          "probability": 0.9945801496505737
+        },
+        {
+          "word": " snowflake",
+          "start": 3.02,
+          "end": 3.76,
+          "probability": 0.9852525293827057
+        },
+        {
+          "word": " is",
+          "start": 3.76,
+          "end": 3.9,
+          "probability": 0.9981702566146851
+        },
+        {
+          "word": " made",
+          "start": 3.9,
+          "end": 4.08,
+          "probability": 0.9986591339111328
+        },
+        {
+          "word": " of",
+          "start": 4.08,
+          "end": 4.26,
+          "probability": 0.9964849948883057
+        },
+        {
+          "word": " tiny",
+          "start": 4.26,
+          "end": 4.74,
+          "probability": 0.32914022022547823
+        },
+        {
+          "word": " ice",
+          "start": 4.74,
+          "end": 5.08,
+          "probability": 0.9329728484153748
+        },
+        {
+          "word": " crystals",
+          "start": 5.08,
+          "end": 5.5,
+          "probability": 0.9934394955635071
+        },
+        {
+          "word": ",",
+          "start": 5.5,
+          "end": 5.96,
+          "probability": 0.3576546013355255
+        },
+        {
+          "word": " with",
+          "start": 5.96,
+          "end": 6.16,
+          "probability": 0.9687176942825317
+        },
+        {
+          "word": " small",
+          "start": 6.16,
+          "end": 6.52,
+          "probability": 0.9926871061325073
+        },
+        {
+          "word": " pockets",
+          "start": 6.52,
+          "end": 6.9,
+          "probability": 0.9949125051498413
+        },
+        {
+          "word": " of",
+          "start": 6.9,
+          "end": 7.1,
+          "probability": 0.992929995059967
+        },
+        {
+          "word": " air",
+          "start": 7.1,
+          "end": 7.24,
+          "probability": 0.9846184849739075
+        },
+        {
+          "word": " between",
+          "start": 7.24,
+          "end": 7.56,
+          "probability": 0.9803652763366699
+        },
+        {
+          "word": " them",
+          "start": 7.56,
+          "end": 7.78,
+          "probability": 0.016894780172151513
+        },
+        {
+          "word": ".",
+          "start": 7.78,
+          "end": 8.14,
+          "probability": 0.9417568445205688
+        }
+      ]
+    },
+    {
+      "id": "en",
+      "attempt": 2,
+      "cut": 1.2,
+      "ms": 136,
+      "prefix": "Fresh snow",
+      "boundaryMs": 880,
+      "uncertain": "reflects the sunlight. Each snowflake is made of tiny ice crystals, with small pockets of air between them.",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 2,
+      "status": "aligned",
+      "words": [
+        {
+          "word": " Fresh",
+          "start": 0.0,
+          "end": 0.52,
+          "probability": 0.8190123438835144
+        },
+        {
+          "word": " snow",
+          "start": 0.52,
+          "end": 0.88,
+          "probability": 0.9396265149116516
+        },
+        {
+          "word": " reflects",
+          "start": 0.88,
+          "end": 1.4,
+          "probability": 0.9930440783500671
+        },
+        {
+          "word": " the",
+          "start": 1.4,
+          "end": 1.74,
+          "probability": 0.0013121813560132978
+        },
+        {
+          "word": " sunlight",
+          "start": 1.74,
+          "end": 2.12,
+          "probability": 0.9707345962524414
+        },
+        {
+          "word": ".",
+          "start": 2.12,
+          "end": 2.7,
+          "probability": 0.6670364141464233
+        },
+        {
+          "word": " Each",
+          "start": 2.7,
+          "end": 3.02,
+          "probability": 0.9945801496505737
+        },
+        {
+          "word": " snowflake",
+          "start": 3.02,
+          "end": 3.76,
+          "probability": 0.9852525293827057
+        },
+        {
+          "word": " is",
+          "start": 3.76,
+          "end": 3.9,
+          "probability": 0.9981702566146851
+        },
+        {
+          "word": " made",
+          "start": 3.9,
+          "end": 4.08,
+          "probability": 0.9986591339111328
+        },
+        {
+          "word": " of",
+          "start": 4.08,
+          "end": 4.26,
+          "probability": 0.9964849948883057
+        },
+        {
+          "word": " tiny",
+          "start": 4.26,
+          "end": 4.74,
+          "probability": 0.32914022022547823
+        },
+        {
+          "word": " ice",
+          "start": 4.74,
+          "end": 5.08,
+          "probability": 0.9329728484153748
+        },
+        {
+          "word": " crystals",
+          "start": 5.08,
+          "end": 5.5,
+          "probability": 0.9934394955635071
+        },
+        {
+          "word": ",",
+          "start": 5.5,
+          "end": 5.96,
+          "probability": 0.3576546013355255
+        },
+        {
+          "word": " with",
+          "start": 5.96,
+          "end": 6.16,
+          "probability": 0.9687176942825317
+        },
+        {
+          "word": " small",
+          "start": 6.16,
+          "end": 6.52,
+          "probability": 0.9926871061325073
+        },
+        {
+          "word": " pockets",
+          "start": 6.52,
+          "end": 6.9,
+          "probability": 0.9949125051498413
+        },
+        {
+          "word": " of",
+          "start": 6.9,
+          "end": 7.1,
+          "probability": 0.992929995059967
+        },
+        {
+          "word": " air",
+          "start": 7.1,
+          "end": 7.24,
+          "probability": 0.9846184849739075
+        },
+        {
+          "word": " between",
+          "start": 7.24,
+          "end": 7.56,
+          "probability": 0.9803652763366699
+        },
+        {
+          "word": " them",
+          "start": 7.56,
+          "end": 7.78,
+          "probability": 0.016894780172151513
+        },
+        {
+          "word": ".",
+          "start": 7.78,
+          "end": 8.14,
+          "probability": 0.9417568445205688
+        }
+      ]
+    },
+    {
+      "id": "en",
+      "attempt": 2,
+      "cut": 3.8,
+      "ms": 138,
+      "prefix": "Fresh snow reflects",
+      "boundaryMs": 1400,
+      "uncertain": "the sunlight. Each snowflake is made of tiny ice crystals, with small pockets of air between them.",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 3,
+      "status": "aligned",
+      "words": [
+        {
+          "word": " Fresh",
+          "start": 0.0,
+          "end": 0.52,
+          "probability": 0.8190123438835144
+        },
+        {
+          "word": " snow",
+          "start": 0.52,
+          "end": 0.88,
+          "probability": 0.9396265149116516
+        },
+        {
+          "word": " reflects",
+          "start": 0.88,
+          "end": 1.4,
+          "probability": 0.9930440783500671
+        },
+        {
+          "word": " the",
+          "start": 1.4,
+          "end": 1.74,
+          "probability": 0.0013121813560132978
+        },
+        {
+          "word": " sunlight",
+          "start": 1.74,
+          "end": 2.12,
+          "probability": 0.9707345962524414
+        },
+        {
+          "word": ".",
+          "start": 2.12,
+          "end": 2.7,
+          "probability": 0.6670364141464233
+        },
+        {
+          "word": " Each",
+          "start": 2.7,
+          "end": 3.02,
+          "probability": 0.9945801496505737
+        },
+        {
+          "word": " snowflake",
+          "start": 3.02,
+          "end": 3.76,
+          "probability": 0.9852525293827057
+        },
+        {
+          "word": " is",
+          "start": 3.76,
+          "end": 3.9,
+          "probability": 0.9981702566146851
+        },
+        {
+          "word": " made",
+          "start": 3.9,
+          "end": 4.08,
+          "probability": 0.9986591339111328
+        },
+        {
+          "word": " of",
+          "start": 4.08,
+          "end": 4.26,
+          "probability": 0.9964849948883057
+        },
+        {
+          "word": " tiny",
+          "start": 4.26,
+          "end": 4.74,
+          "probability": 0.32914022022547823
+        },
+        {
+          "word": " ice",
+          "start": 4.74,
+          "end": 5.08,
+          "probability": 0.9329728484153748
+        },
+        {
+          "word": " crystals",
+          "start": 5.08,
+          "end": 5.5,
+          "probability": 0.9934394955635071
+        },
+        {
+          "word": ",",
+          "start": 5.5,
+          "end": 5.96,
+          "probability": 0.3576546013355255
+        },
+        {
+          "word": " with",
+          "start": 5.96,
+          "end": 6.16,
+          "probability": 0.9687176942825317
+        },
+        {
+          "word": " small",
+          "start": 6.16,
+          "end": 6.52,
+          "probability": 0.9926871061325073
+        },
+        {
+          "word": " pockets",
+          "start": 6.52,
+          "end": 6.9,
+          "probability": 0.9949125051498413
+        },
+        {
+          "word": " of",
+          "start": 6.9,
+          "end": 7.1,
+          "probability": 0.992929995059967
+        },
+        {
+          "word": " air",
+          "start": 7.1,
+          "end": 7.24,
+          "probability": 0.9846184849739075
+        },
+        {
+          "word": " between",
+          "start": 7.24,
+          "end": 7.56,
+          "probability": 0.9803652763366699
+        },
+        {
+          "word": " them",
+          "start": 7.56,
+          "end": 7.78,
+          "probability": 0.016894780172151513
+        },
+        {
+          "word": ".",
+          "start": 7.78,
+          "end": 8.14,
+          "probability": 0.9417568445205688
+        }
+      ]
+    },
+    {
+      "id": "en",
+      "attempt": 2,
+      "cut": 6.6,
+      "ms": 138,
+      "prefix": "Fresh snow reflects",
+      "boundaryMs": 1400,
+      "uncertain": "the sunlight. Each snowflake is made of tiny ice crystals, with small pockets of air between them.",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 3,
+      "status": "aligned",
+      "words": [
+        {
+          "word": " Fresh",
+          "start": 0.0,
+          "end": 0.52,
+          "probability": 0.8190123438835144
+        },
+        {
+          "word": " snow",
+          "start": 0.52,
+          "end": 0.88,
+          "probability": 0.9396265149116516
+        },
+        {
+          "word": " reflects",
+          "start": 0.88,
+          "end": 1.4,
+          "probability": 0.9930440783500671
+        },
+        {
+          "word": " the",
+          "start": 1.4,
+          "end": 1.74,
+          "probability": 0.0013121813560132978
+        },
+        {
+          "word": " sunlight",
+          "start": 1.74,
+          "end": 2.12,
+          "probability": 0.9707345962524414
+        },
+        {
+          "word": ".",
+          "start": 2.12,
+          "end": 2.7,
+          "probability": 0.6670364141464233
+        },
+        {
+          "word": " Each",
+          "start": 2.7,
+          "end": 3.02,
+          "probability": 0.9945801496505737
+        },
+        {
+          "word": " snowflake",
+          "start": 3.02,
+          "end": 3.76,
+          "probability": 0.9852525293827057
+        },
+        {
+          "word": " is",
+          "start": 3.76,
+          "end": 3.9,
+          "probability": 0.9981702566146851
+        },
+        {
+          "word": " made",
+          "start": 3.9,
+          "end": 4.08,
+          "probability": 0.9986591339111328
+        },
+        {
+          "word": " of",
+          "start": 4.08,
+          "end": 4.26,
+          "probability": 0.9964849948883057
+        },
+        {
+          "word": " tiny",
+          "start": 4.26,
+          "end": 4.74,
+          "probability": 0.32914022022547823
+        },
+        {
+          "word": " ice",
+          "start": 4.74,
+          "end": 5.08,
+          "probability": 0.9329728484153748
+        },
+        {
+          "word": " crystals",
+          "start": 5.08,
+          "end": 5.5,
+          "probability": 0.9934394955635071
+        },
+        {
+          "word": ",",
+          "start": 5.5,
+          "end": 5.96,
+          "probability": 0.3576546013355255
+        },
+        {
+          "word": " with",
+          "start": 5.96,
+          "end": 6.16,
+          "probability": 0.9687176942825317
+        },
+        {
+          "word": " small",
+          "start": 6.16,
+          "end": 6.52,
+          "probability": 0.9926871061325073
+        },
+        {
+          "word": " pockets",
+          "start": 6.52,
+          "end": 6.9,
+          "probability": 0.9949125051498413
+        },
+        {
+          "word": " of",
+          "start": 6.9,
+          "end": 7.1,
+          "probability": 0.992929995059967
+        },
+        {
+          "word": " air",
+          "start": 7.1,
+          "end": 7.24,
+          "probability": 0.9846184849739075
+        },
+        {
+          "word": " between",
+          "start": 7.24,
+          "end": 7.56,
+          "probability": 0.9803652763366699
+        },
+        {
+          "word": " them",
+          "start": 7.56,
+          "end": 7.78,
+          "probability": 0.016894780172151513
+        },
+        {
+          "word": ".",
+          "start": 7.78,
+          "end": 8.14,
+          "probability": 0.9417568445205688
+        }
+      ]
+    },
+    {
+      "id": "mixed",
+      "attempt": 0,
+      "cut": 1.2,
+      "ms": 148,
+      "prefix": "Сначала",
+      "boundaryMs": 620,
+      "uncertain": "проверим backend и WebSocket. Then we can review the API, prepare a pull request и обсудить следующий релиз.",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 1,
+      "status": "aligned",
+      "words": [
+        {
+          "word": " Сначала",
+          "start": 0.0,
+          "end": 0.62,
+          "probability": 0.9576535224914551
+        },
+        {
+          "word": " проверим",
+          "start": 0.62,
+          "end": 1.16,
+          "probability": 0.997758150100708
+        },
+        {
+          "word": " backend",
+          "start": 1.16,
+          "end": 1.46,
+          "probability": 0.06830354779958725
+        },
+        {
+          "word": " и",
+          "start": 1.46,
+          "end": 1.86,
+          "probability": 0.9234575629234314
+        },
+        {
+          "word": " WebSocket",
+          "start": 1.86,
+          "end": 2.4,
+          "probability": 0.4679422378540039
+        },
+        {
+          "word": ".",
+          "start": 2.4,
+          "end": 3.06,
+          "probability": 0.5652517080307007
+        },
+        {
+          "word": " Then",
+          "start": 3.06,
+          "end": 3.4,
+          "probability": 0.003019355470314622
+        },
+        {
+          "word": " we",
+          "start": 3.4,
+          "end": 3.64,
+          "probability": 0.8618786334991455
+        },
+        {
+          "word": " can",
+          "start": 3.64,
+          "end": 3.98,
+          "probability": 0.6724537014961243
+        },
+        {
+          "word": " review",
+          "start": 3.98,
+          "end": 4.26,
+          "probability": 0.21843291819095612
+        },
+        {
+          "word": " the",
+          "start": 4.26,
+          "end": 4.5,
+          "probability": 2.1877254084756714e-05
+        },
+        {
+          "word": " API",
+          "start": 4.5,
+          "end": 4.96,
+          "probability": 0.9355101585388184
+        },
+        {
+          "word": ",",
+          "start": 4.96,
+          "end": 5.24,
+          "probability": 0.9032864570617676
+        },
+        {
+          "word": " prepare",
+          "start": 5.24,
+          "end": 5.4,
+          "probability": 0.04549914598464966
+        },
+        {
+          "word": " a",
+          "start": 5.4,
+          "end": 5.76,
+          "probability": 0.19835367798805237
+        },
+        {
+          "word": " pull",
+          "start": 5.76,
+          "end": 6.04,
+          "probability": 0.00906919501721859
+        },
+        {
+          "word": " request",
+          "start": 6.04,
+          "end": 6.44,
+          "probability": 0.9041700959205627
+        },
+        {
+          "word": " и",
+          "start": 6.44,
+          "end": 7.16,
+          "probability": 0.12095783650875092
+        },
+        {
+          "word": " обсудить",
+          "start": 7.16,
+          "end": 7.52,
+          "probability": 0.6912781024972597
+        },
+        {
+          "word": " следующий",
+          "start": 7.52,
+          "end": 8.02,
+          "probability": 0.9653443396091461
+        },
+        {
+          "word": " релиз",
+          "start": 8.02,
+          "end": 8.28,
+          "probability": 0.8561102747917175
+        },
+        {
+          "word": ".",
+          "start": 8.28,
+          "end": 8.56,
+          "probability": 0.9539996981620789
+        }
+      ]
+    },
+    {
+      "id": "mixed",
+      "attempt": 0,
+      "cut": 3.8,
+      "ms": 145,
+      "prefix": "Сначала проверим",
+      "boundaryMs": 1160,
+      "uncertain": "backend и WebSocket. Then we can review the API, prepare a pull request и обсудить следующий релиз.",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 2,
+      "status": "aligned",
+      "words": [
+        {
+          "word": " Сначала",
+          "start": 0.0,
+          "end": 0.62,
+          "probability": 0.9576535224914551
+        },
+        {
+          "word": " проверим",
+          "start": 0.62,
+          "end": 1.16,
+          "probability": 0.997758150100708
+        },
+        {
+          "word": " backend",
+          "start": 1.16,
+          "end": 1.46,
+          "probability": 0.06830354779958725
+        },
+        {
+          "word": " и",
+          "start": 1.46,
+          "end": 1.86,
+          "probability": 0.9234575629234314
+        },
+        {
+          "word": " WebSocket",
+          "start": 1.86,
+          "end": 2.4,
+          "probability": 0.4679422378540039
+        },
+        {
+          "word": ".",
+          "start": 2.4,
+          "end": 3.06,
+          "probability": 0.5652517080307007
+        },
+        {
+          "word": " Then",
+          "start": 3.06,
+          "end": 3.4,
+          "probability": 0.003019355470314622
+        },
+        {
+          "word": " we",
+          "start": 3.4,
+          "end": 3.64,
+          "probability": 0.8618786334991455
+        },
+        {
+          "word": " can",
+          "start": 3.64,
+          "end": 3.98,
+          "probability": 0.6724537014961243
+        },
+        {
+          "word": " review",
+          "start": 3.98,
+          "end": 4.26,
+          "probability": 0.21843291819095612
+        },
+        {
+          "word": " the",
+          "start": 4.26,
+          "end": 4.5,
+          "probability": 2.1877254084756714e-05
+        },
+        {
+          "word": " API",
+          "start": 4.5,
+          "end": 4.96,
+          "probability": 0.9355101585388184
+        },
+        {
+          "word": ",",
+          "start": 4.96,
+          "end": 5.24,
+          "probability": 0.9032864570617676
+        },
+        {
+          "word": " prepare",
+          "start": 5.24,
+          "end": 5.4,
+          "probability": 0.04549914598464966
+        },
+        {
+          "word": " a",
+          "start": 5.4,
+          "end": 5.76,
+          "probability": 0.19835367798805237
+        },
+        {
+          "word": " pull",
+          "start": 5.76,
+          "end": 6.04,
+          "probability": 0.00906919501721859
+        },
+        {
+          "word": " request",
+          "start": 6.04,
+          "end": 6.44,
+          "probability": 0.9041700959205627
+        },
+        {
+          "word": " и",
+          "start": 6.44,
+          "end": 7.16,
+          "probability": 0.12095783650875092
+        },
+        {
+          "word": " обсудить",
+          "start": 7.16,
+          "end": 7.52,
+          "probability": 0.6912781024972597
+        },
+        {
+          "word": " следующий",
+          "start": 7.52,
+          "end": 8.02,
+          "probability": 0.9653443396091461
+        },
+        {
+          "word": " релиз",
+          "start": 8.02,
+          "end": 8.28,
+          "probability": 0.8561102747917175
+        },
+        {
+          "word": ".",
+          "start": 8.28,
+          "end": 8.56,
+          "probability": 0.9539996981620789
+        }
+      ]
+    },
+    {
+      "id": "mixed",
+      "attempt": 0,
+      "cut": 6.6,
+      "ms": 147,
+      "prefix": "Сначала проверим",
+      "boundaryMs": 1160,
+      "uncertain": "backend и WebSocket. Then we can review the API, prepare a pull request и обсудить следующий релиз.",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 2,
+      "status": "aligned",
+      "words": [
+        {
+          "word": " Сначала",
+          "start": 0.0,
+          "end": 0.62,
+          "probability": 0.9576535224914551
+        },
+        {
+          "word": " проверим",
+          "start": 0.62,
+          "end": 1.16,
+          "probability": 0.997758150100708
+        },
+        {
+          "word": " backend",
+          "start": 1.16,
+          "end": 1.46,
+          "probability": 0.06830354779958725
+        },
+        {
+          "word": " и",
+          "start": 1.46,
+          "end": 1.86,
+          "probability": 0.9234575629234314
+        },
+        {
+          "word": " WebSocket",
+          "start": 1.86,
+          "end": 2.4,
+          "probability": 0.4679422378540039
+        },
+        {
+          "word": ".",
+          "start": 2.4,
+          "end": 3.06,
+          "probability": 0.5652517080307007
+        },
+        {
+          "word": " Then",
+          "start": 3.06,
+          "end": 3.4,
+          "probability": 0.003019355470314622
+        },
+        {
+          "word": " we",
+          "start": 3.4,
+          "end": 3.64,
+          "probability": 0.8618786334991455
+        },
+        {
+          "word": " can",
+          "start": 3.64,
+          "end": 3.98,
+          "probability": 0.6724537014961243
+        },
+        {
+          "word": " review",
+          "start": 3.98,
+          "end": 4.26,
+          "probability": 0.21843291819095612
+        },
+        {
+          "word": " the",
+          "start": 4.26,
+          "end": 4.5,
+          "probability": 2.1877254084756714e-05
+        },
+        {
+          "word": " API",
+          "start": 4.5,
+          "end": 4.96,
+          "probability": 0.9355101585388184
+        },
+        {
+          "word": ",",
+          "start": 4.96,
+          "end": 5.24,
+          "probability": 0.9032864570617676
+        },
+        {
+          "word": " prepare",
+          "start": 5.24,
+          "end": 5.4,
+          "probability": 0.04549914598464966
+        },
+        {
+          "word": " a",
+          "start": 5.4,
+          "end": 5.76,
+          "probability": 0.19835367798805237
+        },
+        {
+          "word": " pull",
+          "start": 5.76,
+          "end": 6.04,
+          "probability": 0.00906919501721859
+        },
+        {
+          "word": " request",
+          "start": 6.04,
+          "end": 6.44,
+          "probability": 0.9041700959205627
+        },
+        {
+          "word": " и",
+          "start": 6.44,
+          "end": 7.16,
+          "probability": 0.12095783650875092
+        },
+        {
+          "word": " обсудить",
+          "start": 7.16,
+          "end": 7.52,
+          "probability": 0.6912781024972597
+        },
+        {
+          "word": " следующий",
+          "start": 7.52,
+          "end": 8.02,
+          "probability": 0.9653443396091461
+        },
+        {
+          "word": " релиз",
+          "start": 8.02,
+          "end": 8.28,
+          "probability": 0.8561102747917175
+        },
+        {
+          "word": ".",
+          "start": 8.28,
+          "end": 8.56,
+          "probability": 0.9539996981620789
+        }
+      ]
+    },
+    {
+      "id": "mixed",
+      "attempt": 1,
+      "cut": 1.2,
+      "ms": 148,
+      "prefix": "Сначала",
+      "boundaryMs": 620,
+      "uncertain": "проверим backend и WebSocket. Then we can review the API, prepare a pull request и обсудить следующий релиз.",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 1,
+      "status": "aligned",
+      "words": [
+        {
+          "word": " Сначала",
+          "start": 0.0,
+          "end": 0.62,
+          "probability": 0.9576535224914551
+        },
+        {
+          "word": " проверим",
+          "start": 0.62,
+          "end": 1.16,
+          "probability": 0.997758150100708
+        },
+        {
+          "word": " backend",
+          "start": 1.16,
+          "end": 1.46,
+          "probability": 0.06830354779958725
+        },
+        {
+          "word": " и",
+          "start": 1.46,
+          "end": 1.86,
+          "probability": 0.9234575629234314
+        },
+        {
+          "word": " WebSocket",
+          "start": 1.86,
+          "end": 2.4,
+          "probability": 0.4679422378540039
+        },
+        {
+          "word": ".",
+          "start": 2.4,
+          "end": 3.06,
+          "probability": 0.5652517080307007
+        },
+        {
+          "word": " Then",
+          "start": 3.06,
+          "end": 3.4,
+          "probability": 0.003019355470314622
+        },
+        {
+          "word": " we",
+          "start": 3.4,
+          "end": 3.64,
+          "probability": 0.8618786334991455
+        },
+        {
+          "word": " can",
+          "start": 3.64,
+          "end": 3.98,
+          "probability": 0.6724537014961243
+        },
+        {
+          "word": " review",
+          "start": 3.98,
+          "end": 4.26,
+          "probability": 0.21843291819095612
+        },
+        {
+          "word": " the",
+          "start": 4.26,
+          "end": 4.5,
+          "probability": 2.1877254084756714e-05
+        },
+        {
+          "word": " API",
+          "start": 4.5,
+          "end": 4.96,
+          "probability": 0.9355101585388184
+        },
+        {
+          "word": ",",
+          "start": 4.96,
+          "end": 5.24,
+          "probability": 0.9032864570617676
+        },
+        {
+          "word": " prepare",
+          "start": 5.24,
+          "end": 5.4,
+          "probability": 0.04549914598464966
+        },
+        {
+          "word": " a",
+          "start": 5.4,
+          "end": 5.76,
+          "probability": 0.19835367798805237
+        },
+        {
+          "word": " pull",
+          "start": 5.76,
+          "end": 6.04,
+          "probability": 0.00906919501721859
+        },
+        {
+          "word": " request",
+          "start": 6.04,
+          "end": 6.44,
+          "probability": 0.9041700959205627
+        },
+        {
+          "word": " и",
+          "start": 6.44,
+          "end": 7.16,
+          "probability": 0.12095783650875092
+        },
+        {
+          "word": " обсудить",
+          "start": 7.16,
+          "end": 7.52,
+          "probability": 0.6912781024972597
+        },
+        {
+          "word": " следующий",
+          "start": 7.52,
+          "end": 8.02,
+          "probability": 0.9653443396091461
+        },
+        {
+          "word": " релиз",
+          "start": 8.02,
+          "end": 8.28,
+          "probability": 0.8561102747917175
+        },
+        {
+          "word": ".",
+          "start": 8.28,
+          "end": 8.56,
+          "probability": 0.9539996981620789
+        }
+      ]
+    },
+    {
+      "id": "mixed",
+      "attempt": 1,
+      "cut": 3.8,
+      "ms": 148,
+      "prefix": "Сначала проверим",
+      "boundaryMs": 1160,
+      "uncertain": "backend и WebSocket. Then we can review the API, prepare a pull request и обсудить следующий релиз.",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 2,
+      "status": "aligned",
+      "words": [
+        {
+          "word": " Сначала",
+          "start": 0.0,
+          "end": 0.62,
+          "probability": 0.9576535224914551
+        },
+        {
+          "word": " проверим",
+          "start": 0.62,
+          "end": 1.16,
+          "probability": 0.997758150100708
+        },
+        {
+          "word": " backend",
+          "start": 1.16,
+          "end": 1.46,
+          "probability": 0.06830354779958725
+        },
+        {
+          "word": " и",
+          "start": 1.46,
+          "end": 1.86,
+          "probability": 0.9234575629234314
+        },
+        {
+          "word": " WebSocket",
+          "start": 1.86,
+          "end": 2.4,
+          "probability": 0.4679422378540039
+        },
+        {
+          "word": ".",
+          "start": 2.4,
+          "end": 3.06,
+          "probability": 0.5652517080307007
+        },
+        {
+          "word": " Then",
+          "start": 3.06,
+          "end": 3.4,
+          "probability": 0.003019355470314622
+        },
+        {
+          "word": " we",
+          "start": 3.4,
+          "end": 3.64,
+          "probability": 0.8618786334991455
+        },
+        {
+          "word": " can",
+          "start": 3.64,
+          "end": 3.98,
+          "probability": 0.6724537014961243
+        },
+        {
+          "word": " review",
+          "start": 3.98,
+          "end": 4.26,
+          "probability": 0.21843291819095612
+        },
+        {
+          "word": " the",
+          "start": 4.26,
+          "end": 4.5,
+          "probability": 2.1877254084756714e-05
+        },
+        {
+          "word": " API",
+          "start": 4.5,
+          "end": 4.96,
+          "probability": 0.9355101585388184
+        },
+        {
+          "word": ",",
+          "start": 4.96,
+          "end": 5.24,
+          "probability": 0.9032864570617676
+        },
+        {
+          "word": " prepare",
+          "start": 5.24,
+          "end": 5.4,
+          "probability": 0.04549914598464966
+        },
+        {
+          "word": " a",
+          "start": 5.4,
+          "end": 5.76,
+          "probability": 0.19835367798805237
+        },
+        {
+          "word": " pull",
+          "start": 5.76,
+          "end": 6.04,
+          "probability": 0.00906919501721859
+        },
+        {
+          "word": " request",
+          "start": 6.04,
+          "end": 6.44,
+          "probability": 0.9041700959205627
+        },
+        {
+          "word": " и",
+          "start": 6.44,
+          "end": 7.16,
+          "probability": 0.12095783650875092
+        },
+        {
+          "word": " обсудить",
+          "start": 7.16,
+          "end": 7.52,
+          "probability": 0.6912781024972597
+        },
+        {
+          "word": " следующий",
+          "start": 7.52,
+          "end": 8.02,
+          "probability": 0.9653443396091461
+        },
+        {
+          "word": " релиз",
+          "start": 8.02,
+          "end": 8.28,
+          "probability": 0.8561102747917175
+        },
+        {
+          "word": ".",
+          "start": 8.28,
+          "end": 8.56,
+          "probability": 0.9539996981620789
+        }
+      ]
+    },
+    {
+      "id": "mixed",
+      "attempt": 1,
+      "cut": 6.6,
+      "ms": 145,
+      "prefix": "Сначала проверим",
+      "boundaryMs": 1160,
+      "uncertain": "backend и WebSocket. Then we can review the API, prepare a pull request и обсудить следующий релиз.",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 2,
+      "status": "aligned",
+      "words": [
+        {
+          "word": " Сначала",
+          "start": 0.0,
+          "end": 0.62,
+          "probability": 0.9576535224914551
+        },
+        {
+          "word": " проверим",
+          "start": 0.62,
+          "end": 1.16,
+          "probability": 0.997758150100708
+        },
+        {
+          "word": " backend",
+          "start": 1.16,
+          "end": 1.46,
+          "probability": 0.06830354779958725
+        },
+        {
+          "word": " и",
+          "start": 1.46,
+          "end": 1.86,
+          "probability": 0.9234575629234314
+        },
+        {
+          "word": " WebSocket",
+          "start": 1.86,
+          "end": 2.4,
+          "probability": 0.4679422378540039
+        },
+        {
+          "word": ".",
+          "start": 2.4,
+          "end": 3.06,
+          "probability": 0.5652517080307007
+        },
+        {
+          "word": " Then",
+          "start": 3.06,
+          "end": 3.4,
+          "probability": 0.003019355470314622
+        },
+        {
+          "word": " we",
+          "start": 3.4,
+          "end": 3.64,
+          "probability": 0.8618786334991455
+        },
+        {
+          "word": " can",
+          "start": 3.64,
+          "end": 3.98,
+          "probability": 0.6724537014961243
+        },
+        {
+          "word": " review",
+          "start": 3.98,
+          "end": 4.26,
+          "probability": 0.21843291819095612
+        },
+        {
+          "word": " the",
+          "start": 4.26,
+          "end": 4.5,
+          "probability": 2.1877254084756714e-05
+        },
+        {
+          "word": " API",
+          "start": 4.5,
+          "end": 4.96,
+          "probability": 0.9355101585388184
+        },
+        {
+          "word": ",",
+          "start": 4.96,
+          "end": 5.24,
+          "probability": 0.9032864570617676
+        },
+        {
+          "word": " prepare",
+          "start": 5.24,
+          "end": 5.4,
+          "probability": 0.04549914598464966
+        },
+        {
+          "word": " a",
+          "start": 5.4,
+          "end": 5.76,
+          "probability": 0.19835367798805237
+        },
+        {
+          "word": " pull",
+          "start": 5.76,
+          "end": 6.04,
+          "probability": 0.00906919501721859
+        },
+        {
+          "word": " request",
+          "start": 6.04,
+          "end": 6.44,
+          "probability": 0.9041700959205627
+        },
+        {
+          "word": " и",
+          "start": 6.44,
+          "end": 7.16,
+          "probability": 0.12095783650875092
+        },
+        {
+          "word": " обсудить",
+          "start": 7.16,
+          "end": 7.52,
+          "probability": 0.6912781024972597
+        },
+        {
+          "word": " следующий",
+          "start": 7.52,
+          "end": 8.02,
+          "probability": 0.9653443396091461
+        },
+        {
+          "word": " релиз",
+          "start": 8.02,
+          "end": 8.28,
+          "probability": 0.8561102747917175
+        },
+        {
+          "word": ".",
+          "start": 8.28,
+          "end": 8.56,
+          "probability": 0.9539996981620789
+        }
+      ]
+    },
+    {
+      "id": "mixed",
+      "attempt": 2,
+      "cut": 1.2,
+      "ms": 144,
+      "prefix": "Сначала",
+      "boundaryMs": 620,
+      "uncertain": "проверим backend и WebSocket. Then we can review the API, prepare a pull request и обсудить следующий релиз.",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 1,
+      "status": "aligned",
+      "words": [
+        {
+          "word": " Сначала",
+          "start": 0.0,
+          "end": 0.62,
+          "probability": 0.9576535224914551
+        },
+        {
+          "word": " проверим",
+          "start": 0.62,
+          "end": 1.16,
+          "probability": 0.997758150100708
+        },
+        {
+          "word": " backend",
+          "start": 1.16,
+          "end": 1.46,
+          "probability": 0.06830354779958725
+        },
+        {
+          "word": " и",
+          "start": 1.46,
+          "end": 1.86,
+          "probability": 0.9234575629234314
+        },
+        {
+          "word": " WebSocket",
+          "start": 1.86,
+          "end": 2.4,
+          "probability": 0.4679422378540039
+        },
+        {
+          "word": ".",
+          "start": 2.4,
+          "end": 3.06,
+          "probability": 0.5652517080307007
+        },
+        {
+          "word": " Then",
+          "start": 3.06,
+          "end": 3.4,
+          "probability": 0.003019355470314622
+        },
+        {
+          "word": " we",
+          "start": 3.4,
+          "end": 3.64,
+          "probability": 0.8618786334991455
+        },
+        {
+          "word": " can",
+          "start": 3.64,
+          "end": 3.98,
+          "probability": 0.6724537014961243
+        },
+        {
+          "word": " review",
+          "start": 3.98,
+          "end": 4.26,
+          "probability": 0.21843291819095612
+        },
+        {
+          "word": " the",
+          "start": 4.26,
+          "end": 4.5,
+          "probability": 2.1877254084756714e-05
+        },
+        {
+          "word": " API",
+          "start": 4.5,
+          "end": 4.96,
+          "probability": 0.9355101585388184
+        },
+        {
+          "word": ",",
+          "start": 4.96,
+          "end": 5.24,
+          "probability": 0.9032864570617676
+        },
+        {
+          "word": " prepare",
+          "start": 5.24,
+          "end": 5.4,
+          "probability": 0.04549914598464966
+        },
+        {
+          "word": " a",
+          "start": 5.4,
+          "end": 5.76,
+          "probability": 0.19835367798805237
+        },
+        {
+          "word": " pull",
+          "start": 5.76,
+          "end": 6.04,
+          "probability": 0.00906919501721859
+        },
+        {
+          "word": " request",
+          "start": 6.04,
+          "end": 6.44,
+          "probability": 0.9041700959205627
+        },
+        {
+          "word": " и",
+          "start": 6.44,
+          "end": 7.16,
+          "probability": 0.12095783650875092
+        },
+        {
+          "word": " обсудить",
+          "start": 7.16,
+          "end": 7.52,
+          "probability": 0.6912781024972597
+        },
+        {
+          "word": " следующий",
+          "start": 7.52,
+          "end": 8.02,
+          "probability": 0.9653443396091461
+        },
+        {
+          "word": " релиз",
+          "start": 8.02,
+          "end": 8.28,
+          "probability": 0.8561102747917175
+        },
+        {
+          "word": ".",
+          "start": 8.28,
+          "end": 8.56,
+          "probability": 0.9539996981620789
+        }
+      ]
+    },
+    {
+      "id": "mixed",
+      "attempt": 2,
+      "cut": 3.8,
+      "ms": 148,
+      "prefix": "Сначала проверим",
+      "boundaryMs": 1160,
+      "uncertain": "backend и WebSocket. Then we can review the API, prepare a pull request и обсудить следующий релиз.",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 2,
+      "status": "aligned",
+      "words": [
+        {
+          "word": " Сначала",
+          "start": 0.0,
+          "end": 0.62,
+          "probability": 0.9576535224914551
+        },
+        {
+          "word": " проверим",
+          "start": 0.62,
+          "end": 1.16,
+          "probability": 0.997758150100708
+        },
+        {
+          "word": " backend",
+          "start": 1.16,
+          "end": 1.46,
+          "probability": 0.06830354779958725
+        },
+        {
+          "word": " и",
+          "start": 1.46,
+          "end": 1.86,
+          "probability": 0.9234575629234314
+        },
+        {
+          "word": " WebSocket",
+          "start": 1.86,
+          "end": 2.4,
+          "probability": 0.4679422378540039
+        },
+        {
+          "word": ".",
+          "start": 2.4,
+          "end": 3.06,
+          "probability": 0.5652517080307007
+        },
+        {
+          "word": " Then",
+          "start": 3.06,
+          "end": 3.4,
+          "probability": 0.003019355470314622
+        },
+        {
+          "word": " we",
+          "start": 3.4,
+          "end": 3.64,
+          "probability": 0.8618786334991455
+        },
+        {
+          "word": " can",
+          "start": 3.64,
+          "end": 3.98,
+          "probability": 0.6724537014961243
+        },
+        {
+          "word": " review",
+          "start": 3.98,
+          "end": 4.26,
+          "probability": 0.21843291819095612
+        },
+        {
+          "word": " the",
+          "start": 4.26,
+          "end": 4.5,
+          "probability": 2.1877254084756714e-05
+        },
+        {
+          "word": " API",
+          "start": 4.5,
+          "end": 4.96,
+          "probability": 0.9355101585388184
+        },
+        {
+          "word": ",",
+          "start": 4.96,
+          "end": 5.24,
+          "probability": 0.9032864570617676
+        },
+        {
+          "word": " prepare",
+          "start": 5.24,
+          "end": 5.4,
+          "probability": 0.04549914598464966
+        },
+        {
+          "word": " a",
+          "start": 5.4,
+          "end": 5.76,
+          "probability": 0.19835367798805237
+        },
+        {
+          "word": " pull",
+          "start": 5.76,
+          "end": 6.04,
+          "probability": 0.00906919501721859
+        },
+        {
+          "word": " request",
+          "start": 6.04,
+          "end": 6.44,
+          "probability": 0.9041700959205627
+        },
+        {
+          "word": " и",
+          "start": 6.44,
+          "end": 7.16,
+          "probability": 0.12095783650875092
+        },
+        {
+          "word": " обсудить",
+          "start": 7.16,
+          "end": 7.52,
+          "probability": 0.6912781024972597
+        },
+        {
+          "word": " следующий",
+          "start": 7.52,
+          "end": 8.02,
+          "probability": 0.9653443396091461
+        },
+        {
+          "word": " релиз",
+          "start": 8.02,
+          "end": 8.28,
+          "probability": 0.8561102747917175
+        },
+        {
+          "word": ".",
+          "start": 8.28,
+          "end": 8.56,
+          "probability": 0.9539996981620789
+        }
+      ]
+    },
+    {
+      "id": "mixed",
+      "attempt": 2,
+      "cut": 6.6,
+      "ms": 149,
+      "prefix": "Сначала проверим",
+      "boundaryMs": 1160,
+      "uncertain": "backend и WebSocket. Then we can review the API, prepare a pull request и обсудить следующий релиз.",
+      "method": "whisper-base-forced-cpu-int8",
+      "matchedWords": 2,
+      "status": "aligned",
+      "words": [
+        {
+          "word": " Сначала",
+          "start": 0.0,
+          "end": 0.62,
+          "probability": 0.9576535224914551
+        },
+        {
+          "word": " проверим",
+          "start": 0.62,
+          "end": 1.16,
+          "probability": 0.997758150100708
+        },
+        {
+          "word": " backend",
+          "start": 1.16,
+          "end": 1.46,
+          "probability": 0.06830354779958725
+        },
+        {
+          "word": " и",
+          "start": 1.46,
+          "end": 1.86,
+          "probability": 0.9234575629234314
+        },
+        {
+          "word": " WebSocket",
+          "start": 1.86,
+          "end": 2.4,
+          "probability": 0.4679422378540039
+        },
+        {
+          "word": ".",
+          "start": 2.4,
+          "end": 3.06,
+          "probability": 0.5652517080307007
+        },
+        {
+          "word": " Then",
+          "start": 3.06,
+          "end": 3.4,
+          "probability": 0.003019355470314622
+        },
+        {
+          "word": " we",
+          "start": 3.4,
+          "end": 3.64,
+          "probability": 0.8618786334991455
+        },
+        {
+          "word": " can",
+          "start": 3.64,
+          "end": 3.98,
+          "probability": 0.6724537014961243
+        },
+        {
+          "word": " review",
+          "start": 3.98,
+          "end": 4.26,
+          "probability": 0.21843291819095612
+        },
+        {
+          "word": " the",
+          "start": 4.26,
+          "end": 4.5,
+          "probability": 2.1877254084756714e-05
+        },
+        {
+          "word": " API",
+          "start": 4.5,
+          "end": 4.96,
+          "probability": 0.9355101585388184
+        },
+        {
+          "word": ",",
+          "start": 4.96,
+          "end": 5.24,
+          "probability": 0.9032864570617676
+        },
+        {
+          "word": " prepare",
+          "start": 5.24,
+          "end": 5.4,
+          "probability": 0.04549914598464966
+        },
+        {
+          "word": " a",
+          "start": 5.4,
+          "end": 5.76,
+          "probability": 0.19835367798805237
+        },
+        {
+          "word": " pull",
+          "start": 5.76,
+          "end": 6.04,
+          "probability": 0.00906919501721859
+        },
+        {
+          "word": " request",
+          "start": 6.04,
+          "end": 6.44,
+          "probability": 0.9041700959205627
+        },
+        {
+          "word": " и",
+          "start": 6.44,
+          "end": 7.16,
+          "probability": 0.12095783650875092
+        },
+        {
+          "word": " обсудить",
+          "start": 7.16,
+          "end": 7.52,
+          "probability": 0.6912781024972597
+        },
+        {
+          "word": " следующий",
+          "start": 7.52,
+          "end": 8.02,
+          "probability": 0.9653443396091461
+        },
+        {
+          "word": " релиз",
+          "start": 8.02,
+          "end": 8.28,
+          "probability": 0.8561102747917175
+        },
+        {
+          "word": ".",
+          "start": 8.28,
+          "end": 8.56,
+          "probability": 0.9539996981620789
+        }
+      ]
+    }
+  ],
+  "scope": "actual Sulafat; canonical forced alignment; listening/boundary annotation remains separate"
+}

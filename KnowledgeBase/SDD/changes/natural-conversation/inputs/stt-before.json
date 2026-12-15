@@ -1,0 +1,644 @@
+{
+  "kind": "native-STT-only; no VAD, endpoint, GLM or TTS",
+  "machine": "arm64",
+  "versions": {
+    "pipecat-ai": "1.10.0",
+    "mlx-whisper": "0.4.3",
+    "onnxruntime": "1.24.4"
+  },
+  "n": 90,
+  "p50Ms": 1017.5,
+  "p95Ms": 1132,
+  "results": [
+    {
+      "id": "ru-stop",
+      "repeat": 0,
+      "decodeMs": 1006,
+      "text": " Стоп",
+      "language": "ru"
+    },
+    {
+      "id": "ru-stop",
+      "repeat": 1,
+      "decodeMs": 999,
+      "text": " Стоп",
+      "language": "ru"
+    },
+    {
+      "id": "ru-stop",
+      "repeat": 2,
+      "decodeMs": 998,
+      "text": " Стоп",
+      "language": "ru"
+    },
+    {
+      "id": "ru-finish",
+      "repeat": 0,
+      "decodeMs": 1019,
+      "text": " Daj me договорить",
+      "language": "ru"
+    },
+    {
+      "id": "ru-finish",
+      "repeat": 1,
+      "decodeMs": 1008,
+      "text": " Daj me договорить",
+      "language": "ru"
+    },
+    {
+      "id": "ru-finish",
+      "repeat": 2,
+      "decodeMs": 1010,
+      "text": " Daj me договорить",
+      "language": "ru"
+    },
+    {
+      "id": "ru-ack",
+      "repeat": 0,
+      "decodeMs": 1014,
+      "text": " OUH",
+      "language": "fr"
+    },
+    {
+      "id": "ru-ack",
+      "repeat": 1,
+      "decodeMs": 1012,
+      "text": " OUH",
+      "language": "fr"
+    },
+    {
+      "id": "ru-ack",
+      "repeat": 2,
+      "decodeMs": 1034,
+      "text": " OUH",
+      "language": "fr"
+    },
+    {
+      "id": "ru-answer",
+      "repeat": 0,
+      "decodeMs": 1001,
+      "text": " OUH",
+      "language": "fr"
+    },
+    {
+      "id": "ru-answer",
+      "repeat": 1,
+      "decodeMs": 1004,
+      "text": " OUH",
+      "language": "fr"
+    },
+    {
+      "id": "ru-answer",
+      "repeat": 2,
+      "decodeMs": 1003,
+      "text": " OUH",
+      "language": "fr"
+    },
+    {
+      "id": "ru-short",
+      "repeat": 0,
+      "decodeMs": 1007,
+      "text": " ZAVTRA",
+      "language": "ru"
+    },
+    {
+      "id": "ru-short",
+      "repeat": 1,
+      "decodeMs": 1007,
+      "text": " ZAVTRA",
+      "language": "ru"
+    },
+    {
+      "id": "ru-short",
+      "repeat": 2,
+      "decodeMs": 1007,
+      "text": " ZAVTRA",
+      "language": "ru"
+    },
+    {
+      "id": "ru-correction",
+      "repeat": 0,
+      "decodeMs": 1044,
+      "text": " Нет, я сказал во вторник, а не в понедельник",
+      "language": "ru"
+    },
+    {
+      "id": "ru-correction",
+      "repeat": 1,
+      "decodeMs": 1041,
+      "text": " Нет, я сказал во вторник, а не в понедельник",
+      "language": "ru"
+    },
+    {
+      "id": "ru-correction",
+      "repeat": 2,
+      "decodeMs": 1036,
+      "text": " Нет, я сказал во вторник, а не в понедельник",
+      "language": "ru"
+    },
+    {
+      "id": "ru-pause",
+      "repeat": 0,
+      "decodeMs": 1039,
+      "text": " Я хотел уточнить Мне нужен ответ про снег",
+      "language": "ru"
+    },
+    {
+      "id": "ru-pause",
+      "repeat": 1,
+      "decodeMs": 1035,
+      "text": " Я хотел уточнить Мне нужен ответ про снег",
+      "language": "ru"
+    },
+    {
+      "id": "ru-pause",
+      "repeat": 2,
+      "decodeMs": 1030,
+      "text": " Я хотел уточнить Мне нужен ответ про снег",
+      "language": "ru"
+    },
+    {
+      "id": "ru-story",
+      "repeat": 0,
+      "decodeMs": 1152,
+      "text": " Сегодня я долго гулял по парку. Там было очень тихо, под ногами хрустил снег. Я остановился посмотреть на деревья и вспомнил нашу прошлую беседу.",
+      "language": "ru"
+    },
+    {
+      "id": "ru-story",
+      "repeat": 1,
+      "decodeMs": 1146,
+      "text": " Сегодня я долго гулял по парку. Там было очень тихо, под ногами хрустил снег. Я остановился посмотреть на деревья и вспомнил нашу прошлую беседу.",
+      "language": "ru"
+    },
+    {
+      "id": "ru-story",
+      "repeat": 2,
+      "decodeMs": 1164,
+      "text": " Сегодня я долго гулял по парку. Там было очень тихо, под ногами хрустил снег. Я остановился посмотреть на деревья и вспомнил нашу прошлую беседу.",
+      "language": "ru"
+    },
+    {
+      "id": "ru-noise",
+      "repeat": 0,
+      "decodeMs": 994,
+      "text": " .",
+      "language": "en"
+    },
+    {
+      "id": "ru-noise",
+      "repeat": 1,
+      "decodeMs": 997,
+      "text": " .",
+      "language": "en"
+    },
+    {
+      "id": "ru-noise",
+      "repeat": 2,
+      "decodeMs": 995,
+      "text": " .",
+      "language": "en"
+    },
+    {
+      "id": "ru-other",
+      "repeat": 0,
+      "decodeMs": 1040,
+      "text": " Это говорит телевизор, основной собеседник молчит",
+      "language": "ru"
+    },
+    {
+      "id": "ru-other",
+      "repeat": 1,
+      "decodeMs": 1041,
+      "text": " Это говорит телевизор, основной собеседник молчит",
+      "language": "ru"
+    },
+    {
+      "id": "ru-other",
+      "repeat": 2,
+      "decodeMs": 1042,
+      "text": " Это говорит телевизор, основной собеседник молчит",
+      "language": "ru"
+    },
+    {
+      "id": "en-stop",
+      "repeat": 0,
+      "decodeMs": 1000,
+      "text": " STOP",
+      "language": "en"
+    },
+    {
+      "id": "en-stop",
+      "repeat": 1,
+      "decodeMs": 991,
+      "text": " STOP",
+      "language": "en"
+    },
+    {
+      "id": "en-stop",
+      "repeat": 2,
+      "decodeMs": 995,
+      "text": " STOP",
+      "language": "en"
+    },
+    {
+      "id": "en-wait",
+      "repeat": 0,
+      "decodeMs": 999,
+      "text": " Wait",
+      "language": "en"
+    },
+    {
+      "id": "en-wait",
+      "repeat": 1,
+      "decodeMs": 994,
+      "text": " Wait",
+      "language": "en"
+    },
+    {
+      "id": "en-wait",
+      "repeat": 2,
+      "decodeMs": 996,
+      "text": " Wait",
+      "language": "en"
+    },
+    {
+      "id": "en-ack",
+      "repeat": 0,
+      "decodeMs": 1002,
+      "text": " Yeah",
+      "language": "en"
+    },
+    {
+      "id": "en-ack",
+      "repeat": 1,
+      "decodeMs": 999,
+      "text": " Yeah",
+      "language": "en"
+    },
+    {
+      "id": "en-ack",
+      "repeat": 2,
+      "decodeMs": 995,
+      "text": " Yeah",
+      "language": "en"
+    },
+    {
+      "id": "en-answer",
+      "repeat": 0,
+      "decodeMs": 996,
+      "text": " Yeah",
+      "language": "en"
+    },
+    {
+      "id": "en-answer",
+      "repeat": 1,
+      "decodeMs": 999,
+      "text": " Yeah",
+      "language": "en"
+    },
+    {
+      "id": "en-answer",
+      "repeat": 2,
+      "decodeMs": 998,
+      "text": " Yeah",
+      "language": "en"
+    },
+    {
+      "id": "en-short",
+      "repeat": 0,
+      "decodeMs": 995,
+      "text": " tomorrow",
+      "language": "en"
+    },
+    {
+      "id": "en-short",
+      "repeat": 1,
+      "decodeMs": 998,
+      "text": " tomorrow",
+      "language": "en"
+    },
+    {
+      "id": "en-short",
+      "repeat": 2,
+      "decodeMs": 996,
+      "text": " tomorrow",
+      "language": "en"
+    },
+    {
+      "id": "en-correction",
+      "repeat": 0,
+      "decodeMs": 1020,
+      "text": " No, I meant Tuesday, not Monday",
+      "language": "en"
+    },
+    {
+      "id": "en-correction",
+      "repeat": 1,
+      "decodeMs": 1020,
+      "text": " No, I meant Tuesday, not Monday",
+      "language": "en"
+    },
+    {
+      "id": "en-correction",
+      "repeat": 2,
+      "decodeMs": 1027,
+      "text": " No, I meant Tuesday, not Monday",
+      "language": "en"
+    },
+    {
+      "id": "en-pause",
+      "repeat": 0,
+      "decodeMs": 1036,
+      "text": " I wanted to ask. Can you tell me about snow?",
+      "language": "en"
+    },
+    {
+      "id": "en-pause",
+      "repeat": 1,
+      "decodeMs": 1031,
+      "text": " I wanted to ask. Can you tell me about snow?",
+      "language": "en"
+    },
+    {
+      "id": "en-pause",
+      "repeat": 2,
+      "decodeMs": 1033,
+      "text": " I wanted to ask. Can you tell me about snow?",
+      "language": "en"
+    },
+    {
+      "id": "en-story",
+      "repeat": 0,
+      "decodeMs": 1118,
+      "text": " Today I took a long walk in the park. It was very quiet and the snow was crunching under my feet. I stopped to look at the trees and remembered our last conversation.",
+      "language": "en"
+    },
+    {
+      "id": "en-story",
+      "repeat": 1,
+      "decodeMs": 1113,
+      "text": " Today I took a long walk in the park. It was very quiet and the snow was crunching under my feet. I stopped to look at the trees and remembered our last conversation.",
+      "language": "en"
+    },
+    {
+      "id": "en-story",
+      "repeat": 2,
+      "decodeMs": 1114,
+      "text": " Today I took a long walk in the park. It was very quiet and the snow was crunching under my feet. I stopped to look at the trees and remembered our last conversation.",
+      "language": "en"
+    },
+    {
+      "id": "en-noise",
+      "repeat": 0,
+      "decodeMs": 1002,
+      "text": " .",
+      "language": "en"
+    },
+    {
+      "id": "en-noise",
+      "repeat": 1,
+      "decodeMs": 994,
+      "text": " .",
+      "language": "en"
+    },
+    {
+      "id": "en-noise",
+      "repeat": 2,
+      "decodeMs": 1002,
+      "text": " .",
+      "language": "en"
+    },
+    {
+      "id": "en-other",
+      "repeat": 0,
+      "decodeMs": 1031,
+      "text": " This is a television. The main speaker is silent.",
+      "language": "en"
+    },
+    {
+      "id": "en-other",
+      "repeat": 1,
+      "decodeMs": 1024,
+      "text": " This is a television. The main speaker is silent.",
+      "language": "en"
+    },
+    {
+      "id": "en-other",
+      "repeat": 2,
+      "decodeMs": 1033,
+      "text": " This is a television. The main speaker is silent.",
+      "language": "en"
+    },
+    {
+      "id": "mixed-stop",
+      "repeat": 0,
+      "decodeMs": 1028,
+      "text": " Стоп, дай мне договорить",
+      "language": "ru"
+    },
+    {
+      "id": "mixed-stop",
+      "repeat": 1,
+      "decodeMs": 1020,
+      "text": " Стоп, дай мне договорить",
+      "language": "ru"
+    },
+    {
+      "id": "mixed-stop",
+      "repeat": 2,
+      "decodeMs": 1024,
+      "text": " Стоп, дай мне договорить",
+      "language": "ru"
+    },
+    {
+      "id": "mixed-wait",
+      "repeat": 0,
+      "decodeMs": 1019,
+      "text": " Wait, дай мне договорить",
+      "language": "ru"
+    },
+    {
+      "id": "mixed-wait",
+      "repeat": 1,
+      "decodeMs": 1018,
+      "text": " Wait, дай мне договорить",
+      "language": "ru"
+    },
+    {
+      "id": "mixed-wait",
+      "repeat": 2,
+      "decodeMs": 1018,
+      "text": " Wait, дай мне договорить",
+      "language": "ru"
+    },
+    {
+      "id": "mixed-ack",
+      "repeat": 0,
+      "decodeMs": 1001,
+      "text": " Aha!",
+      "language": "en"
+    },
+    {
+      "id": "mixed-ack",
+      "repeat": 1,
+      "decodeMs": 1001,
+      "text": " Aha!",
+      "language": "en"
+    },
+    {
+      "id": "mixed-ack",
+      "repeat": 2,
+      "decodeMs": 1002,
+      "text": " Aha!",
+      "language": "en"
+    },
+    {
+      "id": "mixed-answer",
+      "repeat": 0,
+      "decodeMs": 1007,
+      "text": " Yes, завтра",
+      "language": "ru"
+    },
+    {
+      "id": "mixed-answer",
+      "repeat": 1,
+      "decodeMs": 1007,
+      "text": " Yes, завтра",
+      "language": "ru"
+    },
+    {
+      "id": "mixed-answer",
+      "repeat": 2,
+      "decodeMs": 1003,
+      "text": " Yes, завтра",
+      "language": "ru"
+    },
+    {
+      "id": "mixed-api",
+      "repeat": 0,
+      "decodeMs": 1029,
+      "text": " Проверь WebSocket и OpenRouter API",
+      "language": "ru"
+    },
+    {
+      "id": "mixed-api",
+      "repeat": 1,
+      "decodeMs": 1026,
+      "text": " Проверь WebSocket и OpenRouter API",
+      "language": "ru"
+    },
+    {
+      "id": "mixed-api",
+      "repeat": 2,
+      "decodeMs": 1028,
+      "text": " Проверь WebSocket и OpenRouter API",
+      "language": "ru"
+    },
+    {
+      "id": "mixed-correction",
+      "repeat": 0,
+      "decodeMs": 1020,
+      "text": " Нет, не production, а staging",
+      "language": "ru"
+    },
+    {
+      "id": "mixed-correction",
+      "repeat": 1,
+      "decodeMs": 1017,
+      "text": " Нет, не production, а staging",
+      "language": "ru"
+    },
+    {
+      "id": "mixed-correction",
+      "repeat": 2,
+      "decodeMs": 1013,
+      "text": " Нет, не production, а staging",
+      "language": "ru"
+    },
+    {
+      "id": "mixed-pause",
+      "repeat": 0,
+      "decodeMs": 1039,
+      "text": " Сначала проверь backend Потом открой pull request",
+      "language": "ru"
+    },
+    {
+      "id": "mixed-pause",
+      "repeat": 1,
+      "decodeMs": 1038,
+      "text": " Сначала проверь backend Потом открой pull request",
+      "language": "ru"
+    },
+    {
+      "id": "mixed-pause",
+      "repeat": 2,
+      "decodeMs": 1031,
+      "text": " Сначала проверь backend Потом открой pull request",
+      "language": "ru"
+    },
+    {
+      "id": "mixed-story",
+      "repeat": 0,
+      "decodeMs": 1140,
+      "text": " Сегодня мы обсуждали backend и новые API Потом решили проверить WebSocket, открыть README и подготовить pull request Can we switch to English and discuss the next release?",
+      "language": "ru"
+    },
+    {
+      "id": "mixed-story",
+      "repeat": 1,
+      "decodeMs": 1132,
+      "text": " Сегодня мы обсуждали backend и новые API Потом решили проверить WebSocket, открыть README и подготовить pull request Can we switch to English and discuss the next release?",
+      "language": "ru"
+    },
+    {
+      "id": "mixed-story",
+      "repeat": 2,
+      "decodeMs": 1150,
+      "text": " Сегодня мы обсуждали backend и новые API Потом решили проверить WebSocket, открыть README и подготовить pull request Can we switch to English and discuss the next release?",
+      "language": "ru"
+    },
+    {
+      "id": "mixed-noise",
+      "repeat": 0,
+      "decodeMs": 1000,
+      "text": " .",
+      "language": "en"
+    },
+    {
+      "id": "mixed-noise",
+      "repeat": 1,
+      "decodeMs": 993,
+      "text": " .",
+      "language": "en"
+    },
+    {
+      "id": "mixed-noise",
+      "repeat": 2,
+      "decodeMs": 999,
+      "text": " .",
+      "language": "en"
+    },
+    {
+      "id": "mixed-other",
+      "repeat": 0,
+      "decodeMs": 1042,
+      "text": " Please ignore телевизор, основной собеседник молчит",
+      "language": "ru"
+    },
+    {
+      "id": "mixed-other",
+      "repeat": 1,
+      "decodeMs": 1036,
+      "text": " Please ignore телевизор, основной собеседник молчит",
+      "language": "ru"
+    },
+    {
+      "id": "mixed-other",
+      "repeat": 2,
+      "decodeMs": 1040,
+      "text": " Please ignore телевизор, основной собеседник молчит",
+      "language": "ru"
+    }
+  ]
+}

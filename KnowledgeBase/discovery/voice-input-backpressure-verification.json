@@ -1,0 +1,270 @@
+{
+  "date": "2026-12-06",
+  "scope": "Внутренняя очередь Voice Input после mute/unmute; без изменения протокола, STT, LLM, Jev или TTS.",
+  "cause": {
+    "mechanism": "Переподключение STT задерживает чтение WebSocket; поступившая затем пачка аудио заполняет очередь Pipecat до того, как queue_frame передаст управление потребителям. Старый guard немедленно завершал звонок.",
+    "queueBytes": 64000,
+    "queueAudioMs": 2000,
+    "drainWaitPerFrameMs": 1000,
+    "originalCall": {
+      "callId": "e1ef08c2-b460-4a56-b93f-744af44f306c",
+      "startedAt": "2026-12-06T17:20:37.325Z",
+      "models": {
+        "engine": "pipecat",
+        "turnModel": "smart-turn-v3.2-cpu",
+        "pipecat": "1.10.0",
+        "stt": "grok-voice-transcribe-2.0",
+        "sttProvider": "Grok",
+        "llm": "z-ai/glm-5.3-flash",
+        "tts": "grok-voice-tts",
+        "voice": "carina",
+        "project": "voice-demo",
+        "persona": "companion",
+        "glmVoiceOutput": "stream",
+        "preemptiveMode": "off",
+        "convfillMode": "off",
+        "jev": "typesafe/jev-1.14",
+        "jevMode": "active"
+      },
+      "input": {
+        "frames": 3188,
+        "bytes": 3060480,
+        "peak": 0.912445068359375,
+        "lastAtMs": 63795
+      },
+      "journalDropped": 0,
+      "errors": [
+        {
+          "sequence": 1163,
+          "atMs": 63804,
+          "source": "server",
+          "event": "voice.error",
+          "detail": {
+            "seq": 350,
+            "audioMs": 63540,
+            "type": "error",
+            "message": "Речевой движок не успевает обработать аудио."
+          }
+        }
+      ],
+      "playbackDone": [
+        {
+          "sequence": 109,
+          "atMs": 3902,
+          "source": "browser",
+          "event": "playback.done",
+          "detail": {
+            "turnId": 1,
+            "clientMs": 4105
+          }
+        },
+        {
+          "sequence": 443,
+          "atMs": 16782,
+          "source": "browser",
+          "event": "playback.done",
+          "detail": {
+            "turnId": 2,
+            "clientMs": 16985
+          }
+        },
+        {
+          "sequence": 971,
+          "atMs": 41956,
+          "source": "browser",
+          "event": "playback.done",
+          "detail": {
+            "turnId": 4,
+            "clientMs": 42158
+          }
+        }
+      ],
+      "muteEvents": [
+        {
+          "sequence": 3,
+          "atMs": 1,
+          "source": "browser",
+          "event": "command.mute",
+          "detail": {}
+        },
+        {
+          "sequence": 1139,
+          "atMs": 54453,
+          "source": "browser",
+          "event": "command.mute",
+          "detail": {}
+        },
+        {
+          "sequence": 1155,
+          "atMs": 61537,
+          "source": "browser",
+          "event": "command.mute",
+          "detail": {}
+        }
+      ]
+    },
+    "originalWorkerCatchUp": [
+      {
+        "sequence": 1161,
+        "atMs": 63797,
+        "source": "server",
+        "event": "voice.metric",
+        "detail": {
+          "seq": 348,
+          "audioMs": 61960,
+          "type": "metric",
+          "name": "input_clipping",
+          "value": 0
+        }
+      },
+      {
+        "sequence": 1162,
+        "atMs": 63800,
+        "source": "server",
+        "event": "voice.metric",
+        "detail": {
+          "seq": 349,
+          "audioMs": 62960,
+          "type": "metric",
+          "name": "input_clipping",
+          "value": 0
+        }
+      },
+      {
+        "sequence": 1163,
+        "atMs": 63804,
+        "source": "server",
+        "event": "voice.error",
+        "detail": {
+          "seq": 350,
+          "audioMs": 63540,
+          "type": "error",
+          "message": "Речевой движок не успевает обработать аудио."
+        }
+      }
+    ]
+  },
+  "tests": {
+    "command": "npm run test:voice",
+    "result": {
+      "passed": 59,
+      "failed": 0,
+      "warnings": 143,
+      "seconds": 29.67
+    },
+    "regressions": [
+      "test_resume_catches_up_a_buffered_audio_burst_without_false_overload",
+      "test_temporarily_blocked_input_waits_for_space_without_dropping_audio",
+      "test_closing_wakes_a_blocked_audio_producer_without_emitting_overload"
+    ],
+    "redBeforeFix": "Первые два теста завершались ValueError: Audio backlog exceeded. Тест close выявил ожидание до отмены pipeline; перенос сигнала в начало _stop снял ожидание.",
+    "existingGuard": "test_backlog_is_bounded сохраняет ошибку при действительно неосвобождаемой очереди."
+  },
+  "browser": {
+    "engine": "Headless Google Chrome / Playwright, реальный WebAudio; аппаратный звук выключен",
+    "input": "Синтетическая тишина, реальные Grok STT / OpenRouter GLM / Grok Carina",
+    "procedure": "Приветствие полностью воспроизведено; mute 7 с; после unmute обёртка WebSocket удерживает input_audio 2,5 с и отправляет пачку; через 4 с проверяется полный ответ на текстовый ход.",
+    "batchFrames": 125,
+    "frameBytes": 960,
+    "batchAudioMs": 2500,
+    "batchReleased": true,
+    "errors": [],
+    "playbackDone": [
+      {
+        "name": "playback.done",
+        "turnId": 1,
+        "clientMs": 4778
+      },
+      {
+        "name": "playback.done",
+        "turnId": 2,
+        "clientMs": 22180
+      }
+    ],
+    "call": {
+      "callId": "554b846f-ea33-41b8-af74-d673b7dd5f74",
+      "startedAt": "2026-12-06T17:31:22.143Z",
+      "models": {
+        "engine": "pipecat",
+        "turnModel": "smart-turn-v3.2-cpu",
+        "pipecat": "1.10.0",
+        "stt": "grok-voice-transcribe-2.0",
+        "sttProvider": "Grok",
+        "llm": "z-ai/glm-5.3-flash",
+        "tts": "grok-voice-tts",
+        "voice": "carina",
+        "project": "voice-demo",
+        "persona": "companion",
+        "glmVoiceOutput": "stream",
+        "preemptiveMode": "off",
+        "convfillMode": "off",
+        "jev": "typesafe/jev-1.14",
+        "jevMode": "active"
+      },
+      "input": {
+        "frames": 1099,
+        "bytes": 1055040,
+        "peak": 0,
+        "lastAtMs": 21999
+      },
+      "journalDropped": 0,
+      "errors": [],
+      "playbackDone": [
+        {
+          "sequence": 104,
+          "atMs": 4581,
+          "source": "browser",
+          "event": "playback.done",
+          "detail": {
+            "turnId": 1,
+            "clientMs": 4778
+          }
+        },
+        {
+          "sequence": 255,
+          "atMs": 21983,
+          "source": "browser",
+          "event": "playback.done",
+          "detail": {
+            "turnId": 2,
+            "clientMs": 22180
+          }
+        }
+      ],
+      "muteEvents": [
+        {
+          "sequence": 3,
+          "atMs": 3,
+          "source": "browser",
+          "event": "command.mute",
+          "detail": {}
+        },
+        {
+          "sequence": 107,
+          "atMs": 4619,
+          "source": "browser",
+          "event": "command.mute",
+          "detail": {}
+        },
+        {
+          "sequence": 123,
+          "atMs": 11652,
+          "source": "browser",
+          "event": "command.mute",
+          "detail": {}
+        }
+      ]
+    }
+  },
+  "sourceSha256": {
+    "services/voice-input/voice_input/pipeline.py": "e89013a0b792d3ad8b5a635562e7931d6b5b13d3431f4a1334d4768acb31e0ea",
+    "services/voice-input/tests/test_pipeline.py": "7d8eb76c60fe502c288f385ea7cf54b4ca60e69ccc9ef204b6512b8850c7dd42"
+  },
+  "limits": [
+    "Исходный журнал не измеряет queued_bytes внутри Python; механизм переполнения подтверждён воспроизведением в тесте с реальным Pipecat и прежним guard.",
+    "Первый браузерный прогон прежнего кода получил отдельный отказ готовности Grok при reconnect, а не переполнение; это не парное сравнение успешных прогонов до/после.",
+    "Синтетическая тишина и текстовый последующий ход не доказывают качество STT, подавление фоновых голосов, слуховое качество или нагрузочную ёмкость.",
+    "Готовность main-сервера подтверждена после перезапуска; активных звонков 0."
+  ],
+  "artifacts": "output/playwright/background-speech/ — локальные игнорируемые логи и журналы; полный исходный разговор в эту квитанцию не включён."
+}

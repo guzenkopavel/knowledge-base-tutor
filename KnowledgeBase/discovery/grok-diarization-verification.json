@@ -1,0 +1,1242 @@
+{
+  "date": "2026-12-06",
+  "timezone": "Europe/Moscow",
+  "scope": "USR-12 / REQ-VOICE-23 / T-014..T-016",
+  "verdict": "pilot_available_default_off",
+  "manualLiveMicrophoneAcceptance": "pending",
+  "overallSddChange": "active_not_archived",
+  "mode": "real Chrome, synthetic WAV -> WebAudio MediaStream -> real Grok STT / GLM Wafer low / Jev / Grok Carina -> real WebAudio, hardware muted",
+  "modelsUnchanged": {
+    "stt": "grok-voice-transcribe-2.0",
+    "llm": "z-ai/glm-5.3-flash / Wafer / low",
+    "jev": "typesafe/jev-1.14",
+    "tts": "grok-voice-tts / carina"
+  },
+  "runs": [
+    {
+      "name": "first",
+      "verdict": "failed_before_fix",
+      "callId": "a4756b0e-affa-4c91-91b5-0d1033ea7832",
+      "checks": [
+        {
+          "name": "primary-address",
+          "index": 10,
+          "expected": "assistant",
+          "turn": {
+            "type": "speaker_turn",
+            "utteranceId": 1,
+            "role": "unknown",
+            "decision": "uncertain",
+            "reason": "uncertain_speakers",
+            "at": 14039.700000017881
+          },
+          "errors": [],
+          "primary": {
+            "type": "speaker_state",
+            "enrolling": true,
+            "inputEpoch": 1
+          },
+          "done": 1,
+          "users": 0,
+          "passed": false
+        },
+        {
+          "name": "primary-to-person",
+          "index": 6,
+          "expected": "background",
+          "turn": {
+            "type": "speaker_turn",
+            "utteranceId": 2,
+            "role": "primary",
+            "speakerId": 0,
+            "decision": "background",
+            "reason": "semantic_address",
+            "at": 18523.5
+          },
+          "errors": [],
+          "primary": {
+            "type": "speaker_state",
+            "enrolling": false,
+            "inputEpoch": 1,
+            "primarySpeaker": 0
+          },
+          "done": 1,
+          "users": 0,
+          "passed": true
+        },
+        {
+          "name": "guest-address",
+          "index": 4,
+          "expected": "assistant",
+          "turn": {
+            "type": "speaker_turn",
+            "utteranceId": 3,
+            "role": "guest",
+            "speakerId": 1,
+            "decision": "assistant",
+            "reason": "direct_address",
+            "at": 24762.30000001192
+          },
+          "errors": [],
+          "primary": {
+            "type": "speaker_state",
+            "enrolling": false,
+            "inputEpoch": 1,
+            "primarySpeaker": 0
+          },
+          "done": 2,
+          "users": 1,
+          "passed": true
+        },
+        {
+          "name": "guest-context-followup",
+          "index": 5,
+          "expected": "assistant",
+          "turn": {
+            "type": "speaker_turn",
+            "utteranceId": 4,
+            "role": "unknown",
+            "decision": "uncertain",
+            "reason": "uncertain_speakers",
+            "at": 38090.70000001788
+          },
+          "errors": [],
+          "primary": {
+            "type": "speaker_state",
+            "enrolling": false,
+            "inputEpoch": 1,
+            "primarySpeaker": 0
+          },
+          "done": 2,
+          "users": 1,
+          "passed": false
+        },
+        {
+          "name": "guest-mixed-api",
+          "index": 7,
+          "expected": "assistant",
+          "turn": {
+            "type": "speaker_turn",
+            "utteranceId": 5,
+            "role": "guest",
+            "speakerId": 1,
+            "decision": "assistant",
+            "reason": "semantic_address",
+            "at": 43780.09999999404
+          },
+          "errors": [],
+          "primary": {
+            "type": "speaker_state",
+            "enrolling": false,
+            "inputEpoch": 1,
+            "primarySpeaker": 0
+          },
+          "done": 3,
+          "users": 2,
+          "passed": true
+        },
+        {
+          "name": "primary-english",
+          "index": 3,
+          "expected": "assistant",
+          "turn": {
+            "type": "speaker_turn",
+            "utteranceId": 6,
+            "role": "unknown",
+            "decision": "uncertain",
+            "reason": "uncertain_speakers",
+            "at": 58144.20000001788
+          },
+          "errors": [],
+          "primary": {
+            "type": "speaker_state",
+            "enrolling": false,
+            "inputEpoch": 1,
+            "primarySpeaker": 0
+          },
+          "done": 3,
+          "users": 2,
+          "passed": false
+        },
+        {
+          "name": "guest-to-person",
+          "index": 1,
+          "expected": "background",
+          "turn": {
+            "type": "speaker_turn",
+            "utteranceId": 7,
+            "role": "guest",
+            "speakerId": 1,
+            "decision": "background",
+            "reason": "semantic_address",
+            "at": 63263.90000000596
+          },
+          "errors": [],
+          "primary": {
+            "type": "speaker_state",
+            "enrolling": false,
+            "inputEpoch": 1,
+            "primarySpeaker": 0
+          },
+          "done": 3,
+          "users": 2,
+          "passed": true
+        },
+        {
+          "name": "mute-resets-primary",
+          "passed": true
+        },
+        {
+          "name": "guest-after-new-epoch",
+          "index": 11,
+          "expected": "assistant",
+          "turn": {
+            "type": "speaker_turn",
+            "utteranceId": 8,
+            "role": "unknown",
+            "decision": "uncertain",
+            "reason": "uncertain_speakers",
+            "at": 67604.5
+          },
+          "errors": [],
+          "primary": {
+            "type": "speaker_state",
+            "enrolling": false,
+            "inputEpoch": 4
+          },
+          "done": 3,
+          "users": 2,
+          "passed": false
+        }
+      ],
+      "speakerEvidence": [
+        {
+          "utteranceId": 1,
+          "inputEpoch": 1,
+          "speakers": "0",
+          "complete": false,
+          "overlap": false,
+          "confidence": -1
+        },
+        {
+          "utteranceId": 2,
+          "inputEpoch": 1,
+          "speakers": "0",
+          "complete": true,
+          "overlap": false,
+          "confidence": 0.9926
+        },
+        {
+          "utteranceId": 3,
+          "inputEpoch": 1,
+          "speakers": "1",
+          "complete": true,
+          "overlap": false,
+          "confidence": 0.9572
+        },
+        {
+          "utteranceId": 4,
+          "inputEpoch": 1,
+          "speakers": "1",
+          "complete": false,
+          "overlap": false,
+          "confidence": -1
+        },
+        {
+          "utteranceId": 5,
+          "inputEpoch": 1,
+          "speakers": "1",
+          "complete": true,
+          "overlap": false,
+          "confidence": 0.9959
+        },
+        {
+          "utteranceId": 6,
+          "inputEpoch": 1,
+          "speakers": "0",
+          "complete": false,
+          "overlap": false,
+          "confidence": -1
+        },
+        {
+          "utteranceId": 7,
+          "inputEpoch": 1,
+          "speakers": "1",
+          "complete": true,
+          "overlap": false,
+          "confidence": 0.9931
+        },
+        {
+          "utteranceId": 8,
+          "inputEpoch": 4,
+          "speakers": "",
+          "complete": false,
+          "overlap": false,
+          "confidence": -1
+        }
+      ],
+      "addressDecisions": [
+        {
+          "utteranceId": 1,
+          "decision": "uncertain",
+          "reason": "uncertain_speakers",
+          "role": "unknown",
+          "speakerId": -1,
+          "inputEpoch": 1,
+          "latencyMs": 0,
+          "requests": 0
+        },
+        {
+          "utteranceId": 2,
+          "decision": "background",
+          "reason": "semantic_address",
+          "role": "primary",
+          "speakerId": 0,
+          "inputEpoch": 1,
+          "latencyMs": 1226,
+          "requests": 1
+        },
+        {
+          "utteranceId": 3,
+          "decision": "assistant",
+          "reason": "direct_address",
+          "role": "guest",
+          "speakerId": 1,
+          "inputEpoch": 1,
+          "latencyMs": 1,
+          "requests": 0
+        },
+        {
+          "utteranceId": 4,
+          "decision": "uncertain",
+          "reason": "uncertain_speakers",
+          "role": "unknown",
+          "speakerId": -1,
+          "inputEpoch": 1,
+          "latencyMs": 0,
+          "requests": 0
+        },
+        {
+          "utteranceId": 5,
+          "decision": "assistant",
+          "reason": "semantic_address",
+          "role": "guest",
+          "speakerId": 1,
+          "inputEpoch": 1,
+          "latencyMs": 722,
+          "requests": 1
+        },
+        {
+          "utteranceId": 6,
+          "decision": "uncertain",
+          "reason": "uncertain_speakers",
+          "role": "unknown",
+          "speakerId": -1,
+          "inputEpoch": 1,
+          "latencyMs": 0,
+          "requests": 0
+        },
+        {
+          "utteranceId": 7,
+          "decision": "background",
+          "reason": "semantic_address",
+          "role": "guest",
+          "speakerId": 1,
+          "inputEpoch": 1,
+          "latencyMs": 1779,
+          "requests": 1
+        },
+        {
+          "utteranceId": 8,
+          "decision": "uncertain",
+          "reason": "uncertain_speakers",
+          "role": "unknown",
+          "speakerId": -1,
+          "inputEpoch": 4,
+          "latencyMs": 0,
+          "requests": 0
+        }
+      ],
+      "errors": [],
+      "counts": {
+        "address.request": 3,
+        "llm.request": 2,
+        "jev.start": 2,
+        "playback.done": 3,
+        "playback.segment_played": 5,
+        "llm.failure": 0,
+        "tts.failure": 0,
+        "error": 0
+      },
+      "rawArtifactDirectory": "output/playwright/diarization/browser-first",
+      "artifactsSha256": {
+        "browser.json": "33aeca23f4bc2843385d329f2fda3eb855c19e356c3b31ec9a0eb25bc52e833c",
+        "journal.json": "1d658319880e46a4f66750c39f834072096fdc37f90f0219ab36a4c57695c164",
+        "cases.json": "b0c174b47d6b3086a01080be15ae87a3541a09470e493c0e261d89ccde16afb1"
+      }
+    },
+    {
+      "name": "fixed",
+      "verdict": "passed",
+      "callId": "d5e8089e-ff8f-40c2-85d2-36008df12874",
+      "checks": [
+        {
+          "name": "primary-address",
+          "index": 10,
+          "expected": "assistant",
+          "turn": {
+            "type": "speaker_turn",
+            "utteranceId": 1,
+            "role": "primary",
+            "speakerId": 0,
+            "decision": "assistant",
+            "reason": "direct_address",
+            "at": 10374
+          },
+          "errors": [],
+          "primary": {
+            "type": "speaker_state",
+            "enrolling": false,
+            "inputEpoch": 1,
+            "primarySpeaker": 0
+          },
+          "done": 2,
+          "users": 1,
+          "passed": true
+        },
+        {
+          "name": "primary-to-person",
+          "index": 6,
+          "expected": "background",
+          "turn": {
+            "type": "speaker_turn",
+            "utteranceId": 2,
+            "role": "primary",
+            "speakerId": 0,
+            "decision": "background",
+            "reason": "semantic_address",
+            "at": 20196.80000001192
+          },
+          "errors": [],
+          "primary": {
+            "type": "speaker_state",
+            "enrolling": false,
+            "inputEpoch": 1,
+            "primarySpeaker": 0
+          },
+          "done": 2,
+          "users": 1,
+          "passed": true
+        },
+        {
+          "name": "guest-address",
+          "index": 4,
+          "expected": "assistant",
+          "turn": {
+            "type": "speaker_turn",
+            "utteranceId": 3,
+            "role": "guest",
+            "speakerId": 1,
+            "decision": "assistant",
+            "reason": "direct_address",
+            "at": 25960
+          },
+          "errors": [],
+          "primary": {
+            "type": "speaker_state",
+            "enrolling": false,
+            "inputEpoch": 1,
+            "primarySpeaker": 0
+          },
+          "done": 3,
+          "users": 2,
+          "passed": true
+        },
+        {
+          "name": "guest-context-followup",
+          "index": 5,
+          "expected": "assistant",
+          "turn": {
+            "type": "speaker_turn",
+            "utteranceId": 4,
+            "role": "guest",
+            "speakerId": 1,
+            "decision": "assistant",
+            "reason": "semantic_address",
+            "at": 36925.30000001192
+          },
+          "errors": [],
+          "primary": {
+            "type": "speaker_state",
+            "enrolling": false,
+            "inputEpoch": 1,
+            "primarySpeaker": 0
+          },
+          "done": 4,
+          "users": 3,
+          "passed": true
+        },
+        {
+          "name": "guest-mixed-api",
+          "index": 7,
+          "expected": "assistant",
+          "turn": {
+            "type": "speaker_turn",
+            "utteranceId": 5,
+            "role": "guest",
+            "speakerId": 1,
+            "decision": "assistant",
+            "reason": "semantic_address",
+            "at": 56586.09999999404
+          },
+          "errors": [],
+          "primary": {
+            "type": "speaker_state",
+            "enrolling": false,
+            "inputEpoch": 1,
+            "primarySpeaker": 0
+          },
+          "done": 5,
+          "users": 4,
+          "passed": true
+        },
+        {
+          "name": "primary-english",
+          "index": 3,
+          "expected": "assistant",
+          "turn": {
+            "type": "speaker_turn",
+            "utteranceId": 6,
+            "role": "primary",
+            "speakerId": 0,
+            "decision": "assistant",
+            "reason": "semantic_address",
+            "at": 70325.09999999404
+          },
+          "errors": [],
+          "primary": {
+            "type": "speaker_state",
+            "enrolling": false,
+            "inputEpoch": 1,
+            "primarySpeaker": 0
+          },
+          "done": 6,
+          "users": 5,
+          "passed": true
+        },
+        {
+          "name": "guest-to-person",
+          "index": 1,
+          "expected": "background",
+          "turn": {
+            "type": "speaker_turn",
+            "utteranceId": 7,
+            "role": "guest",
+            "speakerId": 1,
+            "decision": "background",
+            "reason": "semantic_address",
+            "at": 82905
+          },
+          "errors": [],
+          "primary": {
+            "type": "speaker_state",
+            "enrolling": false,
+            "inputEpoch": 1,
+            "primarySpeaker": 0
+          },
+          "done": 6,
+          "users": 5,
+          "passed": true
+        },
+        {
+          "name": "mute-resets-primary",
+          "passed": true
+        },
+        {
+          "name": "guest-after-new-epoch",
+          "index": 11,
+          "expected": "assistant",
+          "turn": {
+            "type": "speaker_turn",
+            "utteranceId": 8,
+            "role": "guest",
+            "speakerId": 0,
+            "decision": "assistant",
+            "reason": "direct_address",
+            "at": 86908.09999999404
+          },
+          "errors": [],
+          "primary": {
+            "type": "speaker_state",
+            "enrolling": false,
+            "inputEpoch": 4
+          },
+          "done": 7,
+          "users": 6,
+          "passed": true
+        }
+      ],
+      "speakerEvidence": [
+        {
+          "utteranceId": 1,
+          "inputEpoch": 1,
+          "speakers": "0",
+          "complete": true,
+          "overlap": false,
+          "confidence": 0.9849
+        },
+        {
+          "utteranceId": 2,
+          "inputEpoch": 1,
+          "speakers": "0",
+          "complete": true,
+          "overlap": false,
+          "confidence": 0.995
+        },
+        {
+          "utteranceId": 3,
+          "inputEpoch": 1,
+          "speakers": "1",
+          "complete": true,
+          "overlap": false,
+          "confidence": 0.9921
+        },
+        {
+          "utteranceId": 4,
+          "inputEpoch": 1,
+          "speakers": "1",
+          "complete": true,
+          "overlap": false,
+          "confidence": 0.9901
+        },
+        {
+          "utteranceId": 5,
+          "inputEpoch": 1,
+          "speakers": "1",
+          "complete": true,
+          "overlap": false,
+          "confidence": 0.9967
+        },
+        {
+          "utteranceId": 6,
+          "inputEpoch": 1,
+          "speakers": "0",
+          "complete": true,
+          "overlap": false,
+          "confidence": 0.9978
+        },
+        {
+          "utteranceId": 7,
+          "inputEpoch": 1,
+          "speakers": "1",
+          "complete": true,
+          "overlap": false,
+          "confidence": 0.9935
+        },
+        {
+          "utteranceId": 8,
+          "inputEpoch": 4,
+          "speakers": "0",
+          "complete": true,
+          "overlap": false,
+          "confidence": 0.9941
+        }
+      ],
+      "addressDecisions": [
+        {
+          "utteranceId": 1,
+          "decision": "assistant",
+          "reason": "direct_address",
+          "role": "primary",
+          "speakerId": 0,
+          "inputEpoch": 1,
+          "latencyMs": 1,
+          "requests": 0
+        },
+        {
+          "utteranceId": 2,
+          "decision": "background",
+          "reason": "semantic_address",
+          "role": "primary",
+          "speakerId": 0,
+          "inputEpoch": 1,
+          "latencyMs": 690,
+          "requests": 1
+        },
+        {
+          "utteranceId": 3,
+          "decision": "assistant",
+          "reason": "direct_address",
+          "role": "guest",
+          "speakerId": 1,
+          "inputEpoch": 1,
+          "latencyMs": 0,
+          "requests": 0
+        },
+        {
+          "utteranceId": 4,
+          "decision": "assistant",
+          "reason": "semantic_address",
+          "role": "guest",
+          "speakerId": 1,
+          "inputEpoch": 1,
+          "latencyMs": 609,
+          "requests": 1
+        },
+        {
+          "utteranceId": 5,
+          "decision": "assistant",
+          "reason": "semantic_address",
+          "role": "guest",
+          "speakerId": 1,
+          "inputEpoch": 1,
+          "latencyMs": 649,
+          "requests": 1
+        },
+        {
+          "utteranceId": 6,
+          "decision": "assistant",
+          "reason": "semantic_address",
+          "role": "primary",
+          "speakerId": 0,
+          "inputEpoch": 1,
+          "latencyMs": 617,
+          "requests": 1
+        },
+        {
+          "utteranceId": 7,
+          "decision": "background",
+          "reason": "semantic_address",
+          "role": "guest",
+          "speakerId": 1,
+          "inputEpoch": 1,
+          "latencyMs": 731,
+          "requests": 1
+        },
+        {
+          "utteranceId": 8,
+          "decision": "assistant",
+          "reason": "direct_address",
+          "role": "guest",
+          "speakerId": 0,
+          "inputEpoch": 4,
+          "latencyMs": 0,
+          "requests": 0
+        }
+      ],
+      "errors": [],
+      "counts": {
+        "address.request": 5,
+        "llm.request": 6,
+        "jev.start": 6,
+        "playback.done": 7,
+        "playback.segment_played": 13,
+        "llm.failure": 0,
+        "tts.failure": 0,
+        "error": 0
+      },
+      "rawArtifactDirectory": "output/playwright/diarization/browser-fixed",
+      "artifactsSha256": {
+        "browser.json": "bc2d0550601caf6f1654ada41d8fe698cebf1a6df71006458cd872515b2e4351",
+        "journal.json": "aaf2c50103666f6c82eebdeae584500dc89c925b77b28bb30602e6175198d83d",
+        "cases.json": "f7500b57447d24c85db9e3537cd4da04c7753e224217145fe3c3732586969b9f"
+      },
+      "semanticRoutingSample": {
+        "count": 5,
+        "minMs": 609,
+        "medianMs": 649,
+        "maxMs": 731,
+        "notProductionPercentile": true
+      },
+      "endToMainPlayback": [
+        {
+          "case": "primary-address",
+          "inputEndToMainPlaybackMs": 3922
+        },
+        {
+          "case": "guest-address",
+          "inputEndToMainPlaybackMs": 3301
+        },
+        {
+          "case": "guest-context-followup",
+          "inputEndToMainPlaybackMs": 3726
+        },
+        {
+          "case": "guest-mixed-api",
+          "inputEndToMainPlaybackMs": 4461
+        },
+        {
+          "case": "primary-english",
+          "inputEndToMainPlaybackMs": 3964
+        },
+        {
+          "case": "guest-after-new-epoch",
+          "inputEndToMainPlaybackMs": 3118
+        }
+      ]
+    },
+    {
+      "name": "extra",
+      "verdict": "partial_short_stop_failed",
+      "callId": "7e34c4a6-3552-418f-857d-18e2d45850a1",
+      "checks": [
+        {
+          "name": "primary-address",
+          "index": 10,
+          "expected": "assistant",
+          "turn": {
+            "type": "speaker_turn",
+            "utteranceId": 1,
+            "role": "primary",
+            "speakerId": 0,
+            "decision": "assistant",
+            "reason": "direct_address",
+            "at": 10786.40000000596
+          },
+          "errors": [],
+          "primary": {
+            "type": "speaker_state",
+            "enrolling": false,
+            "inputEpoch": 1,
+            "primarySpeaker": 0
+          },
+          "done": 2,
+          "users": 1,
+          "passed": true
+        },
+        {
+          "name": "overlapping-speakers",
+          "index": 12,
+          "expected": "uncertain",
+          "turn": {
+            "type": "speaker_turn",
+            "utteranceId": 2,
+            "role": "unknown",
+            "decision": "uncertain",
+            "reason": "uncertain_speakers",
+            "at": 20050.79999998212
+          },
+          "errors": [],
+          "primary": {
+            "type": "speaker_state",
+            "enrolling": false,
+            "inputEpoch": 1,
+            "primarySpeaker": 0
+          },
+          "done": 2,
+          "users": 1,
+          "passed": true
+        },
+        {
+          "name": "background-does-not-cancel-reply",
+          "turn": {
+            "type": "speaker_turn",
+            "utteranceId": 4,
+            "role": "guest",
+            "speakerId": 1,
+            "decision": "background",
+            "reason": "semantic_address",
+            "at": 33447.90000000596
+          },
+          "interrupted": false,
+          "errors": [],
+          "passed": true
+        }
+      ],
+      "speakerEvidence": [
+        {
+          "utteranceId": 1,
+          "inputEpoch": 1,
+          "speakers": "0",
+          "complete": true,
+          "overlap": false,
+          "confidence": 0.9889
+        },
+        {
+          "utteranceId": 2,
+          "inputEpoch": 1,
+          "speakers": "0,1",
+          "complete": true,
+          "overlap": false,
+          "confidence": 0.1597
+        },
+        {
+          "utteranceId": 3,
+          "inputEpoch": 1,
+          "speakers": "1",
+          "complete": true,
+          "overlap": false,
+          "confidence": 0.9921
+        },
+        {
+          "utteranceId": 4,
+          "inputEpoch": 1,
+          "speakers": "1",
+          "complete": true,
+          "overlap": false,
+          "confidence": 0.9946
+        },
+        {
+          "utteranceId": 5,
+          "inputEpoch": 1,
+          "speakers": "1",
+          "complete": true,
+          "overlap": false,
+          "confidence": 0.9966
+        }
+      ],
+      "addressDecisions": [
+        {
+          "utteranceId": 1,
+          "decision": "assistant",
+          "reason": "direct_address",
+          "role": "primary",
+          "speakerId": 0,
+          "inputEpoch": 1,
+          "latencyMs": 0,
+          "requests": 0
+        },
+        {
+          "utteranceId": 2,
+          "decision": "uncertain",
+          "reason": "uncertain_speakers",
+          "role": "unknown",
+          "speakerId": -1,
+          "inputEpoch": 1,
+          "latencyMs": 0,
+          "requests": 0
+        },
+        {
+          "utteranceId": 3,
+          "decision": "assistant",
+          "reason": "direct_address",
+          "role": "guest",
+          "speakerId": 1,
+          "inputEpoch": 1,
+          "latencyMs": 0,
+          "requests": 0
+        },
+        {
+          "utteranceId": 4,
+          "decision": "background",
+          "reason": "semantic_address",
+          "role": "guest",
+          "speakerId": 1,
+          "inputEpoch": 1,
+          "latencyMs": 783,
+          "requests": 1
+        },
+        {
+          "utteranceId": 5,
+          "decision": "assistant",
+          "reason": "direct_address",
+          "role": "guest",
+          "speakerId": 1,
+          "inputEpoch": 1,
+          "latencyMs": 0,
+          "requests": 0
+        }
+      ],
+      "errors": [],
+      "counts": {
+        "address.request": 1,
+        "llm.request": 3,
+        "jev.start": 3,
+        "playback.done": 3,
+        "playback.segment_played": 10,
+        "llm.failure": 0,
+        "tts.failure": 0,
+        "error": 0
+      },
+      "rawArtifactDirectory": "output/playwright/diarization/browser-extra",
+      "artifactsSha256": {
+        "browser.json": "acd1935b167fac4ec5df35310da10bde6cbe7fe8b0500e3f4dd74bb49566e0c2",
+        "journal.json": "ec777322c4b3c7b597b45781d24e75d5bb3c921b40d47358dad51d42af6dea45",
+        "cases.json": "ebb8ea03c737f8fa354ed1c08ef68b62bb482a38b217bdd0e1f570a0c6ea5505"
+      }
+    },
+    {
+      "name": "stop",
+      "verdict": "passed_long_stop",
+      "callId": "c93c6cc2-7266-4cf5-a01a-4de402e758bc",
+      "checks": [
+        {
+          "name": "primary-address",
+          "index": 10,
+          "expected": "assistant",
+          "turn": {
+            "type": "speaker_turn",
+            "utteranceId": 1,
+            "role": "primary",
+            "speakerId": 0,
+            "decision": "assistant",
+            "reason": "direct_address",
+            "at": 10726.299999982119
+          },
+          "errors": [],
+          "primary": {
+            "type": "speaker_state",
+            "enrolling": false,
+            "inputEpoch": 1,
+            "primarySpeaker": 0
+          },
+          "done": 2,
+          "users": 1,
+          "passed": true
+        },
+        {
+          "name": "primary-long-stop",
+          "turn": {
+            "type": "speaker_turn",
+            "utteranceId": 3,
+            "role": "primary",
+            "speakerId": 0,
+            "decision": "assistant",
+            "reason": "primary_stop",
+            "at": 28582.69999998808
+          },
+          "waiting": true,
+          "interrupted": true,
+          "errors": [],
+          "passed": true
+        }
+      ],
+      "speakerEvidence": [
+        {
+          "utteranceId": 1,
+          "inputEpoch": 1,
+          "speakers": "0",
+          "complete": true,
+          "overlap": false,
+          "confidence": 0.9895
+        },
+        {
+          "utteranceId": 2,
+          "inputEpoch": 1,
+          "speakers": "1",
+          "complete": true,
+          "overlap": false,
+          "confidence": 0.9971
+        },
+        {
+          "utteranceId": 3,
+          "inputEpoch": 1,
+          "speakers": "0",
+          "complete": true,
+          "overlap": false,
+          "confidence": 0.9952
+        }
+      ],
+      "addressDecisions": [
+        {
+          "utteranceId": 1,
+          "decision": "assistant",
+          "reason": "direct_address",
+          "role": "primary",
+          "speakerId": 0,
+          "inputEpoch": 1,
+          "latencyMs": 1,
+          "requests": 0
+        },
+        {
+          "utteranceId": 2,
+          "decision": "assistant",
+          "reason": "direct_address",
+          "role": "guest",
+          "speakerId": 1,
+          "inputEpoch": 1,
+          "latencyMs": 1,
+          "requests": 0
+        },
+        {
+          "utteranceId": 3,
+          "decision": "assistant",
+          "reason": "primary_stop",
+          "role": "primary",
+          "speakerId": 0,
+          "inputEpoch": 1,
+          "latencyMs": 0,
+          "requests": 0
+        }
+      ],
+      "errors": [],
+      "counts": {
+        "address.request": 0,
+        "llm.request": 2,
+        "jev.start": 2,
+        "playback.done": 2,
+        "playback.segment_played": 4,
+        "llm.failure": 0,
+        "tts.failure": 0,
+        "error": 0
+      },
+      "rawArtifactDirectory": "output/playwright/diarization/browser-stop",
+      "artifactsSha256": {
+        "browser.json": "6da110ddcf149045420b25b906e43515ef0cb537ae75fca0a49ac16b076d3912",
+        "journal.json": "9613cf489ae8eeff2c3af972246a54b8bb811d401c5e71264234b11c638817d1",
+        "cases.json": "91fca1244b4e911e7ecc7abb9578846568bd5c391c1814271f48d165118275e1"
+      }
+    }
+  ],
+  "fixtures": [
+    {
+      "index": 3,
+      "path": "output/playwright/diarization/case-3.wav",
+      "sha256": "944c30ea09ffcfc0b9cdf648e5534e65299091eccdaba4c2a9da0d098031baac",
+      "seconds": 3.6953,
+      "speaker": "Rex"
+    },
+    {
+      "index": 4,
+      "path": "output/playwright/diarization/case-4.wav",
+      "sha256": "843f23e812325456b24b728cce755c922e5a0c7ff5cc07db794758c8bf0cd6ba",
+      "seconds": 4.3048,
+      "speaker": "Carina"
+    },
+    {
+      "index": 5,
+      "path": "output/playwright/diarization/case-5.wav",
+      "sha256": "9cfc1c3d8efd61526ea66f0f327ae63ae12e6e725b9e2f82f99b86f9820a4fc3",
+      "seconds": 1.2571,
+      "speaker": "Carina"
+    },
+    {
+      "index": 6,
+      "path": "output/playwright/diarization/case-6.wav",
+      "sha256": "ff3ac8db683017dafb340f90f0bdd69c48aa2f7cdff9a634337f82c034f1270a",
+      "seconds": 2.1714,
+      "speaker": "Rex"
+    },
+    {
+      "index": 7,
+      "path": "output/playwright/diarization/case-7.wav",
+      "sha256": "a2eb1a88b30efa18d5bbc70368ead677e5b601c6f67f60b97a14e6165857f241",
+      "seconds": 3.6953,
+      "speaker": "Carina"
+    },
+    {
+      "index": 8,
+      "path": "output/playwright/diarization/case-8.wav",
+      "sha256": "525922116061981e6fae51c591744cddeaae895e43a9c510f7529dc1c411984e",
+      "seconds": 0.6476,
+      "speaker": "Rex"
+    },
+    {
+      "index": 9,
+      "path": "output/playwright/diarization/case-9.wav",
+      "sha256": "5a2a437729d6a913113bf5dfe54c2c359ac5da5ef08db4e2096c390a4b864e2e",
+      "seconds": 2.4762,
+      "speaker": "Carina"
+    },
+    {
+      "index": 10,
+      "path": "output/playwright/diarization/case-10.wav",
+      "sha256": "fb8dfa92957ec9c9d1f007dbf730bd26f768831e3bec13b64605afeef042d4ea",
+      "seconds": 4.0,
+      "speaker": "Rex"
+    },
+    {
+      "index": 11,
+      "path": "output/playwright/diarization/case-11.wav",
+      "sha256": "705d6ac00e0fc64c3d6b880053b420327d4d027ab145b958f10b9a513a394760",
+      "seconds": 2.781,
+      "speaker": "Carina"
+    },
+    {
+      "index": 12,
+      "path": "output/playwright/diarization/case-12.wav",
+      "sha256": "183ea4951c507da3578a5278ef54ad6f053147dfddfdf35ab1937828c95a13a8",
+      "seconds": 3.6905,
+      "speaker": "mixture Rex + Carina"
+    },
+    {
+      "index": 13,
+      "path": "output/playwright/diarization/case-13.wav",
+      "sha256": "a67ddb2ea1e57ec695d3ba595338450b025dae376b7cc1c8cc1b3dcc818d0bd3",
+      "seconds": 5.5238,
+      "speaker": "Carina"
+    },
+    {
+      "index": 14,
+      "path": "output/playwright/diarization/case-14.wav",
+      "sha256": "0410474f1802daba9c018985fc417fc2038dde3ace20b004d0b2c8d2e448ed5d",
+      "seconds": 1.8667,
+      "speaker": "Rex"
+    }
+  ],
+  "negativeEvidence": [
+    {
+      "case": "silent_final_chunks",
+      "before": "non-speech empty Grok chunks poisoned complete/confidence; first browser run failed",
+      "after": "silence omitted from evidence, targeted red/green regression and fixed browser run passed",
+      "test": "services/voice-input/tests/test_diarization.py::test_silent_grok_chunk_finals_cannot_poison_next_speakers_coverage"
+    },
+    {
+      "case": "short_stop_without_vad",
+      "status": "open under T-002",
+      "browser": "extra: case-8 had no speaker_turn/endpoint within 15 seconds",
+      "isolatedProbe": "Grok emitted final Стоп. with S0 / confidence .977, no VAD start for that command, endpoint combined it with next English utterance; final repetition was missed by recognizer",
+      "probeSha256": "88c19851598ac017db24ccc365b2a8cafa0509c67217bdf9bef5e2fad3d6da15",
+      "longerControl": "case-14 passed in separate stop browser run",
+      "notFixedByDiarization": true
+    }
+  ],
+  "limits": [
+    "Session-relative probabilistic labels, not biometric authentication",
+    "One synthetic two-voice sample is not live room or similar-voice acceptance",
+    "Physical mixture was rejected for multiple labels/low confidence, overlap by word spans was false",
+    "Unknown or classifier failure/timeout skips turn; may miss genuine speech",
+    "No multi-session load measurement for this pilot",
+    "No ordinary-mode timing control; end-to-main includes endpoint, GLM/TTS and Jev"
+  ],
+  "checks": {
+    "webTests": 23,
+    "apiTests": 207,
+    "voiceInputTests": 64,
+    "voiceInputWarnings": 143,
+    "npmTest": "passed",
+    "npmRunTestVoice": "passed",
+    "npmRunCheck": "passed",
+    "buildFromNpmRunStartGrok": "passed"
+  },
+  "sourcesSha256": {
+    "packages/voice-protocol/protocol.ts": "b19db971c6bec1be5699c9951efd781afe4fb32f736ca8b93614fc8f0e47b898",
+    "services/voice-input/voice_input/diarization.py": "f66f64aa24aa56563e2d4bf29d6b89a6ce7f398f919ab6acbd30bd635374dc2d",
+    "services/voice-input/voice_input/grok_stt.py": "1db44f543ed608f6519e6096e36704fbec21b558539180ae1d1550bb5b55d11f",
+    "services/voice-input/voice_input/pipeline.py": "84796f8682c37e5fa37c4ec80fd235b5a1111ece691bc69a4881bc768f8f1994",
+    "services/voice-input/voice_input/protocol.py": "62ba9889d037f28dac00ecadf19d6b44fe4710cc2095f0214a58635e9feb481b",
+    "services/voice-input/voice_input/__main__.py": "615a5b4ee133e21f4520bf0a63b6b2795c55031ea1f83398b8c8ad69239b5903",
+    "services/voice-api/src/speaker-routing.ts": "75fafcdd97fceb901687cdc63bb92add9c75649d7c1745eef4817deb5e5cb20a",
+    "services/voice-api/src/call.ts": "481e41f5055c1e124a449215d9b6742689dc3f4f4bfbee67b3f885ae7a495891",
+    "services/voice-api/src/conversation-policy.ts": "b6c77662b49b1a2493e2f000e23328fde4902a4c3e422a4c10bc6a855db1ba46",
+    "services/voice-api/src/voice-input.ts": "56c4eb2e18b3a9f410a8b14cca0bf68332a42d883adccf2be645e0fafb2574e9",
+    "services/voice-api/src/index.ts": "d63ff3e60d18bd29c1b4287433ed0be5290fa6db979e89e75dabad903deaff64",
+    "services/voice-api/src/diagnostics.ts": "0e3387325204025ccd8c031ae0031dd6042a01d5836e496b14627ee429d5e4c3",
+    "apps/voice-web/src/App.tsx": "e98534675e8418398ff5e6c7551b938ed505154f8a7406b38d46b6c77c1424ec",
+    "apps/voice-web/src/call-session.ts": "2b05b8d497f0ff23f5434adb85e95642a653c24f4d4e2e760fadd0332e4e6239",
+    "apps/voice-web/src/style.css": "c14555a3c5a06743e245877abbdf0dc51d530fa724db32f379f56c25255b2cf8",
+    "services/voice-api/tests/speaker-routing.test.ts": "12b6332980c1ac92f8d834666e857ad5264500de7b90b3296465b30e57e13737",
+    "services/voice-api/tests/diarized-session.test.ts": "cc7e5d9c9bb8b599e79c627f7d77693d6267dfa5e0102b24e26ddfa9badf4abf",
+    "services/voice-api/tests/diagnostics.test.ts": "838b97394f71dd9ce976dca4b44c7cd0c46f61a107ddd7fcffc648e418b7c995",
+    "services/voice-api/tests/conversation-policy.test.ts": "b68dbd1973fcb7fb08e204851eb7243b2a9ddd534a91a45c25c0aaea1ebc93b0",
+    "services/voice-api/tests/voice-input.test.ts": "1898bde2fc9ebd378d8abf5898310a7fc4c7d8e095bd807bf4d42c85af656b5b",
+    "services/voice-input/tests/test_diarization.py": "5fdd1560669e810dbbb2631b96fae834834ea3a312360b39f21984ab0fe55103",
+    "services/voice-input/tests/test_grok_stt.py": "185daa3387922b256afa772ba534733d8b02b584283e1b167423007a50cf68d5",
+    "services/voice-input/tests/test_service.py": "cf5abb696789814392926ffc318b8bf4f5645d47e14b7dd1e27196323ccfcde2"
+  },
+  "localScriptsSha256": {
+    "output/playwright/diarization/browser.cjs": "e9e822a72538e9cddfb90c9aef8771a3c8478fa21930b9aa9a62df1a7ad9dcf2",
+    "output/playwright/diarization/extra-browser.cjs": "1d350f0093a43caba1ea7619e6f1f66c35766845ea488943a7561716c2e5bc32",
+    "output/playwright/diarization/stop-browser.cjs": "b7e58bc1bbecf51179a93351727ddae5e2d5348feb02d4454512043a6df77d79",
+    "output/playwright/diarization/diagnose-stop.py": "2b2046e56d4e22d8a158c0eac91d935cac9d785754a5ff6030b8cfa26f8669bd"
+  },
+  "logsSha256": {
+    "output/playwright/diarization/node-final.log": "5854869ec1fe82065ebe52089ccda2ff323d04b9ea320d645583a4f9161ca4aa",
+    "output/playwright/diarization/python-final.log": "5e4e51c3ff1fa6c43938d304223d5c6f5af19c2c89c11d7f23101df1d397198c",
+    "output/playwright/diarization/check-final.log": "fad7622705acb2c1f87b1de0f12f59b1271ad19f911dc322b9992efb1047ff8c",
+    "output/playwright/diarization/server.log": "4c363d7d5c3fcaa7e03733f93cf3bdf4d6f02471da7a585056f39516099972e5",
+    "output/playwright/diarization/author-red.log": "ae9663d41fc8f936dc2b077a8cc039e223ff0959260b760d0f18255cd498aa98",
+    "output/playwright/diarization/author-green.log": "e0cccccf220bb7fe0497b73366a410887f92abf8aa388d86984e36d736b1883f",
+    "output/playwright/diarization/silence-red.log": "d68d8c98d1a7415eb41ec55e23f9c9da93db38d71c04ea8deeae5023f6ed4303"
+  }
+}

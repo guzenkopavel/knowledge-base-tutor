@@ -1,0 +1,471 @@
+{
+  "scope": "Synthetic PCM; nearest-rank p95. Each section states its own boundary. No subjective listening or live microphone acceptance.",
+  "load": [
+    {
+      "sessions": 1,
+      "seconds": 600,
+      "endpoints": 30,
+      "stopToEndpointMs": {
+        "n": 30,
+        "p50": 2248,
+        "p95": 2994
+      },
+      "errors": [],
+      "maxSendLagMs": 19,
+      "memory": "not sampled",
+      "scope": "private STT; not cloud or rendering capacity"
+    },
+    {
+      "sessions": 3,
+      "seconds": 600,
+      "endpoints": 90,
+      "stopToEndpointMs": {
+        "n": 90,
+        "p50": 2894,
+        "p95": 3776
+      },
+      "errors": [],
+      "maxSendLagMs": 21,
+      "memory": "not sampled",
+      "scope": "private STT; not cloud or rendering capacity"
+    }
+  ],
+  "eou": [
+    {
+      "mode": "smart",
+      "cases": 27,
+      "endpointCounts": {
+        "1": 27
+      },
+      "stopToEndpointMs": {
+        "n": 27,
+        "p50": 2230,
+        "p95": 3029
+      },
+      "eligibleDraftLeadMs": {
+        "n": 0
+      },
+      "endpointsBeforeSyntheticFileEnd": [],
+      "manualThoughtLabels": false
+    },
+    {
+      "mode": "text_aware",
+      "cases": 27,
+      "endpointCounts": {
+        "1": 27
+      },
+      "stopToEndpointMs": {
+        "n": 27,
+        "p50": 2220,
+        "p95": 3049
+      },
+      "eligibleDraftLeadMs": {
+        "n": 0
+      },
+      "endpointsBeforeSyntheticFileEnd": [],
+      "manualThoughtLabels": false
+    }
+  ],
+  "draft": [
+    {
+      "leadMs": 1500,
+      "mode": "off",
+      "correction": false,
+      "firstPCMafterFinalMs": {
+        "n": 3,
+        "p50": 3382,
+        "p95": 4256
+      },
+      "earlyAudio": 0,
+      "requests": 3,
+      "estimatedInputTokens": 1428,
+      "estimatedOutputTokens": 168,
+      "ttsCharacters": 444,
+      "errors": 0,
+      "cachedAudioUsed": 0
+    },
+    {
+      "leadMs": 1500,
+      "mode": "off",
+      "correction": true,
+      "firstPCMafterFinalMs": {
+        "n": 3,
+        "p50": 3149,
+        "p95": 3428
+      },
+      "earlyAudio": 0,
+      "requests": 3,
+      "estimatedInputTokens": 1452,
+      "estimatedOutputTokens": 141,
+      "ttsCharacters": 363,
+      "errors": 0,
+      "cachedAudioUsed": 0
+    },
+    {
+      "leadMs": 1500,
+      "mode": "llm",
+      "correction": false,
+      "firstPCMafterFinalMs": {
+        "n": 3,
+        "p50": 1589,
+        "p95": 2407
+      },
+      "earlyAudio": 0,
+      "requests": 3,
+      "estimatedInputTokens": 1428,
+      "estimatedOutputTokens": 166,
+      "ttsCharacters": 439,
+      "errors": 0,
+      "cachedAudioUsed": 0
+    },
+    {
+      "leadMs": 1500,
+      "mode": "llm",
+      "correction": true,
+      "firstPCMafterFinalMs": {
+        "n": 3,
+        "p50": 3593,
+        "p95": 3636
+      },
+      "earlyAudio": 0,
+      "requests": 6,
+      "estimatedInputTokens": 2895,
+      "estimatedOutputTokens": 233,
+      "ttsCharacters": 370,
+      "errors": 0,
+      "cachedAudioUsed": 0
+    },
+    {
+      "leadMs": 1500,
+      "mode": "llm_tts",
+      "correction": false,
+      "firstPCMafterFinalMs": {
+        "n": 3,
+        "p50": 1577,
+        "p95": 2132
+      },
+      "earlyAudio": 0,
+      "requests": 3,
+      "estimatedInputTokens": 1428,
+      "estimatedOutputTokens": 168,
+      "ttsCharacters": 562,
+      "errors": 2,
+      "cachedAudioUsed": 0
+    },
+    {
+      "leadMs": 1500,
+      "mode": "llm_tts",
+      "correction": true,
+      "firstPCMafterFinalMs": {
+        "n": 3,
+        "p50": 4732,
+        "p95": 8197
+      },
+      "earlyAudio": 0,
+      "requests": 6,
+      "estimatedInputTokens": 2895,
+      "estimatedOutputTokens": 144,
+      "ttsCharacters": 373,
+      "errors": 0,
+      "cachedAudioUsed": 0
+    },
+    {
+      "leadMs": 4000,
+      "mode": "off",
+      "correction": false,
+      "firstPCMafterFinalMs": {
+        "n": 3,
+        "p50": 3442,
+        "p95": 3496
+      },
+      "earlyAudio": 0,
+      "requests": 3,
+      "estimatedInputTokens": 1428,
+      "estimatedOutputTokens": 166,
+      "ttsCharacters": 439,
+      "errors": 0,
+      "cachedAudioUsed": 0
+    },
+    {
+      "leadMs": 4000,
+      "mode": "off",
+      "correction": true,
+      "firstPCMafterFinalMs": {
+        "n": 3,
+        "p50": 3754,
+        "p95": 4137
+      },
+      "earlyAudio": 0,
+      "requests": 3,
+      "estimatedInputTokens": 1452,
+      "estimatedOutputTokens": 137,
+      "ttsCharacters": 354,
+      "errors": 0,
+      "cachedAudioUsed": 0
+    },
+    {
+      "leadMs": 4000,
+      "mode": "llm",
+      "correction": false,
+      "firstPCMafterFinalMs": {
+        "n": 3,
+        "p50": 1607,
+        "p95": 2559
+      },
+      "earlyAudio": 0,
+      "requests": 3,
+      "estimatedInputTokens": 1428,
+      "estimatedOutputTokens": 168,
+      "ttsCharacters": 444,
+      "errors": 0,
+      "cachedAudioUsed": 0
+    },
+    {
+      "leadMs": 4000,
+      "mode": "llm",
+      "correction": true,
+      "firstPCMafterFinalMs": {
+        "n": 2,
+        "p50": 2986,
+        "p95": 3272
+      },
+      "earlyAudio": 0,
+      "requests": 6,
+      "estimatedInputTokens": 2895,
+      "estimatedOutputTokens": 291,
+      "ttsCharacters": 355,
+      "errors": 2,
+      "cachedAudioUsed": 0
+    },
+    {
+      "leadMs": 4000,
+      "mode": "llm_tts",
+      "correction": false,
+      "firstPCMafterFinalMs": {
+        "n": 3,
+        "p50": 1,
+        "p95": 1
+      },
+      "earlyAudio": 0,
+      "requests": 3,
+      "estimatedInputTokens": 1428,
+      "estimatedOutputTokens": 168,
+      "ttsCharacters": 444,
+      "errors": 0,
+      "cachedAudioUsed": 3
+    },
+    {
+      "leadMs": 4000,
+      "mode": "llm_tts",
+      "correction": true,
+      "firstPCMafterFinalMs": {
+        "n": 3,
+        "p50": 3545,
+        "p95": 4224
+      },
+      "earlyAudio": 0,
+      "requests": 6,
+      "estimatedInputTokens": 2895,
+      "estimatedOutputTokens": 237,
+      "ttsCharacters": 479,
+      "errors": 0,
+      "cachedAudioUsed": 0
+    }
+  ],
+  "browser": [
+    {
+      "sessions": 1,
+      "seconds": 600,
+      "injections": 26,
+      "uiErrors": 0,
+      "result": "completed; synthetic mic, real STT/GLM/Sulafat/WebAudio",
+      "referencePackets": 0
+    },
+    {
+      "sessions": 3,
+      "seconds": 600,
+      "uiErrorsBySession": [
+        1,
+        14,
+        4
+      ],
+      "serverMicFramesBySession": [
+        30000,
+        30000,
+        30000
+      ],
+      "result": "failed: TTS HTTP 402 confirmed; capture continued; not a model concurrency limit measurement",
+      "caveats": [
+        "First tab instrumentation duplicated raw counters and kept prior client bundle; rely on server input counts.",
+        "Server journal tail/early snapshots have incomplete coverage; header status counts are lower bounds.",
+        "No fresh uniform-client repeat without a quota/implementation change."
+      ]
+    }
+  ],
+  "rss": {
+    "api": {
+      "samples": 61,
+      "firstBytes": 2787835904,
+      "maxBytes": 2944712704,
+      "lastBytes": 2932932608,
+      "scope": "61 RSS snapshots across 602 seconds overlapping the three-browser run and its completion. RSS includes mapped/shared pages; sums are not unique physical RAM; no before-change RAM baseline."
+    },
+    "browser": {
+      "samples": 61,
+      "firstBytes": 779485184,
+      "maxBytes": 901988352,
+      "lastBytes": 886161408,
+      "scope": "61 RSS snapshots across 602 seconds overlapping the three-browser run and its completion. RSS includes mapped/shared pages; sums are not unique physical RAM; no before-change RAM baseline."
+    }
+  },
+  "cpuIsolation": {
+    "scope": "one production MLX engine with three simultaneous final requests; optional aligner in a separate process; synthetic request scheduling, real Sulafat PCM; not a full call load",
+    "rows": [
+      {
+        "repetition": 1,
+        "cpuAlignment": false,
+        "primary": [
+          {
+            "ms": 1244,
+            "text": " Зимой снег отражает солнечный свет. Отдельные снежинки состоят из маленьких кристаллов льда, а между ними остаётся воздух."
+          },
+          {
+            "ms": 2525,
+            "text": " Зимой снег отражает солнечный свет. Отдельные снежинки состоят из маленьких кристаллов льда, а между ними остаётся воздух."
+          },
+          {
+            "ms": 3747,
+            "text": " Зимой снег отражает солнечный свет. Отдельные снежинки состоят из маленьких кристаллов льда, а между ними остаётся воздух."
+          }
+        ],
+        "alignment": null,
+        "batchMs": 3747
+      },
+      {
+        "repetition": 1,
+        "cpuAlignment": true,
+        "primary": [
+          {
+            "ms": 1211,
+            "text": " Зимой снег отражает солнечный свет. Отдельные снежинки состоят из маленьких кристаллов льда, а между ними остаётся воздух."
+          },
+          {
+            "ms": 2451,
+            "text": " Зимой снег отражает солнечный свет. Отдельные снежинки состоят из маленьких кристаллов льда, а между ними остаётся воздух."
+          },
+          {
+            "ms": 3653,
+            "text": " Зимой снег отражает солнечный свет. Отдельные снежинки состоят из маленьких кристаллов льда, а между ними остаётся воздух."
+          }
+        ],
+        "alignment": {
+          "ms": 159,
+          "status": "aligned",
+          "prefix": "Зимой снег отражает солнечный свет. Отдельные снежинки",
+          "rssMaxBytes": 497582080
+        },
+        "batchMs": 3653
+      },
+      {
+        "repetition": 2,
+        "cpuAlignment": false,
+        "primary": [
+          {
+            "ms": 1207,
+            "text": " Зимой снег отражает солнечный свет. Отдельные снежинки состоят из маленьких кристаллов льда, а между ними остаётся воздух."
+          },
+          {
+            "ms": 2420,
+            "text": " Зимой снег отражает солнечный свет. Отдельные снежинки состоят из маленьких кристаллов льда, а между ними остаётся воздух."
+          },
+          {
+            "ms": 3632,
+            "text": " Зимой снег отражает солнечный свет. Отдельные снежинки состоят из маленьких кристаллов льда, а между ними остаётся воздух."
+          }
+        ],
+        "alignment": null,
+        "batchMs": 3632
+      },
+      {
+        "repetition": 2,
+        "cpuAlignment": true,
+        "primary": [
+          {
+            "ms": 1196,
+            "text": " Зимой снег отражает солнечный свет. Отдельные снежинки состоят из маленьких кристаллов льда, а между ними остаётся воздух."
+          },
+          {
+            "ms": 2393,
+            "text": " Зимой снег отражает солнечный свет. Отдельные снежинки состоят из маленьких кристаллов льда, а между ними остаётся воздух."
+          },
+          {
+            "ms": 3624,
+            "text": " Зимой снег отражает солнечный свет. Отдельные снежинки состоят из маленьких кристаллов льда, а между ними остаётся воздух."
+          }
+        ],
+        "alignment": {
+          "ms": 158,
+          "status": "aligned",
+          "prefix": "Зимой снег отражает солнечный свет. Отдельные снежинки",
+          "rssMaxBytes": 501301248
+        },
+        "batchMs": 3624
+      },
+      {
+        "repetition": 3,
+        "cpuAlignment": false,
+        "primary": [
+          {
+            "ms": 1230,
+            "text": " Зимой снег отражает солнечный свет. Отдельные снежинки состоят из маленьких кристаллов льда, а между ними остаётся воздух."
+          },
+          {
+            "ms": 2454,
+            "text": " Зимой снег отражает солнечный свет. Отдельные снежинки состоят из маленьких кристаллов льда, а между ними остаётся воздух."
+          },
+          {
+            "ms": 3669,
+            "text": " Зимой снег отражает солнечный свет. Отдельные снежинки состоят из маленьких кристаллов льда, а между ними остаётся воздух."
+          }
+        ],
+        "alignment": null,
+        "batchMs": 3669
+      },
+      {
+        "repetition": 3,
+        "cpuAlignment": true,
+        "primary": [
+          {
+            "ms": 1197,
+            "text": " Зимой снег отражает солнечный свет. Отдельные снежинки состоят из маленьких кристаллов льда, а между ними остаётся воздух."
+          },
+          {
+            "ms": 2389,
+            "text": " Зимой снег отражает солнечный свет. Отдельные снежинки состоят из маленьких кристаллов льда, а между ними остаётся воздух."
+          },
+          {
+            "ms": 3611,
+            "text": " Зимой снег отражает солнечный свет. Отдельные снежинки состоят из маленьких кристаллов льда, а между ними остаётся воздух."
+          }
+        ],
+        "alignment": {
+          "ms": 156,
+          "status": "aligned",
+          "prefix": "Зимой снег отражает солнечный свет. Отдельные снежинки",
+          "rssMaxBytes": 507281408
+        },
+        "batchMs": 3611
+      }
+    ]
+  },
+  "browserPrefix": {
+    "callId": "77639f30-b23a-48fc-8754-77a3790ed552",
+    "cursorSamples": 101119,
+    "sampleRate": 24000,
+    "cursorMs": 4213.29,
+    "alignmentStatus": "aligned",
+    "alignmentMs": 188,
+    "manualBoundaryChecked": false,
+    "scope": "One actual browser Sulafat segment with injected ru-stop; history application also covered by CallSession tests."
+  }
+}

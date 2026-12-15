@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Europe/Moscow",
+  "scope": "T-018 / USR-12 / REQ-VOICE-23 / AC-9",
+  "verdict": "code_and_addressedness_verified_live_microphone_acceptance_pending",
+  "overallSddChange": "active_not_archived",
+  "reportedFailure": "grok-diarization-live-failure.json",
+  "behavior": {
+    "unknownIdentity": "semantic addressedness still evaluated; positive result admits anonymous turn",
+    "primaryAssignment": "unchanged, certain single speaker only",
+    "anonymousAuthor": {
+      "role": "unknown",
+      "speaker": null
+    },
+    "backgroundUncertainErrorTimeoutOrStale": "no main reply or Jev",
+    "guestContinuation": "anonymous accepted turn cannot extend prior identified guest"
+  },
+  "checks": {
+    "targetedBeforeFix": {
+      "pass": 7,
+      "fail": 4
+    },
+    "targetedAfterFix": {
+      "pass": 11,
+      "fail": 0
+    },
+    "full": {
+      "webPass": 23,
+      "apiPass": 212,
+      "fail": 0
+    },
+    "typescript": "pass",
+    "webBuild": "pass during server startup",
+    "python": "unchanged, not rerun"
+  },
+  "realGlmPreflight": {
+    "scope": "real GLM addressedness with reproduced live metadata; not microphone/audio verification",
+    "results": [
+      {
+        "name": "hello",
+        "expected": "assistant",
+        "decision": "assistant",
+        "reason": "semantic_address_unknown_speaker",
+        "role": "unknown",
+        "inputEpoch": 1,
+        "requests": 1,
+        "latencyMs": 1432,
+        "primaryAssigned": false,
+        "passed": true
+      },
+      {
+        "name": "mic-check",
+        "expected": "assistant",
+        "decision": "assistant",
+        "reason": "semantic_address_unknown_speaker",
+        "role": "unknown",
+        "inputEpoch": 1,
+        "requests": 1,
+        "latencyMs": 968,
+        "primaryAssigned": false,
+        "passed": true
+      },
+      {
+        "name": "side-primary-unknown",
+        "expected": "background",
+        "decision": "background",
+        "reason": "semantic_address",
+        "role": "unknown",
+        "inputEpoch": 1,
+        "requests": 1,
+        "latencyMs": 592,
+        "primaryAssigned": false,
+        "passed": true
+      },
+      {
+        "name": "side-mixed",
+        "expected": "background",
+        "decision": "background",
+        "reason": "semantic_address",
+        "role": "unknown",
+        "inputEpoch": 1,
+        "requests": 1,
+        "latencyMs": 1756,
+        "primaryAssigned": false,
+        "passed": true
+      },
+      {
+        "name": "english-mixed-labels",
+        "expected": "assistant",
+        "decision": "assistant",
+        "reason": "semantic_address_unknown_speaker",
+        "role": "unknown",
+        "inputEpoch": 1,
+        "requests": 1,
+        "latencyMs": 989,
+        "primaryAssigned": false,
+        "passed": true
+      }
+    ]
+  },
+  "liveMicrophone": {
+    "status": "awaiting_user_voice_and_feedback",
+    "afterFixCallId": null,
+    "browserPlayback": "not yet verified for live input in this revision",
+    "requiredTrial": [
+      "ordinary greeting or question, without wake word",
+      "explicit side conversation to another person",
+      "return to addressing assistant",
+      "user confirms which responses were audible"
+    ],
+    "mustNotSubstitute": [
+      "synthetic WAV",
+      "fake getUserMedia",
+      "injected speaker metadata"
+    ]
+  },
+  "sourceHashes": {
+    "services/voice-api/src/speaker-routing.ts": "30c064c4aa1c8ab8000e5f8ec7ae4afffaef51ee16e45bbdca7e469bad3af4c3",
+    "services/voice-api/src/call.ts": "ae5093b8a35ac42543530bf97b25e8a2486affacd5c66715ecc43efc9c9e7b19",
+    "services/voice-api/tests/speaker-routing.test.ts": "1b2e53864b281c63a732f41c0b8ca5620379c2708922dcf715320f746bb24050",
+    "services/voice-api/tests/diarized-session.test.ts": "64fae83c612b4ea2bc3f9c860c94ae2d006c6a9618a1e60830e44de2e5bcf392",
+    "apps/voice-web/src/App.tsx": "a10c49807aabce1a2b4ebd9104a0452092fc1b657907ba7bc15ee2d1ada26906",
+    "services/voice-input/voice_input/diarization.py": "f66f64aa24aa56563e2d4bf29d6b89a6ce7f398f919ab6acbd30bd635374dc2d"
+  },
+  "localArtifacts": {
+    "output/playwright/diarization-unknown/red.log": "8b0e94fb15605e10e800f22904fc9146dcd5e65966749523c71b621bb2d1e02c",
+    "output/playwright/diarization-unknown/green.log": "63b43ffe59bb9d45d2b35c829d42b2468c5c7c575d593677acfe7747cef7fd46",
+    "output/playwright/diarization-unknown/tests.log": "159a19333a0850e72da36b9a4110e0347296767649e1f296a11db2a30cd74582",
+    "output/playwright/diarization-unknown/check.log": "fad7622705acb2c1f87b1de0f12f59b1271ad19f911dc322b9992efb1047ff8c",
+    "output/playwright/diarization-unknown/preflight.ts": "04f9e120d82250c921ac6ef39a5130e99f62b3eb5037abb771f173e1887ab8d8",
+    "output/playwright/diarization-unknown/preflight.json": "dc09a099f134a7724027bd56f525251801f9bff39139d273666393f8ef427a1d"
+  },
+  "limits": [
+    "Speech-to-text speaker confidence remains uncalibrated; threshold not lowered.",
+    "Semantic addressedness cannot guarantee which physical person spoke.",
+    "No live human microphone acceptance or load test yet.",
+    "Short speech without VAD remains separate T-002."
+  ]
+}
