@@ -8,10 +8,23 @@ from services.memory.temporal import time_reading
 
 
 def read_address(connection, identity, session_id, body):
+    return _read_address(connection, identity, session_id, body, personal=False)
+
+
+def read_personal_address(connection, identity, session_id, body):
+    """Explicit pair-only projection for a separately enabled delegated profile."""
+    return _read_address(connection, identity, session_id, body, personal=True)
+
+
+def _read_address(connection, identity, session_id, body, *, personal):
     with connection.transaction():
         lock_current_identity(connection, identity)
-        if (not {'memory.context', 'context.read'} <= identity.permissions
-                or identity.config.get('profile_integration', False) is not False):
+        allowed = ({'memory.context', 'context.read'} <= identity.permissions and
+                   (('memory.pair_address' in identity.permissions
+                     and identity.config.get('personal_pair_address_v1') is True
+                     and identity.config.get('profile_integration') is True) if personal
+                    else identity.config.get('profile_integration', False) is False))
+        if not allowed:
             raise ContactNotAuthorized()
         session = lock_authorized_session(connection, identity, session_id)
         if session[5] or session[8] != 'private':
@@ -47,6 +60,7 @@ def read_address(connection, identity, session_id, body):
               JOIN memory_event_sources s ON s.service_id=c.source_id
               WHERE c.record_id=m.record_id AND c.record_rev=m.current_rev
                 AND (s.revoked_at IS NOT NULL OR s.current_rev<>c.source_rev))
+          ORDER BY r.version DESC, m.record_id
           LIMIT 129''', scope + (now,)).fetchall()
         if len(candidates) > 128:
             raise ContextUnavailable()
@@ -58,13 +72,19 @@ def read_address(connection, identity, session_id, body):
                                 only_ids=[key for key, _ in candidates])
             if page['next_cursor']:
                 raise StaleContext()
-            for item in page['items']:
+            by_id = {item['record_id']: item for item in page['items']}
+            for record_id, _ in candidates:
+                item = by_id.get(record_id)
+                if item is None:
+                    continue
                 fact = item['fact']
                 if fact.get('until_event') or (fact.get('when') or {}).get('precision') == 'after_event':
                     raise ContextUnavailable()
                 if (_preference_active(fact, now)
                         and _record_use(item, time_reading(fact, now), 'direct_answer') == 'apply_silently'):
                     values.add({'formal': 'formal', 'вы': 'formal', 'familiar': 'familiar', 'ты': 'familiar'}[fact['value']])
+                    if personal:
+                        break
         if connection.execute('SELECT clock_timestamp()').fetchone()[0] >= expires:
             raise StaleContext()
         return {'session_id': session_id, 'turn_id': body['turn_id'], 'expires_at': expires.isoformat(),

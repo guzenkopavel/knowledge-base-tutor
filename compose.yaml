@@ -114,6 +114,7 @@ services:
     networks: [default, engine]
     environment:
       COMPANION_SERVICE: memory
+      MEMORY_READ_POOL_SIZE: ${MEMORY_READ_POOL_SIZE:-0}
       HINDSIGHT_API_URL: http://hindsight:8888
       COMPACT_LLM_URL: ${COMPACT_LLM_URL:-}
       COMPACT_LLM_MODEL: ${COMPACT_LLM_MODEL:-}
@@ -183,6 +184,23 @@ services:
       PGUSER: companion_memory
       PGDATABASE: companion_memory
       PGPASSWORD: ${MEMORY_DB_PASSWORD:?required}
+    depends_on:
+      migrate-memory:
+        condition: service_completed_successfully
+
+  memory-story-worker:
+    <<: *python-image
+    profiles: [story-memory]
+    restart: unless-stopped
+    command: ["python", "-m", "services.memory.story_worker"]
+    environment:
+      MEMORY_GATEWAY_ROUTES_FILE: /run/companion/memory-gateway-routes.json
+      PGHOST: postgres
+      PGUSER: companion_memory
+      PGDATABASE: companion_memory
+      PGPASSWORD: ${MEMORY_DB_PASSWORD:?required}
+    volumes:
+      - ${MEMORY_GATEWAY_ROUTES_FILE:-./deploy/empty-profile-routes.json}:/run/companion/memory-gateway-routes.json:ro
     depends_on:
       migrate-memory:
         condition: service_completed_successfully

@@ -1,0 +1,77 @@
+openapi: 3.1.1
+info:
+  title: Memory v1 — форма обращения в личном режиме
+  version: 1.2.0
+servers:
+  - url: /v1
+security:
+  - bearer: []
+paths:
+  /sessions/{session_id}/personal-address-preference:
+    post:
+      operationId: readPersonalAddressPreference
+      summary: Получить действующую форму обращения для одного хода
+      description: >
+        Нужны разрешения memory.context, context.read и memory.pair_address, личная сессия
+        без сцены, включённое делегирование профиля и personal_pair_address_v1=true. Операция ничего не записывает.
+        Каждый запрос проверяет доступ заново. null означает проверенное отсутствие
+        применимого значения. При ошибке нельзя подставлять общий профиль.
+      x-permissions: [memory.context, context.read, memory.pair_address]
+      parameters:
+        - name: session_id
+          in: path
+          required: true
+          schema: { $ref: '#/components/schemas/Id' }
+        - name: X-Companion-Tenant
+          in: header
+          schema: { $ref: '#/components/schemas/Id' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [turn_id, min_version, policy_epoch, branch_rev]
+              properties:
+                turn_id: { $ref: '#/components/schemas/Id' }
+                min_version: { $ref: '#/components/schemas/Counter' }
+                policy_epoch: { $ref: '#/components/schemas/Counter' }
+                branch_rev: { $ref: '#/components/schemas/Counter' }
+      responses:
+        '200':
+          description: Только для этого хода до expires_at при неизменном доступе
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [session_id, turn_id, expires_at, stamp, address]
+                properties:
+                  session_id: { $ref: '#/components/schemas/Id' }
+                  turn_id: { $ref: '#/components/schemas/Id' }
+                  expires_at: { type: string, format: date-time }
+                  address: { enum: [formal, familiar, conflict, null] }
+                  stamp:
+                    type: object
+                    additionalProperties: false
+                    required: [version, policy_epoch, branch_rev]
+                    properties:
+                      version: { $ref: '#/components/schemas/Counter' }
+                      policy_epoch: { $ref: '#/components/schemas/Counter' }
+                      branch_rev: { $ref: '#/components/schemas/Counter' }
+        '400': { description: Неверный запрос }
+        '401': { description: Нет действительных учётных данных }
+        '403': { description: Нет допуска или чтение запрещено }
+        '409': { description: Сменилась политика или ветвь либо истёк срок }
+        '413': { description: Запрос слишком велик }
+        '429': { description: Превышена квота }
+        '503': { description: Недоступна версия или проверка правила либо превышен лимит 128 кандидатов }
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer }
+  schemas:
+    Id:
+      type: string
+      pattern: '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$'
+    Counter: { type: integer, minimum: 0, maximum: 2147483647 }

@@ -20,12 +20,101 @@ PORT = os.environ.get('TEST_PG_PORT')
 
 @unittest.skipUnless(PORT, 'requires disposable PostgreSQL')
 class MemoryEventsTest(unittest.TestCase):
+    def test_personal_vector_recall_stays_in_the_contact_and_rechecks_revocation(self):
+        import psycopg
+        from services.common.tests.test_memory_revocations_integration import DSN
+        from services.memory.engine_queue import register_outbox
+        from services.memory.vector_store import publish_vector
+        from uuid import uuid4
+
+        token = 'personal-vector-' + uuid4().hex
+        with psycopg.connect(DSN) as db:
+            migrate(db, 'memory')
+            register(db, {'app_id': token, 'config_revision': 1, 'tenants': ['studio'],
+                'config': {'memory_mode': 'standard', 'embeddings': {'enabled': True, 'model_revision': 'v1', 'dimensions': 3}},
+                'credential': {'sha256': hashlib.sha256(token.encode()).hexdigest(), 'principal': 'backend',
+                    'permissions': ['session.open', 'event.write', 'memory.search', 'owner.manage'], 'tenants': ['studio']}})
+            for channel in ('web', 'mobile'):
+                register_contact(db, {'app_id': token, 'tenant': 'studio', 'principal': 'backend', 'user': 'u7',
+                    'persona': 'mira', 'relation': 'pair', 'channel': channel, 'audience': 'private',
+                    'speakers': [{'role': 'user', 'id': 'u7'}]})
+        self.addCleanup(self.disable_embedding_fixture, token, DSN)
+        with patch.dict(os.environ, {'COMPANION_SERVICE': 'memory', 'DATABASE_URL': DSN,
+                                    'MEMORY_EMBEDDINGS_URL': 'http://unused', 'MEMORY_EMBEDDINGS_KEY': 'test'}), \
+             TestClient(create_app()) as client:
+            headers = {'Authorization': 'Bearer ' + token}
+            paths, refs = {}, {}
+            for channel in ('web', 'mobile'):
+                opened = client.post('/v1/sessions', headers=headers | {'Idempotency-Key': 'open-'+channel}, json={
+                    'client_session': 'chat-'+channel, 'select': {'user': 'u7', 'persona': 'mira',
+                    'channel': channel, 'audience': 'private'}})
+                self.assertEqual(opened.status_code, 200, opened.text)
+                session = opened.json()
+                paths[channel] = '/v1/sessions/'+session['session_id']
+                event = {'write_ref': session['write_ref'], 'policy_epoch': session['stamp']['policy_epoch'],
+                    'branch_rev': session['stamp']['branch_rev'], 'event': {'meta': {'event_id': channel,
+                         'turn_id': 'turn', 'source_id': channel, 'source_rev': 1, 'speaker': 'u7', 'role': 'user',
+                         'origin': 'conversation', 'at': datetime.now(timezone.utc).isoformat(), 'modality': 'text'},
+                         'data': {'kind': 'message', 'stage': 'final_input', 'text': 'У меня назначено интервью.'}}}
+                saved = client.post(paths[channel]+'/events', headers=headers | {'Idempotency-Key': channel}, json=event)
+                self.assertEqual(saved.status_code, 200, saved.text)
+                refs[channel] = saved.json()['source']['id']
+                with psycopg.connect(DSN, autocommit=True) as db:
+                    while register_outbox(db): pass
+                    job = db.execute('SELECT job_id FROM memory_engine_jobs WHERE source_id=%s', (refs[channel],)).fetchone()[0]
+                    self.assertTrue(publish_vector(db, job, 'v1', [1., 0., 0.], session['stamp']['policy_epoch']))
+            query = {'lookup': {'query': 'собеседование'}, 'purpose': 'direct_answer', 'view': {'mode': 'live'}}
+            filters = {'area': 'relation', 'same_contact': True}
+            path = paths['web']+'/recall'
+            with patch('services.memory.embeddings.Embeddings.embed', return_value=[1., 0., 0.]) as embed:
+                exact = client.post(path, headers=headers, json=query | {'filters': filters})
+                self.assertEqual(exact.status_code, 200, exact.text)
+                self.assertEqual(exact.json()['hits'], [])
+                embed.assert_not_called()
+                semantic = query | {'filters': filters | {'semantic_only': True}}
+                matched = client.post(path, headers=headers, json=semantic)
+                self.assertEqual(matched.status_code, 200, matched.text)
+                self.assertTrue(matched.json()['coverage']['semantic_only'])
+                self.assertEqual([hit['evidence']['ref']['id'] for hit in matched.json()['hits']], [refs['web']])
+                hybrid = query | {'filters': filters | {'hybrid': True}}
+                for invalid in (
+                    hybrid | {'purpose': 'initiative'},
+                    hybrid | {'filters': {'same_contact': True, 'hybrid': True}},
+                    hybrid | {'view': {'mode': 'changes', 'since_version': 0}},
+                ):
+                    response = client.post(path, headers=headers, json=invalid)
+                    self.assertEqual(response.status_code, 400, response.text)
+                combined = client.post(path, headers=headers, json=hybrid)
+                self.assertEqual(combined.status_code, 200, combined.text)
+                self.assertTrue(combined.json()['coverage']['hybrid'])
+                self.assertEqual([hit['evidence']['ref']['id'] for hit in combined.json()['hits']], [refs['web']])
+                duplicate = hybrid | {'lookup': {'query': 'интервью'}}
+                ranked = client.post(path, headers=headers, json=duplicate)
+                self.assertEqual(ranked.status_code, 200, ranked.text)
+                self.assertEqual([hit['evidence']['ref']['id'] for hit in ranked.json()['hits']], [refs['web']])
+                def revoke_during_embedding(*args):
+                    result = client.post(paths['web']+'/event-revocations',
+                        headers=headers | {'Idempotency-Key': 'forget'}, json={'source_ids': ['web']})
+                    self.assertEqual(result.status_code, 200, result.text)
+                    return [1., 0., 0.]
+                embed.side_effect = revoke_during_embedding
+                forgotten = client.post(path, headers=headers, json=hybrid)
+                self.assertEqual(forgotten.status_code, 200, forgotten.text)
+                self.assertEqual(forgotten.json()['hits'], [])
+
+    @staticmethod
+    def disable_embedding_fixture(token, dsn):
+        import psycopg
+        with psycopg.connect(dsn) as db:
+            db.execute("UPDATE applications SET config=jsonb_set(config,'{embeddings,enabled}','false'::jsonb) WHERE app_id=%s", (token,))
+
     def test_anchored_semantic_query_uses_original_index_boundary(self):
         import psycopg
         from services.memory.engine_queue import register_outbox
         from services.memory.vector_store import publish_vector
+        from uuid import uuid4
         dsn=f'postgresql://companion_memory:test-memory@127.0.0.1:{PORT}/companion_memory'
-        token='anchor-vector'
+        token='anchor-vector-'+uuid4().hex
         with psycopg.connect(dsn) as db:
             migrate(db,'memory')
             register(db,{'app_id':token,'config_revision':1,'tenants':['studio'],

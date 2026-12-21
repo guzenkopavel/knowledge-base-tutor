@@ -80,6 +80,18 @@ class MemoryEventFixture(unittest.TestCase):
 
 
 class MemoryRevocationTest(MemoryEventFixture):
+    def test_scoped_recall_can_reopen_only_the_current_session(self):
+        original_path = self.path
+        self.session = self.open('parallel')
+        self.path = '/sessions/' + self.session['session_id']
+        parallel = self.append('topic')
+        lookup = {'lookup': {'query': 'topic1'}, 'purpose': 'direct_answer', 'view': {'mode': 'live'},
+                  'filters': {'area': 'relation', 'same_contact': True, 'current_session': True}}
+        self.assertEqual(self.post(original_path+'/recall', lookup, 'first')['hits'], [])
+        found = self.post(self.path+'/recall', lookup, 'parallel')
+        self.assertTrue(found['coverage']['current_session'])
+        self.assertEqual([hit['evidence']['ref'] for hit in found['hits']], [parallel['source']])
+
     def test_partial_lost_receipt_retry_while_paused_and_late_append(self):
         self.append('one')
         current = self.append('one', 2)

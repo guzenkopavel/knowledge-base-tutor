@@ -15,6 +15,31 @@ router = APIRouter(prefix='/v1')
 ID = Annotated[str, StringConstraints(pattern=r'^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$')]
 
 
+class PersonalProjection(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+    tenant: ID
+    user: ID
+    persona: ID
+    relation: ID
+
+
+@router.post('/personal-projections')
+def prepare_personal_projection(body: PersonalProjection, request: Request,
+        key: Annotated[str, Header(alias='Idempotency-Key', min_length=1, max_length=96)],
+        identity=Depends(require_permission('profile.personal.provision'))):
+    from services.user_profile.access import IdempotencyConflict
+    from services.user_profile.personal_projection import provision_projection
+    try:
+        with request.state.profile_connect() as connection:
+            return provision_projection(connection, identity, body.model_dump(), key)
+    except ContactNotAuthorized:
+        raise _error(403, 'forbidden', 'Personal projection is not authorized') from None
+    except IdempotencyConflict:
+        raise _error(409, 'idempotency_conflict', 'Personal projection request conflicts') from None
+    except (ValueError, psycopg.Error):
+        raise _error(503, 'unavailable', 'Profile storage unavailable') from None
+
+
 class SourceInvalidation(BaseModel):
     model_config = ConfigDict(extra='forbid', strict=True)
     event_id: ID

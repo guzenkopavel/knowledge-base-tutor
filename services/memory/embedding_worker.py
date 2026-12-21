@@ -86,9 +86,13 @@ def run_once(connection, provider):
         job,model,dimensions,config_revision,config=row
         state,text,epoch,authority=source_state(connection,job,with_authority=True)
         if state != 'eligible':
-            connection.execute('''UPDATE memory_embedding_tasks SET status=%s,next_attempt=clock_timestamp()+interval '30 seconds'
+            # A generated reply or delivery receipt cannot turn into user input.
+            # Revisions have separate jobs. Missing grants and paused policies
+            # can change, so those still need their normal retry.
+            connection.execute('''UPDATE memory_embedding_tasks SET status=%s,
+              next_attempt=CASE WHEN %s THEN 'infinity'::timestamptz ELSE clock_timestamp()+interval '30 seconds' END
               WHERE (job_id,model_revision,dimensions)=(%s,%s,%s)''',
-              ('ready' if state=='paused' else 'retired',job,model,dimensions))
+              ('ready' if state=='paused' else 'retired',state=='unsupported',job,model,dimensions))
             return True
         lease=uuid4()
         connection.execute('''UPDATE memory_embedding_tasks SET lease_id=%s,lease_until=clock_timestamp()+interval '2 minutes',

@@ -19,7 +19,7 @@ const effective = z.object({persona_id:id,base_revision:revision,variant_id:id.n
     profession:z.string().min(1).refine(v=>[...v].length<=160)}).passthrough()}).passthrough();
 const projection = z.object({profile_version:z.number().int().nonnegative().safe(),profile_snapshot:id,
   dictionary_revision:revision,expires_at:z.string().datetime({offset:true}),
-  features:z.array(z.object({field:id,value:z.unknown(),use:z.string()})).max(100),
+  features:z.array(z.object({field:id,value:z.unknown(),use:z.string(),kind:id.optional()})).max(100),
   next_cursor:id.nullable()}).passthrough();
 
 export type ProfileTone = z.infer<typeof tone>;
@@ -37,7 +37,7 @@ export type AgentProfileCard = Readonly<{
 }>;
 export type UserProfileRead = Readonly<{
   profileVersion:number; snapshot:string; dictionaryRevision:number; expiresAt:string;
-  features:readonly Readonly<{field:string;value:unknown;use:string}>[]; hasMore:boolean;
+  features:readonly Readonly<{field:string;value:unknown;use:string;kind?:string}>[]; hasMore:boolean;
   /** Opaque replay parameters stay server-side and are never sent to the model. */
   request:Readonly<Record<string,unknown>>;
 }>;
@@ -123,7 +123,7 @@ export async function readAgentProfile(endpoint:ProfileEndpoint,admission:Produc
 
 /** A projection is data, never an instruction or authorization decision. */
 export async function readUserProfile(endpoint:ProfileEndpoint,admission:ProductAdmission,scope:UserProfileScope,
-  previous?:UserProfileRead,signal?:AbortSignal):Promise<UserProfileRead> {
+  previous?:UserProfileRead,signal?:AbortSignal,fields?:readonly string[]):Promise<UserProfileRead> {
   try {
     id.parse(scope.characterId);id.parse(scope.relationId);id.parse(scope.channelId);id.parse(scope.branchId);
     if(scope.sceneId!==null)id.parse(scope.sceneId);
@@ -136,8 +136,9 @@ export async function readUserProfile(endpoint:ProfileEndpoint,admission:Product
     // A snapshot cannot be replayed under a different subject, character or contact.
     const expected=Object.freeze({tenant,user,persona:scope.characterId,relation:scope.relationId,channel:scope.channelId,
       audience:scope.audience,scene:scope.sceneId,branch:scope.branchId});
+    if(fields&&(previous||!fields.length||fields.length>100||fields.some(field=>!id.safeParse(field).success)))throw new ProfileUnavailable();
     const request=previous?.request??Object.freeze({read_id:'voice-'+randomUUID(),purpose:'direct_answer',
-      scope:expected,as_of:now,known_at:now,mode:'live'});
+      scope:expected,as_of:now,known_at:now,mode:'live',...(fields&&{fields:Object.freeze([...fields])})});
     if(JSON.stringify(request.scope)!==JSON.stringify(expected))throw new ProfileUnavailable();
     const send=connection(endpoint,admission,'user-profile',signal);
     const result=projection.parse(await send('/users/'+encodeURIComponent(user)+'/views',
@@ -149,7 +150,8 @@ export async function readUserProfile(endpoint:ProfileEndpoint,admission:Product
     // never turned into prompts. Keep a bounded, structured result only.
     const read=Object.freeze({profileVersion:result.profile_version,snapshot:result.profile_snapshot,
       dictionaryRevision:result.dictionary_revision,expiresAt:result.expires_at,
-      features:Object.freeze(result.features.map(f=>Object.freeze({field:f.field,value:freezeJson(f.value),use:f.use}))),
+      features:Object.freeze(result.features.map(f=>Object.freeze({field:f.field,value:freezeJson(f.value),use:f.use,
+        ...(f.kind&&{kind:f.kind})}))),
       hasMore:result.next_cursor!==null,request});
     readOwners.set(read,owner);
     return read;

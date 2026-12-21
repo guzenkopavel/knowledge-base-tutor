@@ -101,7 +101,7 @@ def project(connection, identity, user_id, request, admission=None):
         recipient = request.scope
         if recipient.user != user_id or recipient.tenant != scope[1]:
             raise ProjectionDenied()
-        grant = connection.execute('''SELECT allow_initiative,grant_version FROM user_profile_projection_grants
+        grant = connection.execute('''SELECT allow_initiative,grant_version,allowed_fields FROM user_profile_projection_grants
           WHERE (app_id,tenant_id,principal,user_id,persona,relation_id,channel,audience,scene_key,branch)
           =(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) FOR SHARE''',
           (scope[0], scope[1], identity.principal, user_id, recipient.persona, recipient.relation,
@@ -170,7 +170,8 @@ def project(connection, identity, user_id, request, admission=None):
                                connection, scope, version, admission, claim_id, revision))
             if (not reader_allowed or status not in ('active','disputed') or not valid_basis or not definition
                 or not matches_definition(fact, definition)
-                or fact['field'] in access['excluded_fields'] or request.fields is not None and fact['field'] not in request.fields):
+                or fact['field'] in access['excluded_fields'] or grant[2] is not None and fact['field'] not in grant[2]
+                or request.fields is not None and fact['field'] not in request.fields):
                 continue
             if request.mode == 'between':
                 eligible = _between(fact, created, request.from_, request.before)
@@ -213,7 +214,8 @@ def project(connection, identity, user_id, request, admission=None):
                            or basis.get('type') == 'memory' and memory_visible(
                                connection, scope, version, admission, claim_id, revision))
             if (not reader_allowed or not valid_basis or not definition or not matches_definition(fact,definition)
-                    or fact['field'] in access['excluded_fields'] or not _in_interval(fact,created,now)
+                    or fact['field'] in access['excluded_fields'] or grant[2] is not None and fact['field'] not in grant[2]
+                    or not _in_interval(fact,created,now)
                     or fact['kind'] == 'stated_preference' and fact.get('when')
                        and not temporal_match(fact,{'mode':'at','valid_at':now})):
                 continue

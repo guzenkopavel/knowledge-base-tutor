@@ -1,14 +1,15 @@
 """PostgreSQL source search with current authorization and revocation barriers."""
 from datetime import datetime
-from itertools import chain
+from itertools import chain, islice
 from uuid import uuid4
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
+from services.memory.described_time import matches_description
 from services.memory.events import MemoryDisabled, StaleContext
 from services.memory.packets import checked_anchor, grant_fingerprint
 from services.memory.policies import lock_authorized_session
 from services.memory.read_records import MinimumVersionUnavailable
-from services.memory.scope import lock_current_identity
+from services.memory.scope import ContactNotAuthorized, lock_current_identity
 
 
 class RecallConfigurationUnavailable(Exception):
@@ -19,12 +20,27 @@ class InvalidRecallTime(Exception):
     pass
 
 
-def _candidate_refs(connection, query, parameters):
+def _fused_references(lexical, semantic):
+    scores = {}
+    for ranking in (lexical, semantic):
+        seen = set()
+        for rank, ref in enumerate(ranking, start=1):
+            key = (ref['id'], ref['rev'])
+            if key not in seen:
+                scores[key] = scores.get(key, 0) + 1 / (60 + rank)
+                seen.add(key)
+    ranked = sorted(scores, key=lambda key: (-scores[key], key))
+    return [{'id': ref, 'rev': rev} for ref, rev in ranked]
+
+
+def _candidate_refs(connection, query, parameters, description=None):
     """Stream ranked candidates without an arbitrary cutoff or a full result in memory."""
     with connection.cursor(name='recall_' + uuid4().hex) as cursor:
         cursor.execute(query, parameters)
         while batch := cursor.fetchmany(128):
             for row in batch:
+                if description and not matches_description(row[3], row[4], description):
+                    continue
                 yield {'id': row[0], 'rev': row[1]}
 
 
@@ -64,6 +80,17 @@ def recall_sources(connection, identity, session_id, body, semantic_documents=()
         if has_websearch_constraints(body['lookup'].get('query')):
             semantic_documents, vector_refs = (), ()
         filters = body.get('filters') or {}
+        private_contact = filters.get('same_contact') is True
+        semantic_only = private_contact and filters.get('semantic_only') is True
+        hybrid = private_contact and filters.get('hybrid') is True
+        current_session = session_id if private_contact and filters.get('current_session') is True else None
+        if private_contact and (scene or session[8] != 'private'):
+            raise ContactNotAuthorized()
+        if private_contact:
+            semantic_documents = ()
+            if not semantic_only and not hybrid:
+                vector_refs = ()
+        contact_params = (private_contact, session[7], session[8], scene, branch)
         requested_view = body.get('view') or ({'mode': 'known', 'known_at': filters['known_at']}
                                                if filters.get('known_at') else {'mode': 'live'})
         known_at = requested_view.get('known_at', now)
@@ -157,15 +184,20 @@ def recall_sources(connection, identity, session_id, body, semantic_documents=()
         candidate_refs = None
         if 'by_refs' in body['lookup']:
             references = body['lookup']['by_refs']
+        elif semantic_only:
+            references = vector_refs[:64]
         else:
             # Candidates are scoped and redacted before ranking. Index only final input
             # and form text: an undelivered generation must never influence a hit.
-            query = '''SELECT s.service_id,r.source_rev,
+            query_parser = 'plainto_tsquery' if private_contact else 'websearch_to_tsquery'
+            description = filters if filters.get('visit') or filters.get('described') else None
+            fields = ", r.event->'data'->>'text', (r.event->'meta'->>'at')::timestamptz" if description else ''
+            query = f'''SELECT s.service_id,r.source_rev,
                 ts_rank_cd(to_tsvector('russian'::regconfig,
                   CASE WHEN r.event ? 'inline' THEN coalesce(r.event->'inline'->>'text','')
                        WHEN r.event->'data'->>'kind'='message' AND r.event->'data'->>'stage'='final_input'
                          THEN coalesce(r.event->'data'->>'text','') ELSE '' END),
-                  websearch_to_tsquery('russian'::regconfig,%s)) AS rank
+                  {query_parser}('russian'::regconfig,%s)) AS rank{fields}
               FROM memory_event_sources s JOIN memory_event_revisions r ON
                 (r.app_id,r.tenant_id,r.user_id,r.persona_id,r.principal,r.scene_key,r.branch,r.source_id,r.source_rev)
                  = (s.app_id,s.tenant_id,s.user_id,s.persona_id,s.principal,s.scene_key,s.branch,s.source_id,r.source_rev)
@@ -175,6 +207,12 @@ def recall_sources(connection, identity, session_id, body, semantic_documents=()
                  = (original.app_id,original.tenant_id,original.user_id,original.persona_id,original.channel,
                     original.audience,original.scene_key,original.branch,%s)
               WHERE (s.app_id,s.tenant_id,s.user_id,s.persona_id)=(%s,%s,%s,%s) AND s.revoked_at IS NULL
+                AND (NOT %s OR (original.channel,original.audience,original.scene_key,original.branch)=(%s,%s,%s,%s))
+                AND s.session_id=coalesce(%s,s.session_id)
+                AND (NOT %s OR (r.event->'meta'->>'speaker'=%s AND r.event->'meta'->>'origin'='conversation'
+                  AND r.event->'data'->>'stage'='final_input'
+                  AND (r.event->'meta'->>'at')::timestamptz >= coalesce(%s,'-infinity'::timestamptz)
+                  AND (r.event->'meta'->>'at')::timestamptz < coalesce(%s,'infinity'::timestamptz)))
                 AND memory_knowledge_time(r.commit_transaction)<=%s AND NOT EXISTS (SELECT 1 FROM memory_event_revisions newer
                   WHERE (newer.app_id,newer.tenant_id,newer.user_id,newer.persona_id,newer.principal,newer.scene_key,newer.branch,newer.source_id)
                     =(s.app_id,s.tenant_id,s.user_id,s.persona_id,s.principal,s.scene_key,s.branch,s.source_id)
@@ -195,14 +233,21 @@ def recall_sources(connection, identity, session_id, body, semantic_documents=()
                   CASE WHEN r.event ? 'inline' THEN coalesce(r.event->'inline'->>'text','')
                        WHEN r.event->'data'->>'kind'='message' AND r.event->'data'->>'stage'='final_input'
                          THEN coalesce(r.event->'data'->>'text','') ELSE '' END)
-                    @@ websearch_to_tsquery('russian'::regconfig,%s)
+                    @@ {query_parser}('russian'::regconfig,%s)
               ORDER BY rank DESC,s.service_id FOR SHARE OF s,g'''
             from services.memory.lexical_query import lexical_query
             lexical = lexical_query(body['lookup']['query'])
             candidate_refs = _candidate_refs(connection, query,
-              (lexical,identity.principal) + scope + (known_at,known_at,scene,branch,scene,branch,known_at,known_at,lexical))
+              (lexical,identity.principal) + scope + contact_params + (current_session,private_contact,user,
+                  filters.get('event_from'),filters.get('event_before'),known_at,known_at,scene,branch,
+                  scene,branch,known_at,known_at,lexical),
+              description)
             references = candidate_refs
-            if requested_view['mode'] == 'live':
+            if hybrid and vector_refs:
+                references = _fused_references(islice(candidate_refs, 32), vector_refs[:32])
+                candidate_refs.close()
+                candidate_refs = None
+            elif requested_view['mode'] == 'live':
                 references = chain(references, vector_refs[:64])
             if requested_view['mode'] == 'live' and semantic_documents:
                 # Engine IDs are only hints. Scope and publication are checked
@@ -237,6 +282,8 @@ def recall_sources(connection, identity, session_id, body, semantic_documents=()
                  = (original.app_id,original.tenant_id,original.user_id,original.persona_id,original.channel,
                     original.audience,original.scene_key,original.branch,%s)
               WHERE (s.app_id,s.tenant_id,s.user_id,s.persona_id)=(%s,%s,%s,%s)
+                AND (NOT %s OR (original.channel,original.audience,original.scene_key,original.branch)=(%s,%s,%s,%s))
+                AND s.session_id=coalesce(%s,s.session_id)
                 AND s.service_id=%s AND r.source_rev=%s AND s.revoked_at IS NULL AND memory_knowledge_time(r.commit_transaction)<=%s
                 AND NOT EXISTS (SELECT 1 FROM memory_event_revisions newer
                   WHERE (newer.app_id,newer.tenant_id,newer.user_id,newer.persona_id,newer.principal,newer.scene_key,newer.branch,newer.source_id)
@@ -253,8 +300,8 @@ def recall_sources(connection, identity, session_id, body, semantic_documents=()
                        AND current.record_rev=(SELECT max(v.rev) FROM memory_record_revisions v
                          WHERE v.record_id=m.record_id AND memory_knowledge_time(v.commit_transaction)<=%s) AND current.source_id=old.source_id
                        AND current.source_rev=old.source_rev))
-              FOR SHARE OF s,g''', (identity.principal,) + scope +
-              (ref['id'], ref['rev'], known_at, known_at, scene, branch, scene, branch, known_at, known_at)).fetchone()
+              FOR SHARE OF s,g''', (identity.principal,) + scope + contact_params +
+              (current_session, ref['id'], ref['rev'], known_at, known_at, scene, branch, scene, branch, known_at, known_at)).fetchone()
             if not row:
                 continue
             if body['purpose'] == 'initiative' and connection.execute('''WITH RECURSIVE ancestors(id) AS (
@@ -295,10 +342,15 @@ def recall_sources(connection, identity, session_id, body, semantic_documents=()
                     text = text[:prefix or 0]
                     if not text:
                         continue
+            if private_contact and (kind == 'inline' or data['stage'] != 'final_input' or
+                                    meta['speaker'] != user or meta['origin'] != 'conversation'):
+                continue
             spoken_at = datetime.fromisoformat(meta['at'].replace('Z', '+00:00'))
             if filters.get('event_from') and spoken_at < filters['event_from']:
                 continue
             if filters.get('event_before') and spoken_at >= filters['event_before']:
+                continue
+            if private_contact and not matches_description(text, spoken_at, filters):
                 continue
             evidence = {'ref': {'authority': 'service', 'id': ref['id'], 'rev': ref['rev']},
                         'speaker': meta['speaker'], 'origin': meta['origin'], 'at': meta['at'],
@@ -316,5 +368,15 @@ def recall_sources(connection, identity, session_id, body, semantic_documents=()
                  'local_date': local_date, 'view': ({'mode': 'known', 'known_at': known_at.isoformat()}
                                                     if requested_view['mode'] == 'known' else {'mode': 'live'}), 'previous_contact_at': contact,
                  'precision': 'second'}
-        return {'stamp': stamp, 'hits': hits, 'coverage': {'observation': 'unknown_gaps',
-                'facts': 'partial', 'pending': True}, 'clock': clock}
+        coverage = {'observation': 'unknown_gaps', 'facts': 'partial', 'pending': True}
+        if private_contact:
+            coverage['same_contact'] = True
+            if filters.get('described') or filters.get('visit'):
+                coverage['description'] = True
+            if current_session:
+                coverage['current_session'] = True
+            if semantic_only:
+                coverage['semantic_only'] = True
+            if hybrid:
+                coverage['hybrid'] = True
+        return {'stamp': stamp, 'hits': hits, 'coverage': coverage, 'clock': clock}

@@ -32,6 +32,11 @@ export const serverEventSchema = z.discriminatedUnion('type', [
   z.object({type:z.literal('conversation'),status:z.enum(['normal','candidate','waiting'])}),
   z.object({type:z.literal('playback_control'),turnId:z.number().int().nonnegative(),controlId:z.number().int().positive(),action:z.enum(['pause','resume']),reason:z.enum(['candidate','false_candidate'])}),
   z.object({type:z.literal('call_info'),callId:z.string().uuid(),dialogueTiming:z.literal(1).optional()}),
+  z.object({type:z.literal('memory_status'),callId:z.string().uuid(),status:z.enum(['connecting','ready','unavailable'])}),
+  z.object({type:z.literal('memory_write'),callId:z.string().uuid(),turnId:z.number().int().nonnegative(),
+    kind:z.enum(['input','delivery']),status:z.enum(['skipped','failed','incomplete','complete'])}),
+  z.object({type:z.literal('memory_edit_result'),callId:z.string().uuid(),turnId:z.number().int().positive(),
+    status:z.enum(['complete','unconfirmed','unavailable'])}),
   z.object({ type: z.literal('state'), state: callStateSchema,inputReady:z.boolean().optional() }),
   z.object({
     type: z.literal('transcript'),
@@ -92,6 +97,12 @@ export const startMessageSchema = z.object({
 }).strict();
 export type StartMessage = z.infer<typeof startMessageSchema>;
 
+const memoryEditAction=z.discriminatedUnion('kind',[
+  z.object({kind:z.literal('forget')}).strict(),
+  z.object({kind:z.literal('replace'),text:z.string().trim().min(1).max(MAX_UTTERANCE_CHARS)}).strict(),
+]);
+export type MemoryEditAction=z.infer<typeof memoryEditAction>;
+
 export const clientEventSchema = z.discriminatedUnion('type', [
   diagnosticMessage,playbackAckSchema,playbackCursorSchema,inputAudioSchema,playbackReferenceSchema,
   z.object({type:z.literal('enroll_speaker')}).strict(),
@@ -99,6 +110,8 @@ export const clientEventSchema = z.discriminatedUnion('type', [
   startMessageSchema,
   z.object({ type: z.literal('playback_progress'), turnId: z.number().int().nonnegative(), playedMs: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER) }).strict(),
   z.object({ type: z.literal('text'), text: z.string().trim().min(1).max(MAX_UTTERANCE_CHARS) }).strict(),
+  z.object({type:z.literal('memory_edit'),callId:z.string().uuid(),turnId:z.number().int().positive().safe(),
+    action:memoryEditAction}).strict(),
   z.object({ type: z.literal('interrupt') }).strict(),
   z.object({ type: z.literal('shown'), turnId:z.number().int().nonnegative(),deliveryId:z.string().uuid() }).strict(),
   z.object({

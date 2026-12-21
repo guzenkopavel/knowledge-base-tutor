@@ -45,6 +45,9 @@ def search_vectors(connection, identity, session_id, model_revision, values, lim
             or not math.isfinite(min_similarity) or not -1 <= min_similarity <= 1):
         raise ValueError('invalid vector search')
     with connection.transaction():
+        same_contact = bool(filters and filters.get('same_contact'))
+        if same_contact:
+            connection.execute("SET LOCAL statement_timeout = '250ms'")
         lock_current_identity(connection, identity)
         session = lock_authorized_session(connection, identity, session_id)
         scope = (identity.app_id,) + tuple(session[:3])
@@ -65,10 +68,14 @@ def search_vectors(connection, identity, session_id, model_revision, values, lim
                                   grant_fingerprint(connection,identity,scope),now)
         from services.memory.recall import recall_sources
         authorized = []
+        gap = (identity.config.get('embeddings') or {}).get('max_similarity_gap') if same_contact else None
+        if gap is not None and (type(gap) not in (int, float) or not 0 <= gap <= 1):
+            return []
+        cutoff = None
         # A single PostgreSQL cursor retains its statement snapshot if new
         # embeddings arrive while provenance checks page through candidates.
         with connection.cursor(name='vector_' + uuid4().hex) as cursor:
-            cursor.execute('''SELECT j.source_id,j.source_rev FROM memory_source_embeddings e
+            cursor.execute('''SELECT j.source_id,j.source_rev,e.embedding <=> %s::vector AS distance FROM memory_source_embeddings e
           JOIN memory_engine_jobs j ON j.job_id=e.job_id
           JOIN memory_event_sources s ON s.service_id=j.source_id
           JOIN memory_sessions original ON original.session_id=s.session_id
@@ -77,6 +84,7 @@ def search_vectors(connection, identity, session_id, model_revision, values, lim
             =(original.app_id,original.tenant_id,original.user_id,original.persona_id,original.channel,
               original.audience,original.scene_key,original.branch,%s)
           WHERE (j.app_id,j.tenant_id,j.user_id,j.persona_id)=(%s,%s,%s,%s)
+            AND (NOT %s OR (original.channel,original.audience,original.scene_key,original.branch)=(%s,%s,%s,%s))
             AND e.model_revision=%s AND e.dimensions=%s AND s.revoked_at IS NULL AND s.current_rev=j.source_rev
             AND (%s::timestamptz IS NULL OR (e.created_at<=%s::timestamptz
                  AND pg_xact_commit_timestamp(e.xmin)<=%s::timestamptz))
@@ -84,18 +92,30 @@ def search_vectors(connection, identity, session_id, model_revision, values, lim
             AND (s.scene_key='' OR (s.scene_key=%s AND s.branch=%s))
             AND NOT EXISTS (SELECT 1 FROM memory_source_redactions x WHERE x.source_id=s.service_id
               AND (x.area='relation' OR (x.area='scene' AND x.scene_key=%s AND x.branch=%s)))
-          ORDER BY e.embedding <=> %s::vector,j.source_id FOR SHARE OF s,g''',
-          (identity.principal,)+scope+(model_revision,len(values),anchor[0] if anchor else None,
+          ORDER BY distance,j.source_id FOR SHARE OF s,g''',
+          (encoded,identity.principal,)+scope+(same_contact,session[7],session[8],session[5],session[6],
+            model_revision,len(values),anchor[0] if anchor else None,
             anchor[0] if anchor else None,anchor[0] if anchor else None,encoded,1-min_similarity,
-            session[5],session[6],session[5],session[6],encoded))
+            session[5],session[6],session[5],session[6]))
             while len(authorized) < limit:
                 rows = cursor.fetchmany(32)
                 if not rows:
                     break
-                refs = [{'id':source,'rev':rev} for source,rev in rows]
+                distances = {(source, rev): distance for source, rev, distance in rows
+                             if cutoff is None or distance <= cutoff}
+                if not distances:
+                    break
+                refs = [{'id':source,'rev':rev} for source,rev in distances]
                 read={'lookup':{'by_refs':refs},'purpose':purpose,'filters':filters or {},'limit':32}
                 if anchor:
                     read.update({key: anchor_body[key] for key in ('anchor_packet_id','turn_id','view') if key in anchor_body})
                 hits = recall_sources(connection,identity,session_id,read)['hits']
-                authorized.extend({'id':h['evidence']['ref']['id'],'rev':h['evidence']['ref']['rev']} for h in hits)
+                # Only a still-readable source can set the distance of the best match.
+                for hit in hits:
+                    ref = hit['evidence']['ref']
+                    distance = distances[ref['id'], ref['rev']]
+                    if gap is not None and cutoff is None:
+                        cutoff = distance + gap
+                    if cutoff is None or distance <= cutoff:
+                        authorized.append({'id': ref['id'], 'rev': ref['rev']})
         return authorized[:limit]

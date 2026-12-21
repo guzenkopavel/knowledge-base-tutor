@@ -10,6 +10,9 @@
 
 ## Исследования памяти и профилей
 
+- [Как продолжать историю в голосовом разговоре](discovery/voice-memory-dialogue.md). Разбор от 16 декабря 2026 года о естественных ответах, привязке событий, перебиваниях и переносе на новые темы. [Предложение](SDD/changes/voice-personal-memory/spec.md#продолжение-истории) · [Решение](SDD/changes/voice-personal-memory/design.md#общее-продолжение-истории)
+
+- [Как Лиоре помнить факты годами и вовремя спрашивать о прошлом](discovery/voice-memory-retrieval.md). Исследование от 15 декабря 2026 года о поиске во время речи, незавершённых планах и проверке задержки.
 - [Три независимых сервиса и их открытые движки](discovery/three-service-boundaries.md) — внешний интерфейс каждого сервиса, сравнение по задачам, владелец каждой записи и выбор между адаптером и форком. [Исходная проверка компонентов](discovery/profile-services-oss.md).
 - [Пилот трёх сервисов на русском диалоге](discovery/experiments/memory-services/README.md) — четыре варианта поиска, извлечение фактов, отзыв источника и закрепление версии персоны.
 - [Hindsight на шести месяцах диалога](discovery/experiments/hindsight-months/README.md) — консолидация, обновление сводок, поправка пользователя и удаление при работающей задаче.
@@ -29,6 +32,7 @@
 | Как подключить приложение, что помнит голосовой сервис и чем персонаж отличается от голоса | [Голосовой сервис](product/voice-service.md) |
 | Несколько пилотов на одной VPS, отдельные профили, каталоги и настройки | [Изоляция приложений](architecture/application-isolation.md) |
 | Владельцы данных, подключение и эксплуатация трёх сервисов | [Memory и профили](architecture/companion-services.md) |
+| Как «Голос» выбирает событие, формулирует ответ и понимает короткое продолжение | [Как память участвует в разговоре](architecture/companion-services.md#как-память-участвует-в-разговоре) |
 | Выделение сервиса, подключение приложения, изменение API или события, смена владельца данных | [Границы сервисов и публичные контракты](architecture/service-contracts.md) |
 | Изменение голосовой сессии, звукового потока или провайдера STT, LLM, TTS | [Голосовой контур](architecture/voice-runtime.md) |
 | Перебивание, конец мысли, маршрутизация моделей, черновая генерация и акустические пилоты | [Управление естественным диалогом](architecture/conversation-control.md) |
@@ -43,6 +47,7 @@
 
 | Когда читать | Документ |
 | --- | --- |
+| Долгая память, изменения событий, уместность вопросов и смысл коротких ответов. Срез на 16 декабря 2026 года | [Публикации, код и обсуждения](discovery/voice-memory-continuity.md) · [Устройство и примеры разговора](SDD/changes/voice-personal-memory/design.md#память-о-событиях-и-людях) |
 | Основания общего характера/роли GLM/Jev, сменных TTS и согласованных реакций; передано в SDD; актуальное исполнение — в плане и voice-runtime | [Jev и координация голосового диалога — рабочий brief](discovery/jev-voice-coordination.md) |
 | Двуязычный банк Jev для Татьяны, смешанный разговор и адаптация манеры по памяти | [Исследование и план](discovery/jev-bilingual-phrase-library.md) · [Текстовый каталог](discovery/jev-bilingual-phrase-catalog.md) |
 | Открытые компоненты для перебиваний, конца мысли, акустических реакций и истории услышанного; ограничения текущей связки со STT | [Естественный голосовой диалог — рабочий brief](discovery/open-source-voice-interaction.md) |
@@ -53,6 +58,8 @@
 
 | Когда читать | Документ |
 | --- | --- |
+| Личная память в «Голосе», включение по флагу, поиск, вопросы о планах и проверка скорости | [Требования и приёмка](SDD/changes/voice-personal-memory/spec.md) · [Решение](SDD/changes/voice-personal-memory/design.md) · [Общий план с авторизацией](SDD/changes/voice-personal-memory/tasks.md) · [Поиск события после перезвона и замеры](SDD/changes/voice-personal-memory/inputs/event-recall-20261221.md) |
+| Самостоятельная регистрация, вход с разных устройств, выход во время звонка и привязка личной памяти | [Аккаунты и личная память — требования и приёмка](SDD/changes/personal-memory-accounts/spec.md) |
 | Подключение продуктов, доступ к памяти и профилям, смена голоса одного персонажа, фоновые задания и защита от регрессий | [Требования и приёмка](SDD/changes/voice-product-integration/spec.md) · [Решение](SDD/changes/voice-product-integration/design.md) · [План подключения и проверки](SDD/changes/voice-product-integration/tasks.md) · [Пример и откат](../projects/voice-integration-pilot/README.md) · [Результаты](SDD/changes/voice-product-integration/inputs/integration-check.md) · [Память и реакции Лиоры](SDD/changes/voice-product-integration/inputs/dialogue-followup.md) |
 | Каталог проекта, выбор личности и правила быстрой реакции | [Контракт](SDD/changes/responsive-voice/spec.md) · [План](SDD/changes/responsive-voice/tasks.md) |
 | Перебивания, история услышанного, общий характер GLM и Jev, сменные TTS и ограничения параллельного синтеза | [Контракт](SDD/changes/natural-conversation/spec.md) · [Решение](SDD/changes/natural-conversation/design.md) · [План](SDD/changes/natural-conversation/tasks.md) · [Повтор нагрузки](SDD/changes/natural-conversation/inputs/concurrent-voice-pilot.md) |

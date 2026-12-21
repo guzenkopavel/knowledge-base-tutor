@@ -20,6 +20,7 @@ SCOPED = frozenset({
     'user_profile_source_barriers', 'user_profile_source_events',
     'user_profile_delegated_receipts', 'user_profile_confirmation_decisions',
     'user_profile_extraction_fences', 'user_profile_legacy_extraction_fences', 'user_profile_transfer_gates',
+    'user_profile_personal_subjects', 'user_profile_personal_projections', 'user_profile_personal_intentions',
 })
 INDIRECT = frozenset({'user_profile_claim_revisions', 'user_profile_projection_cursors',
                       'user_profile_commit_ledger'})

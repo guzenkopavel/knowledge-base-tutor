@@ -1,0 +1,69 @@
+openapi: 3.1.1
+info:
+  title: Memory v1 — подготовка личной связки
+  version: 1.0.0
+servers:
+  - url: /v1
+security:
+  - bearer: []
+paths:
+  /personal-contacts:
+    post:
+      operationId: provisionPersonalContact
+      summary: Создать или проверить одну личную связку
+      description: >
+        Требуется отдельное разрешение memory.contact.provision и включённая политика
+        personal_contact_provision для проверенного приложения. Получатель заранее
+        указан в политике и отличается от подготовителя. Канал web, личная аудитория,
+        основная ветвь и допустимые роли задаются владельцем, а не телом запроса.
+        Повтор после удаления прав не восстанавливает их. Существующую связку без
+        подтверждения подготовки нельзя присвоить новому владельцу.
+      x-permissions: [memory.contact.provision]
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: { $ref: '#/components/schemas/Id' }
+        - name: X-Companion-Tenant
+          in: header
+          schema: { $ref: '#/components/schemas/Id' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [tenant, user, persona, relation]
+              properties:
+                tenant: { $ref: '#/components/schemas/Id' }
+                user: { $ref: '#/components/schemas/Id' }
+                persona: { $ref: '#/components/schemas/Id' }
+                relation: { $ref: '#/components/schemas/Id' }
+      responses:
+        '200':
+          description: Связка проверена и доступна указанному в политике получателю
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [user, persona, relation, channel, audience]
+                properties:
+                  user: { $ref: '#/components/schemas/Id' }
+                  persona: { $ref: '#/components/schemas/Id' }
+                  relation: { $ref: '#/components/schemas/Id' }
+                  channel: { const: web }
+                  audience: { const: private }
+        '400': { description: Неверный запрос }
+        '401': { description: Нет действительных учётных данных }
+        '403': { description: Связка, политика или получатель не разрешены, либо доступ отозван }
+        '409': { description: Ключ повторён с другим содержимым }
+        '503': { description: Хранилище недоступно }
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer }
+  schemas:
+    Id:
+      type: string
+      pattern: '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$'

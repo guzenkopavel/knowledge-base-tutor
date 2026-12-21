@@ -227,6 +227,9 @@ def append_event(connection, identity, session_id, body, key, *, profile_baselin
             connection.execute('''INSERT INTO memory_outbox (outbox_id,app_id,tenant_id,user_id,persona_id,version,kind,payload)
               VALUES (%s,%s,%s,%s,%s,%s,%s,%s::jsonb)''', (new_id('out'),) + scope +
               (version, 'source.revised' if source else 'source.created', json.dumps({'source_id': service_id, 'rev': meta['source_rev']})))
+            from services.memory.story_inputs import enqueue as enqueue_story_input
+            enqueue_story_input(connection, identity, scope, session, service_id, meta['source_rev'],
+                                version, meta, data)
             applied = 'accepted'
         if body.get('attests'):
             att = body['attests']

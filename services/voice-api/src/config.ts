@@ -1,9 +1,27 @@
 import { defaultAssistantInstructions, defaultGreeting } from '@voice/voice-protocol/default-persona';
 import { z } from 'zod';
+import { isAbsolute, relative, resolve, sep } from 'node:path';
 import type { VoiceBehaviorContext } from './voice-behavior.ts';
 const schema = z.object({
   VOICE_CLIP_DIR:z.string().trim().min(1).optional(),
   VOICE_PROJECT_CONFIG:z.string().trim().min(1).optional(),
+  VOICE_AUTH_MODE:z.enum(['demo','password']).default('demo'),
+  VOICE_PERSONAL_MEMORY:z.enum(['0','1']).default('0'),
+  VOICE_PERSONAL_STORIES:z.enum(['0','1']).default('0'),
+  VOICE_PERSONAL_FOLLOWUP:z.enum(['0','1']).default('0'),
+  VOICE_ACCOUNT_DIR:z.string().trim().default(''),
+  VOICE_MEMORY_URL:z.string().trim().default(''),
+  VOICE_MEMORY_PROVISION_TOKEN:z.string().default(''),
+  VOICE_MEMORY_RUNTIME_TOKEN:z.string().default(''),
+  VOICE_PROFILE_URL:z.string().trim().default(''),
+  VOICE_PROFILE_PROVISION_TOKEN:z.string().default(''),
+  VOICE_PROFILE_READ_TOKEN:z.string().default(''),
+  VOICE_PROFILE_DICTIONARY_REVISION:z.coerce.number().int().nonnegative().safe().default(0),
+  VOICE_MEMORY_JOURNAL_DIR:z.string().trim().default(''),
+  VOICE_MEMORY_OUTPUT_AGENT:z.string().trim().default(''),
+  VOICE_PERSONAL_TIMEZONE:z.string().trim().refine(value=>{
+    try{new Intl.DateTimeFormat('en',{timeZone:value});return true;}catch{return false;}
+  },'Нужен часовой пояс IANA.').default(Intl.DateTimeFormat().resolvedOptions().timeZone),
   VOICE_EXPRESSION_MODE:z.enum(['legacy','pilot']).default('legacy'),
   VOICE_ENGINE:z.enum(['legacy','pipecat']).default('pipecat'),
   PIPECAT_URL:z.string().regex(/^ws:\/\/127\.0\.0\.1:[1-9]\d{0,4}$/).url().default('ws://127.0.0.1:4371'),
@@ -85,6 +103,46 @@ const schema = z.object({
   QWEN_TTS_VOICE:z.string().default('Serena'),
   QWEN_TTS_URL:z.string().url().default('wss://dashscope-intl.aliyuncs.com/api-ws/v1/realtime'),
 }).superRefine((config,ctx)=>{
+  if(config.VOICE_PERSONAL_MEMORY==='1'&&config.VOICE_AUTH_MODE!=='password'){
+    ctx.addIssue({code:'custom',path:['VOICE_PERSONAL_MEMORY'],message:'Личная память требует входа по паролю.'});
+  }
+  if(config.VOICE_PERSONAL_FOLLOWUP==='1'&&config.VOICE_PERSONAL_MEMORY!=='1'){
+    ctx.addIssue({code:'custom',path:['VOICE_PERSONAL_FOLLOWUP'],message:'Вопросы о планах требуют личной памяти.'});
+  }
+  if(config.VOICE_AUTH_MODE==='password'&&!isAbsolute(config.VOICE_ACCOUNT_DIR)){
+    ctx.addIssue({code:'custom',path:['VOICE_ACCOUNT_DIR'],message:'Для входа нужен абсолютный путь к отдельному каталогу аккаунтов.'});
+  }
+  if(config.VOICE_PERSONAL_MEMORY==='1'){
+    const validEndpoint=(value:string)=>{
+      try{
+        const url=new URL(value),local=['127.0.0.1','localhost','[::1]'].includes(url.hostname);
+        return (local?['http:','https:'].includes(url.protocol):url.protocol==='https:')&&
+          !url.username&&!url.password&&!url.search&&!url.hash;
+      }catch{return false;}
+    };
+    for(const key of ['VOICE_MEMORY_URL','VOICE_PROFILE_URL'] as const){
+      if(!validEndpoint(config[key]))ctx.addIssue({code:'custom',path:[key],message:'Нужен адрес защищённой службы; HTTP разрешён только локально.'});
+    }
+    const tokens=['VOICE_MEMORY_PROVISION_TOKEN','VOICE_MEMORY_RUNTIME_TOKEN','VOICE_PROFILE_PROVISION_TOKEN','VOICE_PROFILE_READ_TOKEN'] as const;
+    for(const key of tokens){
+      if(!/^[\x21-\x7e]{16,4096}$/.test(config[key]))ctx.addIssue({code:'custom',path:[key],message:'Нужен отдельный ключ службы.'});
+    }
+    if(new Set(tokens.map(key=>config[key])).size!==tokens.length)
+      ctx.addIssue({code:'custom',path:['VOICE_MEMORY_PROVISION_TOKEN'],message:'Для разных полномочий нужны отдельные ключи.'});
+    const journal=config.VOICE_MEMORY_JOURNAL_DIR,accounts=config.VOICE_ACCOUNT_DIR;
+    const contains=(parent:string,child:string)=>{
+      const path=relative(resolve(parent),resolve(child));return path===''||(!path.startsWith('..'+sep)&&path!=='..'&&!isAbsolute(path));
+    };
+    if(!isAbsolute(journal)||!isAbsolute(accounts)||contains(journal,accounts)||contains(accounts,journal))
+      ctx.addIssue({code:'custom',path:['VOICE_MEMORY_JOURNAL_DIR'],message:'Для журнала нужен отдельный абсолютный каталог.'});
+    if(!/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$/.test(config.VOICE_MEMORY_OUTPUT_AGENT))
+      ctx.addIssue({code:'custom',path:['VOICE_MEMORY_OUTPUT_AGENT'],message:'Нужен идентификатор отправителя ответов.'});
+    if(!config.VOICE_PROFILE_DICTIONARY_REVISION)
+      ctx.addIssue({code:'custom',path:['VOICE_PROFILE_DICTIONARY_REVISION'],message:'Нужна проверенная версия словаря профиля.'});
+  }
+  if(config.VOICE_AUTH_MODE==='password'&&config.BIND_HOST!=='127.0.0.1'){
+    ctx.addIssue({code:'custom',path:['BIND_HOST'],message:'Вход доступен только на локальном интерфейсе; для сети нужен защищённый прокси.'});
+  }
   if(config.OPENROUTER_LLM_FALLBACK_PROVIDERS.length&&(!config.OPENROUTER_LLM_PROVIDER||
     new Set([config.OPENROUTER_LLM_PROVIDER,...config.OPENROUTER_LLM_FALLBACK_PROVIDERS]).size!==config.OPENROUTER_LLM_FALLBACK_PROVIDERS.length+1)){
     ctx.addIssue({code:'custom',path:['OPENROUTER_LLM_FALLBACK_PROVIDERS'],message:'Резерв требует основного провайдера и уникальных маршрутов.'});

@@ -1,4 +1,4 @@
-import { clientEventSchema, serverEventSchema, type ServerEvent } from '@voice/voice-protocol';
+import { clientEventSchema, serverEventSchema, type MemoryEditAction, type ServerEvent } from '@voice/voice-protocol';
 import { CallAudio, type CallAudioCallbacks } from './audio';
 import type { DiagnosticDetail, DiagnosticName } from '@voice/voice-protocol/diagnostics';
 
@@ -126,6 +126,9 @@ export class CallSession {
   }
 
   sendText(text: string) { this.send({ type: 'text', text }); }
+  editMemory(callId:string,turnId:number,action:MemoryEditAction){
+    this.send({type:'memory_edit',callId,turnId,action});
+  }
   enrollSpeaker(){this.send({type:'enroll_speaker'});}
   interrupt() {
     this.audio?.interrupt();

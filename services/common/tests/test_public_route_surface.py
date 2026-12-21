@@ -23,8 +23,14 @@ class PublicRouteSurfaceTest(unittest.TestCase):
         for facade, schemas in (
             ('services/memory/http.py', ('openapi.yaml', 'memory-profile.openapi.yaml',
                                          ROOT / 'services/memory/address-preference.openapi.yaml',
+                                         ROOT / 'services/memory/personal-address-preference.openapi.yaml',
+                                         ROOT / 'services/memory/personal-contact.openapi.yaml',
+                                         ROOT / 'services/memory/plan-followup.openapi.yaml',
+                                         ROOT / 'services/memory/plan-outcome.openapi.yaml',
+                                         ROOT / 'services/memory/story-memory.openapi.yaml',
                                          ROOT / 'services/memory/event-revocations.openapi.yaml')),
-            ('services/user_profile/http.py', ('user-profile.openapi.yaml',)),
+            ('services/user_profile/http.py', ('user-profile.openapi.yaml',
+                                               ROOT / 'services/user_profile/personal-projection.openapi.yaml')),
         ):
             with self.subTest(facade=facade):
                 tree = ast.parse((ROOT / facade).read_text(encoding='utf-8'))

@@ -105,7 +105,7 @@ def admit_read(connection, identity, user, recipient=None, request=None, only_cl
         if recipient is not None:
             if recipient.user != user or recipient.tenant != scope[1]:
                 raise ProjectionDenied()
-            grant = connection.execute('''SELECT allow_initiative FROM user_profile_projection_grants
+            grant = connection.execute('''SELECT allow_initiative,allowed_fields FROM user_profile_projection_grants
               WHERE (app_id,tenant_id,principal,user_id,persona,relation_id,channel,audience,scene_key,branch)
               =(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) FOR SHARE''',
               (scope[0], scope[1], identity.principal, user, recipient.persona, recipient.relation,
@@ -116,6 +116,9 @@ def admit_read(connection, identity, user, recipient=None, request=None, only_cl
                 raise ProjectionDenied()
         now = connection.execute('SELECT clock_timestamp()').fetchone()[0].isoformat()
         requested_fields = request.fields if recipient is not None and request is not None else None
+        if recipient is not None and grant[1] is not None:
+            requested_fields = (grant[1] if requested_fields is None
+                                else [field for field in requested_fields if field in grant[1]])
         rows = connection.execute('''SELECT c.claim_id,r.revision,r.fact,r.qualifier,r.basis
           FROM user_profile_claims c JOIN user_profile_claim_revisions r
           ON (r.claim_id,r.revision)=(c.claim_id,c.current_revision)

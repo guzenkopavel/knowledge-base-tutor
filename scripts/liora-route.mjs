@@ -1,6 +1,7 @@
 // Run after npm run build with PLAYWRIGHT_PATH set to the Playwright module.
 // Real browser, voice service and approved clips. No cloud requests or microphone.
 import {mkdtemp,readFile,rm} from 'node:fs/promises';
+import {createHash,randomUUID} from 'node:crypto';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createRequire} from 'node:module';
@@ -13,13 +14,26 @@ import {openSpeech} from '../services/voice-api/src/providers/grok-tts.ts';
 import {decideReaction} from '../services/voice-api/src/providers/jev.ts';
 
 // Opt-in only. This writes synthetic conversations to an isolated local Memory v1 fixture.
-const integrated=process.argv.includes('--memory-fixture');
+const personalControl=process.argv.includes('--personal-control');
+const personal=process.argv.includes('--personal-fixture')||personalControl;
+const legacyMemory=process.argv.includes('--memory-fixture');
+const integrated=legacyMemory||personal;
+assert.ok(!(personal&&legacyMemory),'Select one Memory fixture');
+// Account timing uses synthetic accounts and a private, disposable local store.
+const authenticated=process.argv.includes('--accounts-fixture');
+// Measure an existing conversation while other users register and passwords are hashed.
+const registrationLoad=process.argv.includes('--registration-load');
+assert.ok(!registrationLoad||authenticated,'Use --registration-load with --accounts-fixture');
+assert.ok(!(integrated&&authenticated),'Run account and Memory fixtures separately');
 const dialogue=process.argv.includes('--verify-dialogue');
 const flow=process.argv.includes('--verify-flow');
 if(flow)assert.ok(!integrated,'Run --verify-flow without Memory writes');
 const verifyAddress=dialogue||process.argv.includes('--verify-address');
 const mixed=process.argv.includes('--mixed');
+const ordinaryLatency=process.argv.includes('--ordinary-latency');
+if(ordinaryLatency)assert.ok(personal&&!mixed&&!verifyAddress,'Use with a personal fixture only');
 if(verifyAddress)assert.ok(integrated,'Use only with --memory-fixture');
+if(verifyAddress)assert.ok(!personal,'Run the legacy address check separately');
 assert.ok(!(verifyAddress&&mixed),'Run --verify-address separately from --mixed');
 async function openFixture(lines){
   const {ports}=JSON.parse(await readFile(process.env.VOICE_PROFILE_LIVE_FIXTURE,'utf8'));
@@ -69,17 +83,76 @@ async function openFixture(lines){
   };
 }
 
+// Test-only adapter through the protected product boundary. The public personal
+// flag remains disabled until its whole pipeline and acceptance checks pass.
+async function openPersonalFixture(lines){
+  const {memoryPort,profilePort}=JSON.parse(await readFile(process.env.PERSONAL_PROVISION_FIXTURE,'utf8'));
+  for(const port of [memoryPort,profilePort])assert.ok(Number.isInteger(port)&&port>0&&port<65536);
+  const memory=`http://127.0.0.1:${memoryPort}/v1`,profile=`http://127.0.0.1:${profilePort}/v1`;
+  const {createLocalIntegrationCredentialAuthority}=await import('../services/voice-api/src/integration-credentials.ts');
+  const {Accounts}=await import('../services/voice-api/src/accounts.ts');
+  const {MemoryJournal}=await import('../services/voice-api/src/memory-journal.ts');
+  const {createPersonalMemoryPolicy}=await import('../services/voice-api/src/personal-memory-policy.ts');
+  const {createPersonalProfilePolicy}=await import('../services/voice-api/src/personal-profile-policy.ts');
+  const {personalAccountAuthor}=await import('../services/voice-api/src/personal-account-author.ts');
+  const credentials=[['memory',memory,'synthetic-memory-provision'],['memory',memory,'synthetic-memory-runtime'],
+    ['user-profile',profile,'synthetic-profile-provision'],['user-profile',profile,'synthetic-profile-reader']];
+  const credentialAuthority=createLocalIntegrationCredentialAuthority(credentials.map(([service,baseUrl,token])=>({
+    applicationId:'voice-web',service,baseUrl,tokenSha256:createHash('sha256').update(token).digest('hex')})));
+  const endpoint=(baseUrl,token)=>({applicationId:'voice-web',baseUrl,token,credentialAuthority,timeoutMs:3000});
+  const directory=await mkdtemp(join(tmpdir(),'voice-personal-route-'));
+  const accounts=await Accounts.open(join(directory,'accounts'),['liora']);
+  const journal=personalControl?undefined:await MemoryJournal.open(join(directory,'journal'));
+  const fakeRequest={headers:{},socket:{remoteAddress:'127.0.0.1'}};
+  const cookies=[];
+  for(let i=0;i<lines;i++)cookies.push((await accounts.register('route-'+randomUUID().slice(0,8),
+    'synthetic-personal-benchmark-password',fakeRequest)).token);
+  const receipts=[];
+  const memoryPolicy=personalControl?undefined:createPersonalMemoryPolicy({
+    endpoints:{memory:endpoint(memory,'synthetic-memory-provision'),profile:endpoint(profile,'synthetic-profile-provision')},
+    memory:endpoint(memory,'synthetic-memory-runtime'),journal,characters:['anna'],outputAgent:'app',
+    stories:process.argv.includes('--stories'),followup:process.argv.includes('--stories'),
+    verifiedAuthor:personalAccountAuthor,report:event=>receipts.push(event),
+  });
+  const profilePolicy=personalControl?undefined:createPersonalProfilePolicy({endpoint:endpoint(profile,'synthetic-profile-reader'),
+    characters:['anna'],dictionaryRevision:1});
+  return {
+    options:{productAuthority:accounts,memory:memoryPolicy,sources:profilePolicy},cookies,
+    async finish(check){
+      try{
+        if(check&&!personalControl){
+          const expected=2*lines*cases.length;
+          for(let i=0;i<400&&receipts.length<expected;i++)await delay(25);
+          assert.equal(receipts.length,expected);
+          assert.ok(receipts.every(r=>r.status==='complete'));
+          console.error('Personal memory groups confirmed:',expected);
+        }
+      }finally{
+        await accounts.close();await journal?.close();await rm(directory,{recursive:true,force:true});
+      }
+    },
+  };
+}
+
 const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH||'playwright');
 const browser=await chromium.launch({channel:'chrome',headless:true,args:['--mute-audio','--autoplay-policy=no-user-gesture-required']});
+const accountDirectory=authenticated?await mkdtemp(join(tmpdir(),'voice-route-accounts-')):undefined;
 const config=readConfig({
-  PORT:'4351',VOICE_PROJECT_CONFIG:integrated?'projects/voice-integration-pilot/project.json':'projects/voice-demo/project.json',XAI_API_KEY:'local',MISTRAL_API_KEY:'local',
+  PORT:'4351',VOICE_PROJECT_CONFIG:personal?'projects/voice-personal/project.json':legacyMemory?'projects/voice-integration-pilot/project.json':'projects/voice-demo/project.json',XAI_API_KEY:'local',MISTRAL_API_KEY:'local',
   STT_PROVIDER:'grok',TTS_PROVIDER:'grok',GROK_TTS_MAX_CONCURRENT:'4',
   LLM_PROVIDER:'openrouter',OPENROUTER_LLM_MODEL:'z-ai/glm-5.3-flash',OPENROUTER_API_KEY:'local',
   VOICE_TALKER_MODE:'off',VOICE_LIORA_RESPONSIVE:'1',
   JEV_MODE:'active',VOICE_JEV_CONTEXT:'1',VOICE_JEV_DELAYED_ACK:'1',VOICE_JEV_TIMING:'shadow',
   VOICE_EXPRESSION_MODE:'pilot',GLM_VOICE_OUTPUT:'stream',
+  ...(authenticated?{VOICE_AUTH_MODE:'password',VOICE_ACCOUNT_DIR:accountDirectory}:{}),
 });
-const cases=flow?[
+// Compare the same ordinary questions with a fixed first token and no filler clip.
+// Keep each call short enough to retain diagnostics for every turn.
+const ordinaryQuestions=['Какую книгу выбрать на выходные?', 'Почему чай иногда бывает горьким?',
+  'Почему после дождя иногда появляется радуга?'];
+const cases=ordinaryLatency?Array.from({length:12},(_,i)=>({
+  text:ordinaryQuestions[i%ordinaryQuestions.length],ms:250,
+})):flow?[
   {text:'Привет, как твой день?',ms:1400},
   {text:'Что значит слово «пилот»?',ms:2400,choice:'new',play:true},
   {text:'Дай определение и приведи пример.',ms:420,readDelay:1320,decision:'time_gap'},
@@ -110,10 +183,12 @@ const cases=flow?[
 ];
 async function run(lines){
   const inputs=[];
-  const fixture=integrated?await openFixture(lines):undefined;
+  const fixture=personal?await openPersonalFixture(lines):legacyMemory?await openFixture(lines):undefined;
+  const accounts=authenticated?await (await import('../services/voice-api/src/accounts.ts')).Accounts.open(accountDirectory,['liora']):undefined;
   let scenario,formalPrompts=0,verified=false;
   const service=createVoiceServer(config,{engine:'pipecat',ready:true,model:'fixture',error:null},{
     ...fixture?.options,
+    accounts,
     staticRoot:'apps/voice-web/dist',callDependencies:{
       voice:async input=>{
         let samples=0,seq=0;
@@ -191,7 +266,8 @@ async function run(lines){
     service.server.listen(config.PORT,'127.0.0.1');await once(service.server,'listening');
     const url='http://127.0.0.1:'+service.server.address().port;
     const wait=(page,n)=>page.waitForFunction(k=>window.done===k&&window.phase==='listening',n,{timeout:8000});
-    await Promise.all(pages.map(async page=>{
+    await Promise.all(pages.map(async (page,index)=>{
+      if(personal)await page.context().addCookies([{name:'voice_session',value:fixture.cookies[index],url}]);
       await page.addInitScript(()=>{
         navigator.mediaDevices.getUserMedia=async()=>new AudioContext().createMediaStreamDestination().stream;
         window.done=0;
@@ -205,6 +281,18 @@ async function run(lines){
         };
       });
       await page.goto(url);
+    }));
+    if(authenticated){
+      // Registration is outside the measurement and sequential to respect hashing limits.
+      for(const [index,page] of pages.entries()){
+        await page.getByRole('button',{name:'Создать аккаунт'}).click();
+        await page.getByLabel('Логин').fill(`benchmark-${lines}-${index}`);
+        await page.getByLabel('Пароль').fill('synthetic-benchmark-password');
+        await page.getByRole('button',{name:'Создать аккаунт',exact:true}).click();
+        await page.locator('.account-bar').getByText(`benchmark-${lines}-${index}`).waitFor();
+      }
+    }
+    await Promise.all(pages.map(async page=>{
       await page.getByRole('button',{name:'Настройки'}).click();
       await page.locator('#persona').selectOption('liora');
       await page.getByRole('button',{name:'Закрыть настройки'}).click();
@@ -215,8 +303,14 @@ async function run(lines){
     for(const [i,test] of cases.entries()){
       scenario=test;
       if(test.gap)await delay(8100);
+      const registrations=registrationLoad?Array.from({length:2},(_,j)=>fetch(url+'/api/auth/register',{
+        method:'POST',headers:{origin:url,'content-type':'application/json'},
+        body:JSON.stringify({login:`load-${lines}-${i}-${j}`,password:'synthetic-load-password'}),
+      })):[];
+      // Let both requests enter the bounded hashing worker before the synthetic utterance.
+      if(registrationLoad)await delay(60);
       for(const send of inputs)send(i+1,test.text);
-      await Promise.all(pages.map(async page=>{
+      await Promise.all(pages.map(async (page,line)=>{
         await wait(page,i+2);
         const id=await page.evaluate(()=>window.call);
         const data=await (await page.request.get(url+'/api/diagnostics/'+id)).json();
@@ -225,7 +319,7 @@ async function run(lines){
         const route=data.answerEvents.find(e=>e.event==='talker.route'&&e.detail.turnId===r.turnId).detail;
         const played=r.clips.find(c=>c.id===r.selection);
         const context=data.events.find(e=>e.event==='context.ready'&&e.detail.turnId===r.turnId)?.detail;
-        if(integrated){
+        if(integrated&&!personalControl){
           assert.equal(r.contextMs,context?.durationMs);
           assert.equal(r.contextRoute,test.current?'current':context?.simple?'simple':'context');
           assert.equal(r.talkerRoute,'reasoner');
@@ -233,7 +327,7 @@ async function run(lines){
           assert.equal(context.simple,!!test.simple,'Unexpected context route at turn '+r.turnId);
         }
         if(integrated||process.argv.includes('--jsonl')){
-          console.log(JSON.stringify({lines,case:i+1,reason:r.talkerReason,degraded:context?.degraded,
+          console.log(JSON.stringify({lines,line:line+1,case:i+1,reason:r.talkerReason,degraded:context?.degraded,
             simple:context?.simple,contextMs:context?.durationMs,route:r.route,outcome:r.outcome,decision:r.decision,selection:r.selection,
             clipMs:played?.ms??null,clipPlayed:r.clipPlayed,firstAudioMs:r.firstAudioMs,contentMs:r.contentMs,
             pcmToSendMs:r.pcmToSendMs,waitClipMs:r.waitClipMs,waitSpeechMs:r.waitSpeechMs,pauses:r.pauses,resumes:r.resumes,
@@ -249,7 +343,7 @@ async function run(lines){
           if(test.readDelay!==1320)assert.equal(r.maxIntraSegmentGapMs,0);
         }
         assert.equal(r.load,lines);
-        assert.equal(route.reason,integrated?undefined:('glm_only'));
+        assert.equal(route.reason,(integrated||authenticated)?undefined:('glm_only'));
         assert.equal(data.models.talker,'off');
         assert.equal(r.route,'glm');
         assert.equal(r.clipPlayed,!!test.play);
@@ -258,7 +352,7 @@ async function run(lines){
           assert.ok(r.waitSpeechMs>0&&r.pcmToSendMs>=r.waitSpeechMs-2);
         }
         if(test.choice==='new')assert.match(r.selection,/^r\d+-ru$/);
-        if(verifyAddress&&!test.play)assert.ok(['no_match','main_ready','time_gap','quiet'].includes(r.decision),r.decision);
+        if((verifyAddress||ordinaryLatency)&&!test.play)assert.ok(['no_match','main_ready','time_gap','quiet'].includes(r.decision),r.decision);
         else assert.equal(r.decision,test.decision??(test.play?'eligible':'quiet'));
         assert.ok(!data.answerEvents.some(e=>e.event==='talker.start'));
         if(test.brief){
@@ -272,9 +366,13 @@ async function run(lines){
           const a=r.llmAttempts[0];assert.ok(a.firstContent>a.firstDelta&&a.firstDelta>=a.headers);
         }
       }));
+      for(const response of await Promise.all(registrations))assert.equal(response.status,200,'Registration load failed');
     }
     if(verifyAddress)assert.equal(formalPrompts,cases.length*lines);
     verified=true;
   }finally{await Promise.all(pages.map(page=>page.close()));await service.close();await fixture?.finish(verified);}
 }
-try{await run(1);await run(3);}finally{await browser.close();}
+try{await run(1);await run(3);}finally{
+  await browser.close();
+  if(accountDirectory)await rm(accountDirectory,{recursive:true,force:true});
+}

@@ -4,7 +4,7 @@ import {useMicrophonePermission} from './use-microphone-permission';
 import { LastReply } from './last-reply';
 import { CallSession } from './call-session';
 import { VoiceField } from './VoiceField';
-import { MAX_UTTERANCE_CHARS, answerModelLabel, clientEventSchema, providerStatusFromHealth, personaCatalogSchema, type PersonaCatalog, type CallState, type ServerEvent } from '@voice/voice-protocol';
+import { MAX_UTTERANCE_CHARS, answerModelLabel, clientEventSchema, providerStatusFromHealth, personaCatalogSchema, type MemoryEditAction, type PersonaCatalog, type CallState, type ServerEvent } from '@voice/voice-protocol';
 
 type TranscriptEntry = {
   deliveryId?:string;
@@ -15,7 +15,9 @@ type TranscriptEntry = {
   role: 'user' | 'assistant';
   text: string;
   time: string;
+  saved?:boolean;
 };
+type MemoryEditor=Readonly<{turnId:number;kind:MemoryEditAction['kind'];text:string}>;
 
 type Metric = {
   name: string;
@@ -90,6 +92,11 @@ function App() {
   const [text, setText] = useState('');
   const [duration, setDuration] = useState(0);
   const [error, setError] = useState('');
+  const [memoryStatus,setMemoryStatus]=useState<Extract<ServerEvent,{type:'memory_status'}>['status']>();
+  const [memoryWriteFailed,setMemoryWriteFailed]=useState(false);
+  const [memoryEditor,setMemoryEditor]=useState<MemoryEditor>();
+  const [memoryEditStatus,setMemoryEditStatus]=useState('');
+  const pendingEdit=useRef<{turnId:number;callId:string;action:MemoryEditAction}|undefined>(undefined);
   const [mode, setMode] = useState<'voice'|'text'>('voice');
   const [microphoneLevel, setMicrophoneLevel] = useState(0);
   const [recognizing, setRecognizing] = useState('');
@@ -104,6 +111,8 @@ function App() {
   },[reply]);
   const clearPrivateConversation=useCallback(()=>{
     clearReply();setTranscript([]);setRecognizing('');setJournalUrl(undefined);setMetrics([]);setText('');
+    setMemoryStatus(undefined);setMemoryWriteFailed(false);
+    setMemoryEditor(undefined);setMemoryEditStatus('');pendingEdit.current=undefined;
   },[clearReply]);
   const [problemMarks,setProblemMarks]=useState(0);
   const [speakerSupported,setSpeakerSupported]=useState(false);
@@ -136,6 +145,26 @@ function App() {
     if(event.type==='conversation')setConversation(event.status);
     if(event.type==='playback_control'&&event.action==='resume')setRecoveries(n=>n+1);
     if(event.type==='call_info')setJournalUrl(`/api/diagnostics/${event.callId}`);
+    if(event.type==='memory_status')setMemoryStatus(event.status);
+    if(event.type==='memory_write'){
+      if(event.kind==='input'&&event.status==='complete')
+        setTranscript(current=>current.map(entry=>entry.role==='user'&&entry.turnId===event.turnId?{...entry,saved:true}:entry));
+      if(event.status==='failed'||event.status==='incomplete')setMemoryWriteFailed(true);
+    }
+    if(event.type==='memory_edit_result'){
+      const request=pendingEdit.current;
+      if(request?.callId===event.callId&&request.turnId===event.turnId){
+        pendingEdit.current=undefined;
+        if(event.status==='complete'){
+          const action=request.action;
+          setTranscript(current=>current.flatMap(entry=>entry.turnId!==event.turnId?[entry]:
+            entry.role==='user'&&action.kind==='replace'?[{...entry,text:action.text}]:[]));
+          clearReply();setMemoryEditor(undefined);
+          setMemoryEditStatus(action.kind==='forget'?'Реплика удалена из личной памяти.':'Реплика исправлена в личной памяти.');
+        }else setMemoryEditStatus(event.status==='unconfirmed'?'Изменение не подтверждено. Повторите ту же операцию.':
+          'Для этой реплики изменение памяти недоступно.');
+      }
+    }
     if (event.type === 'state') {if(event.inputReady||event.state==='speaking'||event.state==='listening')setInputReady(true);setState(event.state);if(event.state==='connecting'||event.state==='ended')setConversation('normal');}
     if (event.type === 'transcript' && event.final) pushTranscript(event);
     if (event.type === 'transcript' && event.role === 'user') setRecognizing(event.final ? '' : event.text);
@@ -153,7 +182,7 @@ function App() {
       setState('ended');
       setMuted(false);
     }
-  }, [pushTranscript]);
+  }, [pushTranscript,clearReply]);
 
   const refreshHealth = useCallback(async () => {
     try {
@@ -171,7 +200,7 @@ function App() {
         if (!list.ok) throw new Error('catalog failed');
         const next = personaCatalogSchema.parse(await list.json());
         let saved: string | null = null;
-        try { saved = localStorage.getItem('voice.persona.' + next.projectId); } catch { /* Optional preference. */ }
+        if(next.protectedModeV1!==1)try { saved = localStorage.getItem('voice.persona.' + next.projectId); } catch { /* Optional preference. */ }
         const previous = currentChoice.current;
         const preferred = previous?.projectId === next.projectId ? previous.id : saved;
         const id = next.personas.find(item => item.id === preferred)?.id ?? next.defaultPersonaId;
@@ -214,14 +243,14 @@ function App() {
     return () => window.clearInterval(timer);
   }, [state]);
 
-  useEffect(() => () => { void sessionRef.current?.end(); }, []);
+  useEffect(() => () => { reply.discard();void sessionRef.current?.end();sessionRef.current=null; }, [reply]);
 
   const choosePersona = (id: string) => {
     if (!catalog) return;
     currentChoice.current = { projectId: catalog.projectId, id };
     setPersonaId(id);
     setInstructions('');
-    try { localStorage.setItem('voice.persona.' + catalog.projectId, id); } catch { /* Keep the choice in this tab. */ }
+    if(catalog.protectedModeV1!==1)try { localStorage.setItem('voice.persona.' + catalog.projectId, id); } catch { /* Keep the choice in this tab. */ }
   };
   const ttsReady = persona && persona.id !== catalog?.defaultPersonaId ? persona.ttsConfigured : providers.tts;
 
@@ -241,6 +270,8 @@ function App() {
       return;
     }
     setError('');
+    setMemoryStatus(undefined);setMemoryWriteFailed(false);
+    setMemoryEditor(undefined);setMemoryEditStatus('');pendingEdit.current=undefined;
     setText('');
     setComposerOpen(callMode === 'text');
     setInputReady(false);setState('connecting');
@@ -261,7 +292,7 @@ function App() {
         handleEvent(event);
         if(protectedMode&&event.type==='ended'){
           clearPrivateConversation();sessionRef.current=null;microphone.cancel();
-          if(event.reason==='access_revoked')setError('Доступ к разговору отозван.');
+          if(event.reason==='access_revoked'){setError('Доступ к разговору отозван.');window.dispatchEvent(new Event('voice:access-lost'));}
         }
       },
       onMicrophoneFrame: pcm => {
@@ -315,6 +346,18 @@ function App() {
     setState(current => current === 'listening' || current === 'speaking' ? 'processing' : current);
   }, [text]);
 
+  const confirmMemoryEdit=()=>{
+    const callId=journalUrl?.split('/').at(-1), session=sessionRef.current;
+    if(!callId||!session?.active||!memoryEditor||pendingEdit.current)return;
+    const {turnId,kind,text}=memoryEditor;
+    const action:MemoryEditAction=kind==='forget'?{kind}:{kind,text:text.trim()};
+    const parsed=clientEventSchema.safeParse({type:'memory_edit',callId,turnId,action});
+    if(!parsed.success)return;
+    pendingEdit.current={callId,turnId,action};
+    setMemoryEditStatus('Проверяем изменение памяти…');
+    session.editMemory(callId,turnId,action);
+  };
+
   const exportJson = useCallback(async () => {
     let journal:unknown=null;
     if(journalUrl){try{const response=await fetch(journalUrl,{cache:'no-store'});if(response.ok)journal=await response.json();}catch{}}
@@ -349,7 +392,7 @@ function App() {
       reply.stop();setReplaying(false);setReplayError(true);
     });
   };
-  const canSend = callActive && state !== 'connecting';
+  const canSend = callActive && state !== 'connecting' && !pendingEdit.current;
   const showComposer = callActive && composerOpen;
   const durationLabel = [Math.floor(duration / 60), duration % 60].map(value => String(value).padStart(2, '0')).join(':');
 
@@ -427,6 +470,10 @@ function App() {
             {speakerTurn&&<p role="status">{speakerTurn.role==='unknown'?'Говорящий не определён':`${speakerTurn.role==='primary'?'Основной':'Гость'} · S${speakerTurn.speakerId}`} · {speakerTurn.decision==='assistant'?'обращение принято':speakerTurn.decision==='background'?'разговор в фоне':speakerTurn.reason==='cancelled_or_timeout'?'не удалось определить адресата вовремя':'адресат неясен'}</p>}
           </div>}
           {error && <p className="error-message" role="alert">{error}</p>}
+          {memoryStatus&&<p role="status">{memoryStatus==='connecting'?'Подключаем личную память…':
+            memoryStatus==='unavailable'?'Личная память сейчас недоступна.':
+            memoryWriteFailed?'Часть разговора не удалось сохранить.':'Личная память подключена.'}</p>}
+          {memoryEditStatus&&<p role="status">{memoryEditStatus}</p>}
           {callActive && recognizing && <p className="recognition-preview" role="status">{recognizing}</p>}
         </section>
 
@@ -443,6 +490,25 @@ function App() {
                     </span><time>{entry.time}</time>
                   </div>
                   <p id={entry.deliveryId?entry.id:undefined}>{entry.text}</p>
+                  {callActive&&entry.saved&&entry.turnId!==undefined&&(memoryEditor?.turnId===entry.turnId?
+                    <form className="memory-controls" onSubmit={event=>{event.preventDefault();confirmMemoryEdit();}}>
+                      {memoryEditor.kind==='replace'&&<label>Исправленный текст
+                        <textarea value={memoryEditor.text} maxLength={MAX_UTTERANCE_CHARS} disabled={!!pendingEdit.current}
+                          onChange={event=>setMemoryEditor({...memoryEditor,text:event.target.value})}/>
+                      </label>}
+                      <button type="submit" className="ghost-button" disabled={!!pendingEdit.current||
+                        memoryEditor.kind==='replace'&&!memoryEditor.text.trim()}>
+                        {memoryEditor.kind==='forget'?'Подтвердить удаление':'Сохранить исправление'}
+                      </button>
+                      <button type="button" className="ghost-button" disabled={!!pendingEdit.current}
+                        onClick={()=>setMemoryEditor(undefined)}>Отмена</button>
+                    </form>:
+                    <div className="memory-controls" aria-label="Личная память">
+                      <button type="button" className="ghost-button" disabled={!!pendingEdit.current}
+                        onClick={()=>setMemoryEditor({turnId:entry.turnId!,kind:'replace',text:entry.text})}>Исправить в памяти</button>
+                      <button type="button" className="ghost-button" disabled={!!pendingEdit.current}
+                        onClick={()=>setMemoryEditor({turnId:entry.turnId!,kind:'forget',text:''})}>Забыть реплику</button>
+                    </div>)}
                 </article>
               ))}
             </div>

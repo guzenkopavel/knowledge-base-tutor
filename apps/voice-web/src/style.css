@@ -251,6 +251,10 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
 .transcript .user { margin-left: clamp(0px, 6vw, 36px); border-color: var(--line); }
 .message-label { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 5px; color: var(--accent); font-size: .78rem; }
 .message-label time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.memory-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-top: .55rem; }
+.memory-controls .ghost-button { min-height: 2rem; padding: .25rem .55rem; font-size: .78rem; }
+.memory-controls label { display: grid; flex-basis: 100%; gap: .35rem; font-size: .85rem; }
+.memory-controls textarea { width: 100%; min-height: 4.5rem; resize: vertical; font: inherit; }
 .transcript p { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 .composer {
@@ -356,3 +360,18 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
 .speaker-pilot p { margin: .6rem 0; }
 .speaker-pilot .ghost-button { min-height: 2.5rem; padding: .5rem 1rem; }
 .speaker-pilot-note { color: #a5a092; line-height: 1.5; }
+
+.auth-page { min-height: 100svh; display: grid; place-items: center; padding: 24px; }
+.auth-card { width: min(100%, 410px); display: grid; gap: 18px; padding: 28px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); }
+.auth-card h1 { font-size: 1.65rem; }
+.auth-card p { color: var(--muted); }
+.auth-card form, .auth-card label { display: grid; gap: 9px; }
+.auth-card form { gap: 16px; }
+.auth-card input { width: 100%; padding: 11px 12px; color: var(--ink); background: var(--canvas); border: 1px solid var(--line); border-radius: 8px; }
+.auth-card .auth-rules { font-size: .82rem; line-height: 1.5; }
+.auth-card .auth-error { color: var(--alert); }
+.auth-submit { padding: 11px; border: 0; border-radius: 8px; color: var(--accent-ink); background: var(--accent); font-weight: 650; }
+.auth-switch { padding: 0; border: 0; color: var(--accent); background: transparent; text-align: left; }
+.account-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 9px clamp(20px, 5vw, 72px); background: var(--panel); color: var(--muted); font-size: .875rem; }
+.account-bar strong { color: var(--ink); overflow-wrap: anywhere; }
+.account-bar button { color: var(--accent); border: 0; background: transparent; }

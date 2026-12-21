@@ -28,12 +28,19 @@ def promote(connection, app_id, expected_revision):
             raise IncompleteCoverage(report)
         embeddings=dict(config['embeddings'])
         staged=dict(embeddings.pop('staged'))
+        prefix = staged.get('dated_query_prefix', '')
+        if not isinstance(prefix, str) or len(prefix) > 80:
+            raise ValueError('invalid staged query prefix')
+        for key in ('dated_min_similarity', 'max_similarity_gap'):
+            if key in staged and (type(staged[key]) not in (int, float) or not 0 <= staged[key] <= 1):
+                raise ValueError('invalid staged similarity setting')
         threshold=staged.get('min_similarity',0.3)
         if (isinstance(threshold,bool) or not isinstance(threshold,(int,float))
                 or not math.isfinite(threshold) or not 0<=threshold<=1):
             raise ValueError('invalid staged similarity threshold')
-        old={key:embeddings[key] for key in ('model_revision','dimensions','min_similarity') if key in embeddings}
-        for key in ('model_revision','dimensions','min_similarity'):
+        settings = ('model_revision', 'dimensions', 'min_similarity', 'dated_min_similarity', 'dated_query_prefix', 'max_similarity_gap')
+        old={key:embeddings[key] for key in settings if key in embeddings}
+        for key in settings:
             embeddings.pop(key,None)
             if key in staged:
                 embeddings[key]=staged[key]

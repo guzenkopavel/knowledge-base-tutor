@@ -1,0 +1,72 @@
+openapi: 3.1.0
+info:
+  title: Memory v1 interview outcome
+  version: 1.0.0
+paths:
+  /v1/sessions/{session_id}/plan-outcome:
+    post:
+      operationId: readInterviewOutcome
+      description: >-
+        Read the outcome of an interview plan in the current private contact.
+        Requires memory.search and live read access to both sources.
+        The optional half-open interval selects the plan date.
+        This operation is read-only and can be repeated.
+        Unknown means a plan was found without a verified outcome.
+        Partial means the currently available evidence does not establish an outcome.
+        None means no eligible matching plan was found.
+      security:
+        - appBearer: []
+      parameters:
+        - in: path
+          name: session_id
+          required: true
+          schema: {type: string}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                event_from: {type: string, format: date-time}
+                event_before: {type: string, format: date-time}
+                min_version: {$ref: '#/components/schemas/Counter'}
+      responses:
+        '200':
+          description: The currently verified outcome, if available.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - type: object
+                    additionalProperties: false
+                    required: [status, stamp]
+                    properties:
+                      status: {enum: [none, unknown, partial, ambiguous]}
+                      stamp: {$ref: '#/components/schemas/Stamp'}
+                  - type: object
+                    additionalProperties: false
+                    required: [status, outcome, stamp]
+                    properties:
+                      status: {const: outcome}
+                      outcome: {enum: [good, bad, cancelled, waiting]}
+                      stamp: {$ref: '#/components/schemas/Stamp'}
+        '401': {description: Authentication required}
+        '403': {description: Missing permission or current contact access}
+        '409': {description: Stale context}
+        '400': {description: Invalid period or request body}
+        '503': {description: Unavailable}
+components:
+  schemas:
+    Counter: {type: integer, minimum: 0, maximum: 2147483647}
+    Stamp:
+      type: object
+      additionalProperties: false
+      required: [version, policy_epoch, branch_rev]
+      properties:
+        version: {$ref: '#/components/schemas/Counter'}
+        policy_epoch: {$ref: '#/components/schemas/Counter'}
+        branch_rev: {$ref: '#/components/schemas/Counter'}
+  securitySchemes:
+    appBearer: {type: http, scheme: bearer}

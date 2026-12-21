@@ -1,0 +1,104 @@
+openapi: 3.1.0
+info:
+  title: Memory v1 plan follow-up
+  version: 1.1.0
+paths:
+  /v1/sessions/{session_id}/plan-followup:
+    post:
+      operationId: personalPlanFollowup
+      description: >-
+        Available to a private contact with memory.plan_followup and memory.search
+        when personal_plan_followup_v1 is enabled by the Memory operator. The
+        server selects at most one current interview plan with an unknown outcome.
+        Claim reserves it for five seconds and can return the same reservation to the
+        same session and turn. Issue rechecks the plan and permits output once.
+        A repeated issue returns none and must never produce a second output.
+        Release only cancels a held reservation. Confirm is repeatable for an issued
+        proposal and attests that the caller confirmed delivery of the question.
+        Reply also requires event.write and a writable pair. It attaches a verified,
+        first subsequent final input from the same session using its service receipt.
+        Memory checks the durable full playback or text display of the exact question
+        and accepts well-defined outcomes only. Outcome reads require live access to
+        both sources. Optional bounds apply to the plan date, not the reply date.
+      security:
+        - appBearer: []
+      parameters:
+        - in: path
+          name: session_id
+          required: true
+          schema: {type: string}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - type: object
+                  additionalProperties: false
+                  required: [op, turn_id]
+                  properties:
+                    op: {const: claim}
+                    turn_id: {$ref: '#/components/schemas/Id'}
+                - type: object
+                  additionalProperties: false
+                  required: [op, turn_id, attempt_id]
+                  properties:
+                    op: {enum: [issue, release, confirm]}
+                    turn_id: {$ref: '#/components/schemas/Id'}
+                    attempt_id: {$ref: '#/components/schemas/Id'}
+                - type: object
+                  additionalProperties: false
+                  required: [op, turn_id, attempt_id, reply]
+                  properties:
+                    op: {const: reply}
+                    turn_id: {$ref: '#/components/schemas/Id'}
+                    attempt_id: {$ref: '#/components/schemas/Id'}
+                    reply:
+                      type: object
+                      additionalProperties: false
+                      required: [authority, id, rev]
+                      properties:
+                        authority: {const: service}
+                        id: {$ref: '#/components/schemas/Id'}
+                        rev: {type: integer, minimum: 1}
+                - type: object
+                  additionalProperties: false
+                  required: [op, turn_id]
+                  properties:
+                    op: {const: outcome}
+                    turn_id: {$ref: '#/components/schemas/Id'}
+                    event_from: {type: string, format: date-time}
+                    event_before: {type: string, format: date-time}
+      responses:
+        '200':
+          description: The reservation or confirmed state of the request.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - type: object
+                    additionalProperties: false
+                    required: [status, attempt_id]
+                    properties:
+                      status: {const: held}
+                      attempt_id: {$ref: '#/components/schemas/Id'}
+                  - type: object
+                    additionalProperties: false
+                    required: [status]
+                    properties:
+                      status: {enum: [none, issued, released, delivered, recorded, ambiguous]}
+                  - type: object
+                    additionalProperties: false
+                    required: [status, outcome]
+                    properties:
+                      status: {const: outcome}
+                      outcome: {enum: [good, bad, cancelled, waiting]}
+        '403': {description: Capability or contact access denied.}
+        '409': {description: Authorization state changed.}
+        '422': {description: Invalid request.}
+        '503': {description: Memory unavailable.}
+components:
+  schemas:
+    Id: {type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$'}
+  securitySchemes:
+    appBearer: {type: http, scheme: bearer}

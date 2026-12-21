@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { createHash, randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { readPairPreferences, revokeMemoryEvents, appendMemoryInput, MemoryUnavailable, openMemorySession, prepareMemoryInput, splitMemoryInput } from '../src/memory-client.ts';
+import { readPairPreferences, readInterviewOutcome, revokeMemoryEvents, appendMemoryInput, MemoryUnavailable,
+  memoryTurnId, openMemorySession, prepareMemoryInput, splitMemoryInput } from '../src/memory-client.ts';
 import type { ProductAdmission } from '../src/product-access.ts';
 import { fixtureEndpoint } from './integration-test-credentials.ts';
 
@@ -137,4 +138,61 @@ test('one projection checks the exact turn, session, stamp, deadline and enum wi
     {stamp:{...stamp,version:4,branch_rev:2}},{address:'instructions'},{profile:'x'},{expires_at:new Date(0).toISOString()}];
   for(change of wrong)await assert.rejects(read(),MemoryUnavailable);
   assert.equal(requests.length,2+wrong.length);
+});
+
+test('reading an outcome uses its own permissions and falls back only to an enabled legacy route on 404',async t=>{
+  const admission=identity(),endpoint=fixtureEndpoint('http://127.0.0.1:23456/v1',['memory']);
+  const stamp={version:3,policy_epoch:1,branch_rev:1};
+  const requests:{path:string;body:Record<string,unknown>}[]=[];
+  let status=200;
+  let version=4;
+  t.mock.method(globalThis,'fetch',async(url:string,options:RequestInit)=>{
+    if(url.endsWith('/sessions'))return Response.json({session_id:'s',stamp,last_seq:0,write_ref:null,
+      access:{write:false,read:true},scope:{tenant:'pilot',user:'alice',persona:'anna',relation:'relation-anna',
+        channel:'web',audience:'private',scene:null,branch:'main'}});
+    const path=new URL(url).pathname;
+    requests.push({path,body:JSON.parse(String(options.body))});
+    if(path.endsWith('/plan-followup'))return Response.json({status:'outcome',outcome:'good'});
+    assert.ok(path.endsWith('/sessions/s/plan-outcome'));
+    return status===200?Response.json({status:'unknown',stamp:{...stamp,version}}):
+      Response.json({code:'unavailable'},{status});
+  });
+  const session=await openMemorySession(endpoint,admission,contact,'open');
+  const turn=memoryTurnId('call',2);
+  const period={from:'2026-12-10T00:00:00Z',before:'2026-12-11T00:00:00Z'};
+  const read=(legacy=false)=>readInterviewOutcome(endpoint,admission,session,turn,period,admission.signal,legacy);
+  assert.equal((await read()).status,'unknown');
+  assert.deepEqual(requests[0].body,{event_from:period.from,event_before:period.before,min_version:3});
+  version=3;
+  await assert.rejects(read(true),MemoryUnavailable);
+  assert.equal(requests[1].body.min_version,4);
+  status=403;
+  await assert.rejects(read(true),MemoryUnavailable);
+  status=404;
+  await assert.rejects(read(),MemoryUnavailable);
+  assert.equal(requests.length,4);
+  assert.deepEqual(await read(true),{status:'outcome',outcome:'good'});
+  assert.deepEqual(requests[5],{path:'/v1/sessions/s/plan-followup',
+    body:{turn_id:turn,op:'outcome',event_from:period.from,event_before:period.before}});
+});
+
+test('personal address explicitly selects its own route and never falls back to the legacy route',async t=>{
+  const admission=identity(),endpoint=fixtureEndpoint('http://127.0.0.1:23456/v1',['memory']);
+  const stamp={version:3,policy_epoch:1,branch_rev:1},paths:string[]=[];let available=true;
+  t.mock.method(globalThis,'fetch',async(url:string,options:RequestInit)=>{
+    paths.push(url);
+    if(url.endsWith('/sessions'))return Response.json({session_id:'s',stamp,last_seq:0,write_ref:null,
+      access:{write:false,read:true},scope:{tenant:'pilot',user:'alice',persona:'anna',relation:'relation-anna',
+        channel:'web',audience:'private',scene:null,branch:'main'}});
+    assert.ok(url.endsWith('/sessions/s/personal-address-preference'));
+    if(!available)return new Response(null,{status:404});
+    const body=JSON.parse(String(options.body));
+    return Response.json({session_id:'s',turn_id:body.turn_id,stamp,address:'formal',
+      expires_at:new Date(Date.now()+60_000).toISOString()});
+  });
+  const session=await openMemorySession(endpoint,admission,contact,'open');
+  const read=()=>readPairPreferences(endpoint,admission,session,'call',1,admission.signal,'personal-address');
+  assert.equal((await read()).address,'formal');available=false;
+  await assert.rejects(read(),MemoryUnavailable);
+  assert.equal(paths.length,3);assert.ok(paths.slice(1).every(path=>path.endsWith('/personal-address-preference')));
 });

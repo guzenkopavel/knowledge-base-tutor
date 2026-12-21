@@ -24,6 +24,9 @@ import { talkerEnabled } from './talker-reply.ts';
 import {clientEventSchema} from '@voice/voice-protocol';
 import {admitProduct,sameProductRecipient,type ProductAuthority,type ProductAdmission,type ProductScope} from './product-access.ts';
 import {bindAgentProfile,type AgentProfilePolicy} from './agent-profile-binding.ts';
+import { Accounts } from './accounts.ts';
+import { accountHttp } from './account-http.ts';
+import { preparePersonalMemory, type PersonalMemoryRuntime } from './personal-memory-runtime.ts';
 
 const isLocalHost = (host: string | undefined) => /^(127\.0\.0\.1|localhost)(:\d+)?$/i.test(host ?? '');
 
@@ -34,11 +37,28 @@ export function validOrigin(origin:string|undefined,port:number,publicOrigin='')
 }
 const contentTypes:Record<string,string>={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2','.ico':'image/x-icon'};
 export type VoiceHealth={engine:'legacy'|'pipecat';ready:boolean;model:string|null;error:string|null};
-export function createVoiceServer(config:Config,voice:VoiceHealth={engine:config.VOICE_ENGINE,ready:config.VOICE_ENGINE==='legacy',model:null,error:config.VOICE_ENGINE==='pipecat'?'Речевой движок не готов. Для локального запуска используйте npm start.':null}, options:{staticRoot?:string;callDependencies?:Partial<CallDependencies>;productAuthority?:ProductAuthority;agentProfile?:AgentProfilePolicy;memory?:MemoryPolicy;sources?:SourcePolicy}={}){
-  if(options.sources&&!options.productAuthority)throw new Error('Product sources require protected admission');
-  if(options.memory&&!options.productAuthority)throw new Error('Memory requires protected product admission');
-  if(options.agentProfile&&!options.productAuthority)throw new Error('Agent Profile requires protected product admission');
+export async function prepareAccounts(config:Config):Promise<Accounts|undefined>{
+  if(config.VOICE_AUTH_MODE==='demo')return undefined;
+  const project=loadProject(config);
+  return Accounts.open(config.VOICE_ACCOUNT_DIR,project.catalog.personas.map(persona=>persona.id),
+    {manageMemory:config.VOICE_PERSONAL_MEMORY==='1'});
+}
+export function createVoiceServer(config:Config,voice:VoiceHealth={engine:config.VOICE_ENGINE,ready:config.VOICE_ENGINE==='legacy',model:null,error:config.VOICE_ENGINE==='pipecat'?'Речевой движок не готов. Для локального запуска используйте npm start.':null}, options:{staticRoot?:string;callDependencies?:Partial<CallDependencies>;productAuthority?:ProductAuthority;accounts?:Accounts;agentProfile?:AgentProfilePolicy;memory?:MemoryPolicy;sources?:SourcePolicy;personalMemory?:PersonalMemoryRuntime}={}){
+  if((config.VOICE_PERSONAL_MEMORY==='1')!==Boolean(options.personalMemory)||
+      options.personalMemory&&(!options.accounts||options.sources||options.memory))
+    throw new Error('Неверная настройка личной памяти.');
+  if((config.VOICE_AUTH_MODE==='password')!==Boolean(options.accounts)||options.accounts&&options.productAuthority)
+    throw new Error('Неверная настройка защищённого входа.');
+  const authority=options.accounts??options.productAuthority;
+  if(options.sources&&!authority)throw new Error('Product sources require protected admission');
+  if(options.memory&&!authority)throw new Error('Memory requires protected product admission');
+  if(options.accounts&&(options.memory||options.sources))throw new Error('Личная память требует штатной настройки.');
+  if(options.agentProfile&&!authority)throw new Error('Agent Profile requires protected product admission');
   const project = loadProject(config);
+  if(options.personalMemory&&!options.personalMemory.matches(project))
+    throw new Error('Изменилась карта персонажей личной памяти.');
+  const memoryPolicy=options.personalMemory?.policy??options.memory;
+  const sourcePolicy=options.personalMemory?.sources??options.sources;
   const recordings = new Map<string, RecordedPhrase[]>();
   for (const [persona, phrases] of project.packs) {
     const profile = project.configs.get(persona)!;
@@ -83,9 +103,12 @@ export function createVoiceServer(config:Config,voice:VoiceHealth={engine:config
     res.setHeader('Referrer-Policy','no-referrer');
     let pathname:string;
     try{pathname=decodeURIComponent(new URL(req.url||'/',`http://127.0.0.1:${config.PORT}`).pathname);}catch{res.writeHead(400);res.end();return;}
+    if(options.accounts&&await accountHttp(req,res,pathname,config,options.accounts,origin=>validOrigin(origin,config.PORT,config.PUBLIC_ORIGIN)))return;
     if(req.method!=='GET'){res.writeHead(405);res.end();return;}
-    const admission=options.productAuthority?await admitProduct(options.productAuthority,req):undefined;
-    if(options.productAuthority&&!admission){res.writeHead(403,{'Cache-Control':'no-store'});res.end();return;}
+    const publicShell=Boolean(options.accounts&&(pathname==='/'||pathname==='/index.html'||pathname==='/voice-icon.svg'||
+      pathname==='/capture-worklet.js'||pathname.startsWith('/assets/')));
+    const admission=authority&&!publicShell?await admitProduct(authority,req):undefined;
+    if(authority&&!publicShell&&!admission){res.writeHead(403,{'Cache-Control':'no-store'});res.end();return;}
     if (pathname === '/api/personas') {
       if(admission&&!admission.scope.actions.includes('call')){res.writeHead(403);res.end();return;}
       const personas=admission?project.catalog.personas.filter(p=>admission.scope.personaIds.includes(p.id)):project.catalog.personas;
@@ -124,7 +147,11 @@ export function createVoiceServer(config:Config,voice:VoiceHealth={engine:config
     if(!root||pathname.startsWith('/api/')||pathname==='/api'){res.writeHead(404);res.end();return;}
     const file=resolve(root, pathname==='/'?'index.html':`.${pathname}`);
     if(!file.startsWith(root+sep)||pathname.split('/').some(p=>p.startsWith('.'))){res.writeHead(404);res.end();return;}
-    try{const data=await readFile(file);if(admission&&!admission.current()){res.writeHead(403);res.end();return;}res.setHeader('Content-Type',contentTypes[extname(file)]||'application/octet-stream');res.end(data);}
+    try{const data=await readFile(file);if(admission&&!admission.current()){res.writeHead(403);res.end();return;}res.setHeader('Content-Type',contentTypes[extname(file)]||'application/octet-stream');
+      if(options.accounts&&(pathname==='/'||pathname==='/index.html')){
+        res.setHeader('Cache-Control','no-store');
+        res.end(data.toString('utf8').replace('</head>','<meta name="voice-auth-mode" content="password"><meta name="voice-protected-required" content="1"></head>'));
+      }else res.end(data);}
     catch{res.writeHead(404,{'Content-Type':'text/plain; charset=utf-8'});res.end('Страница не найдена. Соберите интерфейс: npm run build.');}
   });
   const wss=new WebSocketServer({noServer:true,maxPayload:MAX_VOICE_MESSAGE_BYTES});
@@ -135,9 +162,9 @@ export function createVoiceServer(config:Config,voice:VoiceHealth={engine:config
       socket.write('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');socket.destroy();return;
     }
     void (async()=>{
-      const admission=options.productAuthority?await admitProduct(options.productAuthority,req):undefined;
+      const admission=authority?await admitProduct(authority,req):undefined;
       if(socket.destroyed)return;
-      if(options.productAuthority&&(!admission||!admission.scope.actions.includes('call')||!admission.current())){
+      if(authority&&(!admission||!admission.scope.actions.includes('call')||!admission.current())){
         socket.write('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');socket.destroy();return;
       }
       wss.handleUpgrade(req,socket,head,ws=>{if(admission)admissions.set(ws,admission);wss.emit('connection',ws,req);});
@@ -243,17 +270,27 @@ export function createVoiceServer(config:Config,voice:VoiceHealth={engine:config
           :undefined;
         let memory:CallDependencies['memory'];
         const characterId=project.characterIds.get(personaId);
-        if(admission&&options.memory&&characterId){
-          try{memory=bindCallMemory(options.memory,admission,characterId,callJournal.id);}
+        if(admission&&memoryPolicy&&characterId){
+          const memoryState=(status:'connecting'|'ready'|'unavailable')=>{
+            if(journal===callJournal)send({type:'memory_status',callId:callJournal.id,status});
+          };
+          if(options.personalMemory)memoryState('connecting');
+          try{memory=bindCallMemory(memoryPolicy,admission,characterId,callJournal.id,options.personalMemory?{
+            ready:memoryState,
+            write:({turnId,kind,status})=>{
+              if(journal===callJournal)send({type:'memory_write',callId:callJournal.id,turnId,kind,status});
+            },
+          }:undefined);}
           catch{
             callJournal.record('server','memory.unavailable',{reason:'binding'});
+            if(options.personalMemory)memoryState('unavailable');
             // A broken binding is not evidence that a broader profile may be used.
             memory={input(){},preferences:async()=>{throw new Error('Memory unavailable');}};
           }
         }
         let readTurn:CallDependencies['readTurn'];
-        if(admission&&characterId&&(memory?.preferences||options.sources)){
-          try{readTurn=bindProductTurn(admission,characterId,callJournal.id,memory,options.sources);}
+        if(admission&&characterId&&(memory?.preferences||sourcePolicy)){
+          try{readTurn=bindProductTurn(admission,characterId,callJournal.id,memory,sourcePolicy);}
           catch{
             callJournal.record('server','context.unavailable',{reason:'binding'});
             readTurn=async()=>({degraded:true,answer:'Сейчас не могу проверить сведения для этого разговора.'});
@@ -278,6 +315,13 @@ export function createVoiceServer(config:Config,voice:VoiceHealth={engine:config
         return;
       }
       const call=sessions.get(ws);if(!call){send({type:'error',message:'Сначала начните разговор.'});return;}
+      if(parsed.type==='memory_edit'){
+        const {callId,turnId,action}=parsed;
+        if(!options.personalMemory||journal?.id!==callId)return;
+        const status=await call.editMemory(turnId,action);
+        if(sessions.get(ws)===call)send({type:'memory_edit_result',callId,turnId,status});
+        return;
+      }
       if(parsed.type==='input_audio'){const pcm=Buffer.from(parsed.pcm,'base64');if(call.capturedAudio(parsed.startSample,pcm))journal?.microphone(pcm);return;}
       if(parsed.type==='playback_cursor'){call.playbackCursor(parsed);return;}
       if(parsed.type==='playback_reference'){call.playbackReference(parsed);return;}
@@ -306,17 +350,28 @@ export function createVoiceServer(config:Config,voice:VoiceHealth={engine:config
     for(const ws of wss.clients)ws.terminate();
     await new Promise<void>(r=>wss.close(()=>r()));
     await new Promise<void>(r=>server.close(()=>r()));
+    try {await options.personalMemory?.close();}
+    finally {await options.accounts?.close();}
   };
   const voiceFailed=(message:string)=>{voice.ready=false;voice.error=message;for(const call of sessions.values())call.voiceUnavailable(message);};
   return {server,close,voiceFailed,warmup};
 }
 
 if(process.argv[1] && import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
+ void (async()=>{
   const config=readConfig();
+  const accounts=await prepareAccounts(config);
   const voice:VoiceHealth={engine:config.VOICE_ENGINE,ready:config.VOICE_ENGINE==='legacy'||Boolean(config.VOICE_INPUT_TOKEN),model:config.VOICE_ENGINE==='pipecat'?'smart-turn-v3.2-cpu':null,error:null};
-  const {server,close,warmup}=createVoiceServer(config,voice);
+  let app:ReturnType<typeof createVoiceServer>;
+  let personalMemory:PersonalMemoryRuntime|undefined;
+  try{
+    personalMemory=await preparePersonalMemory(config);
+    app=createVoiceServer(config,voice,{accounts,personalMemory});
+  }catch(error){await Promise.allSettled([accounts?.close(),personalMemory?.close()]);throw error;}
+  const {server,close,warmup}=app;
   server.listen(config.PORT,config.BIND_HOST,()=>console.log(`Voice API · http://127.0.0.1:${config.PORT}`));
-  server.on('error',()=>{console.error('Не удалось запустить сервер: проверьте, свободен ли выбранный порт.');process.exitCode=1;});
+  server.on('error',()=>{console.error('Не удалось запустить сервер: проверьте, свободен ли выбранный порт.');process.exitCode=1;void close();});
   void warmup().catch(()=>console.error('Служебная реплика TTS не подготовлена. Проверьте доступ к провайдеру озвучивания.'));
   for(const signal of ['SIGINT','SIGTERM'] as const)process.once(signal,()=>{void close().finally(()=>process.exit(0));});
+ })().catch((error:Error)=>{console.error('Не удалось запустить сервер:',error.message);process.exitCode=1;});
 }

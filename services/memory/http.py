@@ -2,10 +2,12 @@
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Header, Query, Request
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StringConstraints, model_validator
 import psycopg
 
 from services.common.http_auth import _error, require_permission
+from services.memory.event_models import ServiceRef
+from services.memory.recall_models import DescribedPeriod
 from services.memory.scope import ContactNotAuthorized
 from services.memory.sessions import (ConfigurationUnavailable, IdempotencyConflict,
                                       SessionConflict, open_session)
@@ -35,7 +37,189 @@ class Open(BaseModel):
     select: Selector
 
 
+class PersonalContact(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    tenant: ID
+    user: ID
+    persona: ID
+    relation: ID
+
+
 router = APIRouter(prefix='/v1')
+
+
+class ClaimPlanFollowup(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+    op: Literal['claim']
+    turn_id: ID
+
+
+class ChangePlanFollowup(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+    op: Literal['issue', 'release', 'confirm']
+    turn_id: ID
+    attempt_id: ID
+
+
+class ReplyToPlanFollowup(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+    op: Literal['reply']
+    turn_id: ID
+    attempt_id: ID
+    reply: ServiceRef
+
+
+class PlanOutcomePeriod(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    event_from: AwareDatetime | None = None
+    event_before: AwareDatetime | None = None
+
+    @model_validator(mode='after')
+    def ordered_period(self):
+        if self.event_from and self.event_before and self.event_from >= self.event_before:
+            raise ValueError('Outcome period must increase')
+        return self
+
+
+class ReadPlanOutcome(PlanOutcomePeriod):
+    op: Literal['outcome']
+    turn_id: ID
+
+
+class ReadPrivatePlanOutcome(PlanOutcomePeriod):
+    min_version: Annotated[int, Field(strict=True, ge=0, le=2147483647)] = 0
+
+
+@router.post('/sessions/{session_id}/plan-outcome')
+def plan_outcome_http(session_id: ID, request: Request, body: ReadPrivatePlanOutcome,
+                      identity=Depends(require_permission('memory.search'))):
+    from services.memory.events import MemoryDisabled, StaleContext
+    from services.memory.plan_followups import read_plan_outcome
+    from services.memory.read_records import MinimumVersionUnavailable
+    try:
+        with request.app.state.memory_connect() as connection:
+            return read_plan_outcome(connection, identity, session_id, body.model_dump())
+    except ContactNotAuthorized:
+        raise _error(403, 'forbidden', 'Plan history is not authorized') from None
+    except MemoryDisabled:
+        raise _error(403, 'memory_disabled', 'Memory reading is disabled') from None
+    except (StaleContext, MinimumVersionUnavailable):
+        raise _error(409, 'stale_context', 'Plan history is no longer current') from None
+    except psycopg.Error:
+        raise _error(503, 'unavailable', 'Memory storage unavailable') from None
+
+
+class ReadStory(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    topic: Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=120)] | None = None
+    story_id: ID | None = None
+    scheduled: DescribedPeriod | None = None
+    turn_id: ID | None = None
+    min_version: Annotated[int, Field(strict=True, ge=0, le=2147483647)] = 0
+
+    @model_validator(mode='after')
+    def one_lookup(self):
+        if sum(item is not None for item in (self.topic, self.story_id, self.scheduled)) != 1:
+            raise ValueError('Specify one story selector')
+        if self.scheduled and (self.scheduled.before - self.scheduled.start).total_seconds() > 25 * 3600:
+            raise ValueError('Expected a single local day')
+        return self
+
+
+@router.post('/sessions/{session_id}/story-read')
+def story_read_http(session_id: ID, request: Request, body: ReadStory,
+                    identity=Depends(require_permission('memory.search'))):
+    from services.memory.events import MemoryDisabled, StaleContext
+    from services.memory.read_records import MinimumVersionUnavailable
+    from services.memory.story_read import read_story
+    try:
+        with request.app.state.memory_connect() as connection:
+            return read_story(connection, identity, session_id, body.model_dump())
+    except (ContactNotAuthorized, MemoryDisabled):
+        raise _error(403, 'forbidden', 'Story history is not authorized') from None
+    except (StaleContext, MinimumVersionUnavailable):
+        raise _error(409, 'stale_context', 'Story history is no longer current') from None
+    except psycopg.Error:
+        raise _error(503, 'unavailable', 'Memory storage unavailable') from None
+
+
+class ClaimStoryQuestion(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+    op: Literal['claim']
+    turn_id: ID
+    topic: Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=120)]
+
+
+class ChangeStoryQuestion(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+    op: Literal['issue', 'release']
+    turn_id: ID
+    attempt_id: ID
+
+
+class ConfirmStoryQuestion(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+    op: Literal['confirm']
+    turn_id: ID
+    attempt_id: ID
+    question: ServiceRef
+    delivery: ServiceRef
+    start: Annotated[int, Field(ge=0, le=500)]
+    end: Annotated[int, Field(gt=0, le=500)]
+
+
+class ReplyToStoryQuestion(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+    attempt_id: ID
+    reply: ServiceRef
+
+
+def _story_write(request, identity, session_id, body, operation):
+    from services.memory.events import MemoryDisabled, StaleContext
+    try:
+        with request.app.state.memory_connect() as connection:
+            return operation(connection, identity, session_id, body.model_dump())
+    except (ContactNotAuthorized, MemoryDisabled):
+        raise _error(403, 'forbidden', 'Story operation is not authorized') from None
+    except (IdempotencyConflict, StaleContext):
+        raise _error(409, 'stale_context', 'Story evidence is no longer current') from None
+    except psycopg.Error:
+        raise _error(503, 'unavailable', 'Memory storage unavailable') from None
+
+
+@router.post('/sessions/{session_id}/story-question')
+def story_question_http(session_id: ID, request: Request,
+                        body: ClaimStoryQuestion | ChangeStoryQuestion | ConfirmStoryQuestion,
+                        identity=Depends(require_permission('memory.plan_followup'))):
+    from services.memory.story_questions import story_question
+    return _story_write(request, identity, session_id, body, story_question)
+
+
+@router.post('/sessions/{session_id}/story-reply')
+def story_reply_http(session_id: ID, request: Request, body: ReplyToStoryQuestion,
+                     identity=Depends(require_permission('event.write'))):
+    from services.memory.story_questions import story_reply
+    return _story_write(request, identity, session_id, body, story_reply)
+
+
+@router.post('/sessions/{session_id}/plan-followup')
+def plan_followup_http(session_id: ID, request: Request,
+                       body: ClaimPlanFollowup | ChangePlanFollowup | ReplyToPlanFollowup | ReadPlanOutcome,
+                       identity=Depends(require_permission('memory.plan_followup'))):
+    from services.memory.events import MemoryDisabled, StaleContext
+    from services.memory.plan_followups import plan_followup
+    try:
+        with request.app.state.memory_connect() as connection:
+            return plan_followup(connection, identity, session_id, body.model_dump())
+    except ContactNotAuthorized:
+        raise _error(403, 'forbidden', 'Plan follow-up is not authorized') from None
+    except MemoryDisabled:
+        raise _error(403, 'memory_disabled', 'Memory reading is disabled') from None
+    except StaleContext:
+        raise _error(409, 'stale_context', 'Plan is no longer current') from None
+    except psycopg.Error:
+        raise _error(503, 'unavailable', 'Memory storage unavailable') from None
+
 
 from services.memory.evidence_models import EvidenceIngestRequest, EvidenceRequest
 from services.memory.gateway_models import GatewayRequest
@@ -322,6 +506,22 @@ def invalidate_profile_http(body: ProfileNotice, request: Request,
         raise _error(409,'version_conflict','Notice conflicts with an earlier event or version') from None
     except psycopg.Error:
         raise _error(503,'unavailable','Memory storage unavailable') from None
+
+
+@router.post('/personal-contacts')
+def personal_contact_http(body: PersonalContact, request: Request,
+                          key: Annotated[ID, Header(alias='Idempotency-Key')],
+                          identity=Depends(require_permission('memory.contact.provision'))):
+    from services.memory.personal_contact import provision_contact
+    try:
+        with request.app.state.memory_connect() as connection:
+            return provision_contact(connection, identity, body.model_dump(), key)
+    except (ContactNotAuthorized, ValueError):
+        raise _error(403, 'forbidden', 'Personal contact is not authorized') from None
+    except IdempotencyConflict:
+        raise _error(409, 'idempotency_conflict', 'Idempotency key conflicts with the prior request') from None
+    except psycopg.Error:
+        raise _error(503, 'unavailable', 'Memory storage unavailable') from None
 
 
 @router.post('/sessions')
@@ -824,6 +1024,11 @@ def recall_http(session_id: ID, body: Recall, request: Request,
             raise _error(403, 'forbidden', 'Profile integration is disabled')
     if body.view is not None and body.view.mode not in ('live', 'known', 'at', 'between', 'changes'):
         raise _error(503, 'unavailable', 'Requested view is not yet available')
+    if body.filters and body.filters.same_contact:
+        if (body.filters.area != 'relation' or body.filters.kinds or body.filters.known_at or
+                not isinstance(body.lookup, ByQuery) or body.view is None or body.view.mode != 'live' or
+                body.purpose != 'direct_answer' or body.anchor_packet_id is not None):
+            raise _error(422, 'invalid_event', 'Contact-only search requires a live direct answer')
     try:
         with request.app.state.memory_connect() as connection:
             parsed = body.model_dump(mode='python', by_alias=True, exclude_none=True)
@@ -849,8 +1054,11 @@ def recall_http(session_id: ID, body: Recall, request: Request,
                 return changes(connection, identity, session_id, parsed, include_local=True)
             from services.memory.lexical_query import has_websearch_constraints
             constrained = has_websearch_constraints((parsed.get('lookup') or {}).get('query'))
-            candidates = [] if constrained else search_hindsight(connection, identity, session_id, parsed)
-            vectors = [] if constrained else semantic_references(connection, identity, session_id, parsed)
+            same_contact = bool(body.filters and body.filters.same_contact)
+            private_semantic = bool(same_contact and (body.filters.semantic_only or body.filters.hybrid))
+            candidates = [] if constrained or same_contact else search_hindsight(connection, identity, session_id, parsed)
+            vectors = [] if constrained or (same_contact and not private_semantic) else semantic_references(
+                connection, identity, session_id, parsed)
             if (isinstance(body.lookup, ByQuery) and identity.config.get('profile_integration') is True
                     and (body.filters is None or body.filters.area is None)):
                 from services.memory.profile_recall import recall_profile
@@ -899,13 +1107,25 @@ class AddressRequest(BaseModel):
 @router.post('/sessions/{session_id}/address-preference')
 def address_http(session_id: ID, body: AddressRequest, request: Request,
                  identity=Depends(require_permission('memory.context'))):
-    from services.memory.address import read_address
+    return _address_http(session_id, body, request, identity, personal=False)
+
+
+@router.post('/sessions/{session_id}/personal-address-preference')
+def personal_address_http(session_id: ID, body: AddressRequest, request: Request,
+                          identity=Depends(require_permission('memory.pair_address'))):
+    return _address_http(session_id, body, request, identity, personal=True)
+
+
+def _address_http(session_id, body, request, identity, *, personal):
+    from services.memory.address import read_address, read_personal_address
     from services.memory.context import ContextUnavailable
     from services.memory.events import MemoryDisabled, StaleContext
     from services.memory.read_records import MinimumVersionUnavailable, RecordCursorStale
     try:
-        with request.app.state.memory_connect() as connection:
-            return read_address(connection, identity, session_id, body.model_dump())
+        connect = getattr(request.app.state, 'address_connect', request.app.state.memory_connect)
+        with connect() as connection:
+            operation = read_personal_address if personal else read_address
+            return operation(connection, identity, session_id, body.model_dump())
     except ContactNotAuthorized:
         raise _error(403, 'forbidden', 'Address preference is not authorized') from None
     except MemoryDisabled:

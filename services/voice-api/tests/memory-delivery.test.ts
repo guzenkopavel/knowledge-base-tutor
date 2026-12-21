@@ -50,6 +50,61 @@ test('missing first audio, unissued segment, provider failure or changed words n
   }
 });
 
+test('a local recall can continue only after the whole answer was heard or displayed in its own modality',()=>{
+  const {delivery:d,output,end}=fixture();
+  const delivered:number[]=[];
+  const finish=()=>d.finish('',undefined,id=>delivered.push(id));
+  for(const full of [false,true]){
+    d.begin(4,'voice',true);
+    d.shown(4,d.display(4,'answer','Помню. На сцене.')!);
+    end(0,'Помню.');end(1,'На сцене.');
+    d.played(4,0);
+    if(full)d.played(4,1);
+    finish();
+    assert.deepEqual(delivered,full?[4]:[]);
+  }
+  for(const id of [5,6]){
+    d.begin(id,'text',true);
+    const version=d.display(id,'answer','На сцене.')!;
+    if(id===6)d.shown(id,version);
+    finish();
+  }
+  assert.deepEqual(delivered,[4,6]);
+  assert.deepEqual(output,[]);
+});
+
+test('a question in a voice answer is delivered only when playback reaches its end',()=>{
+  const before='Понимаю 🙂.';
+  const text='Как всё прошло?';
+  const after='Можем обсудить позже.';
+  const start=[...(before+' ')].length;
+  const end=start+[...text].length;
+  const answer=[before,text,after].join(' ');
+  for(const played of [0,1,2]){
+    const {delivery:d,output,end:segment}=fixture();
+    d.question(4,{start,end,text});
+    const version=d.display(4,'answer',answer)!;
+    d.shown(4,version);
+    [before,text,after].forEach((value,i)=>segment(i,value));
+    for(let i=0;i<played;i++)d.played(4,i);
+    d.finish();
+    assert.deepEqual(output[0].question,played===2?{start,end,text,version}:undefined);
+  }
+});
+
+test('the text question requires display of the registered answer version',()=>{
+  const {delivery:d,output}=fixture();
+  const text='Когда это было?';
+  for(const turn of [5,6]){
+    d.begin(turn,'text');
+    d.question(turn,{start:0,end:[...text].length,text});
+    const version=d.display(turn,'answer',text)!;
+    d.shown(turn,turn===5?'wrong-version':version);
+    d.finish();
+    assert.equal(output.at(-1)?.question?.version,turn===6?version:undefined);
+  }
+});
+
 test('interruption before transcript, during first segment and just after Jev',()=>{
   const {delivery:d,output,end}=fixture();
   end(-1,'Угу.');d.played(4,-1);d.issued(4,0);

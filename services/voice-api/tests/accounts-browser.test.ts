@@ -1,0 +1,88 @@
+import assert from 'node:assert/strict';
+import { once } from 'node:events';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import test from 'node:test';
+import { Accounts } from '../src/accounts.ts';
+import { readConfig } from '../src/config.ts';
+import { createVoiceServer } from '../src/index.ts';
+
+test('browser tabs clear the conversation on logout while another browser remains signed in',
+  {skip:!process.env.PLAYWRIGHT_PATH,timeout:30000},async t=>{
+  const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH!);
+  const root=fileURLToPath(new URL('../../../',import.meta.url));
+  const directory=await mkdtemp(join(tmpdir(),'voice-accounts-browser-'));
+  const accounts=await Accounts.open(directory,['liora']);
+  const config=readConfig({VOICE_AUTH_MODE:'password',VOICE_ACCOUNT_DIR:directory,VOICE_PROJECT_CONFIG:resolve(root,'projects/voice-demo/project.json'),
+    VOICE_ENGINE:'legacy',WAITING_PHRASES_MODE:'off'});
+  const api=createVoiceServer(config,{engine:'legacy',ready:true,model:null,error:null},{accounts,staticRoot:resolve(root,'apps/voice-web/dist'),
+    callDependencies:{llm:{async chat(){return {role:'assistant',content:'Тестовый ответ.'};}}}});
+  api.server.listen(0,'127.0.0.1');await once(api.server,'listening');
+  const address=api.server.address();assert.ok(address&&typeof address==='object');config.PORT=address.port;
+  const base=`http://127.0.0.1:${address.port}`;
+  const browser=await chromium.launch({channel:'chrome',headless:true});
+  t.after(async()=>{await browser.close();await api.close();await rm(directory,{recursive:true,force:true});});
+  const first=await browser.newContext(),second=await browser.newContext();
+  first.setDefaultTimeout(5000);second.setDefaultTimeout(5000);
+  const a=await first.newPage();await a.goto(base);
+  await a.getByRole('button',{name:'Создать аккаунт'}).click();
+  await a.getByLabel('Логин').fill('alice');await a.getByLabel('Пароль').fill('synthetic-password-one');
+  const registrationStarted=performance.now();
+  await a.getByRole('button',{name:'Создать аккаунт',exact:true}).click();
+  await a.locator('.account-bar').getByText('alice').waitFor();
+  const registrationMs=Math.round(performance.now()-registrationStarted);
+  const tab=await first.newPage();await tab.goto(base);await tab.locator('.account-bar').getByText('alice').waitFor();
+  const b=await second.newPage();await b.goto(base);await b.getByRole('button',{name:'Создать аккаунт'}).click();
+  await b.getByLabel('Логин').fill('bob');await b.getByLabel('Пароль').fill('synthetic-password-two');
+  await b.getByRole('button',{name:'Создать аккаунт',exact:true}).click();await b.locator('.account-bar').getByText('bob').waitFor();
+  await a.getByRole('button',{name:'Написать'}).click();
+  await a.getByLabel('Сообщение').fill('Личный синтетический текст');
+  await a.getByRole('button',{name:'Отправить'}).click();
+  await a.getByText('Личный синтетический текст').waitFor();
+  await first.setOffline(true);
+  assert.equal(await a.evaluate(()=>navigator.onLine),false,'browser should report the simulated network loss');
+  await a.getByRole('heading',{name:'Войти в Голос'}).waitFor();
+  await tab.getByRole('heading',{name:'Войти в Голос'}).waitFor();
+  assert.equal(await a.getByText('Личный синтетический текст').count(),0);
+  await first.setOffline(false);
+  await a.locator('.account-bar').getByText('alice').waitFor();
+  await tab.locator('.account-bar').getByText('alice').waitFor();
+  assert.equal(await a.getByText('Личный синтетический текст').count(),0);
+  await a.getByRole('button',{name:'Написать'}).click();
+  await a.getByLabel('Сообщение').fill('Личный синтетический текст');
+  await a.getByRole('button',{name:'Отправить'}).click();
+  await a.getByText('Личный синтетический текст').waitFor();
+  let release!:()=>void,ready!:()=>void,fulfilled!:()=>void,intercept=true;
+  const gate=new Promise<void>(resolve=>{release=resolve;});
+  const captured=new Promise<void>(resolve=>{ready=resolve;});
+  const completed=new Promise<void>(resolve=>{fulfilled=resolve;});
+  t.after(()=>release());
+  await a.route('**/api/auth/session',async(route:any)=>{
+    if(!intercept){await route.continue();return;}
+    intercept=false;
+    const response=await route.fetch();ready();await gate;await route.fulfill({response});fulfilled();
+  });
+  await a.evaluate(()=>window.dispatchEvent(new Event('online')));await captured;
+  await tab.getByRole('button',{name:'Выйти'}).click();
+  await a.getByRole('heading',{name:'Войти в Голос'}).waitFor();
+  release();await completed;await a.unroute('**/api/auth/session');
+  await a.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  assert.equal(await a.locator('.account-bar').count(),0,'a late session response must not restore a logged-out account');
+  assert.equal(await a.getByText('Личный синтетический текст').count(),0);
+  assert.equal(await b.locator('.account-bar').getByText('bob').count(),1);
+  await a.reload();await a.getByRole('heading',{name:'Войти в Голос'}).waitFor();
+  assert.equal(await a.getByText('Личный синтетический текст').count(),0);
+  await a.getByLabel('Логин').fill('bob');await a.getByLabel('Пароль').fill('synthetic-password-two');
+  const loginStarted=performance.now();
+  await a.getByRole('button',{name:'Войти',exact:true}).click();
+  await a.locator('.account-bar').getByText('bob').waitFor();
+  const loginMs=Math.round(performance.now()-loginStarted);
+  if(process.env.VOICE_BENCH_AUTH==='1')console.log(JSON.stringify({registrationMs,loginMs,synthetic:true}));
+  assert.equal(await a.getByText('Личный синтетический текст').count(),0);
+  await a.goto('about:blank');await a.goBack();
+  await a.locator('.account-bar').getByText('bob').waitFor();
+  assert.equal(await a.getByText('Личный синтетический текст').count(),0);
+});

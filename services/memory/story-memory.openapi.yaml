@@ -1,0 +1,205 @@
+openapi: 3.1.0
+info:
+  title: Memory v1 conversation stories
+  version: 1.1.0
+security: [{appBearer: []}]
+paths:
+  /v1/sessions/{session_id}/story-read:
+    post:
+      operationId: readStory
+      description: Requires memory.search and an enabled private story contact. Partial results provide no facts.
+      parameters: [{$ref: '#/components/parameters/Session'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                topic: {type: string, minLength: 2, maxLength: 120}
+                story_id: {$ref: '#/components/schemas/Id'}
+                scheduled:
+                  description: Active plans for one full local day, starting at midnight, excluding the next midnight. Uses the latest verified schedule, not the reporting date.
+                  type: object
+                  additionalProperties: false
+                  required: [start, before, zone]
+                  properties:
+                    start: {type: string, format: date-time}
+                    before: {type: string, format: date-time}
+                    zone: {type: string, minLength: 1, maxLength: 80}
+                turn_id: {$ref: '#/components/schemas/Id'}
+                min_version: {type: integer, minimum: 0, maximum: 2147483647}
+              oneOf: [{required: [topic]}, {required: [story_id]}, {required: [scheduled]}]
+      responses:
+        '200':
+          description: A current story selection.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [status, stories, stamp]
+                properties:
+                  status: {enum: [none, one, many, partial]}
+                  stories: {type: array, maxItems: 3, items: {$ref: '#/components/schemas/Story'}}
+                  stamp: {$ref: '#/components/schemas/Stamp'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '422': {$ref: '#/components/responses/Invalid'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /v1/sessions/{session_id}/story-question:
+    post:
+      operationId: changeStoryQuestion
+      description: >-
+        Requires memory.search, memory.plan_followup and current read and write authority.
+        Claim reserves for five seconds. Issue grants a single delivery, including on retries.
+        Confirm accepts only a matching generated event and continuous playback or display of the question.
+      parameters: [{$ref: '#/components/parameters/Session'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - type: object
+                  additionalProperties: false
+                  required: [op, turn_id, topic]
+                  properties:
+                    op: {const: claim}
+                    turn_id: {$ref: '#/components/schemas/Id'}
+                    topic: {type: string, minLength: 2, maxLength: 120}
+                - type: object
+                  additionalProperties: false
+                  required: [op, turn_id, attempt_id]
+                  properties:
+                    op: {enum: [issue, release]}
+                    turn_id: {$ref: '#/components/schemas/Id'}
+                    attempt_id: {$ref: '#/components/schemas/Id'}
+                - type: object
+                  additionalProperties: false
+                  required: [op, turn_id, attempt_id, question, delivery, start, end]
+                  properties:
+                    op: {const: confirm}
+                    turn_id: {$ref: '#/components/schemas/Id'}
+                    attempt_id: {$ref: '#/components/schemas/Id'}
+                    question: {$ref: '#/components/schemas/ServiceRef'}
+                    delivery: {$ref: '#/components/schemas/ServiceRef'}
+                    start: {type: integer, minimum: 0, maximum: 500}
+                    end: {type: integer, minimum: 1, maximum: 500}
+      responses:
+        '200':
+          description: A held question or its operation result.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - type: object
+                    additionalProperties: false
+                    required: [status, attempt_id, question]
+                    properties:
+                      status: {const: held}
+                      attempt_id: {$ref: '#/components/schemas/Id'}
+                      question: {type: string}
+                  - type: object
+                    additionalProperties: false
+                    required: [status]
+                    properties:
+                      status: {enum: [none, issued, released, delivered]}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '422': {$ref: '#/components/responses/Invalid'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /v1/sessions/{session_id}/story-reply:
+    post:
+      operationId: submitStoryReply
+      description: >-
+        Requires event.write and all story question permissions. Repeating the same evidence has one effect.
+        Acceptance queues semantic verification and does not prove that a new fact was written.
+      parameters: [{$ref: '#/components/parameters/Session'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [attempt_id, reply]
+              properties:
+                attempt_id: {$ref: '#/components/schemas/Id'}
+                reply: {$ref: '#/components/schemas/ServiceRef'}
+      responses:
+        '200':
+          description: Acceptance for background verification.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [status]
+                properties:
+                  status: {enum: [none, accepted]}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '422': {$ref: '#/components/responses/Invalid'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+components:
+  securitySchemes:
+    appBearer: {type: http, scheme: bearer}
+  parameters:
+    Session:
+      name: session_id
+      in: path
+      required: true
+      schema: {$ref: '#/components/schemas/Id'}
+  responses:
+    Forbidden: {description: Permission or private contact is unavailable.}
+    Conflict: {description: Evidence, version or idempotency key conflicts.}
+    Invalid: {description: Request does not match the operation schema.}
+    Unavailable: {description: Storage is unavailable.}
+  schemas:
+    Id: {type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$'}
+    Stamp:
+      type: object
+      additionalProperties: false
+      required: [version, policy_epoch, branch_rev]
+      properties:
+        version: {type: integer, minimum: 0}
+        policy_epoch: {type: integer, minimum: 0}
+        branch_rev: {type: integer, minimum: 0}
+    SourceRef:
+      type: object
+      additionalProperties: false
+      required: [id, rev]
+      properties:
+        id: {$ref: '#/components/schemas/Id'}
+        rev: {type: integer, minimum: 1}
+    ServiceRef:
+      type: object
+      additionalProperties: false
+      required: [authority, id, rev]
+      properties:
+        authority: {const: service}
+        id: {$ref: '#/components/schemas/Id'}
+        rev: {type: integer, minimum: 1}
+    Story:
+      type: object
+      additionalProperties: false
+      required: [story_id, title, revision, coverage, facts]
+      properties:
+        story_id: {$ref: '#/components/schemas/Id'}
+        title: {type: string, maxLength: 80}
+        revision: {type: integer, minimum: 1}
+        coverage: {const: complete}
+        facts:
+          type: array
+          maxItems: 8
+          items:
+            type: object
+            additionalProperties: false
+            required: [property, value, basis, quote]
+            properties:
+              property: {enum: [participation, impression, expected_result, result_received, result, schedule, cancelled, initiative]}
+              value: {type: string, maxLength: 160}
+              basis: {$ref: '#/components/schemas/SourceRef'}
+              quote: {type: string, maxLength: 500}

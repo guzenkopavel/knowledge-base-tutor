@@ -24,14 +24,17 @@ export type MemorySession=Readonly<{sessionId:string;contact:MemoryContact;stamp
 export type InputPart=Readonly<{index:number;count:number;eventId:string;sourceId:string;sourceRevision:number;
   turnId:string;at:string;modality:'voice'|'text';text:string}>;
 export type InputReceipt=Readonly<z.infer<typeof receipt>>;
+export type PairPreferenceMode='address'|'context'|'personal-address';
 
 export class MemoryUnavailable extends Error {
   constructor(){super('Memory unavailable or access denied');this.name='MemoryUnavailable';}
 }
+class MemoryRouteMissing extends MemoryUnavailable {}
 type SessionSecret={owner:string;issuer:string;writeRef:string|null;minVersion:number;
   present:Map<string,InputReceipt['source']>};
 const sessions=new WeakMap<MemorySession,SessionSecret>();
 const digest=(value:unknown)=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
+export const memoryTurnId=(callId:string,turnId:string|number)=>'t.'+digest([callId,String(turnId)]);
 
 // A successful fence for a different publisher cannot retire this publisher's journal.
 const issuer=(endpoint:ProfileEndpoint)=>digest([endpoint.applicationId,endpoint.baseUrl,endpoint.token]);
@@ -76,7 +79,7 @@ function request(endpoint:ProfileEndpoint,admission:ProductAdmission,signal?:Abo
     !credentialPermitted(endpoint.credentialAuthority,endpoint.applicationId,'memory',endpoint.baseUrl,endpoint.token))
     throw new MemoryUnavailable();
   const base=url.toString().replace(/\/$/,'');
-  return async(path:string,key:string,body:unknown):Promise<unknown>=>{
+  return async(path:string,key:string,body:unknown,allowMissingRoute=false):Promise<unknown>=>{
     try{
       id.parse(key);
       if(!admission.current()||admission.signal.aborted||admission.scope.expiresAt<=Date.now()||
@@ -85,6 +88,7 @@ function request(endpoint:ProfileEndpoint,admission:ProductAdmission,signal?:Abo
       const response=await fetch(base+path,{method:'POST',redirect:'error',headers:{Authorization:'Bearer '+endpoint.token,
         'Content-Type':'application/json','Idempotency-Key':key,'X-Companion-Tenant':admission.scope.tenantId},
         body:JSON.stringify(body),signal:AbortSignal.any([admission.signal,AbortSignal.timeout(timeout),...(signal?[signal]:[])])});
+      if(allowMissingRoute&&response.status===404)throw new MemoryRouteMissing();
       if(!response.ok||!response.body||!admission.current()||admission.signal.aborted)throw new MemoryUnavailable();
       const reader=response.body.getReader(),chunks:Uint8Array[]=[];let total=0;
       try{for(;;){const {done,value}=await reader.read();if(done)break;total+=value.byteLength;
@@ -94,7 +98,7 @@ function request(endpoint:ProfileEndpoint,admission:ProductAdmission,signal?:Abo
         !credentialPermitted(endpoint.credentialAuthority,endpoint.applicationId,'memory',endpoint.baseUrl,endpoint.token))
         throw new MemoryUnavailable();
       return JSON.parse(Buffer.concat(chunks).toString('utf8')) as unknown;
-    }catch{throw new MemoryUnavailable();}
+    }catch(error){if(error instanceof MemoryRouteMissing)throw error;throw new MemoryUnavailable();}
   };
 }
 
@@ -137,7 +141,7 @@ export function prepareMemoryInput(input:Readonly<{callId:string;turnId:string;s
   id.parse(input.callId);id.parse(input.turnId);id.parse(input.sourceId);counter.positive().parse(input.sourceRevision);
   if(!['voice','text'].includes(input.modality)||!Number.isFinite(Date.parse(input.at))||
     !/^\d{4}-\d\d-\d\dT/.test(input.at)||!/(?:Z|[+-]\d\d:\d\d)$/.test(input.at))throw new Error('Invalid input metadata');
-  const parts=splitMemoryInput(input.text),turnId='t.'+digest([input.callId,input.turnId]);
+  const parts=splitMemoryInput(input.text),turnId=memoryTurnId(input.callId,input.turnId);
   return Object.freeze(parts.map((text,index)=>{
     const sourceId='s.'+digest([input.callId,input.sourceId,index]);
     return Object.freeze({index,count:parts.length,eventId:'e.'+digest([sourceId,input.sourceRevision]),sourceId,
@@ -153,7 +157,7 @@ export type MemoryPart=InputPart|OutputPart;
 /** A sealed turn is immutable. References are resolved only against earlier committed parts. */
 export function prepareMemoryOutput(callId:string,agent:string,at:string,delivery:TurnDelivery):readonly OutputPart[]{
   id.parse(callId);id.parse(agent);
-  const turnId='t.'+digest([callId,String(delivery.turnId)]);
+  const turnId=memoryTurnId(callId,delivery.turnId);
   const data:DeliveryData[]=[];
   for(const entry of [delivery.reaction,delivery.answer]){
     if(!entry)continue;
@@ -240,16 +244,22 @@ export async function revokeMemoryEvents(endpoint:ProfileEndpoint,admission:Prod
   }catch{throw new MemoryUnavailable();}
 }
 
-export function formalAddressRequest(text:string):boolean{
-  return /^(?:пожалуйста[, ]+)?(?:обращай(?:ся|тесь) ко мне|давай(?:те)?(?: со мной)?|прошу обращаться ко мне) на [«"“]?вы[»"”]?(?:[, ]+пожалуйста)?[.!]?$/iu.test(text.trim());
+export function explicitAddressRequest(text:string):'formal'|'familiar'|undefined{
+  const form=text.trim().match(/^(?:пожалуйста[, ]+)?(?:обращай(?:ся|тесь) ко мне|давай(?:те)?(?: со мной)?|прошу обращаться ко мне) на [«"“]?(вы|ты)[»"”]?(?:[, ]+пожалуйста)?[.!]?$/iu)?.[1];
+  return form?.toLowerCase()==='вы'?'formal':form?'familiar':undefined;
 }
+export const formalAddressRequest=(text:string)=>explicitAddressRequest(text)==='formal';
 
 const commandReceipt=z.object({receipt_id:id,stamp,applied:z.literal('accepted'),area:z.literal('relation'),
   record_id:id,record_rev:counter.positive(),revised_at:z.string().datetime({offset:true})}).strict();
 
-/** Use only the source receipt of the verified, explicit request, never inferred speech. */
-export async function rememberFormalAddress(endpoint:ProfileEndpoint,admission:ProductAdmission,session:MemorySession,
-  group:string,basis:InputReceipt,signal:AbortSignal):Promise<string>{
+type InterviewPlan={field:'plan.interview';value:'собеседование';kind:'reported_plan';outcome:'planned';
+  when:{precision:'day';date:string;zone:string}};
+
+/** Use only the source receipt of the verified, explicit statement. */
+async function rememberPairFact(endpoint:ProfileEndpoint,admission:ProductAdmission,session:MemorySession,
+  key:string,basis:InputReceipt,fact:InterviewPlan|{field:'address';value:'formal'|'familiar';kind:'stated_preference'},
+  signal:AbortSignal):Promise<string>{
   try{
     const secret=sessions.get(session);
     if(!secret?.writeRef||secret.issuer!==issuer(endpoint)||secret.owner!==owner(admission,session.contact)||
@@ -257,15 +267,79 @@ export async function rememberFormalAddress(endpoint:ProfileEndpoint,admission:P
       basis.stamp.policy_epoch!==session.stamp.policy_epoch||basis.stamp.branch_rev!==session.stamp.branch_rev)
       throw new MemoryUnavailable();
     const result=commandReceipt.parse(await request(endpoint,admission,signal)(
-      '/sessions/'+session.sessionId+'/commands','address.'+group,{
+      '/sessions/'+session.sessionId+'/commands',key,{
         op:'remember',area:'relation',write_ref:secret.writeRef,basis:{refs:[basis.source]},
-        fact:{field:'address',value:'formal',kind:'stated_preference'},
+        fact,
       }));
     if(result.stamp.policy_epoch!==session.stamp.policy_epoch||result.stamp.branch_rev!==session.stamp.branch_rev||
       secret.owner!==owner(admission,session.contact))throw new MemoryUnavailable();
     secret.minVersion=Math.max(secret.minVersion,result.stamp.version);
     return result.receipt_id;
   }catch{throw new MemoryUnavailable();}
+}
+export function rememberAddress(endpoint:ProfileEndpoint,admission:ProductAdmission,session:MemorySession,
+  group:string,basis:InputReceipt,value:'formal'|'familiar',signal:AbortSignal):Promise<string>{
+  return rememberPairFact(endpoint,admission,session,'address.'+group,basis,
+    {field:'address',value,kind:'stated_preference'},signal);
+}
+export function rememberInterviewPlan(endpoint:ProfileEndpoint,admission:ProductAdmission,session:MemorySession,
+  group:string,basis:InputReceipt,date:string,zone:string,signal:AbortSignal):Promise<string>{
+  return rememberPairFact(endpoint,admission,session,'plan.'+group,basis,
+    {field:'plan.interview',value:'собеседование',kind:'reported_plan',outcome:'planned',when:{precision:'day',date,zone}},signal);
+}
+
+const knownInterviewOutcome=z.object({
+  status:z.literal('outcome'),outcome:z.enum(['good','bad','cancelled','waiting']),
+}).strict();
+const interviewOutcomeResult=z.union([knownInterviewOutcome,z.object({status:z.enum(['none','ambiguous'])}).strict()]);
+const privateInterviewOutcomeResult=z.union([
+  knownInterviewOutcome.extend({stamp}),
+  z.object({status:z.enum(['none','unknown','partial','ambiguous']),stamp}).strict(),
+]);
+const followupResult=z.discriminatedUnion('status',[
+  z.object({status:z.literal('held'),attempt_id:id}).strict(),
+  z.object({status:z.enum(['none','issued','released','delivered','recorded','ambiguous'])}).strict(),
+  knownInterviewOutcome,
+]);
+export type InterviewOutcome=Extract<z.infer<typeof followupResult>,{status:'outcome'}>['outcome'];
+type FollowupCommand={op:'claim'}|{op:'issue'|'release'|'confirm';attempt_id:string}|
+  {op:'reply';attempt_id:string;reply:InputReceipt['source']}|
+  {op:'outcome';event_from?:string;event_before?:string};
+export async function planFollowup(endpoint:ProfileEndpoint,admission:ProductAdmission,session:MemorySession,
+  turnId:string,command:FollowupCommand,signal?:AbortSignal):Promise<z.infer<typeof followupResult>>{
+  const secret=sessions.get(session);
+  const contact=session.contact;
+  if(!secret||!session.access.read||secret.issuer!==issuer(endpoint)||secret.owner!==owner(admission,contact)||
+    contact.audience!=='private'||contact.sceneId!==null||!/^t\.[\da-f]{64}$/.test(turnId)||
+    (command.op==='reply'&&!session.access.write))
+    throw new MemoryUnavailable();
+  const result=followupResult.parse(await request(endpoint,admission,signal)(
+    '/sessions/'+session.sessionId+'/plan-followup','followup.'+turnId+'.'+command.op,{turn_id:turnId,...command}));
+  if(secret.owner!==owner(admission,contact))throw new MemoryUnavailable();
+  return result;
+}
+
+export async function readInterviewOutcome(endpoint:ProfileEndpoint,admission:ProductAdmission,session:MemorySession,
+  turnId:string,period:RecallPeriod|undefined,signal:AbortSignal,legacyAllowed:boolean){
+  const secret=sessions.get(session);
+  const contact=session.contact;
+  if(!secret||!session.access.read||secret.issuer!==issuer(endpoint)||secret.owner!==owner(admission,contact)||
+    contact.audience!=='private'||contact.sceneId!==null||!/^t\.[\da-f]{64}$/.test(turnId))
+    throw new MemoryUnavailable();
+  const bounds={event_from:period?.from,event_before:period?.before};
+  try{
+    const result=privateInterviewOutcomeResult.parse(await request(endpoint,admission,signal)(
+      '/sessions/'+session.sessionId+'/plan-outcome','outcome.'+turnId,{...bounds,min_version:secret.minVersion},true));
+    if(secret.owner!==owner(admission,contact)||signal.aborted||result.stamp.version<secret.minVersion||
+      result.stamp.policy_epoch!==session.stamp.policy_epoch||result.stamp.branch_rev!==session.stamp.branch_rev)
+      throw new MemoryUnavailable();
+    secret.minVersion=result.stamp.version;
+    return result;
+  }catch(error){
+    if(!(error instanceof MemoryRouteMissing)||!legacyAllowed||signal.aborted)throw error;
+    return interviewOutcomeResult.parse(
+      await planFollowup(endpoint,admission,session,turnId,{op:'outcome',...bounds},signal));
+  }
 }
 
 const expires=z.string().datetime({offset:true});
@@ -295,15 +369,17 @@ export function addressPreference(items:readonly {field:string;value:unknown;use
 
 /** No free-form Memory text, history, instructions or automatically delegated profile. */
 export async function readPairPreferences(endpoint:ProfileEndpoint,admission:ProductAdmission,session:MemorySession,
-  callId:string,turn:number,signal:AbortSignal,mode:'address'|'context'='context'){
+  callId:string,turn:number,signal:AbortSignal,mode:PairPreferenceMode='context'){
   try{
+    if(!['address','context','personal-address'].includes(mode))throw new MemoryUnavailable();
     const secret=sessions.get(session);
     if(!secret||!session.access.read||secret.issuer!==issuer(endpoint)||secret.owner!==owner(admission,session.contact)
       ||session.contact.sceneId!==null||session.contact.audience!=='private')throw new MemoryUnavailable();
     const turn_id='t.'+digest([callId,String(turn)]);
     const post=request(endpoint,admission,signal),path='/sessions/'+session.sessionId;
-    if(mode==='address'){
-      const response=addressSchema.parse(await post(path+'/address-preference','addr.'+turn_id,{
+    if(mode==='address'||mode==='personal-address'){
+      const operation=mode==='personal-address'?'/personal-address-preference':'/address-preference';
+      const response=addressSchema.parse(await post(path+operation,'addr.'+turn_id,{
         turn_id,min_version:secret.minVersion,policy_epoch:session.stamp.policy_epoch,branch_rev:session.stamp.branch_rev,
       }));
       const until=Date.parse(response.expires_at);
@@ -342,6 +418,8 @@ export async function readPairPreferences(endpoint:ProfileEndpoint,admission:Pro
 
 const recallResult=z.object({
   stamp,clock:z.object({view:z.object({mode:z.literal('live')})}),
+  coverage:z.object({description:z.literal(true).optional(),same_contact:z.literal(true).optional(),semantic_only:z.literal(true).optional(),
+    current_session:z.literal(true).optional(),hybrid:z.literal(true).optional()}).optional(),
   hits:z.array(z.object({kind:z.string(),area:z.string(),text:z.string(),evidence:z.object({
     ref:serviceRef,speaker:id,origin:z.string(),at:z.string().datetime({offset:true}),
     recorded_at:z.string().datetime({offset:true}),citation:z.string(),excerpt:z.string(),modality:z.string(),
@@ -350,30 +428,126 @@ const recallResult=z.object({
 
 // Direct quotations only. A matching vector, an agent's answer or an inferred
 // fact is not evidence that the caller said these words.
+export type RecallPeriod=Readonly<{from:string;before:string}>;
+export type RecallDescription=Readonly<{
+  visit?:'person'|'any';
+  described?:Readonly<{start:string;before:string;zone:string}>;
+}>;
+export type RecallSource=Readonly<{id:string;revision:number;text:string;saidAt:string}>;
+// Duplicate imports of an identical utterance can support the same wording.
+// Keep every reference for revalidation. Never combine independent story updates.
+export function distinctReports(sources:readonly RecallSource[]){
+  return sources.some(s=>s.saidAt!==sources[0].saidAt||s.text!==sources[0].text);
+}
+
 export async function readPastQuote(endpoint:ProfileEndpoint,admission:ProductAdmission,session:MemorySession,
-  topic:string,before:string,signal:AbortSignal){
+  topic:string,before:string,signal:AbortSignal,options?:Readonly<{
+    description?:RecallDescription;period?:RecallPeriod;sameContact?:boolean;semanticOnly?:boolean;onlyUnique?:boolean;currentSession?:boolean;hybrid?:boolean;
+    acceptsText?:(text:string,saidAt:string)=>boolean;
+  }>){
   try{
+    const {description,period,sameContact,semanticOnly,currentSession,hybrid}=options??{};
     const secret=sessions.get(session);
+    const upper=period&&Date.parse(period.before)<Date.parse(before)?period.before:before;
+    const from=period?Date.parse(period.from):-Infinity;
     if(!secret||!session.access.read||session.contact.sceneId!==null||session.contact.audience!=='private'||
       secret.owner!==owner(admission,session.contact)||secret.issuer!==issuer(endpoint)||signal.aborted||
+      period&&(!Number.isFinite(from)||!Number.isFinite(Date.parse(period.before))||from>=Date.parse(upper))||
+      description&&!sameContact||semanticOnly&&!sameContact||currentSession&&(!sameContact||semanticOnly)||
+      hybrid&&(!sameContact||semanticOnly||currentSession)||
       !Number.isFinite(Date.parse(before))||!/^\p{L}[\p{L}\p{N} ]{2,79}$/u.test(topic))throw new MemoryUnavailable();
     const result=recallResult.parse(await request(endpoint,admission,signal)(
-      '/sessions/'+session.sessionId+'/recall','recall.'+digest([session.sessionId,before,topic,secret.minVersion]),{
-        lookup:{query:topic},purpose:'direct_answer',filters:{area:'relation',event_before:before},
+      '/sessions/'+session.sessionId+'/recall','recall.'+digest([session.sessionId,upper,period?.from,topic,sameContact,
+        semanticOnly,currentSession,hybrid,description,secret.minVersion]),{
+        lookup:{query:topic},purpose:'direct_answer',
+        filters:{...description,area:'relation',event_before:upper,...(period&&{event_from:period.from}),
+          ...(sameContact&&{same_contact:true}),...(semanticOnly&&{semantic_only:true}),...(currentSession&&{current_session:true}),
+          ...(hybrid&&{hybrid:true})},
         min_version:secret.minVersion,limit:4,view:{mode:'live'},
       }));
-    const current=()=>!signal.aborted&&secret.owner===owner(admission,session.contact)&&secret.issuer===issuer(endpoint)&&
+    const current=()=>!signal.aborted&&(!description||result.coverage?.description===true)&&(!sameContact||result.coverage?.same_contact===true)&&
+      (semanticOnly?result.coverage?.semantic_only===true:result.coverage?.semantic_only!==true)&&
+      (currentSession?result.coverage?.current_session===true:result.coverage?.current_session!==true)&&
+      (hybrid?result.coverage?.hybrid===true:result.coverage?.hybrid!==true)&&
+      secret.owner===owner(admission,session.contact)&&secret.issuer===issuer(endpoint)&&
       result.stamp.version>=secret.minVersion&&result.stamp.policy_epoch===session.stamp.policy_epoch&&
       result.stamp.branch_rev===session.stamp.branch_rev;
     if(!current())throw new MemoryUnavailable();
     secret.minVersion=result.stamp.version;
     const words=(s:string):string[]=>s.toLowerCase().replaceAll('ё','е').match(/[\p{L}\p{N}]+/gu)??[];
     const wanted=words(topic);
-    const match=result.hits.find(({kind,area,text,evidence:e})=>
+    const matches=result.hits.filter(({kind,area,text,evidence:e})=>
       kind==='message'&&area==='relation'&&e.speaker===admission.scope.subjectId&&e.origin==='conversation'&&
       (e.modality==='voice'||e.modality==='text')&&e.citation==='quote'&&e.excerpt===text&&
-      !secret.present.has(e.ref.id)&&Date.parse(e.at)<Date.parse(before)&&Date.parse(e.recorded_at)<Date.parse(before)&&
-      text.length<=300&&!/[\p{C}<>\[\]{}]/u.test(text)&&wanted.every(word=>words(text).includes(word)));
-    return {text:match?.text,current};
+      (currentSession||!secret.present.has(e.ref.id))&&Date.parse(e.at)>=from&&Date.parse(e.at)<Date.parse(upper)&&
+      Date.parse(e.recorded_at)<Date.parse(before)&&
+      text.length<=300&&!/[\p{C}<>\[\]{}]/u.test(text)&&(sameContact||wanted.every(word=>words(text).includes(word)))&&
+      (options?.acceptsText?.(text,e.at)??true));
+    // The fourth result is a sentinel. Never pick a winner from a truncated page.
+    const incomplete=!!options?.acceptsText&&result.hits.length===4;
+    const sources:RecallSource[]=matches.slice(0,3).map(({text,evidence})=>({
+      id:evidence.ref.id,revision:evidence.ref.rev,text,saidAt:evidence.at,
+    }));
+    const ambiguous=!!options?.onlyUnique&&(incomplete||matches.length>sources.length||distinctReports(sources));
+    return {text:ambiguous?undefined:matches[0]?.text,ambiguous,current,sources,incomplete};
   }catch{throw new MemoryUnavailable();}
+}
+
+const storyFact=z.object({
+  property:z.enum(['participation','impression','expected_result','result_received','result','schedule','cancelled','initiative']),
+  value:z.string().min(1).max(160),basis:z.object({id,rev:counter.positive()}).strict(),
+  quote:z.string().min(1).max(500),
+}).strict();
+const storyResult=z.object({
+  status:z.enum(['none','one','many','partial']),stamp,
+  stories:z.array(z.object({story_id:id,title:z.string().min(1).max(80),revision:counter.positive(),
+    coverage:z.literal('complete'),facts:z.array(storyFact).max(8)}).strict()).max(3),
+}).strict();
+
+function storySession(endpoint:ProfileEndpoint,admission:ProductAdmission,session:MemorySession,write=false){
+  const secret=sessions.get(session);
+  if(!secret||!session.access.read||write&&!session.access.write||secret.issuer!==issuer(endpoint)||
+    secret.owner!==owner(admission,session.contact)||session.contact.sceneId!==null||session.contact.audience!=='private')
+    throw new MemoryUnavailable();
+  return secret;
+}
+export type StoryLookup=string|Readonly<{scheduled:NonNullable<RecallDescription['described']>}>;
+export async function readStory(endpoint:ProfileEndpoint,admission:ProductAdmission,session:MemorySession,
+  topic:StoryLookup,turnId:string,signal:AbortSignal){
+  const secret=storySession(endpoint,admission,session);
+  let result:z.infer<typeof storyResult>;
+  try{
+    result=storyResult.parse(await request(endpoint,admission,signal)(
+      '/sessions/'+session.sessionId+'/story-read','story.'+digest([turnId,topic]),
+      {...(typeof topic==='string'?{topic}:{scheduled:topic.scheduled}),turn_id:turnId,min_version:secret.minVersion},true));
+  }catch(error){
+    if(error instanceof MemoryRouteMissing)return {status:'unsupported' as const,stories:[],current:()=>!signal.aborted};
+    throw error;
+  }
+  const current=()=>!signal.aborted&&result.stamp.version>=secret.minVersion&&
+    result.stamp.policy_epoch===session.stamp.policy_epoch&&result.stamp.branch_rev===session.stamp.branch_rev&&
+    secret===storySession(endpoint,admission,session);
+  if(!current())throw new MemoryUnavailable();
+  secret.minVersion=result.stamp.version;
+  return {...result,current};
+}
+
+const storyQuestionResult=z.union([
+  z.object({status:z.literal('held'),attempt_id:id,question:z.string().min(1).max(90)}).strict(),
+  z.object({status:z.enum(['none','issued','released','delivered','accepted'])}).strict(),
+]);
+export type StoryQuestionCommand={op:'claim';topic:string}|
+  {op:'issue'|'release';attempt_id:string}|
+  {op:'confirm';attempt_id:string;question:InputReceipt['source'];delivery:InputReceipt['source'];start:number;end:number};
+export async function storyQuestion(endpoint:ProfileEndpoint,admission:ProductAdmission,session:MemorySession,
+  turnId:string,command:StoryQuestionCommand,signal?:AbortSignal){
+  storySession(endpoint,admission,session,true);
+  return storyQuestionResult.parse(await request(endpoint,admission,signal)(
+    '/sessions/'+session.sessionId+'/story-question','storyq.'+digest([turnId,command]),{turn_id:turnId,...command}));
+}
+export async function storyReply(endpoint:ProfileEndpoint,admission:ProductAdmission,session:MemorySession,
+  attemptId:string,reply:InputReceipt['source'],signal:AbortSignal){
+  storySession(endpoint,admission,session,true);
+  return storyQuestionResult.parse(await request(endpoint,admission,signal)(
+    '/sessions/'+session.sessionId+'/story-reply','storyr.'+digest([attemptId,reply]),{attempt_id:attemptId,reply}));
 }

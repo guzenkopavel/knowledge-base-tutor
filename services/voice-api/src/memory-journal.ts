@@ -2,16 +2,19 @@ import type { TurnDelivery } from './memory-delivery.ts';
 import { createHash } from 'node:crypto';
 import { isAbsolute } from 'node:path';
 import { Worker } from 'node:worker_threads';
+import { interviewPlanDay } from './interview-plan.ts';
 import type { ProductAdmission } from './product-access.ts';
 import type { ProfileEndpoint } from './profile-client.ts';
-import { readPairPreferences, appendMemoryPart, memoryJournalKeys, prepareMemoryInput, prepareMemoryOutput, revokeMemoryEvents, formalAddressRequest, rememberFormalAddress, type MemoryPart, type InputReceipt,
+import { readPairPreferences, appendMemoryPart, memoryJournalKeys, prepareMemoryInput, prepareMemoryOutput, revokeMemoryEvents, explicitAddressRequest, rememberAddress, rememberInterviewPlan, planFollowup, storyQuestion, storyReply, type MemoryPart, type InputReceipt,
   type MemorySession, MemoryUnavailable } from './memory-client.ts';
 
 const digest=(value:unknown)=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 type Input=Parameters<typeof prepareMemoryInput>[0];
 type Pending={group:string;status:'pending'|'blocked'};
 type GroupStatus='pending'|'blocked'|'complete'|'revoked';
-type Loaded={parts:MemoryPart[];receipts:InputReceipt[];deadline:number};
+export type FollowupEvidence=Readonly<{op:'confirm'|'reply';turnId:string;attemptId:string;story?:true;span?:{start:number;end:number}}>;
+type JournalPart=MemoryPart & {followup?:FollowupEvidence};
+type Loaded={parts:JournalPart[];receipts:InputReceipt[];deadline:number};
 type ReadLease=Readonly<{signal:AbortSignal;current:()=>boolean;dispose:()=>void}>;
 type WorkerReply={id?:number;type?:'ready'|'failed';blocked?:string[];ok?:boolean;value?:unknown};
 
@@ -30,9 +33,11 @@ export class MemoryJournal {
   private readonly readers=new Map<string,Set<AbortController>>();
   private readonly watching=new Map<string,{signal:AbortSignal;stop:(abort?:boolean)=>void}>();
   private readonly writing=new Set<string>();
+  private readonly acceptedWrites=new Set<Promise<unknown>>();
   private next=0;private failed=false;private closed=false;
   private readonly ready:Promise<void>;
-  private constructor(directory:string,private readonly ttlMs:number,maxPending:number,maxGroups:number){
+  private constructor(directory:string,private readonly ttlMs:number,maxPending:number,maxGroups:number,
+    private readonly rememberFamiliarAddress:boolean,private readonly interviewCalendar?:Intl.DateTimeFormat){
     this.worker=new Worker(new URL('./memory-journal-worker.mjs',import.meta.url),
       {workerData:{directory,maxPending,maxGroups},execArgv:[]});
     this.ready=new Promise((resolve,reject)=>{
@@ -59,13 +64,21 @@ export class MemoryJournal {
       });
     });
   }
-  static async open(directory:string,options:{ttlMs?:number;maxPending?:number;maxGroups?:number}={}):Promise<MemoryJournal>{
+  static async open(directory:string,options:{ttlMs?:number;maxPending?:number;maxGroups?:number;
+    rememberFamiliarAddress?:boolean;followupTimeZone?:string}={}):Promise<MemoryJournal>{
     const ttl=options.ttlMs??900_000,maxPending=options.maxPending??256,maxGroups=options.maxGroups??100_000;
     if(!isAbsolute(directory)||!Number.isInteger(ttl)||ttl<100||ttl>86_400_000||
       !Number.isInteger(maxPending)||maxPending<1||maxPending>10_000||
       !Number.isInteger(maxGroups)||maxGroups<maxPending||maxGroups>1_000_000)throw new MemoryUnavailable();
-    const journal=new MemoryJournal(directory,ttl,maxPending,maxGroups);
+    const interviewCalendar=options.followupTimeZone?new Intl.DateTimeFormat('en-CA',{
+      year:'numeric',month:'numeric',day:'numeric',timeZone:options.followupTimeZone,
+    }):undefined;
+    const journal=new MemoryJournal(directory,ttl,maxPending,maxGroups,options.rememberFamiliarAddress===true,interviewCalendar);
     await journal.ready;return journal;
+  }
+  private addressFor(parts:readonly MemoryPart[]){
+    const requested=parts.length===1&&'text' in parts[0]?explicitAddressRequest(parts[0].text):undefined;
+    return requested==='formal'||this.rememberFamiliarAddress?requested:undefined;
   }
   private invalidate(subject:string,readers=this.readers){
     for(const controller of readers.get(subject)??[])controller.abort();
@@ -135,15 +148,18 @@ export class MemoryJournal {
   }
 
   /** Invalidate previous packets synchronously, before any part can be sent. */
-  async reserve(admission:ProductAdmission,session:MemorySession,input:Input):Promise<Readonly<{group:string;status:GroupStatus}>>{
-    return this.persist(admission,session,input,prepareMemoryInput(input));
+  async reserve(admission:ProductAdmission,session:MemorySession,input:Input,followup?:FollowupEvidence):Promise<Readonly<{group:string;status:GroupStatus}>>{
+    const parts=prepareMemoryInput(input);
+    return this.persist(admission,session,input,followup&&parts.length===1?[{...parts[0],followup}]:parts);
   }
-  async reserveDelivery(admission:ProductAdmission,session:MemorySession,callId:string,agent:string,delivery:TurnDelivery){
-    const at=new Date().toISOString();
+  async reserveDelivery(admission:ProductAdmission,session:MemorySession,callId:string,agent:string,delivery:TurnDelivery,
+    at=new Date().toISOString(),followup?:FollowupEvidence){
+    const parts=prepareMemoryOutput(callId,agent,at,delivery);
     return this.persist(admission,session,{callId,at,turnId:String(delivery.turnId),sourceRevision:1,
-      sourceId:'output.'+delivery.turnId,modality:delivery.modality},prepareMemoryOutput(callId,agent,at,delivery));
+      sourceId:'output.'+delivery.turnId,modality:delivery.modality},
+      followup?[{...parts[0],followup},...parts.slice(1)]:parts);
   }
-  private async persist(admission:ProductAdmission,session:MemorySession,input:Omit<Input,'text'>,parts:readonly MemoryPart[],replaces?:string){
+  private async persist(admission:ProductAdmission,session:MemorySession,input:Omit<Input,'text'>,parts:readonly JournalPart[],replaces?:string){
     if(this.failed||this.closed||!session.access.write||
        (input.sourceRevision>1&&!admission.scope.actions.includes('memory.manage')))throw new MemoryUnavailable();
     const keys=memoryJournalKeys(admission,session);
@@ -156,7 +172,7 @@ export class MemoryJournal {
     // address. No such exception exists for history, revisions, replacement or split input.
     const independent=!replaces&&input.sourceRevision===1&&(
       parts.every(part=>'data' in part)||
-      (parts.length===1&&'text' in parts[0]&&!formalAddressRequest(parts[0].text)));
+      (parts.length===1&&'text' in parts[0]&&!this.addressFor(parts)));
     this.blockSubject(keys.subject,independent?null:group);
     let acknowledged:{status:GroupStatus;blocked:boolean;deadline:number}|undefined;
     try {
@@ -226,8 +242,8 @@ export class MemoryJournal {
 
   /** Keep the narrow lease private: it must never authorize history or general records. */
   async preferences(endpoint:ProfileEndpoint,admission:ProductAdmission,session:MemorySession,
-    callId:string,turnId:number,signal:AbortSignal,mode:'address'|'context'){
-    const lease=this.acquire(admission,session,mode==='address');
+    callId:string,turnId:number,signal:AbortSignal,mode:'address'|'context'|'personal-address'){
+    const lease=this.acquire(admission,session,mode!=='context');
     const combined=AbortSignal.any([signal,lease.signal]);
     const dispose=()=>{signal.removeEventListener('abort',lease.dispose);lease.dispose();};
     signal.addEventListener('abort',lease.dispose,{once:true});
@@ -250,13 +266,21 @@ export class MemoryJournal {
     const controller=new AbortController();
     const readers=registry.get(keys.subject)??new Set<AbortController>();readers.add(controller);registry.set(keys.subject,readers);
     let disposed=false;
+    let timer:ReturnType<typeof setTimeout>|undefined;
     const dispose=()=>{
       if(disposed)return;disposed=true;controller.abort();readers.delete(controller);
       if(!readers.size&&registry.get(keys.subject)===readers)registry.delete(keys.subject);
       admission.signal.removeEventListener('abort',dispose);clearTimeout(timer);
     };
-    const timer=setTimeout(dispose,Math.max(1,admission.scope.expiresAt-Date.now()));timer.unref();
+    const expire=()=>{
+      const remaining=admission.scope.expiresAt-Date.now();
+      if(remaining<=0){dispose();return;}
+      // Node clamps larger delays to 1 ms; a normal 30-day account must not
+      // accidentally revoke every personal-memory read immediately.
+      timer=setTimeout(expire,Math.min(remaining,2_147_483_647));timer.unref();
+    };
     admission.signal.addEventListener('abort',dispose,{once:true});
+    expire();
     const current=()=>!disposed&&!controller.signal.aborted&&!this.failed&&!this.closed&&
       !fenced()&&this.stillAllowed(admission);
     if(!current()){dispose();throw new MemoryUnavailable();}
@@ -264,6 +288,23 @@ export class MemoryJournal {
   }
 
   /** Replays only persisted parts under the same verified product/contact grant. */
+  private async flushStoryEvidence(endpoint:ProfileEndpoint,admission:ProductAdmission,session:MemorySession,
+    item:Loaded,evidence:FollowupEvidence,signal:AbortSignal){
+    if(evidence.op==='reply'){
+      await storyReply(endpoint,admission,session,evidence.attemptId,item.receipts[0].source,signal);
+      return;
+    }
+    const span=evidence.span;
+    if(!span)return;
+    const turnMode=item.parts[0].modality==='voice'?'played':'shown';
+    const generated=[...item.parts].reverse().find(part=>'agent' in part&&part.data.kind==='message');
+    const delivered=item.parts.find(part=>'agent' in part&&part.data.kind==='delivery'&&
+      part.data.targetIndex===generated?.index&&part.data.confirmed===turnMode&&part.data.prefix_chars>=span.end);
+    if(!generated||!delivered)return;
+    await storyQuestion(endpoint,admission,session,evidence.turnId,{op:'confirm',attempt_id:evidence.attemptId,
+      question:item.receipts[generated.index].source,delivery:item.receipts[delivered.index].source,...span},signal);
+  }
+
   async flush(endpoint:ProfileEndpoint,admission:ProductAdmission,session:MemorySession,group:string):Promise<void>{
     const keys=memoryJournalKeys(admission,session);
     if(!session.access.write||this.writing.has(keys.contact))throw new MemoryUnavailable();
@@ -281,8 +322,39 @@ export class MemoryJournal {
       }
       if(signal.aborted||!this.stillAllowed(admission))throw new MemoryUnavailable();
       // A retry after a lost command receipt reuses the event refs and the same command key.
-      const preference=item.parts.length===1&&'text' in item.parts[0]&&formalAddressRequest(item.parts[0].text)
-        ?await rememberFormalAddress(endpoint,admission,session,group,item.receipts[0],signal):undefined;
+      const address=this.addressFor(item.parts);
+      const preference=address?await rememberAddress(endpoint,admission,session,group,item.receipts[0],address,signal):undefined;
+      const [first]=item.parts;
+      if(first.followup?.story){
+        const evidence=first.followup;
+        for(let attempt=0;attempt<2&&!signal.aborted;attempt++){
+          try{
+            await this.flushStoryEvidence(endpoint,admission,session,item,evidence,
+              AbortSignal.any([signal,AbortSignal.timeout(300)]));
+            break;
+          }catch{/* Original input and delivery remain available without a derived link. */}
+        }
+      }else if(this.interviewCalendar&&first.followup){
+        const {op,turnId,attemptId}=first.followup;
+        const command=op==='confirm'?{op,attempt_id:attemptId} as const:
+          {op,attempt_id:attemptId,reply:item.receipts[0].source} as const;
+        // Raw evidence survives provider failure. A lost acknowledgement permits an
+        // idempotent retry while the original journal group and access are current.
+        for(let attempt=0;attempt<2&&!signal.aborted;attempt++){
+          try{await planFollowup(endpoint,admission,session,turnId,command,
+            AbortSignal.any([signal,AbortSignal.timeout(300)]));break;}
+          catch{/* A missing link must never turn into an inferred outcome. */}
+        }
+      }
+      if(this.interviewCalendar&&item.parts.length===1&&'text' in first){
+        const day=interviewPlanDay(first.text,first.at,this.interviewCalendar);
+        if(day){
+          const zone=this.interviewCalendar.resolvedOptions().timeZone;
+          const limit=AbortSignal.any([signal,AbortSignal.timeout(300)]);
+          // A failure here leaves the already verified conversation source available for recall.
+          await rememberInterviewPlan(endpoint,admission,session,group,item.receipts[0],day,zone,limit).catch(()=>{});
+        }
+      }
       if(signal.aborted||!this.stillAllowed(admission))throw new MemoryUnavailable();
       const result=await this.request<{blocked:boolean}>('complete',{group,owner:keys.owner,preference});
       this.watching.get(group)?.stop();this.watching.delete(group);this.adjust(keys.subject,result.blocked,group);
@@ -301,6 +373,20 @@ export class MemoryJournal {
     const result=await this.request<{status:GroupStatus;receipts:number;blocked:boolean}>('status',{group,owner:keys.owner});
     this.adjust(keys.subject,result.blocked);
     return Object.freeze({status:result.status,receipts:result.receipts});
+  }
+  trackWrite<T>(work:Promise<T>):Promise<T>{
+    this.acceptedWrites.add(work);
+    const settled=()=>this.acceptedWrites.delete(work);
+    void work.then(settled,settled);
+    return work;
+  }
+  /** Called after ingress stops, while the admissions for in-flight writes still hold. */
+  async drainWrites(timeoutMs:number){
+    if(!this.acceptedWrites.size)return;
+    let timer:ReturnType<typeof setTimeout>|undefined;
+    const deadline=new Promise<void>(resolve=>{timer=setTimeout(resolve,timeoutMs);});
+    try {await Promise.race([Promise.allSettled(this.acceptedWrites),deadline]);}
+    finally {clearTimeout(timer);}
   }
   async close():Promise<void>{
     if(this.closed)return;

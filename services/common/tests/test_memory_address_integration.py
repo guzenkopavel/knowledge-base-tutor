@@ -20,6 +20,24 @@ class MemoryAddressTest(MemoryEventFixture):
             'fact': dict(field='address', value=value, kind='stated_preference', **extra),
         }, 'remember-'+source)
 
+    def test_pooled_address_rechecks_access_and_releases_connection(self):
+        import psycopg
+        with patch.dict('os.environ', {'MEMORY_READ_POOL_SIZE': '1'}):
+            self.restart()
+        with self.client:
+            self.assertTrue(hasattr(self.client.app.state, 'address_connect'))
+            self.assertIsNone(self.address()['address'])
+            self.state('first', 'formal')
+            self.address(403, '-foreign')
+            self.address(409, branch_rev=999)
+            self.assertEqual(self.address()['address'], 'formal')
+            self.revoke(['first'])
+            self.assertIsNone(self.address()['address'])
+            with psycopg.connect(DSN) as db:
+                db.execute("UPDATE credentials SET revoked_at=now() WHERE app_id=%s", (self.token,))
+            self.address(401)
+        self.assertFalse(hasattr(self.client.app.state, 'address_connect'))
+
     def test_same_as_full_packet_without_history_then_conflict_and_revocation(self):
         self.assertIsNone(self.address()['address'])
         first = self.state('first', 'formal')

@@ -1,6 +1,6 @@
 # Подключение продуктов к голосовому сервису — план
 
-Status: active
+Status: paused
 Spec: spec.md
 Design: design.md
 Execution profile: adaptive
@@ -11,6 +11,8 @@ Knowledge update: `KnowledgeBase/architecture/companion-services.md`, `Knowledge
 [Принятые требования](spec.md) · [Решения и границы](design.md) · [Исходное ревью](../../../../workflow/reviews/voice-integration-2026-12-14.md)
 
 План активирован 14 декабря 2026 года по `/implement voice-product-integration`. По SRC-4 перед продолжением T-006 добавлена T-012. После C12 по SRC-5 добавлена T-013 перед повтором T-010. [Пилот задержек](../voice-dialogue-latency/tasks.md) приостановлен с блокером T-010 и результатами T-024. Этот план не закрывает его приёмку.
+
+По запросу владельца от 15 декабря план поставлен на паузу для исполнения [подключения личной памяти и авторизации](../voice-personal-memory/tasks.md). Блокер T-010 и результаты не изменены.
 
 ## Evidence strategy
 

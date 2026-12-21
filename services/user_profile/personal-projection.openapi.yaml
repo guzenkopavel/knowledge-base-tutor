@@ -1,0 +1,52 @@
+openapi: 3.1.1
+info:
+  title: User Profile v1 — подготовка личной проекции
+  version: 1.0.0
+servers:
+  - url: /v1
+security:
+  - bearer: []
+paths:
+  /personal-projections:
+    post:
+      operationId: provisionPersonalProjection
+      summary: Создать или проверить личного получателя профиля
+      description: >
+        Нужны отдельное право profile.personal.provision и явно включённая политика
+        personal_profile_provision. Получатели, словарь разрешённых полей и
+        право инициативы задаются владельцем заранее. Хранилище выбирает и
+        проверяет сам User Profile. Повтор не восстанавливает отозванные права
+        и не присваивает заранее существующего субъекта.
+      x-permissions: [profile.personal.provision]
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: { $ref: '#/components/schemas/Id' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [tenant, user, persona, relation]
+              properties:
+                tenant: { $ref: '#/components/schemas/Id' }
+                user: { $ref: '#/components/schemas/Id' }
+                persona: { $ref: '#/components/schemas/Id' }
+                relation: { $ref: '#/components/schemas/Id' }
+      responses:
+        '200': { description: Проекция проверена и доступна заданному получателю }
+        '400': { description: Неверный запрос }
+        '401': { description: Нет действительных учётных данных }
+        '403': { description: Нет разрешённой политики или доступ отозван }
+        '409': { description: Ключ повторён с другим содержимым }
+        '503': { description: Владелец или хранилище недоступны }
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer }
+  schemas:
+    Id:
+      type: string
+      pattern: '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$'

@@ -3,7 +3,9 @@ import {randomBytes} from 'node:crypto';
 import {resolve,dirname} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {readConfig} from '../services/voice-api/src/config.ts';
-import {createVoiceServer} from '../services/voice-api/src/index.ts';
+import {createVoiceServer,prepareAccounts} from '../services/voice-api/src/index.ts';
+import type {Accounts} from '../services/voice-api/src/accounts.ts';
+import {preparePersonalMemory,type PersonalMemoryRuntime} from '../services/voice-api/src/personal-memory-runtime.ts';
 import {loadProject} from '../services/voice-api/src/project.ts';
 import {ttsProvider} from '../services/voice-api/src/providers/tts.ts';
 import {quotaGroup} from '../services/voice-api/src/providers/tts-budget.ts';
@@ -33,13 +35,18 @@ export function waitWorkerReady(child:ChildProcess,timeoutMs=45000):Promise<void
   child.stdout?.on('data',data);child.once('exit',exit);child.once('error',error);
  });
 }
+/** The speech worker needs speech credentials, never product or memory credentials. */
+export function voiceWorkerEnvironment(env:NodeJS.ProcessEnv):NodeJS.ProcessEnv{
+ const result={...env};
+ for(const key of ['CHUTES_API_KEY','OPENROUTER_API_KEY','MISTRAL_API_KEY',
+  'VOICE_MEMORY_PROVISION_TOKEN','VOICE_MEMORY_RUNTIME_TOKEN',
+  'VOICE_PROFILE_PROVISION_TOKEN','VOICE_PROFILE_READ_TOKEN'])delete result[key];
+ return result;
+}
 export async function startVoiceWorker(options:{env:NodeJS.ProcessEnv;port:string;onExit:(code:number|null)=>void}){
  const token=randomBytes(32).toString('hex');
  const workerRoot=resolve(root,'services/voice-input');
- const workerEnv = {...options.env};
- delete workerEnv.CHUTES_API_KEY;
- delete workerEnv.OPENROUTER_API_KEY;
- delete workerEnv.MISTRAL_API_KEY;
+ const workerEnv=voiceWorkerEnvironment(options.env);
  let analysis:ChildProcess|undefined;
  if(options.env.VOICE_ANALYSIS_ENABLED==='1'){
   const analysisPort=options.env.VOICE_ANALYSIS_PORT??'4388';
@@ -63,14 +70,23 @@ export async function runVoice(){
  const project=loadProject(config);
  const releaseOwner=await claimTtsOwner({kind:'api',groups:[...new Set([...project.configs.values()].map(c=>quotaGroup(ttsProvider(c).url,c.TTS_QUOTA_GROUP)))]});
  const voice={engine:config.VOICE_ENGINE,ready:config.VOICE_ENGINE==='legacy',model:config.VOICE_ENGINE==='pipecat'?'smart-turn-v3.2-cpu':null,error:null as string|null};
- let worker:Awaited<ReturnType<typeof startVoiceWorker>>|undefined;let stopping=false;
- const stop=async()=>{if(stopping)return;stopping=true;try{await app?.close();await worker?.stop();}finally{await releaseOwner();}};
+ let worker:Awaited<ReturnType<typeof startVoiceWorker>>|undefined;let accounts:Accounts|undefined;let stopping=false;
+ let personalMemory:PersonalMemoryRuntime|undefined;
+ const stop=async()=>{
+  if(stopping)return;stopping=true;
+  try{
+   if(app)await app.close();
+   else await Promise.allSettled([accounts?.close(),personalMemory?.close()]);
+  }finally{try{await worker?.stop();}finally{await releaseOwner();}}
+ };
  try{
+ accounts=await prepareAccounts(config);
+ personalMemory=await preparePersonalMemory(config,project);
  if(config.VOICE_ENGINE==='pipecat'){
   worker=await startVoiceWorker({port:new URL(config.PIPECAT_URL).port,env:{...process.env,MAX_CONCURRENT_CALLS:String(config.MAX_CONCURRENT_CALLS)},onExit:()=>{voice.ready=false;voice.error='Речевой движок остановлен';app?.voiceFailed('Локальный речевой движок остановлен. Перезапустите сервис.');process.exitCode=1;void stop();}});
   config.VOICE_INPUT_TOKEN=worker.token;voice.ready=true;
  }
-   app=createVoiceServer(config,voice,{staticRoot:resolve(root,'apps/voice-web/dist')});
+   app=createVoiceServer(config,voice,{staticRoot:resolve(root,'apps/voice-web/dist'),accounts,personalMemory});
    await new Promise<void>((r,j)=>{app!.server.once('error',j);app!.server.listen(config.PORT,config.BIND_HOST,r);});}
  catch(e){await stop();throw e;}
  console.log(`Голос · http://127.0.0.1:${config.PORT} · ${config.VOICE_ENGINE}`);
