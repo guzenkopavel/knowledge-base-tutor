@@ -8,7 +8,50 @@
 - [Три внешних API — выбор компонентов, методы и примеры](discovery/service-api.md) и [коллекция Postman](discovery/service-api.postman_collection.json).
 - [Память v1 — руководство клиента](SDD/changes/archive/2026-12-07-memory-api-v1/client.md) и [исходный OpenAPI](SDD/changes/archive/2026-12-07-memory-api-v1/openapi.yaml). Дополнения v1 включают [чтение формы обращения](architecture/companion-services.md#форма-обращения-без-истории) ([OpenAPI](../services/memory/address-preference.openapi.yaml)), [отзыв событий при потере ответа](architecture/companion-services.md#отзыв-событий-при-потере-ответа) и [схема операции](../services/memory/event-revocations.openapi.yaml). Действующие требования: [Memory](SDD/specs/memory-api/spec.md), [User Profile](SDD/specs/user-profile/spec.md), [Agent Profile](SDD/specs/agent-profile/spec.md); [принятая дельта v1](SDD/changes/archive/2026-12-07-memory-api-v1/spec.md) сохранена в архиве.
 
+## Общие знания продуктов
+
+- [Подключение предметных парсеров](discovery/shared-knowledge-ingestion.md). Регистрация потоков, примеры входных материалов, повторная доставка, обновления и отзыв.
+
+- [Постоянный сбор и фоновое развитие библиотеки](discovery/shared-knowledge-operations.md). Роли агентов, проверка оснований, публикация и контроль затрат.
+
+- [Единицы знания, связи и поиск дублей](discovery/shared-knowledge-units.md). Рабочая гипотеза для общей библиотеки, которую продукты пополняют по мере появления запросов.
+
 ## Курсы и обучение
+
+- [Принятая архитектура образовательного ядра](SDD/changes/persea-learning-core/design.md) · [План реализации и проверок](SDD/changes/persea-learning-core/tasks.md). Ревизия Persea и DeepTutor, границы сервисов и совместимость A1.
+- [Библиотека педагогических методик](product/persea-teaching-methods.md). Сценарии, сочетание методов и адаптация к паре ученика и преподавателя.
+- [Педагогическая эффективность и подбор материалов](product/persea-material-effectiveness.md). Профили ученика и преподавателя, самостоятельность, перенос и повторение.
+- [Карточка знания и фоновое обогащение](product/persea-knowledge-card.md). Минимум для применения, потребности курса, проверка и повторное использование.
+- [Границы знаний, ID и автоматическая разметка](product/persea-knowledge-graph.md). Примеры Mobile AppSec и физики для 6-го и 9-го классов.
+- **[Общие знания и учебные ресурсы → сборка курса](product/persea-knowledge-composition.md)**. Два слоя, связи с фрагментами, выбор ресурсов и интеграция с DeepTutor.
+
+- **[Общая концепция образовательного ядра Persea](product/persea-learning-core.md)** · [Доменная модель, программы России и Англии](product/persea-learning-domain.md) · [Принятая дельта и приёмка](SDD/changes/persea-learning-core/spec.md) · [Исследование двух сквозных кейсов](discovery/persea-learning-core.md).
+
+- [Практические занятия и образовательная среда](discovery/persea-practice-workspace.md). Общая модель для школы и профессии. [Школьная тетрадь, домашняя работа и роли взрослых](discovery/persea-school-practice.md) · [Рабочий лист Mobile AppSec](discovery/persea-appsec-practice-2-5.md).
+
+- [Мотивация и рост компетенций](discovery/persea-learning-growth.md). Как показать самостоятельность и перенос навыка, собрать портфолио и помочь вернуться к Mobile AppSec после паузы.
+
+- [Планирование нескольких курсов с персональным наставником](discovery/persea-learning-plan.md). Общая нагрузка, домашние задания, очередь повторений и перестройка недели после пропуска.
+
+- [Личность и методика AI-преподавателя](discovery/persea-teacher-profile.md). Agent Profile, педагогическая адаптация, инициатива и передача работы специалисту на примере Mobile AppSec.
+
+- [Занятие с AI-преподавателем](discovery/persea-tutor-session.md). Как выбрать следующий шаг, обсудить материал, прерваться и подтвердить навык на примере Mobile AppSec.
+
+- [Персональная образовательная библиотека и DeepTutor Book Engine](discovery/persea-learning-library.md). Как готовить общие материалы, личные пояснения и задания на примере Mobile AppSec.
+
+- [Модель курса и персональная программа Mobile AppSec](discovery/persea-course-model.md). Что фиксировать при согласовании, как готовить занятия и менять маршрут без потери прогресса.
+
+- [Диагностика и сквозная оценка навыков](discovery/persea-assessment.md). Проверка DeepTutor, выбор методов, задания и перенос результатов Mobile AppSec.
+
+- [Гипотезы о навыках из повседневного общения](discovery/persea-skill-hypotheses.md). Три режима ученика, основания, диагностика, исправления и отзыв.
+
+- [Модель ученика Persea](discovery/persea-learner-profile.md). Границы User Profile, Memory, Courses и DeepTutor, персонализация и перенос результатов между целями.
+
+- [Профили целей для профессии и школы](discovery/persea-target-profiles.md). Формирование специализаций Mobile AppSec, различия Junior, Middle и Senior, школьная программа и доказательства освоения.
+
+- [Компетенции, навыки и уровни Mobile AppSec](discovery/persea-competencies.md). Три типа целей, проверка Mastery Path, пример диагностики и переноса результатов.
+
+- [Persea — общая библиотека и персональные курсы](discovery/persea-course-authoring.md). Brainstorming по DeepTutor, импорту, языкам и оценке навыков на примере Mobile AppSec.
 
 - [Persea Courses Live Dialogue — требования](SDD/changes/archive/2026-12-24-persea-courses-live-dialogue/spec.md) · [Архитектура](SDD/changes/archive/2026-12-24-persea-courses-live-dialogue/design.md) · [План для двух разработчиков](SDD/changes/archive/2026-12-24-persea-courses-live-dialogue/tasks.md) · [Контрольные эпизоды, замеры скорости и уместность преподавателя](SDD/changes/archive/2026-12-24-persea-courses-live-dialogue/inputs/acceptance.md) · [Журнал приёмки](SDD/changes/archive/2026-12-24-persea-courses-live-dialogue/inputs/conformance.md).
 
