@@ -459,6 +459,8 @@ def _extract(connection, engine, window, lease):
                 if not advanced:
                     return
                 row = (row[0],row[1],advanced[0],row[3])
+    from services.memory.agent_actions import extract_actions, store_actions
+    actions = extract_actions(connection, engine, snapshot)
     eligible = _sources_at_owner_version(connection, snapshot, row[2])
     proposals = _proposals(engine, snapshot | {'sources': eligible}, fields)
     proposals = _remove_same_scope_repeats(connection,snapshot,proposals,fields,row[2],engine)
@@ -470,6 +472,7 @@ def _extract(connection, engine, window, lease):
             return
         items = [(source, item) for source, group in proposals.items() for item in group]
         proofs = issue_window(connection, snapshot, proposals, fields)
+        store_actions(connection, window, actions)
         for later,later_revision,source_id,revision,fact_hash in predecessors.get(('__reviewed__',0),[]):
             old_source=_source(connection,app,tenant,user,source_id,revision)
             if not _valid_source(old_source,user,revision) or not old_source[4]:
@@ -547,7 +550,7 @@ def _extract(connection, engine, window, lease):
           ('delivering' if groups else 'done', window, lease))
 
 
-def _deliver(connection, window, lease):
+def _deliver(connection, window, lease, engine=None):
     snapshot = capture(connection, window)
     app, tenant, user, _ = snapshot['scope']
     row = connection.execute('''SELECT j.config_revision,j.snapshot_bank,i.ordinal,i.source_id,i.source_revision,
@@ -556,6 +559,8 @@ def _deliver(connection, window, lease):
       WHERE j.window_id=%s AND j.lease_id=%s AND i.receipt IS NULL ORDER BY i.ordinal LIMIT 1''',
       (window, lease)).fetchone()
     if not row:
+        from services.memory.window_supersession import reconcile_window
+        reconcile_window(connection, snapshot, lease, engine)
         _release(connection, window, lease, 'done')
         return
     config_revision, bank, ordinal, source_id, source_revision, field, start, end, proof, owner_key, baseline, kind, normalized, protocol = row
@@ -699,7 +704,7 @@ def run_once(connection, engine):
         if action == 'extracting':
             _extract(connection, engine, window, lease)
         else:
-            _deliver(connection, window, lease)
+            _deliver(connection, window, lease, engine)
     except MutationConflict:
         _release(connection, window, lease, 'conflict')
     except ContactNotAuthorized:

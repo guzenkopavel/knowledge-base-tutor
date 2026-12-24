@@ -1,0 +1,44 @@
+{
+  "fixture": "persea-a1-text-v1",
+  "course": "english-foundations",
+  "edition": "1",
+  "mode": "text",
+  "goals": {
+    "polite-request": "Вежливо попросить указанный предмет",
+    "quantity": "Явно указать требуемое количество"
+  },
+  "lessons": [
+    {
+      "id": "cafe",
+      "scene": "cafe",
+      "source": {"id": "menu", "fragment": "drinks", "text": "Drinks: tea, water, coffee."},
+      "activities": [
+        {"id": "cafe.order", "goals": ["polite-request"], "prompt": "Попроси чай вежливо.", "cue": "What would you like?", "example": "Can I have tea, please?"},
+        {"id": "cafe.water", "goals": ["polite-request"], "prompt": "Попроси воду вежливо.", "cue": "What can I get you?"},
+        {"id": "cafe.coffee", "goals": ["polite-request"], "prompt": "Попроси кофе вежливо.", "cue": "Anything else?"}
+      ]
+    },
+    {
+      "id": "hotel",
+      "scene": "hotel",
+      "source": {"id": "hotel", "fragment": "reception", "text": "Reception can provide extra towels or pillows."},
+      "activities": [
+        {"id": "hotel.towels", "goals": ["polite-request", "quantity"], "prompt": "Вежливо попроси два полотенца.", "cue": "How can I help you?"},
+        {"id": "hotel.pillows", "goals": ["polite-request", "quantity"], "prompt": "Вежливо попроси три подушки.", "cue": "What else do you need?"}
+      ]
+    }
+  ],
+  "cases": [
+    {"id": "A01", "activity": "cafe.order", "answer": "Tea.", "criteria": {"polite-request": "retry"}, "credit": []},
+    {"id": "A02", "activity": "cafe.order", "answer": "Could I get a cup of tea, please?", "criteria": {"polite-request": "met"}, "credit": ["polite-request"]},
+    {"id": "A03", "activity": "cafe.order", "answer": "Could I have water, please?", "criteria": {"polite-request": "retry"}, "credit": []},
+    {"id": "A04", "activity": "cafe.order", "shownExample": true, "answer": "Can I have tea, please?", "criteria": {"polite-request": "met"}, "credit": []},
+    {"id": "A05", "activity": "cafe.water", "answer": "May I have some water, please?", "criteria": {"polite-request": "met"}, "credit": ["polite-request"]},
+    {"id": "A06", "activity": "hotel.towels", "answer": "Could I have one towel, please?", "criteria": {"polite-request": "met", "quantity": "retry"}, "credit": ["polite-request"]},
+    {"id": "A07", "activity": "hotel.towels", "draft": "Can I have one towel?", "answer": "Can I have two towels, please?", "criteria": {"polite-request": "met", "quantity": "met"}, "credit": ["polite-request", "quantity"]},
+    {"id": "A08", "activity": "hotel.towels", "action": "skip", "criteria": {}, "credit": []},
+    {"id": "A09", "activity": "hotel.pillows", "answer": "Could I get three pillows, please?", "criteria": {"polite-request": "met", "quantity": "met"}, "credit": ["polite-request", "quantity"]},
+    {"id": "A10", "activity": "hotel.towels", "answer": "Two towels.", "criteria": {"polite-request": "retry", "quantity": "met"}, "credit": ["quantity"]},
+    {"id": "A11", "activity": "cafe.order", "answer": "Can I have tea, please?", "criteria": {"polite-request": "met"}, "credit": ["polite-request"]}
+  ]
+}

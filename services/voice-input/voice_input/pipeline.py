@@ -184,7 +184,9 @@ class VoicePipeline:
             self.stt = VoskSTTService()
         elif self.stt_provider=='whisper-mlx':
             from .whisper_stt import WhisperMLXSTTService
-            self.stt = WhisperMLXSTTService(terms=self.terms)
+            import os
+            gap = 0.75 if os.getenv("WHISPER_SHORT_LOOKAHEAD") == "1" else 1.0
+            self.stt = WhisperMLXSTTService(terms=self.terms, segment_gap=gap)
         elif self.stt_provider=='yandex':
             from .yandex_stt import YandexSTTService
             self.stt=YandexSTTService(api_key=self.key,model=self.stt_model or 'general')

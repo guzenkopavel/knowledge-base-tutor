@@ -8,7 +8,9 @@
   "workspaces": [
     "apps/voice-web",
     "services/voice-api",
-    "packages/voice-protocol"
+    "packages/voice-protocol",
+    "packages/courses-contracts",
+    "apps/courses-web"
   ],
   "scripts": {
     "build": "npm run build -w @voice/web",

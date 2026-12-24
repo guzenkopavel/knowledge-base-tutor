@@ -1,0 +1,366 @@
+"""Authorised course.v1 context. Projection derives from live immutable evidence, not model text."""
+
+import os
+import re
+from datetime import timedelta
+
+import requests
+
+from services.memory.engine_queue import _opaque
+from services.memory.events import MemoryDisabled, StaleContext
+from services.memory.hindsight import Hindsight
+from services.memory.packets import checked_anchor, grant_fingerprint, store_packet
+from services.memory.policies import lock_authorized_session
+from services.memory.profile_extraction import (
+    _REPORTED_SPEECH,
+    _THIRD_PARTY,
+    _UNSAFE_ASSERTION,
+)
+from services.memory.profile_projection_client import capture
+from services.memory.scope import ContactNotAuthorized, lock_current_identity
+from services.memory.sessions import new_id
+from services.memory.working_state import token_count
+
+# Same current source, contact and speaker must still be authorised. A confirmation
+# is never inferred from a stored generated message or a completed model call.
+_SQL = """
+SELECT s.service_id,s.current_rev,r.event,s.session_id,s.turn_id
+  FROM memory_event_sources s
+  JOIN memory_sessions m ON m.session_id=s.session_id
+  JOIN memory_event_revisions r ON
+   (r.app_id,r.tenant_id,r.user_id,r.persona_id,r.principal,r.scene_key,r.branch,r.source_id,r.source_rev)=
+   (s.app_id,s.tenant_id,s.user_id,s.persona_id,s.principal,s.scene_key,s.branch,s.source_id,s.current_rev)
+  JOIN memory_speaker_grants g ON
+   (g.app_id,g.tenant_id,g.user_id,g.persona_id,g.principal,g.scene_key,g.branch,g.channel,g.audience,g.role,g.speaker)=
+   (s.app_id,s.tenant_id,s.user_id,s.persona_id,s.principal,s.scene_key,s.branch,m.channel,m.audience,r.event->'meta'->>'role',r.event->'meta'->>'speaker')
+ WHERE (s.app_id,s.tenant_id,s.user_id,s.persona_id,s.principal,s.scene_key,s.branch,m.channel,m.audience)=(%s,%s,%s,%s,%s,%s,%s,%s,'private')
+   AND s.revoked_at IS NULL AND s.source_kind='event' AND r.event->'meta'->>'origin'='conversation'
+   AND r.event->'data'->>'kind' IN ('message','delivery')
+   AND NOT EXISTS (SELECT 1 FROM memory_source_redactions x WHERE x.source_id=s.service_id)
+   AND NOT EXISTS (SELECT 1 FROM memory_record_basis b JOIN memory_records v USING(record_id)
+      WHERE b.source_id=s.service_id AND b.source_rev=s.current_rev AND v.revoked_at IS NULL AND b.record_rev<v.current_rev
+      AND NOT EXISTS (SELECT 1 FROM memory_record_basis n WHERE n.record_id=b.record_id AND n.record_rev=v.current_rev
+      AND n.source_id=b.source_id AND n.source_rev=b.source_rev))
+ ORDER BY memory_knowledge_time(r.commit_transaction),s.session_id,s.seq FOR SHARE OF s,g
+"""
+_NUM = {
+    "one": 1,
+    "two": 2,
+    "three": 3,
+    "один": 1,
+    "два": 2,
+    "три": 3,
+    "1": 1,
+    "2": 2,
+    "3": 3,
+}
+_COUNT = (
+    r"\b("
+    + "|".join(_NUM)
+    + r")\b(?:\s+(?:short|коротк\w+))?\s*(?:пример\w*|examples?)"
+)
+_CHANGE = re.compile(
+    r"\b(?:вместо|оговорил\w+|ошиб(?:ся|лась)|поправ\w+|исправ\w+|а не|теперь|instead|correction|actually|rather than|misspoke|was mistaken)\b",
+    re.IGNORECASE,
+)
+_INTEREST = re.compile(r"\b(?:ещ[её]|тоже|также|also|too)\b", re.IGNORECASE)
+_PROMISE = re.compile(
+    r"\b(?:дам|приведу|обещаю|покажу|подготовлю|пришлю|i(?: will|[’']ll) (?:give|show|send|prepare))\b",
+    re.IGNORECASE,
+)
+
+
+def _facts(text):
+    """Conservative surface spans. No free-form inference or implicit substitution."""
+    t = text.lower()
+    # Only exempt the rejected tail in an explicit "X, not Y" correction.
+    # Do not treat a quotation, role, hypothetical or report as a personal fact.
+    if _THIRD_PARTY.search(t) or _REPORTED_SPEECH.search(t):
+        return
+    if _CHANGE.search(t):
+        t = re.sub(
+            r",\s*(?:а не|not)\s+[-\w ]{1,80}(?=[.!]|$)", lambda m: " " * len(m[0]), t
+        )
+    if _UNSAFE_ASSERTION.search(t) or re.search(
+        r"\b(?:представим|например|would|might)\b", t
+    ):
+        return
+    for field, pattern in [
+        (
+            "music.instrument",
+            r"\b(?:(?:я\s+)?играю\s+на\s+|i (?:also )?play (?:the )?)([\w-]+)",
+        ),
+        ("learning.language", r"\b(?:объясня\w* на|explain in)\s+([\w-]+)"),
+        ("human.name", r"\b(?:меня зовут|my name is)\s+([\w-]+)"),
+        ("learning.goal", r"\b(?:моя цель|my goal is)\s*[-—:]?\s+([^.,;!]{2,80})"),
+    ]:
+        for match in re.finditer(pattern, t):
+            if not re.search(r"\b(?:не|not)\s*$", t[: match.start()]):
+                yield field, text[match.start(1) : match.end(1)]
+    if re.search(r"\b(?:давай|дай|приводи|хочу|give me|prefer)\b", t):
+        match = re.search(_COUNT, t)
+        if not match:
+            match = re.search(r"\b(?:один|два|три|[123]) коротк\w+", t)
+        if match:
+            yield "learning.format", match.group()
+
+
+def project(rows, scene, documents, bank_parts, profile, budget, query):
+    deliveries = {}
+    for source, rev, event, sid, turn in rows:
+        data = event["data"]
+        if data["kind"] == "delivery" and data["confirmed"] in ("shown", "played"):
+            ref = data["target"]
+            key = (sid, turn, ref["id"], ref["rev"])
+            if key not in deliveries or deliveries[key][0] < data["prefix_chars"]:
+                deliveries[key] = (data["prefix_chars"], {"id": source, "rev": rev})
+    facts, history, commitments, units = {}, [], [], set()
+    changed, seen, disputed = set(), set(), set()
+    for source, rev, event, sid, turn in rows:
+        data, meta = event["data"], event["meta"]
+        if data["kind"] != "message":
+            continue
+        ref = {"id": source, "rev": rev}
+        msg = {"role": meta["role"], "text": data["text"], "source": ref}
+        text = data["text"]
+        if meta["role"] == "agent":
+            length, receipt = deliveries.get((sid, turn, source, rev), (0, None))
+            if not length:
+                continue
+            msg.update(text=text[:length], delivery=receipt)
+            if meta["event_id"].startswith("fragment.") or length < len(text):
+                msg["partial"] = True
+            elif not scene:
+                key = meta["event_id"]
+                if key.startswith("unit.") and commitments:
+                    unit = key.split(".")[1]
+                    current = commitments[-1]
+                    if unit not in units and current["fulfilled"] < current["promised"]:
+                        units.add(unit)
+                        current["fulfilled"] += 1
+                        current["evidence"].append({"source": ref, "delivery": receipt})
+                elif _PROMISE.search(text) and not re.search(
+                    r'\b(?:не|возможно|not|maybe|if)\b|[?«»“”"]', text, re.IGNORECASE
+                ):
+                    match = re.search(_COUNT, text.lower())
+                    if match:
+                        commitments.append(
+                            {
+                                "id": source,
+                                "version": len(commitments) + 1,
+                                "promised": _NUM[match[1]],
+                                "fulfilled": 0,
+                                "text": text,
+                                "source": ref,
+                                "delivery": receipt,
+                                "evidence": [],
+                            }
+                        )
+                        continue
+        elif meta["role"] == "user":
+            if not scene:
+                extracted = list(_facts(text))
+                for field, value in extracted:
+                    seen.add(field)
+                    before = facts.setdefault(field, {})
+                    if _CHANGE.search(text):
+                        changed.add(field)
+                        before.clear()
+                        disputed.discard(field)
+                    elif (
+                        before
+                        and value.lower() not in before
+                        and not _INTEREST.search(text)
+                    ):
+                        disputed.add(field)
+                    before[value.lower()] = {
+                        "field": field,
+                        "value": value,
+                        "source": ref,
+                    }
+                if extracted or _CHANGE.search(text):
+                    continue
+        else:
+            continue
+        semantic = _opaque("doc-", bank_parts + [source, rev]) in documents
+        history.append((semantic, len(history), msg))
+    packet = {
+        "facts": [],
+        "history": [],
+        "commitments": [],
+        "disputed": sorted(disputed),
+        "omitted": len(history) > 64,
+    }
+
+    def include(group, row):
+        packet[group].append(row)
+        if token_count(None, packet, []) > budget:
+            packet[group].pop()
+            packet["omitted"] = True
+
+    for field in sorted(seen - disputed, key=lambda f: (f not in changed, f)):
+        for item in facts[field].values():
+            include("facts", item)
+    for i, promise in enumerate(reversed(commitments)):
+        include("commitments", promise | {"current": i == 0})
+    if profile and not scene:
+        for feature in profile.features:
+            if (
+                feature["field"] not in seen
+                and feature["use"] != "may_ask"
+                and not feature["qualifier"]
+            ):
+                include(
+                    "facts",
+                    {
+                        "field": feature["field"],
+                        "value": feature["value"],
+                        "source": {
+                            "id": feature["view_id"],
+                            "rev": feature["revision"],
+                            "profile": True,
+                        },
+                    },
+                )
+    for _, _, item in sorted(history, reverse=True)[:64]:
+        include("history", item)
+    packet["history"].reverse()
+    return packet
+
+
+def _check_own_delivery(db, identity, sid, scope, stamp, fingerprint, recheck, now):
+    # The old packet cannot authorize a read. Require its original owner and
+    # unexpired policy, plus exactly message, delivery and turn_end since then.
+    checked_anchor(
+        db,
+        identity,
+        sid,
+        {
+            "anchor_packet_id": recheck["packet_id"],
+            "purpose": "direct_answer",
+            "turn_id": "course",
+        },
+        scope,
+        {**stamp, "version": stamp["version"] - 3},
+        fingerprint,
+        now,
+    )
+    rows = db.execute(
+        """
+      SELECT s.service_id,s.turn_id,r.event->'data'
+        FROM memory_event_sources s
+        JOIN memory_source_versions v ON v.source_id=s.service_id AND v.source_rev=s.current_rev
+        JOIN memory_event_revisions r ON
+         (r.app_id,r.tenant_id,r.user_id,r.persona_id,r.principal,r.scene_key,r.branch,r.source_id,r.source_rev)=
+         (s.app_id,s.tenant_id,s.user_id,s.persona_id,s.principal,s.scene_key,s.branch,s.source_id,s.current_rev)
+       WHERE s.session_id=%s AND s.current_rev=1 AND s.revoked_at IS NULL
+         AND v.version>%s AND v.version<=%s AND s.principal=%s
+         AND r.event->'meta'->>'role'='agent' AND r.event->'meta'->>'origin'='conversation'
+         AND NOT EXISTS (SELECT 1 FROM memory_source_redactions x WHERE x.source_id=s.service_id)
+       ORDER BY v.version FOR SHARE OF s""",
+        (sid, stamp["version"] - 3, stamp["version"], identity.principal),
+    ).fetchall()
+    if (
+        len(rows) != 3
+        or rows[0][0] != recheck["source_id"]
+        or len({r[1] for r in rows}) != 1
+        or [r[2]["kind"] for r in rows] != ["message", "delivery", "turn_end"]
+    ):
+        raise StaleContext()
+    message, delivery = rows[0][2], rows[1][2]
+    if (
+        delivery["target"]["id"] != rows[0][0]
+        or delivery["target"]["rev"] != 1
+        or delivery["confirmed"] not in ("played", "shown")
+        or delivery["prefix_chars"] != len(message["text"])
+    ):
+        raise StaleContext()
+
+
+def course_context(db, identity, sid, query, tokens, recheck=None):
+    body = {"purpose": "direct_answer", "turn_id": "course", "query": query}
+
+    def read():
+        lock_current_identity(db, identity)
+        session = lock_authorized_session(db, identity, sid)
+        scope = (identity.app_id, *session[:3])
+        if (
+            session[8] != "private"
+            or session[7] != "web"
+            or identity.config.get("agent_actions") is not True
+        ):
+            raise ContactNotAuthorized()
+        enabled, epoch = db.execute(
+            "SELECT read_enabled,policy_epoch FROM memory_pair_policies WHERE (app_id,tenant_id,user_id,persona_id)=(%s,%s,%s,%s) FOR SHARE",
+            scope,
+        ).fetchone()
+        if not enabled:
+            raise MemoryDisabled()
+        return session, scope, epoch
+
+    with db.transaction():
+        session, scope, epoch = read()
+        bank_parts = list(scope) + list(session[5:7])
+        initial = grant_fingerprint(db, identity, scope)
+    profile = capture(db, identity, sid, body) if not session[5] else None
+    documents = set()
+    status = "disabled"
+    if (
+        not recheck
+        and os.environ.get("HINDSIGHT_API_URL")
+        and identity.config.get("semantic_search") is True
+    ):
+        try:
+            engine = Hindsight(
+                os.environ["HINDSIGHT_API_URL"],
+                timeout=(0.08, float(os.getenv("COURSE_SEARCH_TIMEOUT", "0.42"))),
+            )
+            documents = set(
+                engine.recall_document_ids(_opaque("bank-", bank_parts), query)
+            )
+            status = "ready" if documents else "empty"
+        except (requests.RequestException, ValueError, TypeError):
+            status = "unavailable"
+    with db.transaction():
+        active, _, policy = read()
+        fp = grant_fingerprint(db, identity, scope)
+        if (session, epoch, initial) != (active, policy, fp):
+            raise StaleContext()
+        version = db.execute(
+            "SELECT version FROM memory_subject_versions WHERE (app_id,tenant_id,user_id)=(%s,%s,%s) FOR SHARE",
+            scope[:3],
+        ).fetchone()[0]
+        stamp = {"version": version, "policy_epoch": epoch, "branch_rev": session[3]}
+        if profile and (
+            profile.scope != scope or profile.stamp != tuple(stamp.values())
+        ):
+            raise StaleContext()
+        rows = db.execute(_SQL, scope + (identity.principal, *session[5:8])).fetchall()
+        packet = project(
+            rows, session[5], documents, bank_parts, profile, tokens - 55, query
+        )
+        pid = new_id("pkt")
+        now = db.execute("SELECT clock_timestamp()").fetchone()[0]
+        if recheck:
+            if packet["omitted"]:
+                raise StaleContext()
+            _check_own_delivery(db, identity, sid, scope, stamp, fp, recheck, now)
+        expiry = now + timedelta(seconds=90)
+        blocks = [
+            {"area": "relation", "evidence": [{"ref": {"id": row[0]}} for row in rows]}
+        ]
+        store_packet(
+            db,
+            identity,
+            sid,
+            body,
+            scope,
+            stamp,
+            fp,
+            pid,
+            now,
+            min(expiry, profile.expires) if profile else expiry,
+            blocks,
+            profile=profile,
+        )
+        return packet | {"packet_id": pid, "coverage": {"semantic": status}}

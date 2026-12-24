@@ -5,6 +5,8 @@
   "type": "module",
   "exports": {
     ".": "./protocol.ts",
+    "./course-v2": "./course-v2.ts",
+    "./course-v1": "./course-v1.ts",
     "./default-persona": "./default-persona.ts",
     "./diagnostics": "./diagnostics.ts",
     "./input-limits": "./input-limits.ts"

@@ -1,0 +1,15 @@
+{
+  "name": "@persea/courses-contracts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./index.ts",
+  "scripts": {
+    "generate": "openapi-typescript openapi.json -o schema.d.ts",
+    "check": "openapi-typescript openapi.json -o schema.d.ts --check && tsc --noEmit",
+    "test": "tsx --test contract.test.ts"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.10.0"
+  }
+}

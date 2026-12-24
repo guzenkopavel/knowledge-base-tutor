@@ -63,20 +63,25 @@ export class PlaybackWindow {
     return true;
   }
 
-  write(chunk: SpeechChunk,beforeFirstSend?:()=>boolean): Promise<boolean> {
+  write(chunk: SpeechChunk,beforeFirstSend?:()=>boolean,authorizePacket?:()=>Promise<void>,packetMs:100|1000=100): Promise<boolean> {
     const pending = this.queue.then(async () => {
       this.signal.throwIfAborted();
       if(!this.flow){
+        if(authorizePacket){await authorizePacket();this.signal.throwIfAborted();}
         if(beforeFirstSend&&!beforeFirstSend())return false;
         this.legacyEnd=Math.max(this.legacyEnd,this.paused?this.pauseAt:performance.now())+Buffer.byteLength(chunk.pcm,'base64')*500/chunk.sampleRate;
         this.send(chunk);return true;
       }
       const pcm = Buffer.from(chunk.pcm, 'base64');
-      const packetBytes = Math.max(2, Math.floor(chunk.sampleRate / 10) * 2);
+      const packetBytes = Math.max(2, Math.floor(chunk.sampleRate * (authorizePacket?100:packetMs) / 1000) * 2);
       for (let offset = 0; offset < pcm.length; offset += packetBytes) {
         const packet = pcm.subarray(offset, offset + packetBytes);
         const durationMs = packet.length / 2 / chunk.sampleRate * 1000;
-        while (this.sentMs + durationMs - this.playedMs > 5000.001) await this.waitForProgress();
+        // Protected speech keeps at most two 100 ms packets outstanding. The
+        // entitlement check must happen after any wait for actual playout.
+        while (this.sentMs + durationMs - this.playedMs > (authorizePacket?200.001:5000.001)) await this.waitForProgress();
+        this.signal.throwIfAborted();
+        if(authorizePacket)await authorizePacket();
         this.signal.throwIfAborted();
         if(offset===0&&beforeFirstSend&&!beforeFirstSend())return false;
         this.sentMs += durationMs;

@@ -1,6 +1,7 @@
 """Public User Profile facade."""
 import logging
 import re
+from contextlib import nullcontext
 from typing import Annotated, Literal, Union
 
 from fastapi import APIRouter, Depends, Header, Query, Request
@@ -515,13 +516,21 @@ def view_user_profile(user_id: ID, body: ViewRequest, request: Request,
         if ((expected_app is None) != (expected_tenant is None)
                 or expected_app is not None and (expected_app != identity.app_id or expected_tenant != body.scope.tenant)):
             raise ProjectionDenied()
-        with request.state.profile_connect() as connection:
+        # admit_read and project each own their transaction. In particular,
+        # keep the evidence round trips outside any profile transaction.
+        gate = getattr(request.state, 'profile_view_gate', None)
+        with (nullcontext(gate) if gate is not None else request.state.profile_connect()) as connection:
             admission = admit_read(connection, identity, user_id, body.scope, body)
             result = project(connection, identity, user_id, body, admission)
             if admission.allowed:
                 final = admit_read(connection, identity, user_id, body.scope, body)
                 if final.version != admission.version or read_hash(final) != read_hash(admission):
                     raise StaleProjection()
+                if gate is not None:
+                    # The final evidence check can cross a network boundary.
+                    # Fail closed if the session holding our gate disappeared.
+                    with connection.transaction():
+                        connection.execute("SELECT 1")
             return result
     except (ContactNotAuthorized, SubjectNotAuthorized, ProjectionDenied):
         raise _error(403, 'forbidden', 'Projection recipient is not authorized') from None

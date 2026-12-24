@@ -1,0 +1,633 @@
+:root {
+  --ink: #21203a;
+  --blue: #423ac7;
+  --line: #e2dfd6;
+  --paper: #fffefa;
+  background: #f9f7ef;
+  color: var(--ink);
+  font:
+    16px/1.55 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+header,
+main {
+  width: min(1080px, 91%);
+  margin: auto;
+}
+header,
+nav,
+button,
+.brand,
+.tools,
+.answer > div,
+.hero,
+.goal,
+.cue,
+.notice span,
+.course b {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+header,
+nav,
+.hero {
+  justify-content: space-between;
+}
+header {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  font-size: 24px;
+  letter-spacing: -1px;
+  font-weight: 800;
+}
+.brand svg {
+  width: 32px;
+  height: 32px;
+  transform: rotate(-10deg);
+}
+.brand span {
+  margin-left: 6px;
+  padding-left: 16px;
+  border-left: 1px solid #d5d2c9;
+  letter-spacing: normal;
+  font-weight: 500;
+  font-size: 16px;
+}
+button,
+input,
+textarea {
+  color: inherit;
+  font: inherit;
+  border: none;
+  border-radius: 12px;
+}
+button {
+  background: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 550;
+  padding: 10px 12px;
+  justify-content: center;
+  transition: background 0.15s;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.52;
+}
+button:not(:disabled):hover {
+  background: #eae8f6;
+}
+button:focus-visible,
+textarea:focus,
+input:focus,
+summary:focus-visible {
+  outline: 3px solid #8780f6;
+  outline-offset: 2px;
+}
+svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+.primary {
+  background: var(--blue);
+  color: white;
+  padding: 13px 23px;
+  gap: 16px;
+}
+.primary:not(:disabled):hover {
+  background: #312a9e;
+}
+small {
+  font-size: 12px;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #555072;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+h1 {
+  font:
+    normal clamp(35px, 4.2vw, 56px)/1.1 Georgia,
+    serif;
+  letter-spacing: -1.5px;
+  margin: 12px 0 22px;
+}
+h2 {
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+}
+main {
+  padding-bottom: 70px;
+}
+.notice {
+  min-height: 58px;
+  padding: 6px 0;
+  color: #9d3b24;
+}
+.notice div {
+  background: #ffe8d4;
+  padding: 7px 18px;
+  border-radius: 14px;
+}
+.notice button {
+  display: inline;
+  text-decoration: underline;
+}
+.notice span {
+  padding: 10px 0;
+  color: #58546b;
+}
+.notice i {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #dad6f8;
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.hero {
+  background: #e7e5fb;
+  border-radius: 32px;
+  padding: 42px 7%;
+  gap: 30px;
+}
+.hero > div {
+  width: min(480px, 60%);
+}
+.hero p {
+  font-size: 18px;
+  max-width: 350px;
+}
+.art {
+  width: 38%;
+  height: auto;
+}
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+input,
+textarea {
+  width: 100%;
+  padding: 14px 16px;
+  background: white;
+  border: 1px solid #cecadc;
+  display: block;
+  margin: 8px 0 16px;
+  font-size: 17px;
+  font-weight: 400;
+}
+textarea {
+  resize: vertical;
+}
+.courses {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+}
+.course {
+  padding: 24px 30px;
+  text-align: left;
+  gap: 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  justify-content: start;
+}
+.course > svg,
+.cue > svg {
+  background: #ffdda5;
+  color: #543929;
+  padding: 14px;
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+}
+.course b {
+  color: var(--blue);
+  margin-left: auto;
+}
+nav {
+  margin: -16px 0 18px;
+  justify-content: start;
+}
+nav button:first-child {
+  margin-left: -10px;
+}
+nav button:last-child:not(:first-child) {
+  margin-left: auto;
+}
+nav span {
+  color: #615e72;
+  border-left: 1px solid var(--line);
+  padding-left: 20px;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(250px, 1fr);
+  gap: 26px;
+  align-items: start;
+}
+.lesson,
+aside {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: clamp(22px, 4vw, 42px);
+  overflow-wrap: anywhere;
+}
+.lesson h1 {
+  font-size: clamp(30px, 3vw, 40px);
+  margin-bottom: 28px;
+}
+.lesson > p,
+#presentation > p {
+  margin: 14px 0;
+}
+.cue {
+  padding: 20px 22px;
+  background: #ebe9ff;
+  border-radius: 20px;
+  gap: 18px;
+}
+.cue p {
+  font-size: 22px;
+  line-height: 1.4;
+  font-weight: 550;
+  letter-spacing: -0.35px;
+}
+.cue small {
+  color: #5449a8;
+}
+.tools {
+  flex-wrap: wrap;
+  margin: 12px 0 20px;
+  gap: 4px;
+}
+.tools button {
+  color: #423993;
+  font-size: 14px;
+  padding: 10px 8px;
+  gap: 7px;
+}
+.answer {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+  margin-top: 15px;
+}
+.answer .primary {
+  margin-left: auto;
+}
+.help {
+  padding: 14px 18px;
+  background: #fff3db;
+  border-radius: 14px;
+}
+.help strong {
+  display: block;
+}
+aside {
+  padding: 26px;
+  background: #f1efe6;
+  border: none;
+}
+.goal {
+  align-items: start;
+  margin: 14px 0;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.goal svg {
+  color: #817c91;
+  margin-top: 2px;
+}
+.goal svg.lucide-circle-check {
+  color: #246546;
+}
+em {
+  display: inline-block;
+  font-size: 12px;
+  font-style: normal;
+  border-radius: 10px;
+  padding: 0 7px;
+  margin-left: 5px;
+  background: #dbd7fd;
+  color: #383080;
+}
+aside p {
+  font-size: 14px;
+  color: #565469;
+}
+h3 {
+  border-top: 1px solid #dbd8ca;
+  padding-top: 20px;
+  margin-top: 24px;
+  font-size: 16px;
+}
+summary {
+  cursor: pointer;
+  font-size: 14px;
+  padding: 7px 0;
+}
+.feedback {
+  background: #e4f1e3;
+  padding: 18px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+.feedback p {
+  margin-top: 6px;
+}
+aside .feedback {
+  font-size: 14px;
+  padding: 12px;
+  background: var(--paper);
+}
+@media (max-width: 780px) {
+  .workspace {
+    grid-template-columns: 100%;
+    gap: 16px;
+  }
+  header {
+    padding: 14px 0;
+  }
+  .notice {
+    min-height: 32px;
+  }
+  nav {
+    margin-top: 0;
+  }
+  nav span {
+    display: none;
+  }
+  .hero {
+    flex-direction: column-reverse;
+    padding: 24px;
+    gap: 14px;
+  }
+  .art {
+    width: 55%;
+  }
+  .hero > div {
+    width: 100%;
+  }
+  .hero p {
+    font-size: 16px;
+  }
+  .course {
+    flex-wrap: wrap;
+    padding: 18px;
+    gap: 12px;
+  }
+  .course b {
+    width: 100%;
+    margin-left: 0;
+  }
+  .lesson {
+    padding: 20px;
+  }
+  .cue {
+    padding: 14px;
+    gap: 12px;
+  }
+  .cue > svg {
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    border-radius: 12px;
+  }
+  .cue p {
+    font-size: 19px;
+  }
+  .answer button {
+    padding: 12px 10px;
+    gap: 7px;
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.practice {
+  border-top: 1px solid var(--line);
+  margin: 20px 0 16px;
+  padding-top: 18px;
+}
+.practice-top,
+.toggle,
+.practice-meta,
+.preferences summary,
+.purposes,
+.voice-actions,
+.partial {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.practice-top {
+  justify-content: space-between;
+}
+.toggle {
+  background: #eeedf6;
+  border-radius: 14px;
+  padding: 4px;
+  gap: 0;
+}
+.toggle button,
+.purposes button,
+.preferences summary {
+  font-size: 14px;
+  padding: 8px 12px;
+  color: #514e69;
+}
+.toggle button[aria-pressed='true'] {
+  background: white;
+  color: var(--blue);
+  box-shadow: 0 1px 5px #46387c24;
+}
+.preferences[open] {
+  width: 100%;
+  background: #f3f2f9;
+  border-radius: 14px;
+}
+.preferences > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 6px 14px 12px;
+}
+.preferences label {
+  min-width: 0;
+}
+.preferences .scene-picker,
+.preferences label:has(input),
+.preferences .tools {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.preferences select {
+  width: 100%;
+  display: block;
+  margin-top: 6px;
+  padding: 8px;
+  border-radius: 9px;
+  font: inherit;
+  background: #fff;
+  color: inherit;
+  border: 1px solid #cecadc;
+}
+.preferences input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  display: inline;
+  accent-color: var(--blue);
+  vertical-align: text-bottom;
+}
+.practice-meta {
+  font-size: 13px;
+  color: #55516b;
+  gap: 2px 16px;
+}
+.practice-meta span::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: middle;
+  margin-right: 7px;
+}
+.voice-note,
+.lesson > p.voice-note {
+  font-size: 14px;
+  color: #54506e;
+  margin: 10px 0 6px;
+}
+.purposes {
+  margin-top: 16px;
+}
+.purposes button {
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+}
+.purposes button[aria-pressed='true'] {
+  background: #ebe9ff;
+  color: var(--blue);
+  border-color: #cbc6ff;
+}
+.voice-actions .mic {
+  background: var(--ink);
+  color: white;
+  padding: 12px 18px;
+}
+.voice-actions .mic[aria-pressed='true'] {
+  background: #a93725;
+}
+.voice-actions button:not(.mic) {
+  color: var(--blue);
+}
+.lesson > .partial {
+  color: var(--blue);
+  font-weight: 500;
+}
+.dialogue {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+}
+.dialogue p {
+  padding: 12px 16px;
+  max-width: 90%;
+  white-space: pre-wrap;
+}
+.dialogue p:first-child {
+  justify-self: end;
+  background: #ecebe4;
+  border-radius: 16px 16px 0 16px;
+}
+.dialogue p:last-child {
+  justify-self: start;
+  background: #ebe9ff;
+  border-radius: 16px 16px 16px 0;
+}
+.accepted {
+  margin-top: 12px;
+  font-size: 14px;
+}
+.accepted strong {
+  display: block;
+  font-size: 16px;
+}
+.answer > div {
+  flex-wrap: wrap;
+}
+aside details form {
+  margin: 12px 0;
+}
+aside details form button {
+  border: 1px solid #c7c3d6;
+}
+@media (max-width: 520px) {
+  .toggle {
+    width: 100%;
+  }
+  .toggle button,
+  .purposes button {
+    flex: 1;
+    font-size: 13px;
+    padding: 8px 5px;
+  }
+  .purposes {
+    gap: 4px;
+  }
+  .purposes button svg {
+    display: none;
+  }
+  .voice-actions button,
+  .voice-actions .mic {
+    padding: 10px;
+    font-size: 14px;
+  }
+  .preferences > div {
+    grid-template-columns: 1fr;
+  }
+}
+.auto-speak[aria-pressed='true'] {
+  color: #fff;
+  background: #5043a5;
+}

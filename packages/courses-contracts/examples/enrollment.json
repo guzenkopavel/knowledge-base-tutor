@@ -1,0 +1,12 @@
+{
+  "enrollmentId":"e-1","course":"english-foundations","edition":"1","editionId":"ed-1",
+  "state":"active","version":4,"paused":false,"lesson":"cafe","scene":"cafe",
+  "allowedActions":["explain","repeat","pause","answer","skip"],
+  "requiredCapabilities":["text","request.v1"],
+  "current":{
+    "activity":"cafe.order","type":"request.v1","goals":["polite-request"],
+    "prompt":"Попроси чай вежливо.","cue":"What would you like?","source":"menu",
+    "attemptId":"a-1","deliveryId":"d-2","digest":"digest-2","shown":true,
+    "assistance":"example","hint":"Can I have tea, please?"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "Command": {
+    "version": "1",
+    "action": "skip",
+    "scope": "s-1",
+    "enrollment_id": "e-1",
+    "step_id": "step-1",
+    "operation_id": "op-1",
+    "generation": 1,
+    "expected_version": 4,
+    "payload": {
+      "attemptId": "a-1",
+      "assisted": true
+    }
+  },
+  "Result": {
+    "version": "1",
+    "state": "unknown",
+    "reason": "receipt_pending"
+  },
+  "Snapshot": {
+    "schemaVersion": "1",
+    "enrollmentId": "e-1",
+    "edition": "1",
+    "generation": 1,
+    "lastSeq": 4,
+    "stage": "open",
+    "materials": {
+      "menu": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "goals": {
+      "polite-request": "request"
+    },
+    "criteria": {
+      "polite-request": "request.v1"
+    },
+    "current": {
+      "attemptId": "a-1",
+      "activityId": "cafe.order",
+      "shown": true
+    },
+    "attempts": [
+      {
+        "attemptId": "a-1",
+        "activityId": "cafe.order",
+        "status": "open"
+      }
+    ],
+    "assistance": [
+      {
+        "attemptId": "a-1",
+        "kind": "example"
+      }
+    ],
+    "results": [],
+    "due": {}
+  }
+}

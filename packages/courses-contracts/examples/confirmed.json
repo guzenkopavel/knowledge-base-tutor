@@ -1,0 +1,5 @@
+{
+  "operationId":"op-1","enrollmentId":"e-1","state":"confirmed","version":6,"attemptId":"a-1",
+  "result":{"criteria":{"polite-request":"met"},"credit":[],"assistance":"example","reason":"Получилось с подсказкой."},
+  "next":{"action":"practice","goal":"polite-request"}
+}

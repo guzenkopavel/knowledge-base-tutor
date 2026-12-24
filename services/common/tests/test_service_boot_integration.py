@@ -30,7 +30,8 @@ class ServiceBootTest(unittest.TestCase):
         processes = []
         endpoints = {}
         try:
-            for service, owner in OWNERS.items():
+            for service in PASSWORDS:
+                owner = OWNERS[service]
                 dsn = f"postgresql://{owner}:{PASSWORDS[service]}@127.0.0.1:{PORT}/{owner}"
                 with psycopg.connect(dsn) as db:
                     migrate(db, service)

@@ -1,7 +1,19 @@
 """Obtain a scoped owner version before committing a conversation source."""
+import os
+
 from services.memory.policies import lock_authorized_session
 from services.memory.profile_mutation_client import MutationUnavailable, version
 from services.memory.scope import lock_current_identity
+
+
+def _read_timeout():
+    # Local integration pilots can wait longer on heavily loaded hosts. Keep
+    # the existing interactive bound by default, also for invalid overrides.
+    try:
+        seconds = float(os.getenv("MEMORY_PROFILE_BASELINE_TIMEOUT", "1"))
+    except ValueError:
+        return 1.0
+    return seconds if 0 < seconds <= 10 else 1.0
 
 
 def before_event(connection, identity, session_id, event):
@@ -26,7 +38,7 @@ def before_event(connection, identity, session_id, event):
     try:
         # The conversation write remains useful while the optional profile
         # owner is unavailable. Bound its contribution to response latency.
-        owner_version = version(identity.app_id, tenant, user, timeout=(0.5, 1.0))
+        owner_version = version(identity.app_id, tenant, user, timeout=(0.5, _read_timeout()))
     except MutationUnavailable:
         return (*scope,cached[0]) if cached is not None else None
     # Store only an authenticated value and recheck that the same session and

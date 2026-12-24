@@ -1,0 +1,127 @@
+openapi: 3.1.0
+info:
+  title: Memory v1 — персональный или ролевой учебный контекст
+  version: 1.1.0
+servers:
+  - url: /v1
+paths:
+  /sessions/{session_id}/course-context:
+    post:
+      operationId: courseContext
+      description: >
+        Для разрешённой приватной web-сессии приложение включает agent_actions.
+        История ограничена текущей парой и экземпляром сцены.
+        Перед зависимой выдачей проверьте packet_id через turn-inputs с turn_id=course.
+        Контекст действителен до первого изменения прав, источников или версии.
+      security:
+        - bearer: []
+      x-permission: memory.context
+      parameters:
+        - name: session_id
+          in: path
+          required: true
+          schema: {type: string}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [query]
+              properties:
+                query: {type: string, minLength: 1, maxLength: 2048}
+                tokens: {type: integer, enum: [1024, 4096], default: 1024}
+                recheck:
+                  type: object
+                  additionalProperties: false
+                  description: >
+                    Повторная проверка после собственной полной доставки. Нужны прежний действующий
+                    пакет и ровно три последующих события его сессии (ответ преподавателя,
+                    подтверждение и конец хода). Снова проверяются права, разрешена только полная
+                    проекция без ранжирования. Клиент сверяет основания за вычетом доставки и
+                    проверяет новый packet_id через turn-inputs перед выдачей.
+                  required: [packet_id, source_id]
+                  properties:
+                    packet_id: {type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$'}
+                    source_id: {type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$'}
+            example: {query: "Что ты обещал?", tokens: 1024}
+      responses:
+        '200':
+          description: Актуальные утверждения с разрешёнными источниками
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Context'}
+        '403': {description: Контакт или чтение запрещены}
+        '409': {description: Версия устарела. Повторить чтение с новой авторизацией}
+        '422': {description: Неверный бюджет или запрос}
+        '503': {description: Продолжить урок без персонализации}
+components:
+  securitySchemes:
+    bearer: {type: http, scheme: bearer}
+  schemas:
+    Source:
+      type: object
+      required: [id, rev]
+      properties:
+        id: {type: string}
+        rev: {type: integer, minimum: 1}
+        profile: {type: boolean}
+    Evidence:
+      type: object
+      required: [source, delivery]
+      properties:
+        source: {$ref: '#/components/schemas/Source'}
+        delivery: {$ref: '#/components/schemas/Source'}
+    Context:
+      type: object
+      additionalProperties: false
+      required: [packet_id, facts, commitments, disputed, history, omitted, coverage]
+      properties:
+        packet_id: {type: string}
+        omitted: {type: boolean}
+        disputed:
+          type: array
+          items: {type: string}
+        facts:
+          type: array
+          items:
+            type: object
+            required: [field, value, source]
+            properties:
+              field: {type: string}
+              value: {type: [string, number, boolean]}
+              source: {$ref: '#/components/schemas/Source'}
+        history:
+          type: array
+          items:
+            type: object
+            required: [role, text, source]
+            properties:
+              role: {type: string, enum: [user, agent]}
+              text: {type: string}
+              source: {$ref: '#/components/schemas/Source'}
+              delivery: {$ref: '#/components/schemas/Source'}
+              partial: {type: boolean}
+        commitments:
+          type: array
+          items:
+            allOf:
+              - {$ref: '#/components/schemas/Evidence'}
+              - type: object
+                required: [id, version, text, current, promised, fulfilled, evidence]
+                properties:
+                  id: {type: string}
+                  version: {type: integer, minimum: 1}
+                  text: {type: string}
+                  current: {type: boolean}
+                  promised: {type: integer, minimum: 1}
+                  fulfilled: {type: integer, minimum: 0}
+                  evidence:
+                    type: array
+                    items: {$ref: '#/components/schemas/Evidence'}
+        coverage:
+          type: object
+          required: [semantic]
+          properties:
+            semantic: {type: string, enum: [disabled, unavailable, empty, ready]}

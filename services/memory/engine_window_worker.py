@@ -21,11 +21,22 @@ def schedule_window(connection):
     with connection.transaction():
         row = connection.execute('''SELECT j.app_id,j.tenant_id,j.user_id,j.persona_id,j.bank_id,a.config
           FROM memory_engine_jobs j JOIN applications a ON a.app_id=j.app_id
+          -- Published count is only an upper bound. Do not spend a scheduler
+          -- slot on banks that cannot reach the configured threshold even
+          -- before capture_window checks membership and current authority.
+          JOIN (SELECT bank_id, count(*) AS published FROM memory_engine_jobs
+                WHERE status='published' GROUP BY bank_id) counts ON counts.bank_id=j.bank_id
           LEFT JOIN memory_engine_window_schedule s ON
            (s.app_id,s.tenant_id,s.user_id,s.persona_id,s.bank_id)=
            (j.app_id,j.tenant_id,j.user_id,j.persona_id,j.bank_id)
           WHERE j.status='published' AND a.config->'consolidation'->'enabled'='true'::jsonb
-            AND (s.next_scan IS NULL OR s.next_scan<=clock_timestamp())
+            AND counts.published >= CASE
+              WHEN NOT (a.config->'consolidation' ? 'threshold') THEN 2
+              WHEN jsonb_typeof(a.config#>'{consolidation,threshold}')='number'
+                AND (a.config#>>'{consolidation,threshold}') ~ '^[0-9]{1,2}$'
+                THEN (a.config#>>'{consolidation,threshold}')::integer
+              ELSE 1 END
+            AND (s.next_scan IS NULL OR s.next_scan<=statement_timestamp())
           ORDER BY COALESCE(s.next_scan,'-infinity'::timestamptz),j.created_at,j.job_id
           FOR UPDATE OF a SKIP LOCKED LIMIT 1''').fetchone()
         if not row:

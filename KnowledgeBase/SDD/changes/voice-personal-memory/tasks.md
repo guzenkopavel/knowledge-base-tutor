@@ -1,6 +1,6 @@
 # Личная память и вход в «Голос». Общий план
 
-Status: active
+Status: paused
 Spec: spec.md
 Design: design.md
 Execution profile: adaptive

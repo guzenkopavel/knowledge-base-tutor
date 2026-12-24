@@ -102,4 +102,4 @@ none
 ## Основания переноса
 
 - В SRC-3 проверены `KnowledgeBase/SDD/specs/` и открытые дельты. Область `product-accounts` новая, REQ-ACCOUNT-1…6 свободны. Владельцем будет команда входа продукта. Будущий путь указан в Canonical spec.
-- REQ-MEM-14 свободен в [Memory](../../specs/memory-api/spec.md) и [принятой дельте REQ-MEM-12/13](../voice-product-integration/spec.md). Подготовка дополняет REQ-MEM-1/8 до открытия сессии. Прежние REQ-VOICE-1/56…59/61/62 задают условия подключения, отмены и изоляции звонка.
+- REQ-MEM-14 свободен в [Memory](../../specs/memory-api/spec.md) и [принятой дельте REQ-MEM-22/13](../voice-product-integration/spec.md). Подготовка дополняет REQ-MEM-1/8 до открытия сессии. Прежние REQ-VOICE-1/56…59/61/62 задают условия подключения, отмены и изоляции звонка.

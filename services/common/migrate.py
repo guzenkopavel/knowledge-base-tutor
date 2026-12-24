@@ -9,6 +9,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[2]
 OWNERS = {
+    "courses": "companion_courses",
     "memory": "companion_memory",
     "user-profile": "companion_user_profile",
     "agent-profile": "companion_agent_profile",

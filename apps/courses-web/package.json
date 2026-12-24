@@ -1,0 +1,28 @@
+{
+  "name": "@persea/courses-web",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "vite build",
+    "check": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "browser": "tsx tests/browser.ts",
+    "preview:test": "tsx tests/preview.ts",
+    "practice:test": "tsx tests/practice-preview.ts",
+    "practice:live": "tsx tests/practice-live.ts"
+  },
+  "dependencies": {
+    "@persea/courses-contracts": "1.0.0",
+    "@voice/voice-protocol": "0.1.0",
+    "lucide-react": "^1.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "playwright": "^1.60.0",
+    "vite": "^8.0.0"
+  }
+}
