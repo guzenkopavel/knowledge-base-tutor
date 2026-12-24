@@ -19,7 +19,7 @@ def _claim(connection):
           j.scope_grant_generation,j.speaker_grant_generation
           FROM memory_engine_jobs j JOIN applications a ON a.app_id=j.app_id
           WHERE j.status IN ('ready','submitting','polling','retiring','cleanup','published','cleaned','skipped')
-            AND j.next_attempt<=clock_timestamp() AND (j.lease_until IS NULL OR j.lease_until<clock_timestamp())
+            AND j.next_attempt<=statement_timestamp() AND (j.lease_until IS NULL OR j.lease_until<clock_timestamp())
             AND (j.status<>'ready' OR
               (CASE WHEN NOT (a.config ? 'max_jobs') THEN 1
                     WHEN jsonb_typeof(a.config->'max_jobs')='number'
@@ -101,11 +101,27 @@ def _claim(connection):
         return job,lease,status,bank,document,epoch,None,operation,(scope_generation,speaker_generation)
 
 
-def run_once(connection, engine):
+class OutboxPoll:
+    """Avoid rescanning the whole outbox for every due maintenance job."""
+
+    def __init__(self):
+        self.next_read = 0.0
+
+    def poll(self, connection, now):
+        if now >= self.next_read:
+            count = register_outbox(connection, limit=100)
+            self.next_read = now if count == 100 else now + 0.2
+
+
+def run_once(connection, engine, *, poll=None):
     """Do one bounded step; cleanup is acknowledged only by the current lease."""
     if not connection.autocommit:
         raise ValueError('engine worker requires an autocommit connection')
-    register_outbox(connection)
+    if poll is None:
+        register_outbox(connection)
+    else:
+        import time
+        poll.poll(connection, time.monotonic())
     claim = _claim(connection)
     if not claim:
         return False
@@ -204,13 +220,21 @@ def main():
         try:
             with psycopg.connect(os.environ.get('DATABASE_URL', ''), autocommit=True) as connection:
                 verify_migrations(connection, 'memory')
+                poll = OutboxPoll()
+                next_window_check = 0.0
                 while not stopping:
-                    retain_work = run_once(connection, engine)
-                    recover_window(connection)
-                    schedule_window(connection)
-                    window_work = run_window_once(connection, engine)
-                    if not retain_work and not window_work:
-                        time.sleep(1)
+                    retain_work = run_once(connection, engine, poll=poll)
+                    now = time.monotonic()
+                    if now >= next_window_check or not retain_work:
+                        recovered = recover_window(connection)
+                        scheduled = schedule_window(connection)
+                        window_work = run_window_once(connection, engine)
+                        if recovered or scheduled or window_work:
+                            next_window_check = 0.0
+                        else:
+                            next_window_check = now + 0.2
+                            if not retain_work:
+                                time.sleep(1)
         except (psycopg.Error, OSError, ValueError):
             # No exception text or request/response body in worker logs.
             logging.error('Memory engine worker unavailable; retrying')

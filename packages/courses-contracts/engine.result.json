@@ -1,0 +1,46 @@
+{
+  "$defs": {
+    "JsonValue": {}
+  },
+  "description": "Only confirmed effects may advance the path. Never serialize directly to HTTP.\n\ndescribe: capabilities, exact, versions, languages, types\nprepareTask: card {prompt, cue}\nevaluate/skip: criteria, receipt, dueAt\nreadPath/exportState: activityId, dueAt\nvalidateImport/restore/verify: exact, differences",
+  "properties": {
+    "version": {
+      "const": "1",
+      "default": "1",
+      "title": "Version",
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "confirmed",
+        "unknown",
+        "rejected",
+        "requires_review"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "data": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "title": "Data",
+      "type": "object"
+    },
+    "revision": {
+      "default": "",
+      "title": "Revision",
+      "type": "string"
+    },
+    "reason": {
+      "default": "",
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "state"
+  ],
+  "title": "Result",
+  "type": "object"
+}

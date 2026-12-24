@@ -56,11 +56,24 @@ _UNSAFE_ATTRIBUTION = re.compile(
     r'colleague|he|she|they|no|not|never|previously|formerly|will)(?!\w)|[?«»“”"]', re.IGNORECASE)
 
 
-def _direct_allowed(text, kind, definition):
+# The new value in "I misspoke, ... X, not Y" is an affirmative span.
+# Keep the ordinary whole-message guards, removing only the disavowed tail
+# from the negation scan. Neither the tail nor another sentence is eligible.
+_RETRACTED = re.compile(
+    r"^(?:я (?:оговорил(?:ся|ась)|ошиб(?:ся|лась))|i (?:misspoke|was mistaken))[,.:]\s*"
+    r"(?P<positive>[^.,;!?]{2,160}),\s*(?:а не|not)\s+(?P<old>[-\w ]{1,80})(?:[.!]|$)", re.IGNORECASE)
+
+
+def _direct_allowed(text, kind, definition, value=None):
     """Conservative guard, not proof of semantic truth or attribution."""
     expected = {'fact': 'stated_fact', 'preference': 'stated_preference'}
+    checked = text
+    match = _RETRACTED.match(text)
+    if (match and value and value in match['positive'] and text.count(value) == 1
+            and value not in match['old'] and not _UNSAFE_ASSERTION.search(match['old'])):
+        checked = text[:match.end('positive')] + ' ' + text[match.end():]
     return (expected.get(definition.get('purpose')) == kind and _FIRST_PERSON.search(text) is not None
-            and _UNSAFE_ASSERTION.search(text) is None and _THIRD_PARTY.search(text) is None
+            and _UNSAFE_ASSERTION.search(checked) is None and _THIRD_PARTY.search(text) is None
             and _REPORTED_SPEECH.search(text) is None)
 
 
@@ -116,7 +129,7 @@ def extract_candidates(engine, bank, sources, definitions):
         if kind != 'hypothesis':
             evidence = proposal.get('evidence')
             if (not isinstance(evidence, str) or not evidence or evidence not in text or value not in evidence
-                    or not _direct_allowed(text, kind, definition)):
+                    or not _direct_allowed(text, kind, definition, value)):
                 continue
             item['kind'] = kind
             if 'normalized' in proposal:
@@ -207,7 +220,7 @@ def normalize_candidates(text, proposals, definitions):
                 or kind == 'hypothesis' and (definition.get('accept_hypothesis') is not True
                                                or _UNSAFE_ATTRIBUTION.search(text) or _THIRD_PARTY.search(text)
                                                or _REPORTED_SPEECH.search(text))
-                or kind != 'hypothesis' and not _direct_allowed(text, kind, definition)
+                or kind != 'hypothesis' and not _direct_allowed(text, kind, definition, value)
                 or not isinstance(definition.get('allowed_values'), list)
                 or definition['allowed_values'] and canonical not in definition['allowed_values']):
             raise ValueError('proposal is not allowed by dictionary')

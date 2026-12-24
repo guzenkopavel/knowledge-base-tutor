@@ -525,6 +525,9 @@ def prepare_context(connection, identity, session_id, body, semantic_documents=(
         if summary_candidates:
             from services.memory.engine_summaries import resolve_summaries
             optional.extend(resolve_summaries(connection,identity,session_id,body,scope,version,summary_candidates,query_sources))
+        if identity.config.get("agent_actions") is True:
+            from services.memory.agent_actions import action_blocks
+            optional.extend(action_blocks(connection, identity, session_id, session, body, version))
         optional.extend(_checkpoint_blocks(connection, identity, session_id, body, summary))
         # A typed explicit correction is authoritative before its supporting
         # utterance reaches either semantic index. Search the already

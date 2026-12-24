@@ -1130,6 +1130,10 @@ class EngineQuotaTest(unittest.TestCase):
               '{"enabled":true,"threshold":2,"window_size":10,"interval_seconds":60}'::jsonb)
               WHERE app_id='quota-a' ''')
             db.execute("UPDATE applications SET config=config-'consolidation' WHERE app_id NOT LIKE 'quota-%'")
+            # No scan slot consumed for a bank below the publication threshold.
+            db.execute("UPDATE applications SET config=jsonb_set(config,'{consolidation,threshold}','10') WHERE app_id='quota-a'")
+            self.assertFalse(schedule_window(db))
+            db.execute("UPDATE applications SET config=jsonb_set(config,'{consolidation,threshold}','2') WHERE app_id='quota-a'")
             self.assertTrue(schedule_window(db))
             self.assertFalse(schedule_window(db))
             self.assertEqual(db.execute('''SELECT count(*) FROM memory_engine_window_runs r

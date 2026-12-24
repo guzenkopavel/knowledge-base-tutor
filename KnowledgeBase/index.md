@@ -8,6 +8,24 @@
 - [Три внешних API — выбор компонентов, методы и примеры](discovery/service-api.md) и [коллекция Postman](discovery/service-api.postman_collection.json).
 - [Память v1 — руководство клиента](SDD/changes/archive/2026-12-07-memory-api-v1/client.md) и [исходный OpenAPI](SDD/changes/archive/2026-12-07-memory-api-v1/openapi.yaml). Дополнения v1 включают [чтение формы обращения](architecture/companion-services.md#форма-обращения-без-истории) ([OpenAPI](../services/memory/address-preference.openapi.yaml)), [отзыв событий при потере ответа](architecture/companion-services.md#отзыв-событий-при-потере-ответа) и [схема операции](../services/memory/event-revocations.openapi.yaml). Действующие требования: [Memory](SDD/specs/memory-api/spec.md), [User Profile](SDD/specs/user-profile/spec.md), [Agent Profile](SDD/specs/agent-profile/spec.md); [принятая дельта v1](SDD/changes/archive/2026-12-07-memory-api-v1/spec.md) сохранена в архиве.
 
+## Курсы и обучение
+
+- [Persea Courses Live Dialogue — требования](SDD/changes/archive/2026-12-24-persea-courses-live-dialogue/spec.md) · [Архитектура](SDD/changes/archive/2026-12-24-persea-courses-live-dialogue/design.md) · [План для двух разработчиков](SDD/changes/archive/2026-12-24-persea-courses-live-dialogue/tasks.md) · [Контрольные эпизоды, замеры скорости и уместность преподавателя](SDD/changes/archive/2026-12-24-persea-courses-live-dialogue/inputs/acceptance.md) · [Журнал приёмки](SDD/changes/archive/2026-12-24-persea-courses-live-dialogue/inputs/conformance.md).
+
+- [Persea Courses — темп живого занятия и поведение преподавателя](discovery/persea-courses-live-dialogue.md). Discovery и Elaborate для кафе и гостиницы A1, сценарии L01–L12, замеры и проверка естественности C1–C7.
+
+- [Голосовой пилот с памятью — запуск, восстановление и откат](../scripts/course-pilot/README.md) · [Отчёт A1 и приёмка](SDD/changes/archive/2026-12-22-persea-courses-memory-voice/inputs/conformance.md).
+
+- [SDD второй фичи — Persea Courses Memory & Voice](SDD/changes/archive/2026-12-22-persea-courses-memory-voice/spec.md). Ручная и автоматическая сдача с переключением, память сцен и пары, поправки до консолидации. [Контрольные сценарии A1](SDD/changes/archive/2026-12-22-persea-courses-memory-voice/inputs/scenarios.md).
+- [Persea Courses — голосовой урок с памятью преподавателя](discovery/persea-courses-memory-voice.md). Discovery и Elaborate, два урока A1, свежие поправки до консолидации Hindsight, учёт помощи и проверка переключения сцен.
+- [Persea Courses v1 — устройство, запуск и замена движка](architecture/persea-courses.md).
+- [Действующий контракт](SDD/specs/persea-courses/spec.md) · [SDD первой фичи Persea Courses](SDD/changes/archive/2026-12-22-persea-courses-core/spec.md). [Архитектура, данные и интерфейсы](SDD/changes/archive/2026-12-22-persea-courses-core/design.md) · [План для двух разработчиков](SDD/changes/archive/2026-12-22-persea-courses-core/tasks.md) · [Контрольные примеры A1](SDD/changes/archive/2026-12-22-persea-courses-core/inputs/a1-v1.json).
+
+- [Persea — общая платформа курсов и сменяемый учебный движок](discovery/persea-courses.md). Discovery и Elaborate, интерфейс для двух разработчиков, смена поставщика, границы MVP и критерии C01–C14. [Проверка переносимости результатов A1](discovery/experiments/persea-a1-portability.py).
+
+- [Persea — автоматическое обновление профиля и действия агента](architecture/companion-services.md#обновление-профиля-и-действия-агента-по-окнам). [Повтор пяти окон](discovery/experiments/persea-memory/README.md#общий-движок-persea).
+- [Persea — материалы исследований DeepTutor и два урока A1](discovery/persea-english-mvp.md). Общая логика для языка, ЕГЭ, ОГЭ и спорта, границы памяти и решение по Tutor MCP. [Локальная проверка Mastery Path](discovery/experiments/persea-a1.py). [Проверка API и WebSocket с DeepSeek](discovery/experiments/persea-a1-live.py). [Память, исправления фактов и консолидация Hindsight](discovery/experiments/persea-memory/README.md). [Изоляция памяти DeepTutor и поиск по курсу](discovery/experiments/persea-memory/isolated_tutor.py). [Живой прогон Memory и DeepTutor](discovery/experiments/persea-memory/live_run.py). [Действия преподавателя](discovery/experiments/persea-memory/course_state.py) и [актуализация профиля](discovery/experiments/persea-memory/reconcile_profile.py).
+
 ## Исследования памяти и профилей
 
 - [Как продолжать историю в голосовом разговоре](discovery/voice-memory-dialogue.md). Разбор от 16 декабря 2026 года о естественных ответах, привязке событий, перебиваниях и переносе на новые темы. [Предложение](SDD/changes/voice-personal-memory/spec.md#продолжение-истории) · [Решение](SDD/changes/voice-personal-memory/design.md#общее-продолжение-истории)

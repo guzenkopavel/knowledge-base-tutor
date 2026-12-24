@@ -1,4 +1,6 @@
 """Memory HTTP contract, implemented incrementally under the SDD plan."""
+import os
+from time import monotonic
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Header, Query, Request
@@ -381,7 +383,8 @@ def check_profile_evidence_http(body: EvidenceRequest, request: Request,
         payload = body.model_dump(mode='python')
         payload['fact'] = body.fact.model_dump(mode='json', by_alias=True, exclude_none=True)
         payload['qualifier'] = body.qualifier.model_dump(mode='json', exclude_none=True)
-        with request.app.state.memory_connect() as connection:
+        connect = getattr(request.app.state, 'evidence_connect', request.app.state.memory_connect)
+        with connect() as connection:
             return check(connection, identity, payload,
                          (expected_app, expected_tenant) if expected_app is not None else None)
     except ContactNotAuthorized:
@@ -1150,14 +1153,23 @@ def turn_inputs_http(session_id: ID, body: TurnInputsRequest, request: Request,
     from services.memory.turn_inputs import read_turn_inputs
     from services.memory.profile_projection_client import ProfileUnavailable, revalidate_packet
     try:
-        with request.app.state.memory_connect() as connection:
+        started = monotonic()
+        connect = request.app.state.memory_connect
+        if body.turn_id == 'course':
+            connect = getattr(request.app.state, 'course_turn_connect', connect)
+        with connect() as connection:
             result = read_turn_inputs(connection, identity, session_id, body.model_dump())
+            before = monotonic()
             profile, inputs = revalidate_packet(connection, identity, session_id, body.packet_id)
+            after = monotonic()
             if profile is not None:
                 result = read_turn_inputs(connection, identity, session_id, body.model_dump())
                 result['profile_snapshot'] = profile.snapshot
                 result['dictionary_revision'] = profile.dictionary
                 result['inputs'] = sorted(result['inputs'] + inputs, key=lambda item:item['block_index'])
+            if body.turn_id == 'course' and os.getenv('COURSES_TIMINGS') == '1':
+                print('course memory grant ms', round(1000 * (before - started)),
+                      round(1000 * (after - before)), round(1000 * (monotonic() - after)), flush=True)
             return result
     except ContactNotAuthorized:
         raise _error(403, 'forbidden', 'Session scope is not authorized') from None
@@ -1231,3 +1243,36 @@ def context_http(session_id: ID, body: Context, request: Request,
         raise error from None
     except (ProfileUnavailable, ContextUnavailable, MinimumVersionUnavailable, WorkingStateUnavailable, psycopg.Error):
         raise _error(503, 'unavailable', 'Required context is unavailable') from None
+
+
+class CourseRecheck(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+    packet_id: ID
+    source_id: ID
+    proof_only: bool = False
+
+
+class CourseContext(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+    query: Annotated[str, StringConstraints(min_length=1, max_length=2048)]
+    tokens: Literal[1024, 4096] = 1024
+    recheck: CourseRecheck | None = None
+
+
+@router.post('/sessions/{session_id}/course-context')
+def course_context_http(session_id: ID, body: CourseContext, request: Request,
+                        identity=Depends(require_permission('memory.context'))):
+    from services.memory.course_context import course_context
+    from services.memory.events import MemoryDisabled, StaleContext
+    from services.memory.profile_projection_client import ProfileUnavailable
+    from services.memory.working_state import WorkingStateUnavailable
+    try:
+        with request.app.state.memory_connect() as db:
+            return course_context(db, identity, session_id, body.query, body.tokens,
+                                  body.recheck.model_dump() if body.recheck else None)
+    except (MemoryDisabled, ContactNotAuthorized):
+        raise _error(403, 'forbidden', 'Course scope is not authorized') from None
+    except StaleContext:
+        raise _error(409, 'stale_context', 'Course context is stale') from None
+    except (ProfileUnavailable, WorkingStateUnavailable, psycopg.Error):
+        raise _error(503, 'unavailable', 'Course context is unavailable') from None

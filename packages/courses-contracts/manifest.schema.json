@@ -1,0 +1,280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+    },
+    "text": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 2000
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "id",
+        "fragment",
+        "text",
+        "version",
+        "access"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "fragment": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "version": {
+          "$ref": "#/$defs/id"
+        },
+        "access": {
+          "const": "published"
+        }
+      }
+    },
+    "criterion": {
+      "type": "object",
+      "required": [
+        "checker",
+        "kind",
+        "version",
+        "scope",
+        "independence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "checker": {
+          "const": "request.v1"
+        },
+        "kind": {
+          "enum": [
+            "polite-request",
+            "quantity"
+          ]
+        },
+        "version": {
+          "const": "1"
+        },
+        "scope": {
+          "const": "attempt"
+        },
+        "independence": {
+          "const": "unassisted"
+        }
+      }
+    },
+    "activity": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "goals",
+        "prompt",
+        "cue",
+        "example",
+        "explanation",
+        "rule"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "const": "request.v1"
+        },
+        "goals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true
+        },
+        "prompt": {
+          "$ref": "#/$defs/text"
+        },
+        "cue": {
+          "$ref": "#/$defs/text"
+        },
+        "example": {
+          "$ref": "#/$defs/text"
+        },
+        "explanation": {
+          "$ref": "#/$defs/text"
+        },
+        "rule": {
+          "type": "object",
+          "required": [
+            "items",
+            "quantity"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z]+( [a-z]+)*$",
+                "maxLength": 64
+              },
+              "minItems": 1,
+              "maxItems": 100,
+              "uniqueItems": true
+            },
+            "quantity": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1,
+              "maximum": 10
+            }
+          }
+        }
+      }
+    },
+    "lesson": {
+      "type": "object",
+      "required": [
+        "id",
+        "scene",
+        "title",
+        "source",
+        "activities",
+        "next",
+        "completion"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "scene": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "activities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/activity"
+          },
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true
+        },
+        "next": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "completion": {
+          "const": "all-in-one"
+        }
+      }
+    }
+  },
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "course",
+    "edition",
+    "title",
+    "mode",
+    "practiceLanguage",
+    "explanationLanguage",
+    "requiredCapabilities",
+    "helpModes",
+    "goals",
+    "criteria",
+    "lessons"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "1"
+    },
+    "course": {
+      "$ref": "#/$defs/id"
+    },
+    "edition": {
+      "$ref": "#/$defs/id"
+    },
+    "title": {
+      "$ref": "#/$defs/text"
+    },
+    "mode": {
+      "const": "text"
+    },
+    "practiceLanguage": {
+      "const": "en"
+    },
+    "explanationLanguage": {
+      "const": "ru"
+    },
+    "requiredCapabilities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "minItems": 1,
+      "maxItems": 100,
+      "uniqueItems": true
+    },
+    "helpModes": {
+      "const": [
+        "repeat",
+        "explain",
+        "hint"
+      ]
+    },
+    "goals": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/text"
+      },
+      "minProperties": 1,
+      "maxProperties": 100
+    },
+    "criteria": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/criterion"
+      },
+      "minProperties": 1,
+      "maxProperties": 100
+    },
+    "lessons": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/lesson"
+      },
+      "minItems": 1,
+      "maxItems": 100,
+      "uniqueItems": true
+    }
+  }
+}

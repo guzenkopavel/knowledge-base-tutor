@@ -47,6 +47,11 @@ def require_permission(permission: str | None):
                 gate = connect()
                 resources.callback(gate.close)
                 request.state.profile_connect = connect
+                if permission == 'profile.project' and getattr(request.app.state, 'reuse_profile_view_gate', False):
+                    # One owner-bound session for this request only. The auth
+                    # dependency retains the advisory gate through teardown.
+                    request.state.profile_view_gate = gate
+                    resources.callback(delattr, request.state, 'profile_view_gate')
         except Exception:
             resources.close()
             raise _error(503, "unavailable", "Profile storage unavailable") from None

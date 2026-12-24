@@ -1,0 +1,8 @@
+{
+ "ModeChange":{"mode":"auto"},
+ "LessonCall":{"lessonId":"cafe","scopeRev":"r6","generation":2,"modeRev":1},
+ "LessonSettings":{"scope":"personal","scopeRev":"r6"},
+ "Resolution":{"inputRev":3,"decision":"confirmAnswer","edited":true,"text":"Two towels, please."},
+ "MessageInput":{"text":"I play viola now.","modality":"text","scopeRev":"r6"},
+ "MessageShown":{"contentRev":1,"digest":"d4"}
+}

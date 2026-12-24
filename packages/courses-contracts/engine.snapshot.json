@@ -1,0 +1,178 @@
+{
+  "$defs": {
+    "JsonValue": {}
+  },
+  "description": "Transfer projection. Keep private mappings and raw answers outside this object.",
+  "properties": {
+    "schemaVersion": {
+      "const": "1",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "enrollmentId": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Enrollmentid",
+      "type": "string"
+    },
+    "edition": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Edition",
+      "type": "string"
+    },
+    "editionId": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Editionid",
+      "type": "string"
+    },
+    "manifestDigest": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Manifestdigest",
+      "type": "string"
+    },
+    "nextActivityId": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Nextactivityid"
+    },
+    "lessonId": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Lessonid"
+    },
+    "paused": {
+      "title": "Paused",
+      "type": "boolean"
+    },
+    "generation": {
+      "minimum": 1,
+      "title": "Generation",
+      "type": "integer"
+    },
+    "lastSeq": {
+      "minimum": 0,
+      "title": "Lastseq",
+      "type": "integer"
+    },
+    "stage": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Stage",
+      "type": "string"
+    },
+    "materials": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "title": "Materials",
+      "type": "object"
+    },
+    "goals": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "title": "Goals",
+      "type": "object"
+    },
+    "criteria": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "title": "Criteria",
+      "type": "object"
+    },
+    "current": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Current"
+    },
+    "attempts": {
+      "items": {
+        "additionalProperties": {
+          "$ref": "#/$defs/JsonValue"
+        },
+        "type": "object"
+      },
+      "title": "Attempts",
+      "type": "array"
+    },
+    "assistance": {
+      "items": {
+        "additionalProperties": {
+          "$ref": "#/$defs/JsonValue"
+        },
+        "type": "object"
+      },
+      "title": "Assistance",
+      "type": "array"
+    },
+    "results": {
+      "items": {
+        "additionalProperties": {
+          "$ref": "#/$defs/JsonValue"
+        },
+        "type": "object"
+      },
+      "title": "Results",
+      "type": "array"
+    },
+    "due": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "title": "Due",
+      "type": "object"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "enrollmentId",
+    "edition",
+    "editionId",
+    "manifestDigest",
+    "nextActivityId",
+    "lessonId",
+    "paused",
+    "generation",
+    "lastSeq",
+    "stage",
+    "materials",
+    "goals",
+    "criteria",
+    "current",
+    "attempts",
+    "assistance",
+    "results",
+    "due"
+  ],
+  "title": "Snapshot",
+  "type": "object"
+}

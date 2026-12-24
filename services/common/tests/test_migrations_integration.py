@@ -21,7 +21,7 @@ class MigrationsTest(unittest.TestCase):
 
     def test_owner_checks_repeat_immutability_and_atomicity(self):
         import psycopg
-        for service in OWNERS:
+        for service in PASSWORDS:
             with self.subTest(service=service):
                 with tempfile.TemporaryDirectory() as tmp:
                     root = Path(tmp)

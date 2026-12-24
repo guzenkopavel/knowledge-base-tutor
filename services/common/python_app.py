@@ -1,6 +1,6 @@
 """HTTP bootstrap shared by the independent Python service processes."""
 import os
-from contextlib import asynccontextmanager
+from contextlib import ExitStack, asynccontextmanager
 
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
@@ -37,27 +37,46 @@ def create_app():
     database_url = os.environ.get("DATABASE_URL", "")
     def connect():
         return psycopg.connect(database_url, connect_timeout=5)
-    read_slots = int(os.environ.get("MEMORY_READ_POOL_SIZE", "0")) if service == "memory" else 0
-    if not 0 <= read_slots <= 32:
-        raise ValueError("MEMORY_READ_POOL_SIZE must be between 0 and 32")
+    def pool_size(name):
+        size = int(os.environ.get(name, "0"))
+        if not 0 <= size <= 32:
+            raise ValueError(f"{name} must be between 0 and 32")
+        return size
+
+    read_slots = pool_size("MEMORY_READ_POOL_SIZE" if service == "memory" else "PROFILE_CREDENTIAL_POOL_SIZE")
+    turn_slots = pool_size("MEMORY_COURSE_POOL_SIZE") if service == "memory" else 0
 
     @asynccontextmanager
     async def lifespan(app):
-        if not read_slots:
+        if not (read_slots or turn_slots):
             yield
             return
         from psycopg_pool import ConnectionPool
-        # Only short, stateless lookups share connections. No profile gates,
-        # writes, external model requests or session locks occupy this pool.
-        with ConnectionPool(database_url, min_size=min(3, read_slots), max_size=read_slots,
-                            timeout=1, open=False, kwargs={"connect_timeout": 5}) as pool:
-            app.state.credential_registry = PostgresCredentialRegistry(pool.connection)
-            app.state.address_connect = pool.connection
-            try:
-                yield
-            finally:
-                app.state.credential_registry = PostgresCredentialRegistry(connect)
-                del app.state.address_connect
+        with ExitStack() as stack:
+            def connector(slots):
+                pool = stack.enter_context(ConnectionPool(
+                    database_url, min_size=min(3, slots), max_size=slots,
+                    timeout=1, open=False, kwargs={"connect_timeout": 5}))
+                return pool.connection
+
+            if read_slots:
+                # Fresh SQL on every request. Never pool Profile owner gates,
+                # session locks, writes or external calls on this path.
+                read = connector(read_slots)
+                stack.callback(setattr, app.state, 'credential_registry', app.state.credential_registry)
+                app.state.credential_registry = PostgresCredentialRegistry(read)
+                if service == "memory":
+                    app.state.address_connect = read
+                    stack.callback(delattr, app.state, 'address_connect')
+                    if turn_slots:
+                        app.state.evidence_connect = read
+                        stack.callback(delattr, app.state, 'evidence_connect')
+            if turn_slots:
+                # A turn may call Profile, which can call Memory for evidence.
+                # Never occupy a credential/evidence slot across that round trip.
+                app.state.course_turn_connect = connector(turn_slots)
+                stack.callback(delattr, app.state, 'course_turn_connect')
+            yield
 
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
     app.state.credential_registry = PostgresCredentialRegistry(connect)
@@ -87,6 +106,7 @@ def create_app():
                 selected_connection.owner_id = snapshot.owner_for_app(app_id, os.environ.get('PROFILE_DEFAULT_OWNER_ID', 'default'))
             return selected_connection
         app.state.profile_connector = profile_connector
+        app.state.reuse_profile_view_gate = os.environ.get("PROFILE_REUSE_VIEW_GATE") == "1"
         if enforced:
             from contextlib import contextmanager
             from services.user_profile.ownership_authority import bound_storage, lease

@@ -1,0 +1,161 @@
+{
+  "course": "english-foundations",
+  "edition": "1",
+  "mode": "text",
+  "goals": {
+    "polite-request": "Вежливо попросить указанный предмет",
+    "quantity": "Явно указать требуемое количество"
+  },
+  "lessons": [
+    {
+      "id": "cafe",
+      "scene": "cafe",
+      "source": {
+        "id": "menu",
+        "fragment": "drinks",
+        "text": "Drinks: tea, water, coffee.",
+        "version": "1",
+        "access": "published"
+      },
+      "activities": [
+        {
+          "id": "cafe.order",
+          "goals": [
+            "polite-request"
+          ],
+          "prompt": "Попроси чай вежливо.",
+          "cue": "What would you like?",
+          "example": "Can I have tea, please?",
+          "type": "request.v1",
+          "rule": {
+            "items": [
+              "tea"
+            ],
+            "quantity": null
+          },
+          "explanation": "Задай вежливый вопрос и назови нужный предмет."
+        },
+        {
+          "id": "cafe.water",
+          "goals": [
+            "polite-request"
+          ],
+          "prompt": "Попроси воду вежливо.",
+          "cue": "What can I get you?",
+          "type": "request.v1",
+          "rule": {
+            "items": [
+              "water"
+            ],
+            "quantity": null
+          },
+          "example": "Can I have some water, please?",
+          "explanation": "Задай вежливый вопрос и назови нужный предмет."
+        },
+        {
+          "id": "cafe.coffee",
+          "goals": [
+            "polite-request"
+          ],
+          "prompt": "Попроси кофе вежливо.",
+          "cue": "Anything else?",
+          "type": "request.v1",
+          "rule": {
+            "items": [
+              "coffee"
+            ],
+            "quantity": null
+          },
+          "example": "Can I have a coffee, please?",
+          "explanation": "Задай вежливый вопрос и назови нужный предмет."
+        }
+      ],
+      "title": "В кафе",
+      "next": "hotel",
+      "completion": "all-in-one"
+    },
+    {
+      "id": "hotel",
+      "scene": "hotel",
+      "source": {
+        "id": "hotel",
+        "fragment": "reception",
+        "text": "Reception can provide extra towels or pillows.",
+        "version": "1",
+        "access": "published"
+      },
+      "activities": [
+        {
+          "id": "hotel.towels",
+          "goals": [
+            "polite-request",
+            "quantity"
+          ],
+          "prompt": "Вежливо попроси два полотенца.",
+          "cue": "How can I help you?",
+          "type": "request.v1",
+          "rule": {
+            "items": [
+              "towel",
+              "towels"
+            ],
+            "quantity": 2
+          },
+          "example": "Can I have two towels, please?",
+          "explanation": "Задай вежливый вопрос и назови нужный предмет. Перед предметом укажи число."
+        },
+        {
+          "id": "hotel.pillows",
+          "goals": [
+            "polite-request",
+            "quantity"
+          ],
+          "prompt": "Вежливо попроси три подушки.",
+          "cue": "What else do you need?",
+          "type": "request.v1",
+          "rule": {
+            "items": [
+              "pillow",
+              "pillows"
+            ],
+            "quantity": 3
+          },
+          "example": "Can I have three pillows, please?",
+          "explanation": "Задай вежливый вопрос и назови нужный предмет. Перед предметом укажи число."
+        }
+      ],
+      "title": "В гостинице",
+      "next": null,
+      "completion": "all-in-one"
+    }
+  ],
+  "schemaVersion": "1",
+  "title": "Английский A1",
+  "practiceLanguage": "en",
+  "explanationLanguage": "ru",
+  "requiredCapabilities": [
+    "text",
+    "request.v1"
+  ],
+  "helpModes": [
+    "repeat",
+    "explain",
+    "hint"
+  ],
+  "criteria": {
+    "polite-request": {
+      "checker": "request.v1",
+      "kind": "polite-request",
+      "version": "1",
+      "scope": "attempt",
+      "independence": "unassisted"
+    },
+    "quantity": {
+      "checker": "request.v1",
+      "kind": "quantity",
+      "version": "1",
+      "scope": "attempt",
+      "independence": "unassisted"
+    }
+  }
+}

@@ -6,6 +6,8 @@ import math
 import json
 import os
 import re
+import threading
+from urllib.parse import urlsplit
 from uuid import uuid4
 
 import requests
@@ -55,7 +57,26 @@ def _digest(features):
                              separators=(',', ':')).encode()).digest()
 
 
-def _request(scope, body, *, post=requests.post):
+_local = threading.local()
+
+
+def _post(url, **kwargs):
+    # Only the standalone, loopback pilot reuses a transport. Never forward
+    # ambient proxy credentials or another tenant's cookies between reads.
+    if (os.environ.get('COURSE_PROFILE_KEEPALIVE') != '1'
+            or urlsplit(url).hostname != '127.0.0.1'):
+        return requests.post(url, **kwargs)
+    if not hasattr(_local, 'profile'):
+        _local.profile = requests.Session()
+        _local.profile.trust_env = False
+    session = _local.profile
+    try:
+        return session.post(url, **kwargs)
+    finally:
+        session.cookies.clear()
+
+
+def _request(scope, body, *, post=_post):
     app, tenant, user = scope[:3]
     try:
         token = read_routes(os.environ['MEMORY_PROFILE_ROUTES_FILE']).get((app, tenant))

@@ -1,0 +1,6 @@
+{
+ "compilerOptions": {
+   "strict": true, "module": "NodeNext", "target": "ES2023",
+   "allowImportingTsExtensions": true, "noEmit": true, "skipLibCheck": true
+ }
+}
