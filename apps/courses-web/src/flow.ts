@@ -55,3 +55,23 @@ export function canAnswer(view: DTO['Enrollment']) {
     !!view.current?.shown && !view.paused && !view.pendingOperation && view.allowedActions.includes('answer')
   )
 }
+
+
+// A worker can commit between GETs. Publish only a matching pair. During
+// rollout an old server has no version, so fence its progress with another GET.
+export async function readLessonState(
+  client: Pick<CoursesClient, 'enrollment' | 'progress'>, id: string, signal: AbortSignal,
+) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    signal.throwIfAborted()
+    const [next, progress] = await Promise.all([client.enrollment(id), client.progress(id, 'course.v2')])
+    if (next.version === progress.version) return { next, progress }
+    if (progress.version === undefined) {
+      const prior = await client.progress(id, 'course.v2')
+      const after = await client.enrollment(id)
+      if (next.version === after.version && (prior.version === undefined || prior.version === after.version))
+        return { next: after, progress: prior }
+    }
+  }
+  throw new CoursesError('stale_version', 412)
+}

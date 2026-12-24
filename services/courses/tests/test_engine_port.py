@@ -31,3 +31,28 @@ def test_engine_contract(model):
         with pytest.raises(ValidationError):
             Command.model_validate(dict(example, action="arbitraryCall"))
         assert "attemptId" not in repr(current)
+
+
+@pytest.mark.parametrize(
+    ("stage", "paused"),
+    [
+        ("in_lesson", True),
+        ("in_lesson", False),
+        ("between_lessons", False),
+        ("completed", False),
+    ],
+)
+def test_lossless_snapshot(stage, paused):
+    data = json.loads((CONTRACTS / "engine.examples.json").read_text())["Snapshot"]
+    data.update(stage=stage, paused=paused)
+    if stage != "in_lesson":
+        data.update(
+            current=None,
+            nextActivityId="hotel.towels" if stage == "between_lessons" else None,
+        )
+    assert (
+        Snapshot.model_validate_json(
+            Snapshot.model_validate(data).model_dump_json()
+        ).model_dump()
+        == data
+    )

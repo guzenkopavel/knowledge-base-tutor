@@ -377,3 +377,22 @@ def test_operator_recheck(monkeypatch):
         assert db.execute(
             "SELECT payload,proof FROM evidence WHERE op=%s", (lease.op,)
         ).fetchone() == ({}, None)
+
+
+def test_retry_transient_rollback(monkeypatch):
+    j = Journey(monkeypatch)
+    j.action("start")
+    initial = j.view()["current"]
+    committed = j.complete(j.begin("deeptutor"))
+    back = j.move(committed, "rollback")
+
+    def offline(_):
+        raise TimeoutError()
+
+    assert stage(offline)
+    blocked = j.report(back)
+    assert blocked["state"] == "blocked" and not j.view()["allowedActions"]
+    retry = j.move(blocked, "rollback")
+    assert retry["transferId"] == back["transferId"]
+    j.complete(retry)
+    assert j.view()["current"] == initial

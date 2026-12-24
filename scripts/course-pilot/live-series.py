@@ -265,6 +265,7 @@ def inputs():
         for file in (
             "measure.ts",
             "dialogue.ts",
+            "content.ts",
             "fixtures.ts",
             "observe.js",
             "timing.ts",

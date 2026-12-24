@@ -118,6 +118,88 @@ class Session:
         return r.json()
 
 
+def progress(x):
+    r = x.c.c.get(
+        PREFIX + x.p + "/progress", headers={"X-Course-Protocol": "course.v2"}
+    )
+    assert r.status_code == 200
+    return r.json()
+
+
+def test_spoken_help_uses_current_delivery(monkeypatch):
+    x = Session(monkeypatch)
+    original = x.event("speak")["text"]
+    for action, field in [
+        ("hint", "hint"),
+        ("repeat", "cue"),
+        ("explain", "explanation"),
+        ("repeat", "cue"),
+    ]:
+        x.c.post(x.p + "/actions", {"action": action}, x.v)
+        view = x.wait()
+        card = view["current"]
+        x.c.post(
+            x.p + "/deliveries/" + card["deliveryId"] + "/ack",
+            {
+                "attemptId": card["attemptId"],
+                "digest": card["digest"],
+                "status": "interrupted",
+            },
+            view["version"],
+        )
+        assert x.wait()["current"]["deliveryId"] != card["deliveryId"]
+        x.ack()
+        x.call()
+        card = x.wait()["current"]
+        assert card["assistance"] == "example"
+        spoken = x.event("speak")["text"]
+        assert spoken == card[field]
+        if field == "cue":
+            assert spoken == original != card["hint"]
+
+
+@pytest.mark.parametrize("skip", [False, True])
+def test_accepted_does_not_follow_to_next_attempt(monkeypatch, skip):
+    x = Session(monkeypatch, True)
+    x.event("start")
+    speech = x.event("final", text="Could I get a cup of tea, please?")
+    x.wait()
+    accepted = progress(x)["accepted"]
+    assert accepted["origin"] == "speech"
+    assert accepted["operationId"] == speech["operationId"]
+    x.c.post(x.p + "/actions", {"action": "next"}, x.wait()["version"])
+    x.ack()
+    assert "accepted" not in progress(x)
+    assert x.c.get(x.l)["acceptedText"] is None
+    aid = x.wait()["current"]["attemptId"]
+    x.state = x.c.get(x.l)
+    x.call()
+    for text in ("Cancel, please.", "Pause please."):
+        x.turn = uid()
+        x.event("start")
+        assert x.event("final", text=text)["intent"] == "ignore"
+        assert x.wait()["version"] == x.v
+    text = "Can I have two towels, please?"
+    op = x.c.post(
+        x.p + "/attempts/" + aid + "/submissions",
+        {"action": "skip"} if skip else {"action": "answer", "text": text},
+        x.v,
+    )
+    x.wait()
+    x.c = Client(x.login_token)
+    if skip:
+        assert "accepted" not in progress(x)
+        assert x.c.get(x.l)["acceptedText"] is None
+    else:
+        assert progress(x)["accepted"] == {
+            "text": text,
+            "origin": "typed",
+            "attemptId": aid,
+            "operationId": op["operationId"],
+        }
+        assert x.c.get(x.l)["acceptedText"] == text
+
+
 def test_switch_recovery(monkeypatch):
     x = Session(monkeypatch)
     x.event("open", 403)
@@ -148,6 +230,7 @@ def test_switch_recovery(monkeypatch):
     )
     assert x.wait()["feedback"]
     assert x.c.get(x.l)["acceptedText"] == "Tea"
+    assert progress(x)["accepted"]["origin"] == "edited"
     with connect() as db:
         assert db.execute(
             "SELECT origin FROM input_turns WHERE turn_id=%s", (x.turn,)
@@ -187,6 +270,8 @@ def test_auto_and_dispute(monkeypatch):
         ("clarify", {"text": "Can I have one towel, sorry, two towels, please?"}),
         ("answer", {"end": "uncertain"}),
         ("ignore", {"text": "Стоп"}),
+        ("ignore", {"text": "Cancel, please."}),
+        ("ignore", {"text": "Pause please."}),
     ]:
         x.turn = uid()
         x.event("start")

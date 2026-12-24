@@ -1249,6 +1249,7 @@ class CourseRecheck(BaseModel):
     model_config = ConfigDict(extra='forbid', strict=True)
     packet_id: ID
     source_id: ID
+    proof_only: bool = False
 
 
 class CourseContext(BaseModel):

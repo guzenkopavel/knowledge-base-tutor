@@ -83,6 +83,11 @@ def test_restore_current(tmp_path, lesson, answer, credit):
     snapshot = {
         "schemaVersion": "1",
         "enrollmentId": "probe",
+        "editionId": "probe-edition",
+        "manifestDigest": "probe-digest",
+        "lessonId": m["lessons"][lesson]["id"],
+        "nextActivityId": a["id"],
+        "paused": False,
         "edition": "1",
         "generation": 1,
         "lastSeq": 4,

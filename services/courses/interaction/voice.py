@@ -12,7 +12,7 @@ from starlette.concurrency import run_in_threadpool
 
 from ..contracts import CONTRACTS, Failure
 from ..http.auth import authorize, hashed, require
-from ..rules import INTENT_POLICIES
+from ..rules import POLICIES
 from ..storage import Store, connect, digest
 from . import card, key, lesson, live_enabled, resolve_turn, row, session
 
@@ -245,14 +245,22 @@ def classify(text, l, activity_type):
     if l["conversation"]:
         return "personal"
     normalized = " ".join(text.lower().strip(" .!?").split())
+    # Resolve control utterances before the open vocabulary noun policy.
+    control = " ".join(re.sub(r"[,;:!.?—-]", " ", normalized).split())
+    if re.fullmatch(
+        r"(?:(?:could you|can you|would you) )?(?:(?:please|пожалуйста) )?"
+        r"(?:стоп|отмена|отмени|пауза|останови|остановись|stop|cancel|pause|hold on|wait)"
+        r"(?: (?:it|this|the lesson|the exercise|урок|задание))?(?: (?:please|пожалуйста))?",
+        control,
+    ):
+        return "ignore"
     for intent, pattern in (
         ("dispute", r"я (?:же )?сказал|вы услышали|i said|you heard"),
-        ("ignore", r"^(?:стоп|отмена|stop|cancel|pause|пауза)$"),
         ("repeat", r"^(?:повтори|повторите|repeat|say again)\b"),
         ("sample", r"пример|подскажи|образец|example|hint"),
         ("explain", r"объясни|как (?:сказать|будет)|переведи|how (?:to|do)|explain"),
     ):
         if re.search(pattern, normalized):
             return intent
-    policy = INTENT_POLICIES.get(activity_type)
-    return policy(text) if policy else "clarify"
+    policy = POLICIES.get(activity_type)
+    return policy.intent(text) if policy else "clarify"

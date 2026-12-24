@@ -1,103 +1,45 @@
-"""Versioned request.v1 checker. No model, fixture or persistence dependency."""
+"""Course-independent entry points. Only explicitly registered policies are executable."""
 
-import re
+from collections.abc import Callable
+from dataclasses import dataclass
 
-WRONG_ITEM = "Проверь, о каком предмете нужно попросить."
-_NUMBERS = [
-    "zero",
-    "one",
-    "two",
-    "three",
-    "four",
-    "five",
-    "six",
-    "seven",
-    "eight",
-    "nine",
-    "ten",
-]
-_REQUEST = re.compile(
-    r"(?:(?:hello|hi|excuse me) )?(?:please )?"
-    r"(?:(?:can|could|may|might) (?:i|we) (?:please )?(?:have|get|order)|"
-    r"(?:could|can|would) you (?:please )?(?:bring|give|get)(?: me| us)?|"
-    r"(?:i'd|i would|we'd|we would) like|is it possible to (?:get|have)) "
-)
-_NOUN = re.compile(
-    r"(?:(?P<number>one|two|three|four|five|six|seven|eight|nine|ten|[0-9]{1,3}) |"
-    r"(?:a|an|some|the) )?(?:(?:cup|glass|bottle|pot) of )?(?:extra |more )?"
-    r"(?P<item>[a-z]+(?: [a-z]+)*)"
-)
-_UNCERTAIN = re.compile(r"\b(?:not|no|and|or|but|don't|never|without|instead)\b")
+from . import request
+from .feedback import request_feedback
+from .request import request_intent as request_intent
+from .request import reveals_request as reveals_request
 
 
-def _parse(text: str, items: list[str]):
-    text = " ".join(
-        re.sub(r"[.?!]+(?=\s+please[.?! ]*$)", " ", text.lower())
-        .replace("’", "'")
-        .replace(",", " ")
-        .strip(" .?!")
-        .split()
+@dataclass(frozen=True)
+class ActivityPolicy:
+    check: Callable
+    intent: Callable
+    reveals: Callable
+    distinct: Callable
+    material: Callable
+    criteria: Callable
+    feedback: Callable
+
+
+POLICIES = {
+    "request.v1": ActivityPolicy(
+        request.evaluate,
+        request.request_intent,
+        request.reveals_fragment,
+        request.distinct,
+        request.discloses_material,
+        request.validates_criteria,
+        request_feedback,
     )
-    text = text.removesuffix(" thank you").removesuffix(" thanks")
-    polite = bool(_REQUEST.match(text))
-    noun = _REQUEST.sub("", text, count=1).removesuffix(" please")
-    match = _NOUN.fullmatch(noun)
-    if not match or _UNCERTAIN.search(text):
-        return None
-    item = match["item"]
-    if item not in items and (" " in item or not polite):
-        return None
-    number = match["number"]
-    if number:
-        number = int(number) if number.isdigit() else _NUMBERS.index(number)
-    return polite, item in items, number
+}
 
 
-def evaluate(
-    activity: dict, text: str, assisted: bool = False, criteria: dict | None = None
-) -> dict:
-    rule = activity["rule"]
-    parsed = _parse(text, rule["items"])
-    outcomes = {}
-    reasons = []
-    for goal in activity["goals"]:
-        kind = criteria[goal]["kind"] if criteria is not None else goal
-        if parsed is None:
-            outcomes[goal] = "insufficient"
-            continue
-        polite, correct_item, count = parsed
-        if not correct_item:
-            met, reason = False, WRONG_ITEM
-        elif kind == "polite-request":
-            met = polite
-            reason = (
-                "Предмет и вежливая просьба верны."
-                if met
-                else "Предмет верный. Добавь вежливую просьбу."
-            )
-        elif kind == "quantity":
-            met = count == rule["quantity"]
-            reason = (
-                "Количество верное."
-                if met
-                else "Проверь количество и укажи число явно."
-            )
-        else:
-            raise ValueError("Unsupported criterion")
-        outcomes[goal] = "met" if met else "retry"
-        if reason not in reasons:
-            reasons.append(reason)
-    if not reasons:
-        reasons.append("Недостаточно данных. Сформулируй просьбу иначе.")
-    if assisted:
-        reasons.append(
-            "Это тренировка с подсказкой. Попробуй новое задание самостоятельно."
-        )
-    return {
-        "criteria": outcomes,
-        "credit": [g for g, v in outcomes.items() if v == "met" and not assisted],
-        "reason": " ".join(reasons),
-    }
+def evaluate(activity, text, assisted=False, criteria=None):
+    return POLICIES[activity["type"]].check(activity, text, assisted, criteria)
+
+
+def reveals_fragment(activity, text):
+    policy = POLICIES.get(activity["type"])
+    return not policy or policy.reveals(activity, text)
 
 
 def next_activity(lesson: dict, current_id: str, excluded) -> dict | None:
@@ -110,15 +52,28 @@ def next_activity(lesson: dict, current_id: str, excluded) -> dict | None:
     )
 
 
-def decide_followup(manifest, lesson, task, excluded, credit, now):
-    """A1 v1 requires all criteria in one attempt, with no disclosed variant."""
+def next_unfinished(manifest, lesson, completed):
+    """Only a full, independent, still-valid result completes a later lesson."""
+    following = lesson["next"]
+    for entry in manifest["lessons"]:
+        if entry["id"] == following:
+            if following not in completed:
+                return entry
+            following = entry["next"]
+    return None
+
+
+def decide_followup(manifest, lesson, task, excluded, credit, now, completed=()):
+    """The published all-in-one completion rule requires all independent goals."""
     from datetime import timedelta
 
     if set(credit) == set(task["goals"]):
-        following = next(
-            (l for l in manifest["lessons"] if l["id"] == lesson["next"]), None
+        following = next_unfinished(manifest, lesson, completed)
+        candidate = (
+            next((a for a in following["activities"] if a["id"] not in excluded), None)
+            if following
+            else None
         )
-        candidate = following["activities"][0] if following else None
     else:
         candidate = next_activity(lesson, task["id"], excluded)
     due = {
@@ -133,77 +88,4 @@ def after_review(lesson, excluded):
     return next(
         (task["id"] for task in lesson["activities"] if task["id"] not in excluded),
         None,
-    )
-
-
-def reveals_request(text):
-    # A worked request (even for another item) discloses the reusable stem.
-    words = " ".join(re.findall(r"[a-z']+", text.lower().replace("’", "'")))
-    # Interrogative service cues have a different subject/recipient.
-    words = re.sub(
-        r"^(?:what|which|how) (?:can|could|may) (?:i|we) (?:get|bring|give) you$",
-        "",
-        words,
-    )
-    return bool(_REQUEST.search(words + " "))
-
-
-def request_intent(text: str) -> str:
-    """Identify a request or an isolated noun phrase, without the answer key."""
-    normalized = " ".join(
-        re.sub(r"[.?!]+(?=\s+please[.?! ]*$)", " ", text.lower())
-        .replace("’", "'")
-        .replace(",", " ")
-        .strip(" .?!")
-        .split()
-    )
-    if (
-        not normalized
-        or _UNCERTAIN.search(normalized)
-        or re.search(
-            r"\b(?:sorry|actually|mean|wait|please repeat|help|stop|skip|explain|er+|um+)\b",
-            normalized,
-        )
-        or len(re.findall(r"\b(?:" + "|".join(_NUMBERS) + r"|\d+)\b", normalized)) > 1
-    ):
-        return "clarify"
-    polite = bool(_REQUEST.match(normalized))
-    noun = _REQUEST.sub("", normalized, count=1).removesuffix(" please")
-    match = _NOUN.fullmatch(noun)
-    if not match or len(match["item"].split()) > 2:
-        return "clarify"
-    if len(match["item"]) < 2:
-        return "clarify"
-    if match["item"] in _NUMBERS or match["item"] in (
-        "a",
-        "an",
-        "some",
-        "the",
-        "please",
-        "it",
-        "i",
-        "yes",
-        "hello",
-        "thanks",
-    ):
-        return "clarify"
-    if not polite and (
-        text.strip().endswith("?") or (" " in match["item"] and not match["number"])
-    ):
-        return "clarify"
-    return "answer"
-
-
-INTENT_POLICIES = {"request.v1": request_intent}
-
-
-def reveals_fragment(activity: dict, text: str) -> bool:
-    """Only published rules decide if optional material could solve an open task."""
-    if activity["type"] != "request.v1":
-        return True
-    if reveals_request(re.sub(r"(?<![a-z])[‘’']|[‘’'](?![a-z])", " ", text.casefold())):
-        return True
-    words = set(re.findall(r"[a-z]+|[0-9]+", text.casefold()))
-    return any(
-        set(item.casefold().split()) <= words for item in activity["rule"]["items"]
     )

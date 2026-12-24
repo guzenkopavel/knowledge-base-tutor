@@ -171,8 +171,8 @@ def live_output(x, mid, text):
     return event, fields
 
 
-@pytest.mark.parametrize("protocol", ["v1", "v2"])
-def test_playback_after_own_receipt(monkeypatch, protocol):
+@pytest.mark.parametrize(("protocol", "history"), [("v1", 0), ("v2", 0), ("v2", 74)])
+def test_playback_after_own_receipt(monkeypatch, protocol, history):
 
     monkeypatch.setenv("COURSES_LIVE_DIALOGUE", "1")
     x = Session(monkeypatch)
@@ -196,6 +196,25 @@ def test_playback_after_own_receipt(monkeypatch, protocol):
         committed(mid)
         return mid, reply["text"]
 
+    if history:
+        from datetime import UTC, datetime
+
+        from ..companion_client import Companion
+
+        prior = Companion("a", "demo", x.subject, "tutor", None, uid())
+        for i in range(history):
+            prior.write(
+                f"practice-{i}",
+                uid(),
+                "user",
+                "Меня зовут Анна" if i == 0 else f"Practice sentence number {i}.",
+                datetime.now(UTC).isoformat(),
+                end=False,
+            )
+        projection = prior.context("Practice", 4096)
+        assert projection["omitted"] and any(
+            f["field"] == "human.name" for f in projection["facts"]
+        )
     mid, text = send("Я играю на скрипке. Ответь одним словом.")
     if protocol == "v1":
         x.call()
@@ -212,7 +231,10 @@ def test_playback_after_own_receipt(monkeypatch, protocol):
         durations.append(round(1000 * (time.monotonic() - start)))
         assert reply["protected"] and reply["text"] == text
     print("Repeated v2 grants, ms", durations, flush=True)
-    send("Я оговорился, играю на альте, а не на скрипке.")
+    if history:
+        prior.revoke("practice-0")
+    else:
+        send("Я оговорился, играю на альте, а не на скрипке.")
     assert event("speak", seq=12, **fields) == {"status": "stale"}
     assert event("speak", seq=13, **fields) == {"status": "duplicate"}
 

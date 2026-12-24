@@ -69,9 +69,7 @@ def check_snapshot(c, m):
         return reject("scope_mismatch")
     if snap.goals != m["goals"] or snap.criteria != m["criteria"]:
         return reject("criteria_mismatch")
-    key = (snap.current or {}).get("activityId") or c.payload["snapshot"].get(
-        "nextActivityId"
-    )
+    key = (snap.current or {}).get("activityId") or snap.nextActivityId
     if (key and key not in index(m)) or (
         snap.current and not snap.current.get("attemptId")
     ):
@@ -578,7 +576,13 @@ class Native:
         if assisted and a["id"] not in path["excluded"]:
             path["excluded"].append(a["id"])
         activity, due = decide_followup(
-            m, lesson, a, path["excluded"], outcome["credit"], datetime.now(UTC)
+            m,
+            lesson,
+            a,
+            path["excluded"],
+            outcome["credit"],
+            datetime.now(UTC),
+            p.get("completedLessons", ()),
         )
         path.update(revision=row["path_revision"], current=None, activityId=activity)
         path["due"].update(due)

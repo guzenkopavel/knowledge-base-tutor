@@ -20,7 +20,7 @@ def validate_schema(manifest: object) -> list[dict[str, str]]:
 
 def validate(manifest: dict, capabilities=None, revoked=()) -> list[dict[str, str]]:
     """Compile the ordered graph only when every node is usable."""
-    from ..rules import evaluate, reveals_request
+    from ..rules import POLICIES
 
     errors = validate_schema(manifest)
     if errors:
@@ -30,8 +30,9 @@ def validate(manifest: dict, capabilities=None, revoked=()) -> list[dict[str, st
         errors.append({"field": field, "message": message})
 
     required = set(manifest["requiredCapabilities"])
-    available = {"text", "request.v1"} if capabilities is None else set(capabilities)
-    if required - available or {"text", "request.v1"} - required:
+    types = {a["type"] for lesson in manifest["lessons"] for a in lesson["activities"]}
+    available = {"text", *POLICIES} if capabilities is None else set(capabilities)
+    if required - available or {"text", *types} - required or types - POLICIES.keys():
         reject("$.requiredCapabilities", "Проверьте обязательные возможности движка.")
     criteria = manifest["criteria"]
     if criteria.keys() != manifest["goals"].keys():
@@ -43,6 +44,7 @@ def validate(manifest: dict, capabilities=None, revoked=()) -> list[dict[str, st
             reject(field, "Код уже использован.")
         seen[kind].add(value)
 
+    covered = set()
     lessons = manifest["lessons"]
     for i, lesson in enumerate(lessons):
         path = f"$.lessons[{i}]"
@@ -58,7 +60,6 @@ def validate(manifest: dict, capabilities=None, revoked=()) -> list[dict[str, st
         activities = lesson["activities"]
         if len(activities) < 2:
             reject(path + ".activities", "После примера нужен другой вариант.")
-        used_items, used_counts = set(), set()
         for j, activity in enumerate(activities):
             p = f"{path}.activities[{j}]"
             unique("activity", activity["id"], p + ".id")
@@ -66,20 +67,26 @@ def validate(manifest: dict, capabilities=None, revoked=()) -> list[dict[str, st
             if goals - criteria.keys() or goals != set(activities[0]["goals"]):
                 reject(p + ".goals", "Неизвестная цель или неравноценное задание.")
                 continue
-            items, count = activity["rule"]["items"], activity["rule"]["quantity"]
-            kinds = {criteria[g]["kind"] for g in goals}
-            expected = {"polite-request", "quantity"} if count else {"polite-request"}
-            if kinds != expected or len(kinds) != len(goals):
-                reject(p + ".goals", "Цели не соответствуют проверке просьбы.")
-            if used_items.intersection(items) or (count and count in used_counts):
+            covered.update(goals)
+            policy = POLICIES.get(activity["type"])
+            if not policy:
+                reject(p + ".type", "Неизвестный тип задания.")
+                continue
+            if any(
+                criteria[g]["checker"] != activity["type"] for g in goals
+            ) or not policy.criteria(activity, criteria):
+                reject(p + ".goals", "Цели не соответствуют правилам задания.")
+            if not policy.distinct(activity, activities[:j]):
                 reject(
                     p + ".rule",
-                    "Измените предмет и количество в альтернативном задании.",
+                    "Варианты должны проверять цель независимо друг от друга.",
                 )
-            used_items.update(items)
-            used_counts.add(count)
             if (
-                set(evaluate(activity, activity["example"], False, criteria)["credit"])
+                set(
+                    policy.check(activity, activity["example"], False, criteria)[
+                        "credit"
+                    ]
+                )
                 != goals
             ):
                 reject(p + ".example", "Образец не выполняет условия задания.")
@@ -90,11 +97,13 @@ def validate(manifest: dict, capabilities=None, revoked=()) -> list[dict[str, st
                 ("source", source["text"]),
             ):
                 if (
-                    reveals_request(text)
+                    policy.material(activity, field, text, activities)
                     or activity["example"].lower().rstrip("?.!") in text.lower()
                 ):
                     reject(
                         p + "." + field if field != "source" else path + ".source.text",
                         "Образец разрешён только в подсказке.",
                     )
+    if manifest["goals"].keys() - covered:
+        reject("$.goals", "Для каждой цели нужно достижимое задание.")
     return errors

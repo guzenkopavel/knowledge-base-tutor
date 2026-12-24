@@ -29,8 +29,11 @@ class DecisionTest(unittest.TestCase):
 
         db = Mock()
         db.transaction.return_value = nullcontext()
-        db.execute.return_value.fetchall.return_value = [("old", 1, 7, "key")]
         snapshot = {"window": "w", "scope": ("app", "tenant", "student", "agent")}
+        peer = {"window": "new", "sources": [{"id": "s", "revision": 1}]}
+        db.execute.return_value.fetchall.return_value = [
+            ("old", 1, 7, "key", "new", worker._evidence_hash(snapshot, peer))
+        ]
         ack = {
             "claim_id": "old",
             "revision": 2,
@@ -39,11 +42,17 @@ class DecisionTest(unittest.TestCase):
         }
         with (
             patch.object(worker, "_guard"),
+            patch.object(worker, "capture", return_value=peer) as capture,
             patch.object(worker, "submit", side_effect=[TimeoutError(), ack]) as send,
         ):
             with self.assertRaises(TimeoutError):
                 worker._deliver_pending(db, snapshot, "first")
             self.assertEqual(db.execute.call_count, 1)
+            capture.return_value = dict(peer, sources=[])
+            with self.assertRaises(worker.ContactNotAuthorized):
+                worker._deliver_pending(db, snapshot, "revoked")
+            self.assertEqual(send.call_count, 1)
+            capture.return_value = peer
             worker._deliver_pending(db, snapshot, "next")
             self.assertEqual(send.call_args_list[0], send.call_args_list[1])
             self.assertEqual(send.call_args.args[-2:], ("key", "old"))

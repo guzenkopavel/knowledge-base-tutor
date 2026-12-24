@@ -610,6 +610,14 @@ export interface components {
         Progress: {
             goals: components["schemas"]["Goal"][];
             attempts: components["schemas"]["Attempt"][];
+            version?: number;
+            accepted?: {
+                text: string;
+                /** @enum {string} */
+                origin: "typed" | "speech" | "edited";
+                attemptId: string;
+                operationId: string;
+            };
         };
         Review: {
             attemptId: string;

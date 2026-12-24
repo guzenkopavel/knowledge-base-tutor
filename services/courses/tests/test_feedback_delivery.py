@@ -69,6 +69,13 @@ def test_closed_card(assisted):
         PREFIX + p + "/progress", headers={"X-Course-Protocol": "course.v2"}
     ).json()
     assert progress["attempts"][0]["operationId"] == body["operationId"]
+    assert progress["version"] == c.get(p)["version"]
+    assert progress["accepted"] == {
+        "operationId": body["operationId"],
+        "attemptId": body["attemptId"],
+        "text": "Can I have tea, please?",
+        "origin": "typed",
+    }
     keys = [uid(), uid()]
 
     def counts():
@@ -111,6 +118,13 @@ def test_closed_card(assisted):
     )
     c.post(path, body, v["version"], keys[0], status=412)
     assert worker.tick(lesson.apply)
+    assert (
+        "accepted"
+        not in c.c.get(
+            PREFIX + p + "/progress", headers={"X-Course-Protocol": "course.v2"}
+        ).json()
+    )
+    assert c.get(p + "/lesson")["acceptedText"] is None
     c.post(path, body, c.get(p)["version"], status=412)
     with connect() as db:
         db.execute(

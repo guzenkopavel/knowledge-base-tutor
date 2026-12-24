@@ -3,7 +3,7 @@
 from datetime import UTC, datetime
 
 from ..contracts import Failure
-from ..rules import after_review, decide_followup, evaluate
+from ..rules import after_review, decide_followup, evaluate, next_unfinished
 from ..storage import E, J, digest, uid
 
 
@@ -74,6 +74,38 @@ def view(s, e):
     }
 
 
+def accepted_answer(s, e):
+    """Identify the submitted version of this attempt, including typed answers."""
+    if not e.get("attempts") or "learn" not in s.actor.grants:
+        return None
+    a = e["attempts"][-1]
+    if a["state"] not in ("submitted", "confirmed") or not a.get("op"):
+        return None
+    if a["state"] == "submitted":
+        if (
+            e.get("pendingOperation") != a["op"]
+            or (e.get("current") or {}).get("attemptId") != a["attemptId"]
+        ):
+            return None
+    elif e.get("current") or not e.get("feedback") or e.get("pendingOperation"):
+        return None
+    row = s.q(
+        f"""SELECT v.payload->>'text', COALESCE(t.origin,'typed')
+              FROM (SELECT op FROM operations WHERE {E} AND op=%s AND grant_name='learn') o
+              JOIN evidence v USING(op) LEFT JOIN input_turns t USING(op)
+              WHERE v.expires>now() AND v.payload->>'attemptId'=%s AND v.payload ? 'text'""",
+        (*s.u, e["enrollmentId"], a["op"], a["attemptId"]),
+    ).fetchone()
+    if not row:
+        return None
+    return {
+        "text": row[0],
+        "origin": row[1],
+        "attemptId": a["attemptId"],
+        "operationId": a["op"],
+    }
+
+
 def progress(s, e, *, include_operations=False):
     m = s.edition(e["editionId"])
     states = {g: "pending" for g in m["goals"]}
@@ -126,7 +158,12 @@ def progress(s, e, *, include_operations=False):
         {"id": g, "title": title, "state": states[g], "dueAt": e.get("due", {}).get(g)}
         for g, title in m["goals"].items()
     ]
-    return {"goals": goals, "attempts": attempts}
+    result = {"goals": goals, "attempts": attempts}
+    if include_operations:
+        result["version"] = e["version"]
+        if s.accessible(e["editionId"]) and (accepted := accepted_answer(s, e)):
+            result["accepted"] = accepted
+    return result
 
 
 def persist(s, e, a):
@@ -276,8 +313,30 @@ def ack(s, e, op, body, delivery_id):
         a["state"] = "open"
         persist(s, e, a)
     else:
-        issue(s, e, "redelivery")
+        # Retain the requested content through retries, separately from credit.
+        kind = s.q(
+            f"SELECT kind FROM deliveries WHERE {E} AND aid=%s AND delivery=%s",
+            (*s.u, e["enrollmentId"], c["attemptId"], delivery_id),
+        ).fetchone()[0]
+        issue(s, e, kind)
     return _save(s, e, op, "delivery." + body["status"], c["attemptId"])
+
+
+def _completed_lessons(manifest, attempts):
+    # Snapshot the owner's existing credit while the enrollment is locked.
+    # Do not infer success from due dates or pool goals of different answers.
+    index = {
+        task["id"]: (lesson["id"], set(task["goals"]))
+        for lesson in manifest["lessons"]
+        for task in lesson["activities"]
+    }
+    completed = set()
+    for attempt in attempts:
+        if attempt["state"] == "confirmed" and not attempt["assisted"]:
+            lesson_id, goals = index[attempt["activity"]]
+            if set(attempt["result"]["credit"]) == goals:
+                completed.add(lesson_id)
+    return sorted(completed)
 
 
 def submit(s, e, op, body, aid):
@@ -289,6 +348,10 @@ def submit(s, e, op, body, aid):
     if a["state"] != "open" or not c["shown"]:
         raise Failure(409, "active_attempt")
     payload = {"attemptId": aid, "assisted": a["assisted"]}
+    if any(prior["state"] == "invalidated" for prior in e["attempts"]):
+        payload["completedLessons"] = _completed_lessons(
+            s.edition(e["editionId"]), e["attempts"]
+        )
     if body["action"] == "answer":
         text = body["text"].strip()
         if not text:
@@ -359,8 +422,13 @@ def _grade(s, e, lease, result, payload):
     )
     verdict["assistance"] = "example" if a["assisted"] else "none"
     excluded = {x["activity"] for x in e["attempts"] if x["assisted"]}
+    completed = payload.get("completedLessons", ())
+    if "completedLessons" in payload and completed != _completed_lessons(
+        m, e["attempts"]
+    ):
+        raise Failure(409, "requires_review")
     next_id, _ = decide_followup(
-        m, lesson, task, excluded, verdict["credit"], datetime.now(UTC)
+        m, lesson, task, excluded, verdict["credit"], datetime.now(UTC), completed
     )
     if (
         not result.data.get("receipt")
@@ -378,7 +446,10 @@ def _grade(s, e, lease, result, payload):
     e["due"].update(due)
     state = "in_lesson"
     if set(verdict["credit"]) == set(task["goals"]):
-        state = "between_lessons" if next_id else "completed"
+        if next_id:
+            state = "between_lessons"
+        elif next_unfinished(m, lesson, completed) is None:
+            state = "completed"
     reason = {
         "completed": "Пройдены занятия этого маршрута.",
         "between_lessons": "Перенеси навык в новую ситуацию.",

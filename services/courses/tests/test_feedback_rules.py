@@ -88,12 +88,9 @@ def test_retry_and_scope():
         p["kind"] != "next"
         for p in render_feedback(manifest, attempt("A04"), [], None, "ru")
     )
-    assert (
-        len(
-            render_feedback(dict(manifest, edition="2"), attempt("A02"), [], None, "ru")
-        )
-        == 1
-    )
+    assert render_feedback(
+        dict(manifest, course="renamed", edition="2"), attempt("A02"), [], None, "ru"
+    ) == render_feedback(manifest, attempt("A02"), [], None, "ru")
     with pytest.raises(ValueError):
         render_feedback(
             manifest, dict(attempt("A02"), state="submitted"), [], None, "ru"

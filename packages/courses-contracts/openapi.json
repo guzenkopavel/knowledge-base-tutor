@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Persea Courses",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "servers": [
     {
@@ -2691,6 +2691,39 @@
             "items": {
               "$ref": "#/components/schemas/Attempt"
             }
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "accepted": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "origin": {
+                "type": "string",
+                "enum": [
+                  "typed",
+                  "speech",
+                  "edited"
+                ]
+              },
+              "attemptId": {
+                "type": "string"
+              },
+              "operationId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text",
+              "origin",
+              "attemptId",
+              "operationId"
+            ]
           }
         },
         "required": [

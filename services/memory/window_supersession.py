@@ -1,6 +1,8 @@
 """Reconcile explicit corrections after a window's last accepted extraction."""
 
+import json
 from collections import defaultdict
+from hashlib import sha256
 
 from services.memory.profile_extraction_windows import capture
 from services.memory.profile_mutation_client import (
@@ -45,15 +47,27 @@ def _guard(db, snapshot, lease):
         raise ContactNotAuthorized()
 
 
+def _evidence_hash(snapshot, peer):
+    return sha256(
+        json.dumps([snapshot, peer], sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
+
+
 def _deliver_pending(db, snapshot, lease):
     window = snapshot["window"]
-    for prior, revision, version, key in db.execute(
-        """SELECT prior_id,prior_revision,owner_version,owner_key
+    for prior, revision, version, key, peer_id, evidence in db.execute(
+        """SELECT prior_id,prior_revision,owner_version,owner_key,peer_window,evidence_hash
       FROM memory_window_supersessions WHERE window_id=%s AND NOT completed ORDER BY owner_version""",
         (window,),
     ).fetchall():
         with db.transaction():
             _guard(db, snapshot, lease)
+            if (
+                not peer_id
+                or not evidence
+                or _evidence_hash(snapshot, capture(db, peer_id)) != evidence
+            ):
+                raise ContactNotAuthorized()
         receipt = submit(
             *snapshot["scope"][:3],
             {
@@ -212,9 +226,17 @@ def _reconcile_one(db, snapshot, lease, engine, fields):
                 raise ContactNotAuthorized()
             db.execute(
                 """INSERT INTO memory_window_supersessions
-                (window_id,prior_id,newer_id,prior_revision,owner_version,owner_key)
-                VALUES(%s,%s,%s,1,%s,%s) ON CONFLICT(window_id,prior_id) DO NOTHING""",
-                (window, old, new, version, new_id("supersede")),
+                (window_id,prior_id,newer_id,prior_revision,owner_version,owner_key,peer_window,evidence_hash)
+                VALUES(%s,%s,%s,1,%s,%s,%s,%s) ON CONFLICT(window_id,prior_id) DO NOTHING""",
+                (
+                    window,
+                    old,
+                    new,
+                    version,
+                    new_id("supersede"),
+                    previous["window"],
+                    _evidence_hash(snapshot, previous),
+                ),
             )
         _deliver_pending(db, snapshot, lease)
         # Re-read the owner version before any further change.

@@ -44,7 +44,7 @@ def operation(op):
 
 
 def reconcile(op):
-    # A parked step may be looked up again, never reset to its first delivery.
+    # Restore scheduling only. The durable dispatch marker is never reset.
     with connect() as db:
         return (
             db.execute(

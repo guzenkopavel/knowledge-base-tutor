@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Memory v1 — персональный или ролевой учебный контекст
-  version: 1.1.0
+  version: 1.2.0
 servers:
   - url: /v1
 paths:
@@ -38,12 +38,14 @@ paths:
                   description: >
                     Повторная проверка после собственной полной доставки. Нужны прежний действующий
                     пакет и ровно три последующих события его сессии (ответ преподавателя,
-                    подтверждение и конец хода). Снова проверяются права, разрешена только полная
-                    проекция без ранжирования. Клиент сверяет основания за вычетом доставки и
-                    проверяет новый packet_id через turn-inputs перед выдачей.
+                    подтверждение и конец хода). В режиме proof_only сверяются исходные
+                    источники, доступ и версия профиля, без выдачи истории. Обязательна
+                    обратная ссылка renewed_from. Обычный режим требует полной проекции.
+                    Клиент проверяет новый packet_id через turn-inputs перед выдачей.
                   required: [packet_id, source_id]
                   properties:
                     packet_id: {type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$'}
+                    proof_only: {type: boolean, default: false}
                     source_id: {type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$'}
             example: {query: "Что ты обещал?", tokens: 1024}
       responses:
@@ -80,6 +82,7 @@ components:
       properties:
         packet_id: {type: string}
         omitted: {type: boolean}
+        renewed_from: {type: string}
         disputed:
           type: array
           items: {type: string}

@@ -69,8 +69,7 @@ def snapshot(s, e):
         "results": results,
         "due": e["due"],
     }
-    Snapshot.model_validate(snap)
-    return snap
+    return Snapshot.model_validate(snap).model_dump(mode="json")
 
 
 def public(t):
@@ -179,6 +178,19 @@ def move(s, _, op, body, tid, expected):
         (eid, e["generation"], op),
     )
     if action == "rollback":
+        # A transient staging failure leaves the reverse transfer fenced. The
+        # same target, generation and action keys must be reused on recovery.
+        if (
+            t.get("undo")
+            and t["state"] == "blocked"
+            and t.get("diff") == ["adapter_unavailable"]
+        ):
+            if not fresh(s, e, t) or e["generation"] != t["snapshot"]["generation"]:
+                raise Failure(412, "stale_version")
+            for field in ("lease", "until", "replacement"):
+                t.pop(field, None)
+            t["diff"] = ["writes_frozen"]
+            return save(s, t, "requested")
         if t["state"] != "committed" or t["newGeneration"] != e["generation"]:
             raise Failure(409, "unavailable")
         return begin(s, e, op, t["source"], tid)

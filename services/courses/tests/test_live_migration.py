@@ -53,6 +53,9 @@ def test_live_upgrade(tmp_path, monkeypatch):
             INSERT INTO enrollments VALUES ('a','t','s','e','ed',1,1,'{}');
             INSERT INTO attempts VALUES ('a','t','s','e','att','activity','confirmed','{}');
             INSERT INTO operations VALUES ('op','a','t','s','key','fp','learn',1,'e',1,1,'confirmed','{}');
+            INSERT INTO operations VALUES ('before','a','t','s','k1','fp','learn',1,'e',1,1,'accepted','{}');
+            INSERT INTO operations VALUES ('after','a','t','s','k2','fp','learn',1,'e',1,1,'reconciling','{}');
+            INSERT INTO outbox(op,action,tries) VALUES ('before','evaluate',1),('after','evaluate',1);
             INSERT INTO verdicts VALUES ('a','t','s','e','att',1,'op','{}');
             INSERT INTO lesson_sessions(app_id,tenant_id,subject_id,eid,lesson_id,role_ref,scope_rev,scene_id)
             VALUES ('a','t','s','e','lesson','role','r','scene');
@@ -61,6 +64,10 @@ def test_live_upgrade(tmp_path, monkeypatch):
         migrate(db, "courses")
         migrate(db, "courses")
         assert clean == shape(db)
+        assert dict(db.execute("SELECT op,dispatch_started FROM outbox")) == {
+            "before": False,
+            "after": True,
+        }
         assert db.execute("SELECT protocol FROM call_grants").fetchone() == (
             "course.v1",
         )

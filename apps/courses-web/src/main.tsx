@@ -15,7 +15,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import { CoursesError, checkCapabilities, type DTO, type Mutation } from '@persea/courses-contracts'
-import { api, message, send, verifySession, wait } from './flow'
+import { api, message, readLessonState, send, verifySession, wait } from './flow'
 import { Practice } from './Practice'
 import { lessonApi, waitOperation } from './lesson-api'
 import { delayed, LiveSession } from './live-session'
@@ -126,7 +126,7 @@ function App() {
     try {
       if (receipt?.attemptId && ['accepted', 'processing'].includes(receipt.state)) checking()
       while (!signal.aborted) {
-        const [next, progress] = await Promise.all([api.enrollment(id), api.progress(id, 'course.v2')])
+        const { next, progress } = await readLessonState(api, id, signal)
         await verify(s)
         if (signal.aborted) return
         update(next, progress)
@@ -364,10 +364,8 @@ function App() {
   }
 
   const goalTitle = (id: string) => progress?.goals.find((g) => g.id === id)?.title ?? id
-  const finalAnswer = progress?.attempts
-    .slice()
-    .reverse()
-    .find((a) => a.answer && a.state === 'confirmed')?.answer
+  const latest = progress?.attempts.at(-1)
+  const finalAnswer = latest?.state === 'confirmed' ? latest.answer : undefined
   const courseTitle = catalog.find((c) => c.editionId === view?.editionId)?.title
   const feedback = (r: DTO['Result']) => (
     <div className="feedback">
@@ -628,6 +626,7 @@ function App() {
                     canWait.current = !!caps?.wait
                     setHasFeedback(!!caps?.feedback && caps.protocols.includes('course.v2'))
                   }}
+                  accepted={progress?.version === view.version ? progress.accepted : undefined}
                   attempt={!current && view.feedback ? progress?.attempts.at(-1) : undefined}
                   session={session}
                   view={view}

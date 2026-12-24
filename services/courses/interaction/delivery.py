@@ -13,8 +13,6 @@ from .dispatch import contact, enqueue, pump, unseal
 
 def basis(packet, own=None):
     """Canonical evidence before our own display event. Never hash just text."""
-    if packet.get("omitted"):
-        return None
     groups = {}
     found = False
     for group in ("history", "facts", "commitments"):
@@ -82,11 +80,21 @@ def _check_packet(client, m, content, receipt, *, released=None):
         fresh = client.context(
             "Check delivery",
             4096,
-            recheck={"packet_id": m["packet_id"], "source_id": receipt[0]["id"]},
+            recheck={
+                "packet_id": m["packet_id"],
+                "source_id": receipt[0]["id"],
+                **({"proof_only": True} if content.get("frozen_projection") else {}),
+            },
         )
-        if basis(fresh, {k: receipt[0][k] for k in ("id", "rev")}) != content[
-            "basis"
-        ] or not client.valid(fresh["packet_id"]):
+        if content.get("frozen_projection"):
+            matches = fresh.get("renewed_from") == m["packet_id"]
+        else:
+            matches = (
+                not fresh.get("omitted")
+                and basis(fresh, {k: receipt[0][k] for k in ("id", "rev")})
+                == content["basis"]
+            )
+        if not matches or not client.valid(fresh["packet_id"]):
             raise Failure(412, "stale_version")
     except CompanionError:
         raise Failure(412, "stale_version") from None
@@ -160,7 +168,9 @@ def protected_grant(s, e, l, g, event, kind):
         raise Failure(412, "stale_version") from None
 
     if os.getenv("COURSES_TIMINGS") == "1":
-        print("course authority ms", round((time.monotonic() - before) * 1000), flush=True)
+        print(
+            "course authority ms", round((time.monotonic() - before) * 1000), flush=True
+        )
     binding = s.q(
         """SELECT app_id,tenant_id,subject_id,revision FROM sessions
         WHERE session_hash=%s AND expires>clock_timestamp() FOR SHARE""",
@@ -293,9 +303,15 @@ def deliver(s, e, l, event, kind, g, *, checked=False):
         text = " ".join(part["text"] for part in feedback["parts_json"])
         rev = feedback["content_rev"]
     elif c.get("deliveryId") == did:
-        # hint is persisted by Core before this text can leave Courses.
-        text = c.get("hint") if c.get("assistance") == "example" else None
-        text = text or c.get("explanation") or c["cue"]
+        # Assistance is sticky for grading. The delivery selects what to say.
+        delivery = s.q(
+            f"SELECT kind FROM deliveries WHERE {E} AND aid=%s AND delivery=%s AND digest=%s",
+            (*key(s, e), c["attemptId"], did, c["digest"]),
+        ).fetchone()
+        if not delivery:
+            raise Failure(412, "stale_version")
+        field = {"hint": "hint", "explain": "explanation"}.get(delivery[0], "cue")
+        text = c[field]
         rev = c["digest"]
     else:
         m = load_message(s, e, l, did, g["session_hash"], validate=not checked)

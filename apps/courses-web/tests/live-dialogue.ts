@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { chromium } from 'playwright'
 import { learner, verifyBinding, microphone } from './live-fixtures.ts'
+import { dialogueProbe } from './live-content.ts'
 import { locate, type Trace } from './live-timing.ts'
 
 const {
@@ -21,7 +22,8 @@ assert(kind === 'personal' || kind === 'role' || kind === 'interrupt')
 assert(kind === 'interrupt' ? ['early', 'middle', 'late', 'before'].includes(phase || '') : !phase)
 assert(engine === 'reference' || engine === 'deeptutor')
 assert(process.env.COURSES_MV_TEST === '1' && url === 'http://127.0.0.1:' + port)
-assert(new URL(process.env.COURSES_DSN || '').port === String(port - 1))
+const dbPort = process.env.LIVE_REVIEW_DB === '1' ? (version === 'base' ? 19359 : 19369) : port - 1
+assert(new URL(process.env.COURSES_DSN || '').port === String(dbPort))
 declare global {
   interface Window {
     configureStimulus: (options: { pcm: string; offset: number }) => Promise<void>
@@ -33,7 +35,7 @@ assert(Number.isInteger(first) && first >= 1 && Number.isInteger(count) && count
 
 async function measure(run: number) {
   const hotel = run % 2 === 0
-  const token = learner()
+  const probe = dialogueProbe(kind === "personal", hotel)
   const dir = mkdtempSync(join(tmpdir(), 'live-dialogue-'))
   let correlation: number | undefined, httpFailure: number | undefined
   let enrollment: string | undefined,
@@ -42,6 +44,7 @@ async function measure(run: number) {
   let browser, page
   let mic: ReturnType<typeof microphone> | undefined
   try {
+    const token = learner(kind === "personal" ? probe.setup : [])
     const args = ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']
     if (phase) {
       mic = microphone(dir, hotel, 0, 'Wait, please, I need a moment.')
@@ -104,15 +107,16 @@ async function measure(run: number) {
         await tab.locator('[data-testid=auto-speak][aria-pressed=true]').waitFor()
       }
       await tab.waitForTimeout(2500)
-      await field.fill('Greet me in English with a short sentence starting with Hello.')
-      await tab.evaluate((k) => window.armTrace(k), kind)
+      await field.fill(probe.question)
+      await tab.evaluate(([k, expected]) => window.armTrace(k, expected), [kind, probe.pattern])
       const posted = tab.waitForResponse((r) => r.url().endsWith('/messages'))
       await click('Отправить')
       const response = await posted
       if (!response.ok()) httpFailure = response.status()
       assert(response.ok())
       stage = 'reply'
-      await tab.locator('.dialogue p:last-child').waitFor()
+      const { messageId } = await response.json()
+      await tab.locator('#reply-' + messageId).waitFor()
       if (version === 'base') await click('Озвучить')
       stage = 'output'
       await tab.waitForFunction(

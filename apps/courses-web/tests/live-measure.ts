@@ -15,7 +15,7 @@ import { reference, summarize, type Trace } from './live-timing.ts'
 declare global {
   interface Window {
     liveTrace: Trace
-    armTrace: (kind?: string) => void
+    armTrace: (kind?: string, pattern?: string) => void
   }
 }
 const { LIVE_VERSION: version, COURSES_ENGINE: engine, LIVE_MODE: mode } = process.env

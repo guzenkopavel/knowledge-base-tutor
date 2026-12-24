@@ -105,6 +105,10 @@ def test_versions_and_revocation(monkeypatch):
     v = ack(first, path)
     m["edition"] = "2"
     m["lessons"][0]["source"].update(version="2", text="Hot drinks and water.")
+    assert author.post("/previews", {"manifest": m}, status=422)["field"].endswith(
+        ".source.text"
+    )
+    m["lessons"][0]["source"]["text"] = "Our menu: tea, water and coffee."
     new_id = author.publish(m)
     assert new_id != eid and first.get(path) == v
     path2 = enroll(second, m)
@@ -135,6 +139,8 @@ def test_versions_and_revocation(monkeypatch):
 def test_new_subjects_and_codes(monkeypatch):
     tokens = guard(monkeypatch)
     m = course()
+    monkeypatch.setenv("COURSES_LIVE_DIALOGUE", "1")
+    m["edition"] = "2"
     m["title"] = "На рынке"
     m["goals"] = {"purchase": "Вежливо попросить фрукт"}
     m["criteria"] = {"purchase": m["criteria"]["polite-request"]}
@@ -180,6 +186,23 @@ def test_new_subjects_and_codes(monkeypatch):
     ack(c, path)
     final = answer(c, path, "May I get a pear, please?")
     assert final["state"] == "completed" and final["feedback"]["credit"] == ["purchase"]
+    last = c.c.get(
+        PREFIX + path + "/progress", headers={"X-Course-Protocol": "course.v2"}
+    ).json()["attempts"][-1]
+    session = c.get(path + "/lesson")
+    report = c.post(
+        path + "/lesson/feedback-deliveries",
+        {
+            "attemptId": last["attemptId"],
+            "operationId": last["operationId"],
+            "locale": "ru",
+            "scopeRev": session["scopeRev"],
+            "generation": session["generation"],
+        },
+        final["version"],
+    )
+    assert [part["kind"] for part in report["parts"]] == ["achievement", "completion"]
+    assert "предмет" in report["parts"][0]["text"]
 
 
 def test_foreign_resources_and_logout(monkeypatch):

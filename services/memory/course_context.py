@@ -6,6 +6,8 @@ from datetime import timedelta
 
 import requests
 
+from services.common.course_units import unit_id, unit_tag
+from services.memory.course_candidates import select
 from services.memory.engine_queue import _opaque
 from services.memory.events import MemoryDisabled, StaleContext
 from services.memory.hindsight import Hindsight
@@ -34,7 +36,7 @@ SELECT s.service_id,s.current_rev,r.event,s.session_id,s.turn_id
    (g.app_id,g.tenant_id,g.user_id,g.persona_id,g.principal,g.scene_key,g.branch,g.channel,g.audience,g.role,g.speaker)=
    (s.app_id,s.tenant_id,s.user_id,s.persona_id,s.principal,s.scene_key,s.branch,m.channel,m.audience,r.event->'meta'->>'role',r.event->'meta'->>'speaker')
  WHERE (s.app_id,s.tenant_id,s.user_id,s.persona_id,s.principal,s.scene_key,s.branch,m.channel,m.audience)=(%s,%s,%s,%s,%s,%s,%s,%s,'private')
-   AND s.revoked_at IS NULL AND s.source_kind='event' AND r.event->'meta'->>'origin'='conversation'
+   AND s.service_id=ANY(%s::text[]) AND s.revoked_at IS NULL AND s.source_kind='event' AND r.event->'meta'->>'origin'='conversation'
    AND r.event->'data'->>'kind' IN ('message','delivery')
    AND NOT EXISTS (SELECT 1 FROM memory_source_redactions x WHERE x.source_id=s.service_id)
    AND NOT EXISTS (SELECT 1 FROM memory_record_basis b JOIN memory_records v USING(record_id)
@@ -105,6 +107,73 @@ def _facts(text):
             yield "learning.format", match.group()
 
 
+_WITHDRAW = re.compile(
+    r"\b(?:я\s+)?больше не играю на ([\w-]+)|\bi (?:no longer play|do not play|don't play) (?:the )?([\w-]+)\b",
+    re.IGNORECASE,
+)
+
+
+def _statements(text):
+    # Apply change markers only within the assertion they qualify. Check the
+    # complete message first for attribution so splitting cannot detach a quote.
+    if (
+        _THIRD_PARTY.search(text)
+        or _REPORTED_SPEECH.search(text)
+        or re.search(
+            r'[?«»“”"]|\b(?:если|возможно|например|допустим|представим|роль|герой|if|maybe|imagine|pretend|might)\b',
+            text,
+            re.IGNORECASE,
+        )
+    ):
+        return
+    correction = False
+    for clause in re.split(
+        r"[.!;\n]+|,\s+(?=(?:теперь|вместо|actually|instead)\b)",
+        text,
+        flags=re.IGNORECASE,
+    ):
+        clause = clause.strip()
+        if not clause:
+            continue
+        if re.fullmatch(
+            r"(?:я )?(?:оговорился|оговорилась|ошибся|ошиблась)|i (?:misspoke|was mistaken)|correction",
+            clause,
+            re.IGNORECASE,
+        ):
+            correction = True
+            continue
+        withdrawal = _WITHDRAW.fullmatch(clause)
+        if withdrawal:
+            correction = False
+            yield (
+                "music.instrument",
+                next(x for x in withdrawal.groups() if x),
+                "remove",
+            )
+            continue
+        mode = (
+            "add"
+            if _INTEREST.search(clause)
+            else "replace"
+            if correction or _CHANGE.search(clause)
+            else "assert"
+        )
+        correction = False
+        for field, value in _facts(clause):
+            # A named correction replaces that value only. Other instruments
+            # were never retracted even if the new one is requested "instead".
+            rejected = re.search(
+                r",\s*(?:а не(?: на)?|not(?: the)?)\s+([\w-]+)\s*$",
+                clause,
+                re.IGNORECASE,
+            )
+            if field == "music.instrument" and rejected and mode == "replace":
+                yield field, rejected[1], "remove"
+                yield field, value, "add"
+            else:
+                yield field, value, mode
+
+
 def project(rows, scene, documents, bank_parts, profile, budget, query):
     deliveries = {}
     for source, rev, event, sid, turn in rows:
@@ -115,6 +184,7 @@ def project(rows, scene, documents, bank_parts, profile, budget, query):
             if key not in deliveries or deliveries[key][0] < data["prefix_chars"]:
                 deliveries[key] = (data["prefix_chars"], {"id": source, "rev": rev})
     facts, history, commitments, units = {}, [], [], set()
+    promised_units = {}
     changed, seen, disputed = set(), set(), set()
     for source, rev, event, sid, turn in rows:
         data, meta = event["data"], event["meta"]
@@ -132,13 +202,16 @@ def project(rows, scene, documents, bank_parts, profile, budget, query):
                 msg["partial"] = True
             elif not scene:
                 key = meta["event_id"]
-                if key.startswith("unit.") and commitments:
+                if key.startswith("unit."):
                     unit = key.split(".")[1]
-                    current = commitments[-1]
-                    if unit not in units and current["fulfilled"] < current["promised"]:
-                        units.add(unit)
-                        current["fulfilled"] += 1
-                        current["evidence"].append({"source": ref, "delivery": receipt})
+                    # Never move a delivered example to the nearest surviving
+                    # promise after retraction, reordering or revision.
+                    if unit in units or unit not in promised_units:
+                        continue
+                    current = promised_units[unit]
+                    units.add(unit)
+                    current["fulfilled"] += 1
+                    current["evidence"].append({"source": ref, "delivery": receipt})
                 elif _PROMISE.search(text) and not re.search(
                     r'\b(?:не|возможно|not|maybe|if)\b|[?«»“”"]', text, re.IGNORECASE
                 ):
@@ -156,22 +229,28 @@ def project(rows, scene, documents, bank_parts, profile, budget, query):
                                 "evidence": [],
                             }
                         )
+                        for ordinal in range(1, _NUM[match[1]] + 1):
+                            promised_units[unit_tag(unit_id(source, rev, ordinal))] = (
+                                commitments[-1]
+                            )
                         continue
         elif meta["role"] == "user":
             if not scene:
-                extracted = list(_facts(text))
-                for field, value in extracted:
+                extracted = list(_statements(text))
+                for field, value, mode in extracted:
                     seen.add(field)
                     before = facts.setdefault(field, {})
-                    if _CHANGE.search(text):
+                    if mode == "remove":
+                        before.pop(value.lower(), None)
+                        if len(before) < 2:
+                            disputed.discard(field)
+                        changed.add(field)
+                        continue
+                    if mode == "replace":
                         changed.add(field)
                         before.clear()
                         disputed.discard(field)
-                    elif (
-                        before
-                        and value.lower() not in before
-                        and not _INTEREST.search(text)
-                    ):
+                    elif before and value.lower() not in before and mode != "add":
                         disputed.add(field)
                     before[value.lower()] = {
                         "field": field,
@@ -277,6 +356,46 @@ def _check_own_delivery(db, identity, sid, scope, stamp, fingerprint, recheck, n
         raise StaleContext()
 
 
+def _buckets(event):
+    meta, text = event["meta"], event["data"]["text"]
+    if meta["role"] == "user":
+        yield from (field for field, _, _ in _statements(text))
+    elif meta["role"] == "agent":
+        if _PROMISE.search(text):
+            yield "promise"
+        if meta["event_id"].startswith("unit."):
+            yield "unit"
+
+
+def _verify_projection(db, contact, old, profile):
+    # The previous selection is frozen. Never re-rank truncated history to
+    # authorize audio. Only a complete course manifest qualifies for renewal.
+    row = db.execute(
+        """SELECT profile_version,profile_dictionary,profile_value_hash
+             FROM memory_context_packets WHERE packet_id=%s AND course_evidence
+             AND source_manifest_complete FOR SHARE""",
+        (old,),
+    ).fetchone()
+    current = (
+        (profile.version, profile.dictionary, profile.value_hash)
+        if profile
+        else (None, None, None)
+    )
+    if not row or tuple(row) != current:
+        raise StaleContext()
+    refs = [
+        r[0]
+        for r in db.execute(
+            "SELECT source_id FROM memory_context_packet_sources WHERE packet_id=%s",
+            (old,),
+        )
+    ]
+    rows = db.execute(_SQL, (*contact, refs)).fetchall()
+    if {r[0] for r in rows} != set(refs):
+        raise StaleContext()
+    return rows
+
+
 def course_context(db, identity, sid, query, tokens, recheck=None):
     body = {"purpose": "direct_answer", "turn_id": "course", "query": query}
 
@@ -335,16 +454,29 @@ def course_context(db, identity, sid, query, tokens, recheck=None):
             profile.scope != scope or profile.stamp != tuple(stamp.values())
         ):
             raise StaleContext()
-        rows = db.execute(_SQL, scope + (identity.principal, *session[5:8])).fetchall()
-        packet = project(
-            rows, session[5], documents, bank_parts, profile, tokens - 55, query
-        )
+        contact = scope + (identity.principal, *session[5:8])
         pid = new_id("pkt")
         now = db.execute("SELECT clock_timestamp()").fetchone()[0]
         if recheck:
-            if packet["omitted"]:
-                raise StaleContext()
             _check_own_delivery(db, identity, sid, scope, stamp, fp, recheck, now)
+        if recheck and recheck.get("proof_only"):
+            rows = _verify_projection(db, contact, recheck["packet_id"], profile)
+            packet = {
+                "facts": [],
+                "history": [],
+                "commitments": [],
+                "disputed": [],
+                "omitted": True,
+                "renewed_from": recheck["packet_id"],
+            }
+        else:
+            ids = select(db, contact, bank_parts, version, documents, _buckets)
+            rows = db.execute(_SQL, (*contact, ids)).fetchall()
+            packet = project(
+                rows, session[5], documents, bank_parts, profile, tokens - 55, query
+            )
+            if recheck and packet["omitted"]:
+                raise StaleContext()
         expiry = now + timedelta(seconds=90)
         blocks = [
             {"area": "relation", "evidence": [{"ref": {"id": row[0]}} for row in rows]}
@@ -362,5 +494,9 @@ def course_context(db, identity, sid, query, tokens, recheck=None):
             min(expiry, profile.expires) if profile else expiry,
             blocks,
             profile=profile,
+        )
+        db.execute(
+            "UPDATE memory_context_packets SET course_evidence=true WHERE packet_id=%s",
+            (pid,),
         )
         return packet | {"packet_id": pid, "coverage": {"semantic": status}}

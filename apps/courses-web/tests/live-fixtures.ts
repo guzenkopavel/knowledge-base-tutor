@@ -5,7 +5,9 @@ import { reference } from './live-timing.ts'
 
 const root = fileURLToPath(new URL('../../../', import.meta.url))
 
-export const learner = () =>
+// Seed only user turns, via the owner API in a separate personal session.
+// Neither measured version receives an expected answer or previous model reply.
+export const learner = (context: string[] = []) =>
   execFileSync(
     '.venv/bin/python',
     [
@@ -13,13 +15,21 @@ export const learner = () =>
       `
 from services.courses.http.auth import hashed
 from services.courses.storage import connect, uid
-import secrets
+import json, secrets, sys
+subject = uid()
+turns = json.load(sys.stdin)
+if turns:
+ from datetime import datetime, UTC
+ from services.courses.companion_client import Companion
+ contact = Companion("a", "demo", subject, "tutor", None, uid())
+ for text in turns:
+  contact.write(uid(), uid(), "user", text, datetime.now(UTC).isoformat())
 token = secrets.token_urlsafe(32)
 with connect() as db:
- db.execute("INSERT INTO accounts(app_id,tenant_id,subject_id,grants,login_hash) VALUES ('a','demo',%s,%s,%s)",(uid(),["learn","review","transfer"],hashed(token)))
+ db.execute("INSERT INTO accounts(app_id,tenant_id,subject_id,grants,login_hash) VALUES ('a','demo',%s,%s,%s)",(subject,["learn","review","transfer"],hashed(token)))
 print(token)`,
     ],
-    { cwd: root, encoding: 'utf8' },
+    { cwd: root, encoding: 'utf8', input: JSON.stringify(context), stdio: 'pipe' },
   ).trim()
 
 export function verifyBinding(enrollmentId: string) {

@@ -117,9 +117,7 @@ class ReferenceAdapter:
         if snap.criteria != manifest["criteria"] or snap.goals != manifest["goals"]:
             return _reject("criteria_mismatch")
         current = snap.current
-        activity = (current or {}).get("activityId") or c.payload["snapshot"].get(
-            "nextActivityId"
-        )
+        activity = (current or {}).get("activityId") or snap.nextActivityId
         if (activity and activity not in _index(manifest)) or (
             current and not current.get("attemptId")
         ):
@@ -286,6 +284,7 @@ class ReferenceAdapter:
             path["excluded"],
             outcome["credit"],
             datetime.now(UTC),
+            p.get("completedLessons", ()),
         )
         path.update(activityId=activity, current=None)
         path["due"].update(due)

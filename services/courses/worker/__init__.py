@@ -90,11 +90,15 @@ def dispatch(l, registry=engine):
             f"SELECT adapter FROM bindings WHERE {E} AND generation=%s AND active",
             (*l.owner, l.eid, e["generation"]),
         ).fetchone()[0]
-        if l.tries > 1:
+        # checked() holds the operation and current lease until this TX commits.
+        # Claiming a lease alone is not evidence of possible external execution.
+        lookup = db.execute(
+            "SELECT dispatch_started FROM outbox WHERE op=%s", (l.op,)
+        ).fetchone()[0]
+        if lookup:
             payload = dict(payload, originalAction=l.action)
-        cmd = command(
-            l.owner, e, l.op, "reconcile" if l.tries > 1 else l.action, payload
-        )
+        cmd = command(l.owner, e, l.op, "reconcile" if lookup else l.action, payload)
+        db.execute("UPDATE outbox SET dispatch_started=true WHERE op=%s", (l.op,))
         db.execute("UPDATE operations SET state='processing' WHERE op=%s", (l.op,))
         notify(db, l.op)
     return registry(route).execute(cmd)

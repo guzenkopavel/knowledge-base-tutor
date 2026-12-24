@@ -32,7 +32,7 @@ class Command(BaseModel, frozen=True):
     payload by action:
       validateEdition/bindEnrollment: manifest
       prepareTask: activity, attemptId
-      evaluate/skip: attemptId, assisted, text (evaluate only)
+      evaluate/skip: attemptId, assisted, text (evaluate only), completedLessons (after a review)
       readOutcome/reconcile: originalAction, original payload fields
       invalidate: attemptId, reason
       validateImport/restore/verify: snapshot, manifest
@@ -73,6 +73,11 @@ class Snapshot(BaseModel):
     schemaVersion: Literal["1"]
     enrollmentId: Id
     edition: Id
+    editionId: Id
+    manifestDigest: Id
+    nextActivityId: Id | None
+    lessonId: Id | None
+    paused: bool
     generation: int = Field(ge=1)
     lastSeq: int = Field(ge=0)
     stage: Id

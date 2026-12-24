@@ -8,6 +8,8 @@ from pathlib import Path
 
 import httpx
 
+from services.common.course_units import unit_tag
+
 
 @lru_cache(maxsize=1)
 def _transport():
@@ -197,7 +199,7 @@ class Companion:
                 if not complete:
                     event_id = "fragment." + sid
                 elif unit_id:
-                    event_id = "unit." + _id(unit_id)[:32] + "." + sid[:48]
+                    event_id = "unit." + unit_tag(unit_id) + "." + sid[:48]
             meta = {
                 "event_id": event_id,
                 "source_id": sid,

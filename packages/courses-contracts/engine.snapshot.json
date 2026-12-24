@@ -21,6 +21,48 @@
       "title": "Edition",
       "type": "string"
     },
+    "editionId": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Editionid",
+      "type": "string"
+    },
+    "manifestDigest": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Manifestdigest",
+      "type": "string"
+    },
+    "nextActivityId": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Nextactivityid"
+    },
+    "lessonId": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Lessonid"
+    },
+    "paused": {
+      "title": "Paused",
+      "type": "boolean"
+    },
     "generation": {
       "minimum": 1,
       "title": "Generation",
@@ -114,6 +156,11 @@
     "schemaVersion",
     "enrollmentId",
     "edition",
+    "editionId",
+    "manifestDigest",
+    "nextActivityId",
+    "lessonId",
+    "paused",
     "generation",
     "lastSeq",
     "stage",

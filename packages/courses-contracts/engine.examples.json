@@ -53,6 +53,11 @@
       }
     ],
     "results": [],
-    "due": {}
+    "due": {},
+    "editionId": "ed-1",
+    "manifestDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "lessonId": "cafe",
+    "nextActivityId": "cafe.order",
+    "paused": false
   }
 }

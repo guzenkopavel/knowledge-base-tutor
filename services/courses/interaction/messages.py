@@ -10,6 +10,8 @@ from functools import lru_cache
 import httpx
 from dotenv import dotenv_values
 
+from services.common.course_units import unit_id
+
 from ..companion_client import CompanionError
 from ..contracts import Failure
 from ..http.auth import hashed, require, resolve
@@ -215,7 +217,9 @@ Preserve necessary detail for explanations, commitments, examples and repeats.""
         repeat = obj["kind"] == "repeat" or answer.casefold() in prior
         index = current["fulfilled"] + (not repeat)
         if index and index <= current["promised"]:
-            unit = digest([current["id"], index])
+            unit = unit_id(
+                current["id"], current.get("source", {}).get("rev", 1), index
+            )
     return answer, unit
 
 
@@ -413,6 +417,7 @@ def send(s, eid, token, body, expected, request_key):
                     "text": answer,
                     "version": expected,
                     "basis": basis(packet) if packet else None,
+                    "frozen_projection": bool(packet),
                     "memory_ref": client.check_reference() if packet else None,
                 },
             ),

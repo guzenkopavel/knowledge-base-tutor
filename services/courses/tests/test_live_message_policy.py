@@ -10,10 +10,14 @@ from ..rules.feedback import scene_instruction
 
 
 def test_scope_instruction():
-    manifest = {"course": "english-foundations", "edition": "1"}
+    from .client import fixture
+
+    manifest = fixture()
     assert "barista" in scene_instruction(manifest, "cafe", "Cafe")
     assert "receptionist" in scene_instruction(manifest, "hotel", "Hotel")
-    assert scene_instruction(dict(manifest, edition="2"), "hotel", "Custom") == "Custom"
+    assert "receptionist" in scene_instruction(
+        dict(manifest, edition="2"), "hotel", "Custom"
+    )
 
 
 @pytest.mark.parametrize("ambiguous_again", [False, True])

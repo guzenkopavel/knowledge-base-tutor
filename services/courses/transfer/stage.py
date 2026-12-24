@@ -55,6 +55,10 @@ def check(condition, reason):
 
 def compare(owner, t, e, m, registry=engine):
     snap = t.get("prior", t["snapshot"])
+    check(
+        snap["editionId"] == e["editionId"] and snap["manifestDigest"] == digest(m),
+        "edition_mismatch",
+    )
     current = snap["current"]
 
     def call(target, action, **payload):
@@ -71,6 +75,8 @@ def compare(owner, t, e, m, registry=engine):
         result = registry(t["target" if target else "source"]).execute(
             command(owner, dict(e, generation=gen), key, action, payload)
         )
+        if result.state == "unknown":
+            raise Failure(503, "adapter_unavailable")
         check(result.state == "confirmed", action + "_unconfirmed")
         return result.data
 

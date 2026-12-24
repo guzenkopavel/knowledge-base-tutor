@@ -1,14 +1,32 @@
 """Closed vocabulary for a verified verdict. No student or model text is emitted."""
 
-from . import WRONG_ITEM
+from .request import WRONG_ITEM
 
-RENDER_REV = "1"
+RENDER_REV = "2"
 
 
 def render_feedback(manifest, attempt, history, next_action, locale):
-    """History contains earlier attempts of this enrollment, in order."""
+    from . import POLICIES
+
+    task = next(
+        t
+        for lesson in manifest["lessons"]
+        for t in lesson["activities"]
+        if t["id"] == attempt["activity"]
+    )
+    return POLICIES[task["type"]].feedback(
+        manifest, task, attempt, history, next_action, locale
+    )
+
+
+def request_feedback(manifest, task, attempt, history, next_action, locale):
+    def kind(goal):
+        return manifest["criteria"][goal]["kind"]
+
     if locale not in ("ru", "en") or attempt["state"] not in ("confirmed", "skipped"):
         raise ValueError("Unconfirmed feedback or unsupported language")
+    scene = next(l["scene"] for l in manifest["lessons"] if task in l["activities"])
+    drink = scene == "cafe" and set(task["rule"]["items"]) <= {"tea", "coffee", "water"}
     result = attempt["result"]
     criteria = result["criteria"]
     credit = set(result["credit"])
@@ -31,16 +49,9 @@ def render_feedback(manifest, attempt, history, next_action, locale):
     if attempt["state"] == "skipped":
         add("completion", "Задание пропущено без оценки.", "Skipped without a grade.")
         return parts
-    if (manifest["course"], manifest["edition"]) != ("english-foundations", "1"):
-        add("completion", "Проверка завершена.", "The check is complete.")
-        return parts
-    task = next(
-        t
-        for lesson in manifest["lessons"]
-        for t in lesson["activities"]
-        if t["id"] == attempt["activity"]
-    )
-    goals = set(task["goals"])
+    goals = {kind(g) for g in task["goals"]}
+    criteria = {kind(g): state for g, state in criteria.items()}
+    credit = {kind(g) for g in credit}
     if goals != criteria.keys() or not goals or "insufficient" in criteria.values():
         add(
             "correction",
@@ -76,11 +87,17 @@ def render_feedback(manifest, attempt, history, next_action, locale):
                     "Вежливая просьба и количество верны.",
                     "Your polite request and quantity are correct.",
                 )
-            else:
+            elif drink:
                 add(
                     "achievement",
                     "Получилась вежливая просьба о нужном напитке.",
                     "You asked politely for the right drink.",
+                )
+            else:
+                add(
+                    "achievement",
+                    "Ты вежливо попросил нужный предмет.",
+                    "You asked politely for the right item.",
                 )
             add(
                 "completion",
@@ -98,16 +115,17 @@ def render_feedback(manifest, attempt, history, next_action, locale):
     def repeated(goal):
         return next(
             (
-                a["result"]["criteria"][goal] == "retry"
+                state == "retry"
                 for a in reversed(history)
-                if a["state"] == "confirmed" and goal in a["result"]["criteria"]
+                if a["state"] == "confirmed"
+                for key, state in a["result"]["criteria"].items()
+                if kind(key) == goal
             ),
             False,
         )
 
     # The published checker distinguishes wrong item from missing politeness
     # with the same retry code. Match its fixed reason without repeating it.
-    cafe = "quantity" not in goals
     if result["reason"].startswith(WRONG_ITEM):
         if repeated("polite-request"):
             add(
@@ -115,7 +133,7 @@ def render_feedback(manifest, attempt, history, next_action, locale):
                 "Сначала найди в задании название предмета.",
                 "First find the item name in the task.",
             )
-        elif cafe:
+        elif drink:
             add(
                 "correction",
                 "Сверь напиток с заказом.",
@@ -152,8 +170,10 @@ def render_feedback(manifest, attempt, history, next_action, locale):
                 )
             else:
                 add("achievement", "Количество верное.", "The quantity is right.")
-        elif cafe:
+        elif drink:
             add("achievement", "Напиток назван.", "You named the drink.")
+        elif "quantity" not in goals:
+            add("achievement", "Предмет назван.", "You named the item.")
         if repeated("polite-request"):
             add(
                 "correction",
@@ -170,9 +190,8 @@ def render_feedback(manifest, attempt, history, next_action, locale):
 
 
 def scene_instruction(manifest, role, label):
-    if (manifest["course"], manifest["edition"]) == ("english-foundations", "1"):
-        return {
-            "cafe": "barista at a cafe, simple A1 English",
-            "hotel": "hotel receptionist, simple A1 English",
-        }.get(role, label)
-    return label
+    scene = next((l["scene"] for l in manifest["lessons"] if l["id"] == role), None)
+    return {
+        "cafe": "barista at a cafe, simple A1 English",
+        "hotel": "hotel receptionist, simple A1 English",
+    }.get(scene, label)

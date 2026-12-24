@@ -2,7 +2,7 @@
   "$defs": {
     "JsonValue": {}
   },
-  "description": "One logical step. Retry reads use the same scope, generation, operation and step IDs.\n\npayload by action:\n  validateEdition/bindEnrollment: manifest\n  prepareTask: activity, attemptId\n  evaluate/skip: attemptId, assisted, text (evaluate only)\n  readOutcome/reconcile: originalAction, original payload fields\n  invalidate: attemptId, reason\n  validateImport/restore/verify: snapshot, manifest",
+  "description": "One logical step. Retry reads use the same scope, generation, operation and step IDs.\n\npayload by action:\n  validateEdition/bindEnrollment: manifest\n  prepareTask: activity, attemptId\n  evaluate/skip: attemptId, assisted, text (evaluate only), completedLessons (after a review)\n  readOutcome/reconcile: originalAction, original payload fields\n  invalidate: attemptId, reason\n  validateImport/restore/verify: snapshot, manifest",
   "properties": {
     "version": {
       "const": "1",

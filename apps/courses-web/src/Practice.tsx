@@ -23,6 +23,7 @@ type Props = {
   live: LiveSession
   capabilities: (caps?: DTO['LiveCapabilities']) => void
   attempt?: DTO['Attempt']
+  accepted?: DTO['Progress']['accepted']
   view: DTO['Enrollment']
   session: DTO['Session']
   blocked: boolean
@@ -88,7 +89,7 @@ function useShown(id: string | undefined, shown: () => void) {
   }, [id])
 }
 
-export function Practice({ live, capabilities, attempt, view, session, blocked, mutate, sync, invalid }: Props) {
+export function Practice({ live, capabilities, attempt, accepted, view, session, blocked, mutate, sync, invalid }: Props) {
   const api = lessonApi(view.enrollmentId)
   const [lesson, setLesson] = useState<Lesson>()
   const latest = useRef<Lesson | undefined>(undefined)
@@ -317,7 +318,7 @@ export function Practice({ live, capabilities, attempt, view, session, blocked, 
     }
   }, [v2, lesson?.scopeRev])
 
-  async function settings(patch: Settings) {
+  async function settings(patch: Settings, speakAfterSwitch = false) {
     if (!lesson || busy || blocked || draft || turn) return
     clearScope()
     setBusy(true)
@@ -342,8 +343,14 @@ export function Practice({ live, capabilities, attempt, view, session, blocked, 
           try { channel.postMessage({ type: 'revoke', nonce }) } catch { done() }
         })
       }
+      const scopeRun = runId.current
       const next = await api.settings(patch, lesson.scopeRev, write())
-      if (mounted.current && id === updateId.current) applyLesson(next)
+      if (!mounted.current || id !== updateId.current || scopeRun !== runId.current) return
+      applyLesson(next)
+      // Only the explicit interruption button may start this new microphone.
+      if (speakAfterSwitch && next.conversation && next.scope === 'role' && !document.hidden) {
+        await withCall((call) => call.listen(), next)
+      }
     } catch (e) {
       failure(e)
     } finally {
@@ -418,12 +425,12 @@ export function Practice({ live, capabilities, attempt, view, session, blocked, 
       if (id === runId.current) sync()
     }
   }
-  async function withCall(action: (line: LessonCall) => Promise<void> | void) {
-    if (!lesson || busy || blocked) return
+  async function withCall(action: (line: LessonCall) => Promise<void> | void, target = lesson) {
+    if (!target || busy || blocked) return
     setBusy(true)
     setNotice('')
     try {
-      if (line.current && admittedMode.current !== lesson.modeRev && !listening) disconnect()
+      if (line.current && admittedMode.current !== target.modeRev && !listening) disconnect()
       if (!line.current) {
         const call: LessonCall = new LessonCall({
           input: (e) => {
@@ -451,8 +458,8 @@ export function Practice({ live, capabilities, attempt, view, session, blocked, 
           },
         })
         line.current = call
-        admittedMode.current = lesson.modeRev
-        const ticket = v2 ? await api.openLive(lesson, write()) : await api.open(lesson, write())
+        admittedMode.current = target.modeRev
+        const ticket = v2 ? await api.openLive(target, write()) : await api.open(target, write())
         if (line.current !== call) return
         if (new URL(ticket.url).pathname !== (v2 ? '/course.v2' : '/course.v1'))
           throw new Error('Voice ticket version mismatch')
@@ -796,9 +803,13 @@ export function Practice({ live, capabilities, attempt, view, session, blocked, 
           {chat && lesson.scope === 'role' && selectedScene >= 0 && (
             <p className="voice-note">Сейчас в разговоре · {sceneLabel(selectedScene)}</p>
           )}
-          {!chat && lesson.acceptedText && (
-            <div className="accepted">
-              Принятый ответ <strong>{lesson.acceptedText}</strong>
+          {!chat && accepted && (
+            (accepted.operationId === view.pendingOperation && accepted.attemptId === current?.attemptId) ||
+            (accepted.attemptId === attempt?.attemptId && accepted.operationId === attempt.operationId)
+          ) && (
+            <div className="accepted" data-testid="accepted-answer">
+              Принятый ответ · {{typed: 'текст', edited: 'исправленная расшифровка', speech: 'голос'}[accepted.origin]}
+              <strong>{accepted.text}</strong>
             </div>
           )}
         </div>
@@ -815,6 +826,16 @@ export function Practice({ live, capabilities, attempt, view, session, blocked, 
       </div>}
       {!current && !chat && lesson?.capabilities.voice && (audible || feedbackAvailable) && (
         <div className="voice-actions">
+          {completedCard && v2 && (
+            <button data-testid="interrupt-feedback"
+              disabled={disableSettings || !navigator.mediaDevices?.getUserMedia}
+              onClick={() => {
+                stopSpeech()
+                void settings({ scope: 'role', scene: 'resume', conversation: true }, true)
+              }}>
+              <Mic />{audible ? 'Перебить и спросить в роли' : 'Спросить голосом в роли'}
+            </button>
+          )}
           <button data-testid="replay-feedback" disabled={!audible && busy}
             onClick={() => audible ? stopSpeech() : void repeatFeedback()}>
             {audible ? <><Square />Остановить</> : <><Volume2 />Повторить разбор</>}

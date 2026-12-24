@@ -15,8 +15,9 @@
   const lengths = [],
     played = [],
     spans = []
-  let kind
-  window.armTrace = (mode = 'feedback') => {
+  let kind, expected
+  window.armTrace = (mode = 'feedback', pattern) => {
+    expected = pattern && new RegExp(pattern, 'iu')
     kind = mode
     armed = true
   }
@@ -35,7 +36,7 @@
     if (path.endsWith('/messages') && body.messageId) {
       m.reply = now()
       feedback = { deliveryId: body.messageId, parts: [], text: body.text }
-      trace.substantive = /^[^\p{L}]*hello\b/iu.test(body.text)
+      trace.substantive = (kind === 'personal' || kind === 'role') && !!expected?.test(body.text)
       trace.memory = body.memoryState
     }
     if (operation) {
@@ -193,7 +194,7 @@
           m.sound = cursor.performanceTime - 1000 * (cursor.contextTime - target)
           // The first segment must begin with a substantive feedback part.
           if (
-            trace.substantive ||
+            (trace.substantive && !trace.mismatch && playback && lengths.length) ||
             (feedback.parts[0]?.start === 0 &&
               ['achievement', 'correction', 'completion'].includes(feedback.parts[0].kind))
           )

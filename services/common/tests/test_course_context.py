@@ -136,8 +136,15 @@ class ReadModel(unittest.TestCase):
         add("После проверки дам два коротких примера", "agent")
         add("Дам три примера", "agent", portion=0)
         add("Дам три примера", "agent", portion=3)
-        add("Первый", "agent", "unit.one.a")
-        add("Первый", "agent", "unit.one.b")
+        from services.common.course_units import unit_id, unit_tag
+
+        promise = read()["commitments"][0]
+
+        def example(n, event):
+            return "unit." + unit_tag(unit_id(promise["id"], 1, n)) + "." + event
+
+        add("Первый", "agent", example(1, "a"))
+        add("Первый", "agent", example(1, "b"))
         add("Второй", "agent", "fragment.two")
         p = read()
         self.assertEqual([x["fulfilled"] for x in p["commitments"]], [1, 0])
@@ -146,11 +153,33 @@ class ReadModel(unittest.TestCase):
         self.assertEqual(
             {x["value"] for x in p["facts"]}, {"альте", "два коротких", "русском"}
         )
-        add("Второй", "agent", "unit.two.a")
+        add("Второй", "agent", example(2, "a"))
         self.assertEqual(read()["commitments"][0]["fulfilled"], 2)
         self.assertFalse(read("game")["facts"] or read("game")["commitments"])
-        add("Я также играю на гитаре")
+        rows[:] = [r for r in rows if r[0] != promise["delivery"]["id"]]
+        self.assertEqual([c["fulfilled"] for c in read()["commitments"]], [0])
+        add("Теперь я также играю на гитаре")
+        add("Я также играю на флейте. Теперь объясняй на английском.")
+        self.assertEqual(
+            {f["value"] for f in read()["facts"] if f["field"] == "music.instrument"},
+            {"альте", "гитаре", "флейте"},
+        )
+        add("Я больше не играю на флейте")
+        self.assertEqual(
+            {f["value"] for f in read()["facts"] if f["field"] == "music.instrument"},
+            {"альте", "гитаре"},
+        )
         self.assertFalse(read()["disputed"])
+        add("Я оговорился, играю на скрипке, а не на альте")
+        self.assertEqual(
+            {f["value"] for f in read()["facts"] if f["field"] == "music.instrument"},
+            {"скрипке", "гитаре"},
+        )
+        add("Я ошибся. Я играю на альте.")
+        self.assertEqual(
+            {f["value"] for f in read()["facts"] if f["field"] == "music.instrument"},
+            {"альте"},
+        )
         add("Я играю на трубе")
         self.assertEqual(read()["disputed"], ["music.instrument"])
         self.assertFalse(any(f["field"] == "music.instrument" for f in read()["facts"]))
@@ -158,6 +187,135 @@ class ReadModel(unittest.TestCase):
 
 @unittest.skipUnless(DSN, "requires disposable PostgreSQL")
 class Revoke(MemoryEventFixture):
+    def _enable_course(self):
+        with psycopg.connect(DSN) as db:
+            db.execute(
+                """UPDATE applications SET config_revision=2,config=config||'{"agent_actions":true}'::jsonb WHERE app_id=%s""",
+                (self.token,),
+            )
+        self.session = self.open("long")
+        self.path = "/sessions/" + self.session["session_id"]
+
+    def _student(self, n, text):
+        source = "student-" + str(n)
+        self.post(
+            self.path + "/events",
+            {
+                "write_ref": self.session["write_ref"],
+                "policy_epoch": self.session["stamp"]["policy_epoch"],
+                "branch_rev": self.session["stamp"]["branch_rev"],
+                "event": {
+                    "meta": {
+                        "event_id": source,
+                        "turn_id": source,
+                        "source_id": source,
+                        "source_rev": 1,
+                        "speaker": "user",
+                        "role": "user",
+                        "origin": "conversation",
+                        "at": self.at,
+                        "modality": "text",
+                    },
+                    "data": {"kind": "message", "stage": "final_input", "text": text},
+                },
+            },
+            source,
+        )
+
+    def _refs(self, pid):
+        with psycopg.connect(DSN) as db:
+            return {
+                r[0]
+                for r in db.execute(
+                    "SELECT source_id FROM memory_context_packet_sources WHERE packet_id=%s",
+                    (pid,),
+                )
+            }
+
+    def test_renew_frozen_long_projection(self):
+        self._enable_course()
+        path = self.path + "/course-context"
+        self._student(0, "Я играю на скрипке")
+        self._student(1, "Some long text. " * 400)
+        short = self.post(path, {"query": "Music"}, "short")
+        self.assertTrue(short["omitted"])
+        for n in range(2, 74):
+            self._student(n, "Short statement " + str(n))
+        long = self.post(path, {"query": "Music", "tokens": 4096}, "long")
+        self.assertTrue(long["omitted"])
+        self.assertEqual(long["facts"][0]["value"], "скрипке")
+        self.assertLessEqual(len(self._refs(long["packet_id"])), 66)
+        small = self.post(path, {"query": "Music"}, "small")
+        target = self.append(
+            "reply", data={"kind": "message", "stage": "generated", "text": "Hello!"}
+        )
+        self.append(
+            "delivery",
+            data={
+                "kind": "delivery",
+                "confirmed": "shown",
+                "prefix_chars": 6,
+                "target": target["source"],
+            },
+        )
+        self.append("end", data={"kind": "turn_end"})
+        for original in [long, small]:
+            pid = original["packet_id"]
+            body = {
+                "query": "Check delivery",
+                "recheck": {
+                    "packet_id": pid,
+                    "source_id": target["source"]["id"],
+                    "proof_only": True,
+                },
+            }
+            for repeat in ("first", "replay"):
+                proof = self.post(path, body, pid + repeat)
+                self.assertEqual(proof["renewed_from"], pid)
+                self.assertFalse(proof["history"] or proof["facts"])
+                self.assertEqual(self._refs(proof["packet_id"]), self._refs(pid))
+                self.post(
+                    self.path + "/turn-inputs",
+                    {"packet_id": proof["packet_id"], "turn_id": "course"},
+                    pid + repeat + "ok",
+                )
+        self.revoke(["student-0"])
+        self.post(path, body, "revoked", 409)
+        self.post(
+            self.path + "/turn-inputs",
+            {"packet_id": proof["packet_id"], "turn_id": "course"},
+            "late",
+            409,
+        )
+
+    @unittest.skipUnless(
+        os.getenv("COURSE_PROJECTION_BENCH") == "1", "opt-in synthetic scale check"
+    )
+    def test_candidate_volume(self):
+        from time import perf_counter
+
+        self._enable_course()
+        for n in range(1, 1001):
+            self._student(n, "Short statement " + str(n))
+            if n not in (10, 100, 1000):
+                continue
+            elapsed = []
+            for sample in range(21):
+                start = perf_counter()
+                packet = self.post(
+                    self.path + "/course-context",
+                    {"query": "Read", "tokens": 4096},
+                    f"ctx-{n}-{sample}",
+                )
+                if sample:
+                    elapsed.append((perf_counter() - start) * 1000)
+            refs = len(self._refs(packet["packet_id"]))
+            self.assertEqual(refs, min(n, 65))
+            print(
+                f"turns={n} references={refs} warm_p95_ms={sorted(elapsed)[18]:.1f}",
+                flush=True,
+            )
+
     def test_own_delivery_recheck(self):
         with psycopg.connect(DSN) as db:
             db.execute(
@@ -217,6 +375,85 @@ class Revoke(MemoryEventFixture):
             )
             self.revoke(["delivery"])
             self.post(path, body, "stale", 409)
+
+    def test_short_truncation_and_permission_renewal(self):
+        self._enable_course()
+        self._student(1, "Some long text. " * 400)
+        path = self.path + "/course-context"
+        packet = self.post(path, {"query": "Practice"}, "context")
+        self.assertTrue(packet["omitted"])
+        target = self.append(
+            "reply", data={"kind": "message", "stage": "generated", "text": "Hello!"}
+        )
+        self.append(
+            "full",
+            data={
+                "kind": "delivery",
+                "confirmed": "played",
+                "prefix_chars": 6,
+                "target": target["source"],
+            },
+        )
+        self.append("end", data={"kind": "turn_end"})
+        ref = {
+            "packet_id": packet["packet_id"],
+            "source_id": target["source"]["id"],
+            "proof_only": True,
+        }
+        body = {"query": "Check delivery", "recheck": ref}
+        self.assertEqual(
+            self.post(path, body, "renewed")["renewed_from"], packet["packet_id"]
+        )
+        with psycopg.connect(DSN) as db:
+            db.execute(
+                "UPDATE memory_context_packets SET source_manifest_complete=false WHERE packet_id=%s",
+                (packet["packet_id"],),
+            )
+        self.post(path, body, "incomplete", 409)
+
+    def test_selective_delivery_revocation_never_reassigns_examples(self):
+        from services.common.course_units import unit_id, unit_tag
+
+        self._enable_course()
+
+        def message(name, text):
+            return self.append(
+                name, data={"kind": "message", "stage": "generated", "text": text}
+            )["source"]
+
+        def show(name, source, length):
+            self.append(
+                name,
+                data={
+                    "kind": "delivery",
+                    "confirmed": "played",
+                    "prefix_chars": length,
+                    "target": source,
+                },
+            )
+
+        first = "Дам один пример"
+        second = "Дам два примера"
+        a, b = message("promiseA", first), message("promiseB", second)
+        show("showA", a, len(first))
+        show("partB", b, 4)
+        show("showB", b, len(second))
+        one = "unit." + unit_tag(unit_id(b["id"], b["rev"], 1)) + "."
+        for example in ("first", "repeat"):
+            source = message(one + example, "Example")
+            show("played-" + example, source, 7)
+
+        def counts():
+            packet = self.post(
+                self.path + "/course-context", {"query": "Practice"}, "read"
+            )
+            return [(c["promised"], c["fulfilled"]) for c in packet["commitments"]]
+
+        self.assertEqual(counts(), [(2, 1), (1, 0)])
+        self.revoke(["showB"])
+        self.assertEqual(counts(), [(1, 0)])
+        show("lateB", b, len(second))
+        self.assertEqual(counts(), [(2, 1), (1, 0)])
 
     def test_semantic_first_read_and_revoke(self):
         with psycopg.connect(DSN) as db:

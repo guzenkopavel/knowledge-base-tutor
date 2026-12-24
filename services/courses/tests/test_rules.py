@@ -78,3 +78,12 @@ def test_preview(edition):
     lesson = edition["lessons"][0]
     lesson["activities"][0]["cue"] = lesson["activities"][0]["example"]
     assert validate(edition)[0]["field"].endswith(".cue")
+
+
+@pytest.mark.parametrize(
+    "text", ["Cancel, please.", "Pause please.", "Please stop", "Отмени, пожалуйста."]
+)
+def test_polite_controls_are_never_submissions(text):
+    from services.courses.interaction.voice import classify
+
+    assert classify(text, {"conversation": False}, "request.v1") == "ignore"

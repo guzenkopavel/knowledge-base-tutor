@@ -6,6 +6,7 @@ import time
 import uuid
 from datetime import UTC, datetime
 
+from services.common.course_units import unit_id
 from services.courses.companion_client import Companion, CompanionError
 
 uid = os.environ.get("COURSE_TEST_UID") or "mv" + uuid.uuid4().hex[:15]
@@ -156,9 +157,11 @@ def run(on_scene_boundary=None, on_correction=None):
     packet = read(contact("fresh"), "На чём я играю?")
     assert contains(packet, "альте") and not contains(packet, "скрипке")
     assert [v["version"] for v in packet["commitments"]] == [2, 1]
-    post(p, "4", "Можно первый пример?", "Can I have some tea?", unit="one")
-    post(p, "5", "Ещё раз первый.", "Can I have some tea?", unit="one")
-    post(p, "6", "А второй?", "Can I have", unit="two", partial=True)
+    source = packet["commitments"][0]["source"]
+    one, two = (unit_id(source["id"], source["rev"], n) for n in (1, 2))
+    post(p, "4", "Можно первый пример?", "Can I have some tea?", unit=one)
+    post(p, "5", "Ещё раз первый.", "Can I have some tea?", unit=one)
+    post(p, "6", "А второй?", "Can I have", unit=two, partial=True)
     assert read(contact("partial"), "Что осталось?")["commitments"][0]["fulfilled"] == 1
     print("P3 PASS")
     c = contact("P4", "hotel")
@@ -171,7 +174,7 @@ def run(on_scene_boundary=None, on_correction=None):
         ]
     ):
         post(c, str(i), t)
-    post(p, "7", "Теперь второй, пожалуйста", "Can I have a towel?", unit="two")
+    post(p, "7", "Теперь второй, пожалуйста", "Can I have a towel?", unit=two)
     c = contact("P5", "cafe")
     for i, t in enumerate(
         [

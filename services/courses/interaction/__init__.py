@@ -100,12 +100,7 @@ def view(s, e, l):
 
     scenes = available_scenes(s, e, l)
     memory = Companion.enabled(s.u[0])
-    text = s.q(
-        f"""SELECT v.payload->>'text' FROM input_turns t JOIN evidence v USING(op)
-                WHERE {E} AND t.origin IN ('speech','edited') AND v.expires>now()
-                ORDER BY t.created_at DESC LIMIT 1""",
-        key(s, e),
-    ).fetchone()
+    accepted = lesson.accepted_answer(s, e)
     return {
         "lessonId": l["lesson_id"],
         "mode": l["mode"],
@@ -126,7 +121,7 @@ def view(s, e, l):
         "memoryEnabled": l["memory_enabled"],
         "memoryState": memory_state(s, l),
         "pendingOp": e.get("pendingOperation"),
-        "acceptedText": text[0] if text else None,
+        "acceptedText": accepted["text"] if accepted else None,
     }
 
 
