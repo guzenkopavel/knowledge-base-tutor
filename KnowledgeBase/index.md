@@ -18,6 +18,9 @@
 
 ## Курсы и обучение
 
+- **[DeepTutor — справочник всех возможностей](deeptutor/index.md)**. Поиск по задаче, [инструменту](deeptutor/catalog/tools.md), [HTTP API](deeptutor/catalog/http.md), [WebSocket, SDK и CLI](deeptutor/catalog/interfaces.md). Срез 1.7.7, границы возможностей и результаты локальных проверок.
+- **[DeepTutor — 34 примера и опыт внедрения](deeptutor/cases/index.md)**. [Как наполняют базу](deeptutor/cases/materials.md), [клиенты и голос](deeptutor/cases/clients.md), [данные исследований](deeptutor/cases/research.md) и [применение в трёх сценариях Persea](deeptutor/cases/persea.md).
+- **[DeepTutor ведёт занятие, Persea отвечает за общение и доступ](discovery/persea-deeptutor-first.md)**. Пересмотр направления. Тренировка видна сразу, подтверждение навыков следует после разбора. [Локальная проверка диалога и карточек](discovery/experiments/persea-deeptutor-dialogue.py).
 - [Принятая архитектура образовательного ядра](SDD/changes/persea-learning-core/design.md) · [План реализации и проверок](SDD/changes/persea-learning-core/tasks.md). Ревизия Persea и DeepTutor, границы сервисов и совместимость A1.
 - [Библиотека педагогических методик](product/persea-teaching-methods.md). Сценарии, сочетание методов и адаптация к паре ученика и преподавателя.
 - [Педагогическая эффективность и подбор материалов](product/persea-material-effectiveness.md). Профили ученика и преподавателя, самостоятельность, перенос и повторение.
@@ -108,6 +111,8 @@
 
 | Когда читать | Документ |
 | --- | --- |
+| Уточнить, какие функции есть в DeepTutor, где находится реализация и что проверено на стенде | [Справочник DeepTutor](deeptutor/index.md) · [Методика и версия](deeptutor/evidence.md) |
+| Найти проект на DeepTutor, понять границы доработки и проверить первоисточник | [Указатель внедрений](deeptutor/cases/index.md) · [Интеграции](deeptutor/cases/integrations.md) · [Опыт пользователей](deeptutor/cases/field.md) |
 | Долгая память, изменения событий, уместность вопросов и смысл коротких ответов. Срез на 16 декабря 2026 года | [Публикации, код и обсуждения](discovery/voice-memory-continuity.md) · [Устройство и примеры разговора](SDD/changes/voice-personal-memory/design.md#память-о-событиях-и-людях) |
 | Основания общего характера/роли GLM/Jev, сменных TTS и согласованных реакций; передано в SDD; актуальное исполнение — в плане и voice-runtime | [Jev и координация голосового диалога — рабочий brief](discovery/jev-voice-coordination.md) |
 | Двуязычный банк Jev для Татьяны, смешанный разговор и адаптация манеры по памяти | [Исследование и план](discovery/jev-bilingual-phrase-library.md) · [Текстовый каталог](discovery/jev-bilingual-phrase-catalog.md) |
