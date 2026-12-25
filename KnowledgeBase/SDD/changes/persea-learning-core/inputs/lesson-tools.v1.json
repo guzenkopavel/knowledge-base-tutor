@@ -1,0 +1,79 @@
+{
+  "format": "persea.lesson-tools.example/1",
+  "purpose": "synthetic-specification-fixture",
+  "sources": {
+    "A-17@1": {
+      "kind": "case.events",
+      "timeBase": "local-clock",
+      "events": [
+        {"id": "create", "time": "09:00", "label": "Анна создаёт А-17 без сети"},
+        {"id": "exit", "time": "09:05", "label": "Анна выходит"},
+        {"id": "other", "time": "09:10", "label": "Борис открывает разрешённую офлайн-сессию"},
+        {"id": "online", "time": "09:20", "label": "Сеть восстановлена, Борис работает"},
+        {"id": "return", "time": "10:00", "label": "После выхода Бориса снова входит Анна"}
+      ]
+    },
+    "F1@1": {"kind": "motion.linear", "units": ["s","m"], "t": [0,2,4,6], "x": [0,6,6,2]}
+  },
+  "examples": [
+    {
+      "id": "appsec.compare@1",
+      "source": "A-17@1",
+      "mode": "training",
+      "requires": "accepted-training",
+      "tools": [
+        {"id": "history", "tool": "timeline@1"},
+        {"id": "before", "tool": "case-view@1", "state": "with-thumbnail"},
+        {"id": "after", "tool": "case-view@1", "state": "neutral"},
+        {"id": "rule", "tool": "worksheet@1", "input": "row"},
+        {"id": "defence", "tool": "response@1", "input": "speech-or-text"}
+      ],
+      "links": [
+        {"from": "history.event", "to": "before.event", "type": "case.eventId"},
+        {"from": "history.event", "to": "after.event", "type": "case.eventId"}
+      ],
+      "selection": {"event": "other"},
+      "submission": ["rule.row","defence.statement"],
+      "generatedExample": {"kind": "prompt", "language": "ru", "text": "Что изменится в твоём правиле, когда на планшете появится сеть?"}
+    },
+    {
+      "id": "physics.ruler@1",
+      "source": "F1@1",
+      "mode": "training",
+      "tools": [
+        {"id": "clock", "tool": "time-control@1"},
+        {"id": "cart", "tool": "ruler@1", "quantity": "position"},
+        {"id": "span", "tool": "interval@1", "input": "two-bounds"},
+        {"id": "answer", "tool": "response@1", "input": "number-and-unit"}
+      ],
+      "links": [
+        {"from": "clock.time", "to": "cart.time", "type": "model.seconds"}
+      ],
+      "selection": {"time": 3},
+      "submission": ["span.bounds","answer.valueWithUnit"],
+      "generatedExample": {"kind": "motion.candidate", "id": "G6@1", "units": ["s","m"], "t": [0,1,4,6], "x": [1,5,5,2]}
+    },
+    {
+      "id": "physics.compare@1",
+      "source": "F1@1",
+      "mode": "training",
+      "tools": [
+        {"id": "clock", "tool": "time-control@1"},
+        {"id": "x", "tool": "plot@1", "quantity": "position"},
+        {"id": "s", "tool": "plot@1", "quantity": "distance"},
+        {"id": "span", "tool": "interval@1", "input": "two-bounds", "axisOf": "x"},
+        {"id": "calculation", "tool": "worksheet@1", "input": "expression"},
+        {"id": "defence", "tool": "response@1", "input": "speech-or-text"}
+      ],
+      "links": [
+        {"from": "clock.time", "to": "x.time", "type": "model.seconds"},
+        {"from": "clock.time", "to": "s.time", "type": "model.seconds"},
+        {"from": "span.bounds", "to": "x.highlight", "type": "model.interval"},
+        {"from": "span.bounds", "to": "s.highlight", "type": "model.interval"}
+      ],
+      "selection": {"time": 5},
+      "submission": ["span.bounds","calculation.expression","defence.statement"],
+      "generatedExample": {"kind": "motion.candidate", "id": "G9@1", "units": ["s","m"], "t": [0,2,3,7], "x": [2,6,6,-4]}
+    }
+  ]
+}

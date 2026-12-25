@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "2",
+  "course": "motion-intro",
+  "edition": "intro-1",
+  "title": "Вводная физика. Как заметить остановку",
+  "requiredCapabilities": ["motion.v1", "ruler"],
+  "profile": {"id": "physics-intro", "revision": 1},
+  "origin": {"kind": "template", "source": {"id": "observation", "revision": 1}},
+  "goals": {
+    "observe": {
+      "title": "Определить время остановки на линейке",
+      "requirement": {"id": "motion-observation", "revision": 1},
+      "mandatory": true, "criteria": ["stop"], "evidence": "combined",
+      "prerequisites": [], "recommended": []
+    }
+  },
+  "criteria": {
+    "stop": {
+      "criterion": {"id": "stop", "revision": 1},
+      "action": "Показать начало и конец остановки.",
+      "mandatory": true, "independence": "unassisted", "validDays": 90
+    }
+  },
+  "placements": {
+    "scene": {
+      "goal": "observe",
+      "knowledge": {"collectionId": "motion", "objectId": "K1", "revision": 1},
+      "resource": {"collectionId": "motion", "objectId": "V1", "revision": 1, "fragmentId": "scene-12-18"},
+      "language": "ru", "role": "demonstrate", "format": "video", "purpose": "teach",
+      "mandatory": true, "alternatives": [], "assists": ["stop"]
+    },
+    "reading": {
+      "goal": "observe",
+      "knowledge": {"collectionId": "motion", "objectId": "K1", "revision": 1},
+      "resource": {"collectionId": "motion", "objectId": "field-science", "revision": 1},
+      "language": "ru", "role": "related", "format": "link", "purpose": "link",
+      "mandatory": false, "alternatives": [], "assists": []
+    },
+    "trial": {
+      "goal": "observe",
+      "knowledge": {"collectionId": "motion", "objectId": "K1", "revision": 1},
+      "resource": {"collectionId": "motion", "objectId": "F2", "revision": 1},
+      "language": "ru", "role": "assess", "format": "animation", "purpose": "assess",
+      "mandatory": true, "alternatives": [], "assists": []
+    }
+  },
+  "entry": "watch",
+  "steps": {
+    "watch": {
+      "module": "motion", "lesson": "rest", "type": "motion.v1", "view": "ruler",
+      "mode": "training", "method": {"id": "M1", "revision": 1},
+      "variant": {"id": "F1-ruler", "revision": 1},
+      "criteria": ["stop"], "placements": ["scene", "reading"],
+      "help": "hint", "maxRepeats": 1, "minutes": 5,
+      "transitions": {"success": "probe", "difficulty": "watch", "decline": "@pause", "pause": "@pause", "exhausted": "@pause"}
+    },
+    "probe": {
+      "module": "motion", "lesson": "rest", "type": "motion.v1", "view": "ruler",
+      "mode": "assessment", "method": {"id": "M6", "revision": 1},
+      "variant": {"id": "F2-ruler", "revision": 1},
+      "criteria": ["stop"], "placements": ["trial"],
+      "help": "clarify", "maxRepeats": 0, "minutes": 5,
+      "transitions": {"success": "@finish", "difficulty": "@pause", "decline": "@pause", "pause": "@pause", "exhausted": "@pause"}
+    }
+  }
+}

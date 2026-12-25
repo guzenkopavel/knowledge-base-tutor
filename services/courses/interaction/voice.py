@@ -51,6 +51,9 @@ async def _ingress(request, validator):
         raise Failure(422, "invalid_input")
     if not validator.is_valid(event):
         raise Failure(422, "invalid_input")
+    learning = getattr(request.app.state, "learning_voice", None)
+    if learning and validator is schema and event["callId"].startswith("learning-"):
+        return await run_in_threadpool(learning, event)
     media = getattr(request.app.state, "media", None)
     if (
         media

@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Courses manifest v2",
+  "description": "Immutable publication input. IDs in steps, goals, placements and criteria are local to this edition. The compiler resolves references, checks prerequisites, method compatibility, disclosure, reachability and executor capabilities. Library reauthorizes each use. Neither answers nor access grants are embedded.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "course", "edition", "title", "requiredCapabilities", "profile", "origin", "goals", "criteria", "placements", "entry", "steps"],
+  "properties": {
+    "schemaVersion": {"const": "2"},
+    "course": {"$ref": "#/$defs/id"},
+    "edition": {"$ref": "#/$defs/id"},
+    "title": {"$ref": "#/$defs/text"},
+    "requiredCapabilities": {"$ref": "#/$defs/nonemptyIds"},
+    "profile": {"$ref": "#/$defs/version"},
+    "curriculum": {"$ref": "#/$defs/version"},
+    "origin": {
+      "description": "Reference to the pinned authoring input, including section rights for imports. No learner request text.",
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "source"],
+      "properties": {
+        "kind": {"enum": ["template", "import", "request"]},
+        "source": {"$ref": "#/$defs/version"}
+      }
+    },
+    "goals": {
+      "type": "object", "minProperties": 1, "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {"$ref": "#/$defs/goal"}
+    },
+    "criteria": {
+      "type": "object", "minProperties": 1, "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {"$ref": "#/$defs/criterion"}
+    },
+    "placements": {
+      "type": "object", "minProperties": 1, "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {"$ref": "#/$defs/placement"}
+    },
+    "entry": {"$ref": "#/$defs/id"},
+    "steps": {
+      "type": "object", "minProperties": 1, "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {"$ref": "#/$defs/step"}
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"},
+    "text": {"type": "string", "pattern": "\\S", "maxLength": 2000},
+    "revision": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+    "ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+    "nonemptyIds": {"type": "array", "minItems": 1, "$ref": "#/$defs/ids"},
+    "version": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "revision"],
+      "properties": {"id": {"$ref": "#/$defs/id"}, "revision": {"$ref": "#/$defs/revision"}}
+    },
+    "libraryRef": {
+      "type": "object", "additionalProperties": false,
+      "required": ["collectionId", "objectId", "revision"],
+      "properties": {
+        "collectionId": {"$ref": "#/$defs/id"},
+        "objectId": {"$ref": "#/$defs/id"},
+        "revision": {"$ref": "#/$defs/revision"},
+        "fragmentId": {"$ref": "#/$defs/id"}
+      }
+    },
+    "goal": {
+      "type": "object", "additionalProperties": false,
+      "required": ["title", "requirement", "mandatory", "criteria", "evidence", "prerequisites", "recommended"],
+      "properties": {
+        "title": {"$ref": "#/$defs/text"},
+        "requirement": {"$ref": "#/$defs/version"},
+        "mandatory": {"type": "boolean"},
+        "criteria": {"$ref": "#/$defs/nonemptyIds"},
+        "evidence": {"enum": ["single-work", "combined"]},
+        "prerequisites": {"$ref": "#/$defs/ids"},
+        "recommended": {"$ref": "#/$defs/ids"}
+      }
+    },
+    "criterion": {
+      "type": "object", "additionalProperties": false,
+      "required": ["criterion", "action", "mandatory", "independence", "validDays"],
+      "properties": {
+        "criterion": {"$ref": "#/$defs/version"},
+        "action": {"$ref": "#/$defs/text"},
+        "mandatory": {"type": "boolean"},
+        "independence": {"enum": ["unassisted", "guided"]},
+        "validDays": {"anyOf": [{"type": "integer", "minimum": 1, "maximum": 9007199254740991}, {"type": "null"}]}
+      }
+    },
+    "placement": {
+      "description": "The ordered placement IDs on a step determine presentation order. Alternatives are placement IDs. Purpose requests access and never grants it. A link can only be opened externally.",
+      "type": "object", "additionalProperties": false,
+      "required": ["goal", "knowledge", "resource", "language", "role", "format", "purpose", "mandatory", "alternatives", "assists"],
+      "properties": {
+        "goal": {"$ref": "#/$defs/id"},
+        "knowledge": {"$ref": "#/$defs/libraryRef"},
+        "resource": {"$ref": "#/$defs/libraryRef"},
+        "language": {"type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"},
+        "role": {"enum": ["topic", "explain", "demonstrate", "example", "practice", "assess", "feedback", "evidence", "prerequisite", "related", "translation", "misconception"]},
+        "format": {"enum": ["text", "image", "audio", "video", "animation", "quiz", "document", "link", "simulation"]},
+        "purpose": {"enum": ["display", "teach", "assess", "review", "link"]},
+        "mandatory": {"type": "boolean"},
+        "alternatives": {"$ref": "#/$defs/ids"},
+        "assists": {"description": "Affected criterion IDs when the material itself provides help.", "$ref": "#/$defs/ids"}
+      },
+      "if": {"properties": {"format": {"const": "link"}}},
+      "then": {"properties": {"purpose": {"const": "link"}}},
+      "else": {"properties": {"purpose": {"not": {"const": "link"}}}}
+    },
+    "target": {
+      "description": "Local step ID, or an explicit terminal action.",
+      "anyOf": [{"$ref": "#/$defs/id"}, {"enum": ["@finish", "@pause"]}]
+    },
+    "step": {
+      "type": "object", "additionalProperties": false,
+      "required": ["module", "lesson", "type", "view", "mode", "method", "variant", "criteria", "placements", "help", "maxRepeats", "minutes", "transitions"],
+      "properties": {
+        "module": {"$ref": "#/$defs/id"},
+        "lesson": {"$ref": "#/$defs/id"},
+        "type": {"enum": ["motion.v1", "appsec.v1"]},
+        "view": {"type": "string"},
+        "mode": {"enum": ["training", "diagnostic", "assessment", "transfer", "review"]},
+        "method": {"$ref": "#/$defs/version"},
+        "variant": {"$ref": "#/$defs/version"},
+        "criteria": {"$ref": "#/$defs/nonemptyIds"},
+        "placements": {"$ref": "#/$defs/nonemptyIds"},
+        "help": {"enum": ["none", "clarify", "hint", "solution"]},
+        "maxRepeats": {"type": "integer", "minimum": 0, "maximum": 9007199254740991},
+        "minutes": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+        "transitions": {
+          "type": "object", "additionalProperties": false,
+          "required": ["success", "difficulty", "decline", "pause", "exhausted"],
+          "properties": {
+            "success": {"$ref": "#/$defs/target"},
+            "difficulty": {"$ref": "#/$defs/target"},
+            "decline": {"$ref": "#/$defs/target"},
+            "pause": {"const": "@pause"},
+            "exhausted": {"$ref": "#/$defs/target"}
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"type": {"const": "motion.v1"}}},
+          "then": {"properties": {"view": {"enum": ["ruler", "graph", "distance-graph"]}}},
+          "else": {"properties": {"view": {"enum": ["text", "table"]}}}
+        },
+        {
+          "if": {"properties": {"mode": {"enum": ["assessment", "transfer", "diagnostic"]}}},
+          "then": {"properties": {"help": {"enum": ["none", "clarify"]}}}
+        }
+      ]
+    }
+  }
+}

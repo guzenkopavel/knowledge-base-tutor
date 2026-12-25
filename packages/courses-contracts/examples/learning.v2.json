@@ -1,0 +1,7 @@
+{
+  "Submission": {"attemptId":"try1","generation":2,"workRevision":3,"attachmentIds":["sheet1"]},
+  "Appeal": {"submissionId":"sub1","decisionRevision":2,"criterionId":"distance","reason":"Проверь единицы"},
+  "Receipt":{"key":"request1","operationId":"op1","state":"unknown","version":4,"resourceId":"sub1","revision":3,"actions":[]},
+  "Error":{"code":"version_conflict","fields":["workRevision"]},
+  "Capabilities":{"schemaVersion":"2","subjects":["motion.v1","appsec.v1"],"features":["text"],"writable":true}
+}

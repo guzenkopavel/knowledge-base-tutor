@@ -44,6 +44,24 @@ Book Engine поддерживает согласование структуры
 
 **Пример для физики.** Одну последовательность координат можно использовать как рисунок линейки, интерактивный график и задачу на расчёт. Если анимация уже раскрыла остановку, повтор того же сюжета даёт тренировку. Для проверки переноса нужен новый пример. [Персональная библиотека Persea](../discovery/persea-learning-library.md).
 
+## Какие данные можно перенести в занятие
+
+[Проба на 37d9d984](../discovery/experiments/persea-deeptutor-library.py) проверяет локальные функции Book Engine на синтетических ответах. Внешняя модель не вызывалась. Страница книги в браузере не открывалась.
+
+- [Timeline](https://github.com/HKUDS/DeepTutor/blob/37d9d984/deeptutor/book/blocks/timeline.py) возвращает `date`, `title` и `description`. В опыте пять событий А-17 сохранили время и порядок, дополнительные ID отсутствовали. [Запрос модели](https://github.com/HKUDS/DeepTutor/blob/37d9d984/deeptutor/book/prompts/en/timeline.yaml) рассчитан на 4–8 событий. На специально удлинённом входе из девяти в результат попали первые восемь, без возвращения Анны в 10:00. Прежде чем управлять макетами по шкале, проверить обязательные события и сопоставить их с исходными ID.
+- [Quiz](https://github.com/HKUDS/DeepTutor/blob/37d9d984/deeptutor/book/blocks/quiz.py#L83) при извлечении тестового вопроса сохранил `correct_answer` и `explanation` вместе с текстом. Это внутренний результат. Из него не следует, что штатный клиент показывает ответ до сдачи. Для проверочного занятия нужна отдельная открытая проекция.
+- [Interactive](https://github.com/HKUDS/DeepTutor/blob/37d9d984/deeptutor/book/blocks/interactive.py) описывает готовый HTML-документ. [Animation](https://github.com/HKUDS/DeepTutor/blob/37d9d984/deeptutor/book/blocks/animation.py) подготавливает видео через Manim. Это вывод из кода. Их генерация в пробе не выполнялась. Для пилота Persea принимает разрешённые данные и материалы. Выбор учеником двух точек требует поддерживаемого компонента с явным результатом.
+
+[Проверка смысла графика](media.md#проверка-смысла-графика) · [Библиотека инструментов Persea](../product/persea-learning-tools.md).
+
+## Как книга готовит интерактивный блок
+
+[InteractiveGenerator](https://github.com/HKUDS/DeepTutor/blob/37d9d984/deeptutor/book/blocks/interactive.py#L138) берёт тему блока, контекст главы, цели и язык. Для подготовки вызывает `VisualizePipeline.run_analysis` с `render_mode="html"`. Затем `run_code_generation` получает результаты анализа. На выходе один HTML-документ в `code.content`, описание и `chart_type`. [Компонент книги](https://github.com/HKUDS/DeepTutor/blob/37d9d984/web/app/%28workspace%29/learning/books/components/blocks/InteractiveBlock.tsx#L13) строит из блока объект визуализации и передаёт его общему просмотрщику.
+
+[Нормализация документа](https://github.com/HKUDS/DeepTutor/blob/37d9d984/deeptutor/book/blocks/interactive.py#L95) проверяет начало и конец документа. При пустом ответе или характерном обрыве `_OutOfRoom` генератор один раз повторяет написание страницы, меняя режим рассуждения. Повторный анализ главы при этом не вызывается. В [локальной пробе](../discovery/experiments/persea-deeptutor-interactive.py) на обрезанном G6 и затем полном документе получены один анализ и два вызова генерации кода. Для бюджета учитывать оба вызова.
+
+Запись `Passed local validation.` означает прохождение [локальной проверки](https://github.com/HKUDS/DeepTutor/blob/37d9d984/deeptutor/agents/visualize/utils.py#L195). Статическая страница с текстом прошла этот путь. В отдельном [режиме визуализации](media.md#интерактивная-страница-и-граница-проверки) проверяются дополнительные признаки интерактивности. Ни одна из этих проверок не нажимает кнопку сброса. Для Persea книжный блок полезен, если замысел зависит от объяснения в главе. Для испытания самого инструмента нужны [отдельные пробы](../product/persea-learning-tools.md#как-проверить-интерактивный-прототип).
+
 ## Исходники и руководство
 
 [learning-workspace/books.md](https://github.com/HKUDS/DeepTutor/blob/37d9d984/docs/pages/en/docs/learning-workspace/books.md) · [book/models.py](https://github.com/HKUDS/DeepTutor/blob/37d9d984/deeptutor/book/models.py) · [book/compiler.py](https://github.com/HKUDS/DeepTutor/blob/37d9d984/deeptutor/book/compiler.py) · [book/estimate.py](https://github.com/HKUDS/DeepTutor/blob/37d9d984/deeptutor/book/estimate.py) · [book/authoring.py](https://github.com/HKUDS/DeepTutor/blob/37d9d984/deeptutor/book/authoring.py) · [book/export.py](https://github.com/HKUDS/DeepTutor/blob/37d9d984/deeptutor/book/export.py)

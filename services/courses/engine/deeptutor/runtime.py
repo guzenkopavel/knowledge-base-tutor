@@ -14,6 +14,8 @@ from pathlib import Path
 import httpx
 from dotenv import dotenv_values
 
+from ... import local_model
+
 
 def timing(stage, start, operation=""):
     if os.getenv("COURSES_TIMINGS") == "1":
@@ -55,6 +57,8 @@ def record_usage(raw, stream, operation):
 
 
 def config():
+    if local_model.enabled():
+        return "local", local_model.MODEL
     values = (
         dotenv_values(os.environ["COURSES_ROUTER_ENV"])
         if os.getenv("COURSES_ROUTER_ENV")
@@ -110,6 +114,7 @@ def permitted(raw, stream, required):
 def gateway():
     """Limit provider calls to the configured model. No upstream API key reaches the tutor."""
     key, model = config()
+    local = model == local_model.MODEL
     access = secrets.token_urlsafe(32)
     audit = []
 
@@ -155,9 +160,13 @@ def gateway():
             try:
                 with httpx.stream(
                     "POST",
-                    "https://openrouter.ai/api/v1/chat/completions",
-                    json=body,
-                    headers={"Authorization": "Bearer " + key},
+                    local_model.URL
+                    if local
+                    else "https://openrouter.ai/api/v1/chat/completions",
+                    json=local_model.prepare(body, self.server.required)
+                    if local
+                    else body,
+                    headers={} if local else {"Authorization": "Bearer " + key},
                     trust_env=False,
                     timeout=100,
                 ) as resp:

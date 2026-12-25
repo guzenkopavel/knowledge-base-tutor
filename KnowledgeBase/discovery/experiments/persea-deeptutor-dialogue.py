@@ -57,9 +57,11 @@ def scripted_gateway():
                 return
             request = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             tools = {t["function"]["name"] for t in request.get("tools", [])}
+            if tools and self.server.on_tool_request:
+                self.server.on_tool_request(request, tools)
             msg = {
                 "role": "assistant",
-                "content": self.server.text if tools else "Хорошо.",
+                "content": self.server.text if tools else self.server.plain_text,
             }
             finish = "stop"
             if self.server.planned and self.server.planned[0] in tools:
@@ -104,7 +106,9 @@ def scripted_gateway():
 
     with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
         server.planned = None
+        server.on_tool_request = None
         server.text = "Хорошо."
+        server.plain_text = "Хорошо."
         Thread(target=server.serve_forever, args=(0.05,), daemon=True).start()
         model = "deepseek/synthetic"
         try:

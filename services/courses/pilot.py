@@ -14,7 +14,7 @@ from .storage import connect
 GRANTS = ["learn", "publish", "review", "transfer"]
 
 
-def seed():
+def seed(*, extra_tenants=None):
     path = Path(os.environ["COURSES_HOME"]) / "logins.json"
     if not path.exists():
         logins = {
@@ -30,18 +30,19 @@ def seed():
     with connect() as db:
         migrate(db, "courses")
         for app in ("a", "b"):
+            tenants = sorted({"demo", *(extra_tenants or {}).get(app, ())})
             register(
                 db,
                 {
                     "app_id": app,
                     "config_revision": 1,
                     "config": {"synthetic": True},
-                    "tenants": ["demo"],
+                    "tenants": tenants,
                     "credential": {
                         "sha256": hashed(server(app)),
                         "principal": "product",
                         "permissions": GRANTS,
-                        "tenants": ["demo"],
+                        "tenants": tenants,
                     },
                 },
             )

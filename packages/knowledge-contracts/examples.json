@@ -1,0 +1,590 @@
+{
+  "valid": [
+    {
+      "schema": "Capabilities",
+      "value": {
+        "version": 1,
+        "formats": ["video","text"],
+        "roles": ["explain","demonstrate"],
+        "purposes": ["display"],
+        "eventsVersion": 1,
+        "maxChunkBytes": 65536
+      }
+    },
+    {"schema":"Collection","value":{"collectionId":"common","visibility":"shared","title":"Учебная библиотека"}},
+    {
+      "schema": "Grant",
+      "value": {
+        "collectionId": "common",
+        "recipient": {"application":"P","tenant":"school"},
+        "expectedPolicyRevision": 1,
+        "rights": []
+      }
+    },
+    {
+      "schema": "Grant",
+      "value": {
+        "collectionId": "common",
+        "recipient": {"application":"Q","tenant":"school"},
+        "expectedPolicyRevision": 1,
+        "rights": ["link"]
+      }
+    },
+    {"schema":"Budget","value":{"budgetId":"school","limitMicros":0,"currency":"USD","expectedVersion":0}},
+    {"schema":"Search","value":{"role":"demonstrate","format":"video","purpose":"display","query":"тележка"}},
+    {
+      "schema": "Results",
+      "value": {
+        "items": [
+          {
+            "ref": {"collectionId":"common","objectId":"V1","revision":1,"fragmentId":"stop"},
+            "kind": "resource",
+            "title": "Положение тележки",
+            "language": "ru",
+            "format": "video",
+            "coverage": {"state":"partial","role":"demonstrate","format":"video","covered":["stop"],"missing":["speed"]},
+            "access": {"rights":["discover","display","store"],"policyRevision":1}
+          }
+        ],
+        "total": 1
+      }
+    },
+    {
+      "schema": "Resolve",
+      "value": {
+        "role": "demonstrate",
+        "format": "video",
+        "purpose": "display",
+        "refs": [
+          {"collectionId":"common","objectId":"V1","revision":1,"fragmentId":"stop"},
+          {"collectionId":"common","objectId":"S1","revision":1}
+        ]
+      }
+    },
+    {
+      "schema": "Resolved",
+      "value": {
+        "items": [
+          {
+            "index": 0,
+            "status": "available",
+            "item": {
+              "ref": {"collectionId":"common","objectId":"V1","revision":1,"fragmentId":"stop"},
+              "kind": "resource",
+              "title": "Положение тележки",
+              "language": "ru",
+              "format": "video",
+              "coverage": {"state":"partial","role":"demonstrate","format":"video","covered":["stop"],"missing":["speed"]},
+              "access": {"rights":["discover","display","store"],"policyRevision":1}
+            },
+            "relations": [
+              {
+                "linkId": "l1",
+                "link": {
+                  "from": {"collectionId":"common","objectId":"V1","revision":1,"fragmentId":"stop"},
+                  "to": {"collectionId":"common","objectId":"K1","revision":1},
+                  "role": "demonstrate",
+                  "scope": "Остановка",
+                  "basis": "Метка времени",
+                  "provenance": {"collectionId":"common","objectId":"S1","revision":1}
+                },
+                "decision": {
+                  "decisionId": "d1",
+                  "state": "approved",
+                  "reason": "Видна ось времени",
+                  "by": "reviewer-1",
+                  "at": "2026-12-24T09:00:00Z",
+                  "purpose": "display"
+                }
+              }
+            ],
+            "fragments": [{"fragmentId":"stop","locator":{"unit":"ms","start":12000,"end":18000},"classification":"open"}]
+          },
+          {"index":1,"status":"unavailable"}
+        ]
+      }
+    },
+    {
+      "schema": "Read",
+      "value": {
+        "ref": {"collectionId":"common","objectId":"V1","revision":1,"fragmentId":"stop"},
+        "role": "demonstrate",
+        "format": "video",
+        "purpose": "display",
+        "offset": 0,
+        "limit": 3
+      }
+    },
+    {
+      "schema": "Read",
+      "value": {
+        "ref": {"collectionId":"common","objectId":"S1","revision":1},
+        "role": "topic",
+        "format": "link",
+        "purpose": "link"
+      }
+    },
+    {
+      "schema": "Delivery",
+      "value": {
+        "kind": "link",
+        "ref": {"collectionId":"common","objectId":"S1","revision":1},
+        "url": "https://example.org/motion"
+      }
+    },
+    {
+      "schema": "Delivery",
+      "value": {
+        "kind": "text",
+        "ref": {"collectionId":"common","objectId":"K1","revision":1},
+        "text": "Положение относительно точки отсчёта не меняется.",
+        "representation": "original"
+      }
+    },
+    {
+      "schema": "Delivery",
+      "value": {
+        "kind": "chunk",
+        "ref": {"collectionId":"common","objectId":"V1","revision":1,"fragmentId":"stop"},
+        "mediaType": "video/mp4",
+        "digest": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "offset": 0,
+        "data": "YWJj",
+        "nextOffset": 3
+      }
+    },
+    {
+      "schema": "Delivery",
+      "value": {
+        "kind": "evaluation",
+        "ref": {"collectionId":"common","objectId":"F1","revision":1},
+        "key": "synthetic-grader-only"
+      }
+    },
+    {
+      "schema": "Import",
+      "value": {
+        "collectionId": "common",
+        "objectId": "motion",
+        "revision": 1,
+        "language": "ru",
+        "rights": ["discover","display","store"],
+        "title": "Движение",
+        "kind": "concept",
+        "aliases": ["motion"]
+      }
+    },
+    {
+      "schema": "Import",
+      "value": {
+        "collectionId": "common",
+        "objectId": "K1",
+        "revision": 1,
+        "language": "ru",
+        "rights": ["discover","display","store"],
+        "title": "Покой",
+        "kind": "knowledge",
+        "knowledge": {
+          "concept": {"collectionId":"common","objectId":"motion","revision":1},
+          "statement": "Координата постоянна.",
+          "conditions": "На всём интервале",
+          "limits": "На прямой в выбранной системе отсчёта",
+          "knowledgeType": "rule",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "schema": "Import",
+      "value": {
+        "collectionId": "common",
+        "objectId": "S1",
+        "revision": 1,
+        "language": "ru",
+        "rights": ["link","discover"],
+        "title": "Положение тележки",
+        "kind": "source",
+        "origin": "lab",
+        "format": "link",
+        "asset": {"kind":"link","url":"https://example.org/motion"},
+        "fragments": [],
+        "dependencies": []
+      }
+    },
+    {
+      "schema": "Import",
+      "value": {
+        "language": "ru",
+        "rights": ["discover","display","store"],
+        "title": "Положение тележки",
+        "collectionId": "common",
+        "objectId": "F1",
+        "revision": 1,
+        "kind": "resource",
+        "format": "quiz",
+        "observedAction": "Отметить остановку",
+        "asset": {"kind":"inline","text":"Когда тележка стояла?","representation":"original"},
+        "fragments": [],
+        "dependencies": [{"collectionId":"common","objectId":"S1","revision":1}]
+      }
+    },
+    {
+      "schema": "Review",
+      "value": {
+        "action": "propose",
+        "link": {
+          "from": {"collectionId":"common","objectId":"V1","revision":1,"fragmentId":"stop"},
+          "to": {"collectionId":"common","objectId":"K1","revision":1},
+          "role": "demonstrate",
+          "scope": "Остановка",
+          "basis": "Метка времени",
+          "provenance": {"collectionId":"common","objectId":"S1","revision":1}
+        },
+        "purpose": "display",
+        "reason": "На фрагменте видны часы"
+      }
+    },
+    {
+      "schema": "Review",
+      "value": {
+        "action": "approve",
+        "ref": {"collectionId":"common","objectId":"V1","revision":1,"fragmentId":"stop"},
+        "purpose": "display",
+        "reason": "Проверены оси",
+        "linkId": "l1"
+      }
+    },
+    {
+      "schema": "Enrichment",
+      "value": {
+        "collectionId": "common",
+        "role": "demonstrate",
+        "format": "video",
+        "purpose": "derive",
+        "inputs": [{"collectionId":"common","objectId":"K1","revision":1}],
+        "language": "en",
+        "depth": "intro",
+        "policy": "local",
+        "budgetId": "school",
+        "signal": "request",
+        "task": "translate"
+      }
+    },
+    {"schema":"Cancellation","value":{"reason":"Отмена одной заявки"}},
+    {"schema":"Receipt","value":{"operationId":"op1","state":"unknown"}},
+    {
+      "schema": "Receipt",
+      "value": {
+        "operationId": "op1",
+        "state": "unknown",
+        "cost": {"budgetId":"school","currency":"USD","reservedMicros":100,"chargedMicros":0,"workId":"job1"}
+      }
+    },
+    {
+      "schema": "Events",
+      "value": {
+        "events": [
+          {
+            "version": 1,
+            "type": "resource.revoked",
+            "eventId": "evt1",
+            "collectionId": "common",
+            "objectId": "S1",
+            "revision": 1,
+            "sequence": 8
+          }
+        ],
+        "nextCursor": 8,
+        "hasMore": false
+      }
+    },
+    {
+      "schema": "SnapshotQuery",
+      "value": {
+        "items": [
+          {
+            "ref": {"collectionId":"common","objectId":"V1","revision":1,"fragmentId":"stop"},
+            "role": "demonstrate",
+            "format": "video",
+            "purpose": "display"
+          },
+          {
+            "ref": {"collectionId":"common","objectId":"S1","revision":1},
+            "role": "demonstrate",
+            "format": "video",
+            "purpose": "display"
+          }
+        ]
+      }
+    },
+    {
+      "schema": "Snapshot",
+      "value": {
+        "items": [
+          {
+            "index": 0,
+            "status": "available",
+            "item": {
+              "ref": {"collectionId":"common","objectId":"V1","revision":1,"fragmentId":"stop"},
+              "kind": "resource",
+              "title": "Положение тележки",
+              "language": "ru",
+              "format": "video",
+              "coverage": {"state":"partial","role":"demonstrate","format":"video","covered":["stop"],"missing":["speed"]},
+              "access": {"rights":["discover","display","store"],"policyRevision":1}
+            },
+            "relations": [],
+            "fragments": [{"fragmentId":"stop","locator":{"unit":"ms","start":12000,"end":18000},"classification":"open"}]
+          },
+          {"index":1,"status":"unavailable"}
+        ],
+        "sequence": 8
+      }
+    },
+    {"schema":"Error","value":{"code":"key_reused"}},
+    {"schema":"Error","value":{"code":"invalid_request"}}
+  ],
+  "invalid": [
+    {
+      "schema": "Search",
+      "value": {"role":"demonstrate","format":"video","purpose":"display","query":"тележка","appId":"Q"}
+    },
+    {
+      "schema": "Search",
+      "value": {"role":"demonstrate","format":"video","purpose":"display","query":"тележка","subjectId":"owner"}
+    },
+    {"schema":"Search","value":{"role":"admin","format":"video","purpose":"display","query":"тележка"}},
+    {
+      "schema": "Read",
+      "value": {
+        "ref": {"collectionId":"common","objectId":"V1","revision":1,"fragmentId":"stop"},
+        "role": "demonstrate",
+        "format": "video",
+        "purpose": "display",
+        "asEvaluator": true
+      }
+    },
+    {
+      "schema": "Read",
+      "value": {
+        "ref": {"collectionId":"common","objectId":"V1","revision":1,"fragmentId":"stop"},
+        "role": "demonstrate",
+        "format": "video",
+        "purpose": "display",
+        "limit": 65537
+      }
+    },
+    {
+      "schema": "Read",
+      "value": {
+        "ref": {"collectionId":"common","objectId":"V1","revision":0,"fragmentId":"stop"},
+        "role": "demonstrate",
+        "format": "video",
+        "purpose": "display"
+      }
+    },
+    {
+      "schema": "Resolve",
+      "value": {"role":"demonstrate","format":"video","purpose":"display","refs":[{"objectId":"F1","revision":1}]}
+    },
+    {"schema":"Resolved","value":{"items":[{"index":1,"status":"unavailable","title":"Положение тележки"}]}},
+    {
+      "schema": "Delivery",
+      "value": {
+        "kind": "text",
+        "ref": {"collectionId":"common","objectId":"V1","revision":1,"fragmentId":"stop"},
+        "text": "x",
+        "representation": "original",
+        "key": "answer"
+      }
+    },
+    {
+      "schema": "Delivery",
+      "value": {
+        "kind": "link",
+        "ref": {"collectionId":"common","objectId":"V1","revision":1,"fragmentId":"stop"},
+        "url": "file:///private/data"
+      }
+    },
+    {
+      "schema": "Grant",
+      "value": {
+        "collectionId": "common",
+        "recipient": {"application":"P","tenant":"school"},
+        "expectedPolicyRevision": 1,
+        "rights": ["own"]
+      }
+    },
+    {
+      "schema": "Import",
+      "value": {
+        "collectionId": "common",
+        "objectId": "S1",
+        "revision": 1,
+        "language": "ru",
+        "rights": ["link","store"],
+        "title": "Положение тележки",
+        "kind": "source",
+        "origin": "lab",
+        "format": "link",
+        "asset": {"kind":"link","url":"https://example.org/motion"},
+        "fragments": [],
+        "dependencies": []
+      }
+    },
+    {
+      "schema": "Grant",
+      "value": {
+        "collectionId": "common",
+        "recipient": {"application":"P","tenant":"school"},
+        "expectedPolicyRevision": 1,
+        "rights": ["display","display"]
+      }
+    },
+    {
+      "schema": "Import",
+      "value": {
+        "collectionId": "common",
+        "objectId": "S1",
+        "revision": 1,
+        "language": "ru",
+        "rights": ["link","discover"],
+        "title": "Положение тележки",
+        "kind": "source",
+        "origin": "lab",
+        "format": "text",
+        "asset": {"kind":"inline","text":"Когда тележка стояла?","representation":"original"},
+        "fragments": [],
+        "dependencies": []
+      }
+    },
+    {
+      "schema": "Import",
+      "value": {
+        "language": "ru",
+        "rights": ["discover","display","store"],
+        "title": "Положение тележки",
+        "collectionId": "common",
+        "objectId": "F1",
+        "revision": 1,
+        "kind": "resource",
+        "format": "quiz",
+        "asset": {"kind":"inline","text":"Когда тележка стояла?","representation":"original"},
+        "fragments": [],
+        "dependencies": [{"collectionId":"common","objectId":"S1","revision":1}]
+      }
+    },
+    {
+      "schema": "Import",
+      "value": {
+        "language": "ru",
+        "rights": ["discover","display","store"],
+        "title": "Положение тележки",
+        "collectionId": "common",
+        "objectId": "F1",
+        "revision": 1,
+        "kind": "resource",
+        "format": "quiz",
+        "observedAction": "Отметить остановку",
+        "asset": {"kind":"inline","text":"Когда тележка стояла?","representation":"original"},
+        "fragments": [],
+        "dependencies": [{"objectId":"x"}]
+      }
+    },
+    {
+      "schema": "Review",
+      "value": {
+        "action": "approve",
+        "ref": {"collectionId":"common","objectId":"V1","revision":1,"fragmentId":"stop"},
+        "purpose": "display",
+        "reason": "Проверены оси",
+        "linkId": "l1",
+        "by": "self"
+      }
+    },
+    {
+      "schema": "Enrichment",
+      "value": {
+        "collectionId": "common",
+        "role": "demonstrate",
+        "format": "video",
+        "purpose": "derive",
+        "inputs": [{"collectionId":"common","objectId":"K1","revision":1}],
+        "language": "en",
+        "depth": "intro",
+        "policy": "local",
+        "budgetId": "school",
+        "signal": "request",
+        "task": "translate",
+        "providerKey": "other"
+      }
+    },
+    {
+      "schema": "Enrichment",
+      "value": {
+        "collectionId": "common",
+        "role": "demonstrate",
+        "format": "video",
+        "purpose": "derive",
+        "inputs": [{"collectionId":"common","objectId":"K1","revision":1}],
+        "language": "en",
+        "depth": "intro",
+        "policy": "local",
+        "signal": "request",
+        "task": "translate"
+      }
+    },
+    {"schema":"Budget","value":{"budgetId":"school","limitMicros":-1,"currency":"USD","expectedVersion":0}},
+    {"schema":"Receipt","value":{"operationId":"op1","state":"unknown","otherSubscribers":["B"]}},
+    {
+      "schema": "Events",
+      "value": {
+        "events": [
+          {
+            "version": 1,
+            "type": "resource.revoked",
+            "eventId": "evt1",
+            "collectionId": "common",
+            "objectId": "S1",
+            "revision": 1,
+            "sequence": 0
+          }
+        ],
+        "nextCursor": 8,
+        "hasMore": false
+      }
+    },
+    {
+      "schema": "Events",
+      "value": {
+        "events": [
+          {
+            "version": 2,
+            "type": "resource.revoked",
+            "eventId": "evt1",
+            "collectionId": "common",
+            "objectId": "S1",
+            "revision": 1,
+            "sequence": 8
+          }
+        ],
+        "nextCursor": 8,
+        "hasMore": false
+      }
+    },
+    {
+      "schema": "Snapshot",
+      "value": {
+        "sequence": 8,
+        "items": [
+          {
+            "index": 1,
+            "status": "unavailable",
+            "ref": {"collectionId":"common","objectId":"V1","revision":1,"fragmentId":"stop"}
+          }
+        ]
+      }
+    },
+    {"schema":"Error","value":{"code":"invalid_request","raw":"private"}}
+  ]
+}
