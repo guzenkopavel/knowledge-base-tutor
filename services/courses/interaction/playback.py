@@ -5,7 +5,7 @@ from . import row
 from .delivery import deliver, protected_grant
 
 
-def output(s, e, l, event, kind, g):
+def output(s, e, l, event, kind, g, *, negotiate=False):
     call, request = g["call_id"], event["requestId"]
     ids = (call, request)
     source = (event["playbackId"], event["deliveryId"], event["contentRev"])
@@ -44,7 +44,9 @@ def output(s, e, l, event, kind, g):
     try:
         protected_grant(s, e, l, g, event, kind)
         with s.db.transaction():
-            response = deliver(s, e, l, event, kind, g, checked=True)
+            response = deliver(
+                s, e, l, event, kind, g, checked=True, negotiate=negotiate
+            )
             if kind == "speak" and response["contentRev"] != event["contentRev"]:
                 raise Failure(412, "stale_version")
     except Failure:

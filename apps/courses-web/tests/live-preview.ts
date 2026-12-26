@@ -10,7 +10,8 @@ const browser = await chromium.launch({
   args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream'],
 })
 try {
-  const page = await browser.newPage()
+  const context = await browser.newContext()
+  const page = await context.newPage()
   page.setDefaultTimeout(4000)
   const url = 'ws://127.0.0.1:19946/course.v2'
   let submitted=false
@@ -18,7 +19,7 @@ try {
   const log:CourseControl[]=[]
   const pcm=Buffer.from(new Int16Array(4800).fill(20).buffer).toString('base64')
   let emit:(frame:object)=>void
-  await page.routeWebSocket(url, ws=>{
+  await context.routeWebSocket(url, ws=>{
     emit = frame => ws.send(JSON.stringify(frame))
     ws.onMessage(data=>{
       if(typeof data!=='string')return
@@ -27,7 +28,7 @@ try {
       if(control.type==='course.v2.open') emit({type:'course.v2.ready',callId:control.callId})
     })
   })
-  await page.route('**/v1/courses/**', async route=>{
+  await context.route('**/v1/courses/**', async route=>{
     const path=new URL(route.request().url()).pathname.split('/').pop()
     const reply=(json:unknown)=>route.fulfill({json})
     switch(path){
@@ -83,6 +84,7 @@ try {
   const click=(name:string)=>page.getByRole('button',{name,exact:true}).click()
   await page.getByText('Английский A1').click()
   await page.getByTestId('auto-speak').waitFor()
+  assert.ok(!log.some(e=>e.type==='course.v2.speak'))
   const played=(r:string)=>log.filter(c=>c.type==='course.v2.played'&&c.requestId===r)
     .reduce((n,c)=>c.type==='course.v2.played'?n+c.playedSamples:n,0)
   const speak=async()=>{
@@ -200,6 +202,16 @@ try {
   await page.waitForTimeout(100)
   assert.equal(feedbackRequests().length,2)
   await click('Остановить')
+  assert.equal(await page.getByTestId('auto-speak').getAttribute('aria-pressed'),'true')
+  const second = await context.newPage()
+  second.setDefaultTimeout(4000)
+  await second.goto(page.url())
+  await second.getByText('Английский A1').click()
+  await second.getByTestId('teacher-feedback').waitFor()
+  assert.equal(await second.getByTestId('auto-speak').getAttribute('aria-pressed'),'false')
+  assert.equal(await page.getByTestId('auto-speak').getAttribute('aria-pressed'),'true')
+  assert.equal(feedbackRequests().length,2)
+  await second.close()
   await page.reload()
   await page.getByTestId('teacher-feedback').waitFor()
   assert.equal(await page.getByTestId('auto-speak').getAttribute('aria-pressed'),'false')

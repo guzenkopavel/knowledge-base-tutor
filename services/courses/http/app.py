@@ -18,7 +18,7 @@ from ..interaction.voice import ingress, ingress_v2
 from ..storage import Store, connect
 from ..storage.commands import accept, receipt
 from .auth import hashed, login, require, resolve
-from .operation_wait import Listener, lifespan
+from .operation_wait import Listener
 
 COOKIE = "courses_session"
 PREFIX = "/v1/courses"
@@ -56,6 +56,8 @@ def handle(request, endpoint, body):
         if name == "session":
             return session_info(token)
         s = Store(db, actor)
+        dispatcher = getattr(request.app.state, "assessment_dispatch", None)
+        s.confirmed_dispatch = dispatcher if dispatcher and dispatcher.confirmed_enabled else None
         key = request.headers.get("idempotency-key", "")
         if write:
             if not compare_digest(
@@ -118,10 +120,13 @@ def handle(request, endpoint, body):
         if name == "sendLessonMessage":
             from ..interaction.messages import send
 
-            return send(s, eid, token, body, expected, key)
+            from services.common.course_timing import alias, trace
+            with trace("courses", alias(key)):
+                return send(s, eid, token, body, expected, key)
         if name in {
             "liveCapabilities",
             "openLiveCall",
+            "prepareLiveCall",
             "feedbackDelivery",
             "readLesson",
             "readLessonTurn",
@@ -161,7 +166,10 @@ def handle(request, endpoint, body):
                 return transfer.move(*args, params["id"], expected)
             raise Failure()
 
-        return accept(s, key, request.url.path, expected, body, grant, route, eid)
+        result = accept(s, key, request.url.path, expected, body, grant, route, eid)
+        if name == "ack":
+            request.state.assessment_dispatch = getattr(s, "assessment_dispatch", None)
+        return result
 
 
 def create_app():
@@ -171,7 +179,8 @@ def create_app():
         or os.environ.get("COURSES_PILOT") != "1"
     ):
         raise RuntimeError("Local synthetic pilot only")
-    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
+    from .assessment_dispatch import assessment_lifespan
+    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, lifespan=assessment_lifespan)
     app.state.operations = Listener()
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=[origin.hostname])
 
@@ -232,13 +241,22 @@ def create_app():
             reply = await run_in_threadpool(handle, request, spec, data)
             if isinstance(reply, Response):
                 return reply
+            hint = getattr(request.state, "assessment_dispatch", None)
+            background = None
+            if (
+                hint
+                and getattr(app.state, "assessment_dispatch", None) is not None
+                and app.state.assessment_dispatch.assessment_enabled
+            ):
+                from starlette.background import BackgroundTask
+                background = BackgroundTask(app.state.assessment_dispatch.offer, hint)
             if reply.get("state") in (
                 "accepted",
                 "processing",
                 "reconciling",
             ) and reply.get("operationId"):
-                return JSONResponse(reply, 202, headers={"Retry-After": "1"})
-            return JSONResponse(reply)
+                return JSONResponse(reply, 202, headers={"Retry-After": "1"}, background=background)
+            return JSONResponse(reply, background=background)
 
         return run
 

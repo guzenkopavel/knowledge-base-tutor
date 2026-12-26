@@ -1,0 +1,90 @@
+[
+  {
+    "profile": "L",
+    "group": "voice-auto-before",
+    "stage": "progress",
+    "status": "discarded",
+    "speaks": 0,
+    "graded": 0,
+    "deliveryParts": 0,
+    "confirmed": 0,
+    "verdictsForOperation": 0
+  },
+  {
+    "profile": "L",
+    "group": "voice-auto-after",
+    "stage": "progress",
+    "status": "accepted",
+    "speaks": 0,
+    "graded": 1,
+    "deliveryParts": 0,
+    "confirmed": 1,
+    "verdictsForOperation": 1
+  },
+  {
+    "profile": "G",
+    "group": "voice-auto-before",
+    "stage": "progress",
+    "status": "discarded",
+    "speaks": 0,
+    "graded": 0,
+    "deliveryParts": 0,
+    "confirmed": 0,
+    "verdictsForOperation": 0
+  },
+  {
+    "profile": "G",
+    "group": "voice-auto-after",
+    "stage": "progress",
+    "status": "accepted",
+    "speaks": 0,
+    "graded": 1,
+    "deliveryParts": 0,
+    "confirmed": 1,
+    "verdictsForOperation": 1
+  },
+  {
+    "profile": "F",
+    "group": "voice-auto-before",
+    "stage": "progress",
+    "status": "discarded",
+    "speaks": 0,
+    "graded": 0,
+    "deliveryParts": 0,
+    "confirmed": 0,
+    "verdictsForOperation": 0
+  },
+  {
+    "profile": "F",
+    "group": "voice-auto-after",
+    "stage": "progress",
+    "status": "accepted",
+    "speaks": 0,
+    "graded": 1,
+    "deliveryParts": 0,
+    "confirmed": 1,
+    "verdictsForOperation": 1
+  },
+  {
+    "profile": "X",
+    "group": "voice-auto-before",
+    "stage": "progress",
+    "status": "discarded",
+    "speaks": 0,
+    "graded": 0,
+    "deliveryParts": 0,
+    "confirmed": 0,
+    "verdictsForOperation": 0
+  },
+  {
+    "profile": "X",
+    "group": "voice-auto-after",
+    "stage": "progress",
+    "status": "accepted",
+    "speaks": 0,
+    "graded": 1,
+    "deliveryParts": 0,
+    "confirmed": 1,
+    "verdictsForOperation": 1
+  }
+]

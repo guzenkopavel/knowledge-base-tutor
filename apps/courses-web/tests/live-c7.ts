@@ -1,4 +1,5 @@
 /** C7 fixture runner. Synthetic accounts and speech only. Output is counters and labels. */
+import { bindTts } from './tts-operator.ts'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, rmSync } from 'node:fs'
@@ -9,7 +10,13 @@ import { learner, microphone, verifyBinding } from './live-fixtures'
 import type { DTO } from '@persea/courses-contracts'
 const url = process.env.COURSES_ORIGIN
 assert(url === 'http://127.0.0.1:18850' && process.env.COURSES_MV_TEST === '1')
-assert(new URL(process.env.COURSES_DSN!).port === '18849')
+const multi = process.env.COURSES_TTS_ISOLATED === '1'
+const db = new URL(process.env.COURSES_DSN!)
+assert(db.port === (multi ? '19549' : '18849'))
+if (multi) {
+  assert(db.hostname === '127.0.0.1' && /^[LGXF]$/.test(process.env.PILOT_VOICE ?? ''))
+  assert(process.argv.length === 3, 'One synthetic learner per audit')
+}
 const dir = mkdtempSync(join(tmpdir(), 'live-c7-'))
 
 function audit(playback: string, samples: number, chars: number, commitment?: number[]) {
@@ -100,8 +107,8 @@ let stage = ''
 async function run(group: string) {
   stage = 'login'
   const args = ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']
-  if (group === 'T' || group.startsWith('voice-')) {
-    const mic = microphone(mkdtempSync(join(dir, 'wave-')), false, 1100, group === 'T' ? 'T.' : undefined)
+  if (group === 'T' || group === 'edit' || group.startsWith('voice-')) {
+    const mic = microphone(mkdtempSync(join(dir, 'wave-')), false, 1100, group === 'T' ? 'T.' : group === 'edit' ? 'Can I have one towel, please?' : undefined)
     args.push('--use-file-for-fake-audio-capture=' + mic.path)
   }
   const browser = await chromium.launch({ channel: 'chrome', ignoreDefaultArgs: ['--mute-audio'], args })
@@ -118,8 +125,7 @@ async function run(group: string) {
     page.on('response', async (r) => {
       if (r.ok() && r.url().endsWith('/progress')) latest = await r.json()
     })
-    page.on('websocket', (ws) => {
-      ws.on('framereceived', ({ payload }) => {
+    const received = (payload: string | Buffer) => {
         if (typeof payload !== 'string') return
         const e = JSON.parse(payload)
         if (e.type === 'course.v2.speaking') {
@@ -138,12 +144,40 @@ async function run(group: string) {
             row.chunks.push({ pcm: e.pcm, start: e.spanStart, end: e.spanEnd })
         }
         if (e.type === 'course.v2.audioEnd') row.end = true
-      })
-      ws.on('framesent', ({ payload }) => {
+    }
+    const sent = (payload: string | Buffer) => {
         if (typeof payload !== 'string') return
         const e = JSON.parse(payload)
         if (e.type === 'course.v2.played') output.get(e.playbackId)!.played += e.playedSamples
-      })
+    }
+    const loss = group === 'voice-auto-before' || group === 'voice-auto-after'
+    const before = group === 'voice-auto-before'
+    let dropped = false, speaks = 0
+    let disconnect: (()=>Promise<void>) | undefined
+    const binding = multi ? await bindTts(page, 1, {
+      connected(drop) { disconnect = drop },
+      received,
+      sent(raw) {
+        if (typeof raw === 'string' && JSON.parse(raw).type === 'course.v2.speak') speaks++
+        sent(raw)
+      },
+      disconnectAt(raw) {
+        if (!loss || dropped) return false
+        const e = JSON.parse(String(raw))
+        if (before) {
+          if (e.type === 'course.v2.start') {
+            dropped = true
+            setTimeout(() => void disconnect?.(), 300)
+          }
+          return false
+        }
+        dropped = e.type === 'course.v2.final' && e.decision?.status === 'accepted'
+        return dropped
+      },
+    }) : undefined
+    if (!multi) page.on('websocket', (ws) => {
+      ws.on('framereceived', ({ payload }) => received(payload))
+      ws.on('framesent', ({ payload }) => sent(payload))
     })
     if (group === 'blocked')
       await page.addInitScript(() => {
@@ -181,12 +215,13 @@ async function run(group: string) {
           row.played === row.received,
       )
       stage += '-db'
+      if (multi) assert.equal(binding?.()?.profile, process.env.PILOT_VOICE)
       audit(fid, row.played, Array.from(text).length, counts)
       if (row.chunks.length) stage += '-asr'
       const asr = row.chunks.length ? loopback(row.chunks, text, !stage.startsWith('P')) : undefined
       row.chunks = []
       console.log(JSON.stringify({ group, stage, samples: row.played, counts, asr }))
-      if (asr) assert(asr.exact, 'Browser audio differs from independent synthesis')
+      if (asr && (!multi || process.env.PILOT_VOICE === 'L')) assert(asr.exact, 'Browser audio differs from independent synthesis')
     }
     async function answer(label: string, text: string, pattern: RegExp, credit: number) {
       stage = label
@@ -201,6 +236,15 @@ async function run(group: string) {
       assert(rendered === message && pattern.test(message))
       assert(latest?.attempts.at(-1)?.result?.credit.length === credit)
       await heard(feedback.deliveryId, message, prior)
+      if (group === 'edit' && label === 'A11') {
+        stage = 'A11-replay'
+        const before = JSON.stringify(latest?.attempts)
+        const old = fid
+        await page.getByTestId('replay-feedback').click()
+        await heard(feedback.deliveryId, message, prior + 1)
+        assert.notEqual(fid, old)
+        assert.equal(JSON.stringify(latest?.attempts), before)
+      }
     }
     async function next() {
       await click('Дальше')
@@ -247,6 +291,36 @@ async function run(group: string) {
       await enable(speech)
       await page.getByRole('button', { name: mode, pressed: true }).waitFor()
       await page.getByText('Микрофон выключен').waitFor()
+      if (loss) {
+        assert(multi && auto && speech)
+        stage = 'turn-lookup'
+        const read = () => page.waitForResponse(r => r.url().includes('/lesson/turns/') &&
+          r.request().method() === 'GET' && r.ok(), {timeout:15000})
+        const receipt = read()
+        await click('Говорить')
+        let status = (await (await receipt).json()).status
+        assert(dropped && binding?.())
+        if (status === 'recording') {
+          await page.waitForTimeout(1200)
+          const refreshed = read()
+          await click('Сверить ответ')
+          status = (await (await refreshed).json()).status
+        }
+        stage = 'receipt-' + status
+        assert.equal(status, before ? 'discarded' : 'accepted')
+        if (before) await page.getByRole('button', {name:'Говорить',exact:true,disabled:false}).waitFor()
+        else await page.getByTestId('teacher-feedback').waitFor()
+        await page.waitForTimeout(1500)
+        stage = 'progress'
+        assert(latest)
+        const results = latest.attempts.filter(a=>a.result)
+        assert.equal(results.length, before ? 0 : 1)
+        if (!before) assert.deepEqual(results[0].result?.credit,['polite-request'])
+        assert.equal(speaks,0)
+        assert.equal(output.size,0)
+        console.log(JSON.stringify({group,stage,status,speaks,graded:results.length}))
+        return
+      }
       if (group === 'blocked') {
         await page.getByLabel('Ваш ответ').fill('Could I get a cup of tea, please?')
       } else await click('Говорить')
@@ -269,6 +343,20 @@ async function run(group: string) {
       await heard(feedback.deliveryId, message, 0)
       assert.equal(latest?.attempts.length, 1)
       await page.getByRole('button', { name: 'Дальше' }).waitFor()
+    } else if (group === 'edit') {
+      await answer('A11', 'Can I have tea, please?', /самостоятельно/i, 1)
+      await next()
+      stage = 'A07-edit'
+      await page.getByRole('button', {name:'С проверкой', pressed:true}).waitFor()
+      const before = output.size
+      await click('Говорить')
+      await page.waitForFunction(() => /\b(one|1) towel/i.test(document.querySelector('textarea')?.value || ''))
+      assert.equal(output.size, before)
+      assert.equal(latest?.attempts.filter(a=>a.result).length, 1)
+      await answer('A07', 'Can I have two towels, please?', /количество верны.*самостоятельно/i, 2)
+      assert.equal(latest?.attempts.length, 2)
+    } else if (group === 'A02') {
+      await answer('A02', 'Could I get a cup of tea, please?', /самостоятельно/i, 1)
     } else if (group === 'A03') {
       await answer('A03', 'Could I have water, please?', /Сверь напиток с заказом/i, 0)
       await next()
@@ -292,8 +380,10 @@ async function run(group: string) {
       await next()
       await answer('A10', 'Two towels.', /Количество верное.*вежливую просьбу/i, 1)
     } else if (group === 'A04') {
+      stage = 'hint'
       await click('Подсказка')
       await page.getByText('Can I have tea, please?', { exact: true }).waitFor()
+      stage = 'hint-play'
       await click('Озвучить')
       await page.waitForFunction(() =>
         document.querySelector('.voice-actions')?.textContent?.includes('Остановить'),
@@ -301,6 +391,7 @@ async function run(group: string) {
       for (let i = 0; i < 100 && !output.get(fid)?.played; i++) await page.waitForTimeout(40)
       await click('Остановить')
       assert(output.get(fid)?.played)
+      stage = 'resume'
       await click('Пауза')
       await click('Продолжить')
       await answer('A04', 'Can I have tea, please?', /С образцом.*без образца/i, 0)

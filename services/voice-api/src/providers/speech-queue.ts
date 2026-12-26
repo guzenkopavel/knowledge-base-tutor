@@ -52,7 +52,7 @@ export function speechQueue(options: Pick<SpeechOptions, 'signal' | 'onAudio'> &
       arm();
       await synthesize(group.text, id, requestSignal, onAudio, group.count);
     }
-    finally { clearTimeout(timer);inFlight--;lease.release(); }
+    finally { clearTimeout(timer);inFlight--;lease.release();options.trace?.('tts.budget',{segmentId:id,phase:'release',mode:kind}); }
     // Return the provider slot after transport cleanup, before local playout drains.
     if(bufferedEnd){
       requestSignal.throwIfAborted();

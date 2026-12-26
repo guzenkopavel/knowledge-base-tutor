@@ -100,7 +100,9 @@ test('TTS timing separates HTTP and first PCM from time blocked on playback', as
   ]);
   assert.equal(traces.filter(t=>t.event==='tts.budget'&&t.detail?.phase==='dispatch').length,1);
   now=10000;release();source.close();await done;
-  assert.deepEqual(traces.at(-1),{event:'tts.segment_done',detail:{segmentId:0,latencyMs:10000,bytes:2}});
+  assert.deepEqual(traces.find(t=>t.event==='tts.segment_done'),
+    {event:'tts.segment_done',detail:{segmentId:0,latencyMs:10000,bytes:2}});
+  assert.deepEqual(traces.at(-1),{event:'tts.budget',detail:{segmentId:0,phase:'release',mode:'useful'}});
 });
 
 test('OpenRouter streams Fish PCM at its reported 44100 Hz without changing the free model', async () => {

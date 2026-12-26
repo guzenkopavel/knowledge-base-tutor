@@ -1,0 +1,71 @@
+{
+  "scope": "voice-memory1 stopped before first billable dispatch",
+  "sealSha256": "6155a456db98c64bff05f4724421b52a69d3ca1622a5f0238185580494979384",
+  "A": {
+    "started": true,
+    "status": "unproven",
+    "billableDispatches": 0
+  },
+  "D": {
+    "started": false
+  },
+  "billing": {
+    "through": 7720,
+    "windows": [
+      41,
+      42
+    ],
+    "reconciledMicroUsd": 2331116,
+    "newBillableDispatches": 0,
+    "newReconciledMicroUsd": 0
+  },
+  "grader": {
+    "count": 2266,
+    "nominalGroups": [
+      {
+        "count": 20,
+        "perRequestMicroUsd": 45000
+      },
+      {
+        "count": 2246,
+        "perRequestMicroUsd": 22000
+      }
+    ],
+    "nominalMicroUsd": 50312000,
+    "localCapMicroUsd": 49896000,
+    "overLocalCapMicroUsd": 416000
+  },
+  "courses": {
+    "bindings": 1,
+    "enrollments": 1,
+    "lessonMessages": 0,
+    "attempts": 0,
+    "first30sFromFirstOperation": [
+      {
+        "state": "confirmed",
+        "tries": 1,
+        "count": 1
+      },
+      {
+        "state": "processing",
+        "tries": 4,
+        "count": 1
+      }
+    ]
+  },
+  "deepTutor": {
+    "turns": [
+      {
+        "status": "failed",
+        "failureCode": "provider_transport",
+        "count": 1
+      }
+    ]
+  },
+  "limitations": [
+    "No evidence of a billable provider dispatch in the reconciled ledger.",
+    "Provider transport is a recorded status; the exact unreceived HTTP timing is unknown.",
+    "The 30-second window starts at the first recorded Courses operation, not at a proven HTTP send.",
+    "Nominal grader holds are not actual charges. No D comparison or acceptance claim."
+  ]
+}

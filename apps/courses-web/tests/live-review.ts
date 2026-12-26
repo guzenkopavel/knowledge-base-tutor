@@ -7,7 +7,7 @@ import { learner, verifyBinding } from './live-fixtures.ts'
 const url = process.env.COURSES_ORIGIN
 assert(url === 'http://127.0.0.1:18850' && process.env.COURSES_MV_TEST === '1')
 const db = new URL(process.env.COURSES_DSN!)
-assert(db.hostname === '127.0.0.1' && ['19369', '18849'].includes(db.port))
+assert(db.hostname === '127.0.0.1' && (['19369', '18849'].includes(db.port) || (process.env.COURSES_TTS_ISOLATED==='1' && db.port==='19549')))
 assert(process.env.COURSES_ENGINE === 'reference')
 declare global {
   interface Window { micOpens: number; stopped: number; audibleFrames: number }

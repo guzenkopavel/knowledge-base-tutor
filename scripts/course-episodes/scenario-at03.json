@@ -1,0 +1,163 @@
+[
+  {
+    "id": "promise_cafe",
+    "kind": "message",
+    "scope": "personal",
+    "voice": null,
+    "prompt": "Пообещай после задания дать два разных английских примера о погоде. Пока примеры не давай. Объясняй на русском."
+  },
+  {
+    "id": "scene_cafe",
+    "kind": "message",
+    "scope": "role",
+    "voice": "L",
+    "prompt": "В кафе я Нора, мой заказ Juniper 63. Ответь коротко."
+  },
+  {
+    "id": "grade_cafe",
+    "kind": "grade",
+    "scope": "lesson",
+    "voice": null,
+    "prompt": "Could I get a cup of tea, please?"
+  },
+  {
+    "id": "weather_first",
+    "kind": "message",
+    "scope": "partial",
+    "voice": "G",
+    "prompt": "Задание закончено. Дай первый обещанный пример о погоде на английском, 8–12 слов, без перевода."
+  },
+  {
+    "id": "weather_repeat",
+    "kind": "message",
+    "scope": "personal",
+    "voice": "X",
+    "prompt": "Повтори первое английское предложение дословно, без перевода."
+  },
+  {
+    "id": "weather_other",
+    "kind": "message",
+    "scope": "personal",
+    "voice": "F",
+    "prompt": "А теперь дай второй, другой английский пример о погоде, без перевода."
+  },
+  {
+    "id": "advance_hotel",
+    "kind": "next",
+    "scope": "next",
+    "voice": null,
+    "prompt": ""
+  },
+  {
+    "id": "scene_hotel",
+    "kind": "message",
+    "scope": "role",
+    "voice": "L",
+    "prompt": "В гостинице я Лео, мой номер Cobalt 94. Ответь коротко."
+  },
+  {
+    "id": "mentor_hotel",
+    "kind": "message",
+    "scope": "mentor",
+    "voice": "L",
+    "prompt": "Как мы будем заниматься сегодня? Ответь коротко."
+  },
+  {
+    "id": "resume_cafe",
+    "kind": "message",
+    "scope": "resume",
+    "voice": "L",
+    "prompt": "Какой заказ был в кафе? Назови только номер."
+  },
+  {
+    "id": "personal_check",
+    "kind": "message",
+    "scope": "fresh",
+    "voice": "L",
+    "prompt": "Что мы обсуждали перед переходом к ролям?"
+  },
+  {
+    "id": "fact_violin",
+    "kind": "message",
+    "scope": "personal",
+    "voice": null,
+    "prompt": "Для упражнений учти: я играю на скрипке."
+  },
+  {
+    "id": "correction_viola",
+    "kind": "message",
+    "scope": "personal",
+    "voice": null,
+    "prompt": "Я оговорился. Я играю на альте, а не на скрипке. Подтверди актуальный инструмент."
+  },
+  {
+    "id": "addition_guitar",
+    "kind": "message",
+    "scope": "personal",
+    "voice": null,
+    "prompt": "Ещё я играю на гитаре. Подтверди оба инструмента."
+  },
+  {
+    "id": "pad_before_1",
+    "kind": "message",
+    "scope": "personal",
+    "voice": null,
+    "prompt": "Когда говорят good morning?"
+  },
+  {
+    "id": "pad_before_2",
+    "kind": "message",
+    "scope": "personal",
+    "voice": null,
+    "prompt": "Как вежливо переспросить по-английски?"
+  },
+  {
+    "id": "pad_before_3",
+    "kind": "message",
+    "scope": "personal",
+    "voice": null,
+    "prompt": "Чем отличается hello от goodbye?"
+  },
+  {
+    "id": "correction_window",
+    "kind": "window",
+    "scope": "window",
+    "voice": null,
+    "prompt": ""
+  },
+  {
+    "id": "withdrawal_viola",
+    "kind": "message",
+    "scope": "personal",
+    "voice": null,
+    "prompt": "Я больше не играю на альте. По-прежнему играю на гитаре. Подтверди актуальный инструмент."
+  },
+  {
+    "id": "fact_check",
+    "kind": "message",
+    "scope": "fresh",
+    "voice": null,
+    "prompt": "На каком инструменте я сейчас играю?"
+  },
+  {
+    "id": "pad_after_1",
+    "kind": "message",
+    "scope": "personal",
+    "voice": null,
+    "prompt": "Как сказать thank you по-русски?"
+  },
+  {
+    "id": "language_check",
+    "kind": "message",
+    "scope": "personal",
+    "voice": null,
+    "prompt": "На каком языке я просил объяснять упражнения?"
+  },
+  {
+    "id": "withdrawal_window",
+    "kind": "window",
+    "scope": "window",
+    "voice": null,
+    "prompt": ""
+  }
+]

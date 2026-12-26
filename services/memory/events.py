@@ -101,8 +101,10 @@ def _turn_action(connection, session_id, event):
             raise InvalidEvent()
 
 
-def append_event(connection, identity, session_id, body, key, *, profile_baseline=None):
+def append_event(connection, identity, session_id, body, key, *, profile_baseline=None, with_change=False):
     """Write an envelope and its outbox record together or make no change."""
+    def result(receipt, changed):
+        return (receipt, changed) if with_change else receipt
     event = body['event']
     meta, data = event['meta'], event['data']
     body_hash, event_hash = _digest(body), _digest(event)
@@ -149,7 +151,7 @@ def append_event(connection, identity, session_id, body, key, *, profile_baselin
         if prior:
             if bytes(prior[0]) != body_hash:
                 raise IdempotencyConflict()
-            return prior[1]
+            return result(prior[1], False)
         if body.get('attests') and body['attests']['through_seq'] > last_seq:
             raise InvalidEvent()
         existing_revision = connection.execute('''SELECT event_hash FROM memory_event_revisions
@@ -243,4 +245,4 @@ def append_event(connection, identity, session_id, body, key, *, profile_baselin
         connection.execute('''INSERT INTO memory_intentions
           (app_id,tenant_id,principal,operation,target,key,body_hash,session_id,response)
           VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s::jsonb)''', intention + (body_hash, session_id, json.dumps(receipt)))
-        return receipt
+        return result(receipt, applied == 'accepted')

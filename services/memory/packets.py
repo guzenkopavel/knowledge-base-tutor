@@ -16,6 +16,25 @@ def grant_fingerprint(connection, identity, scope):
     return hashlib.sha256(json.dumps(rows, separators=(',', ':')).encode()).digest()
 
 
+def course_grant_fingerprint(connection, identity, scope, session_id, base):
+    # Course packets may outlive the speaker grant that authorized their
+    # evidence. Bind the exact session scope, including each grant generation.
+    session = connection.execute('''SELECT scene_key,branch,channel,audience FROM memory_sessions
+      WHERE session_id=%s AND (app_id,tenant_id,user_id,persona_id)=(%s,%s,%s,%s)
+      FOR SHARE''', (session_id, *scope)).fetchone()
+    if not session:
+        raise StaleContext()
+    scene, branch, channel, audience = session
+    grants = connection.execute('''SELECT role,speaker,grant_generation::text
+      FROM memory_speaker_grants
+      WHERE (app_id,tenant_id,user_id,persona_id,principal,channel,audience,scene_key,branch)
+      =(%s,%s,%s,%s,%s,%s,%s,%s,%s)
+      ORDER BY role,speaker FOR SHARE''',
+      scope + (identity.principal, channel, audience, scene, branch)).fetchall()
+    encoded = json.dumps([scope, identity.principal, session, grants], separators=(',', ':')).encode()
+    return hashlib.sha256(b'persea/course-speaker-grants/v1\0' + base + encoded).digest()
+
+
 def normalized_view(view):
     return json.loads(json.dumps(view or {'mode': 'live'}, default=lambda value: value.isoformat()))
 
@@ -38,8 +57,10 @@ def checked_anchor(connection, identity, session_id, body, scope, stamp, fingerp
     if not body.get('anchor_packet_id'):
         return None
     row = connection.execute('''SELECT app_id,tenant_id,user_id,persona_id,principal,credential_digest,
-      session_id,config_revision,branch_rev,policy_epoch,version,grant_fingerprint,turn_id,purpose,as_of,expires_at,view,known_at,checkpoint_id
+      session_id,config_revision,branch_rev,policy_epoch,version,grant_fingerprint,turn_id,purpose,as_of,expires_at,view,known_at,checkpoint_id,course_evidence
       FROM memory_context_packets WHERE packet_id=%s FOR SHARE''', (body['anchor_packet_id'],)).fetchone()
+    if row and row[19]:
+        fingerprint = course_grant_fingerprint(connection, identity, scope, session_id, fingerprint)
     expected = scope + (identity.principal, identity.credential_digest, session_id, identity.config_revision,
                         stamp['branch_rev'], stamp['policy_epoch'], stamp['version'], fingerprint,
                         body.get('turn_id'), body['purpose'])

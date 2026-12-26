@@ -2,6 +2,11 @@
 # Dedicated synthetic benchmark. Both loopback stacks may run concurrently. Restart both before switching engines.
 set -euo pipefail
 umask 077
+# Credentials are read inside Voice only. A parent shell's TTS credentials
+# must not reach STT, browser drivers, Courses workers or the model gateway.
+if [[ "${COURSES_TTS_ISOLATED:-0}" == 1 ]]; then
+  unset XAI_API_KEY FISH_API_KEY OPENROUTER_API_KEY
+fi
 cd "$(dirname "$0")/../.."
 D="$HOME/.local/share/persea-live-dialogue"
 runner="$PWD/scripts/course-pilot/live-series.py"
@@ -17,6 +22,10 @@ esac
 case "${COURSES_ENGINE:?}" in reference|deeptutor) ;; *) exit 2;; esac
 : "${COURSES_ROUTER_ENV:?provide private config path}"
 export COURSES_HOME="$D/$LIVE_VERSION" COURSES_DB_PORT="${prefix}49"
+if [[ "${COURSES_TTS_ISOLATED:-0}" == 1 ]]; then
+  [[ "$LIVE_VERSION" == candidate && "${LIVE_LOCAL_PG:-0}" == 0 ]]
+  export COURSES_HOME="$HOME/.local/share/persea-tts-pilot/reference" COURSES_DB_PORT=19549
+fi
 export VOICE_INPUT_PORT="${prefix}64" COURSES_VOICE_PORT="${prefix}62"
 for port in "${prefix}50" "$VOICE_INPUT_PORT" "$COURSES_VOICE_PORT"; do
   if lsof -t -iTCP:"$port" -sTCP:LISTEN >/dev/null; then echo "Busy: $port" >&2; exit 1; fi
@@ -33,6 +42,9 @@ source "$COURSES_HOME/local.env"
 export COURSES_ORIGIN="http://127.0.0.1:${prefix}50"
 export COURSES_VOICE_URL="ws://127.0.0.1:$COURSES_VOICE_PORT/course.v1"
 export COURSES_ROUTES=reference,deeptutor COURSES_CONTEXT_TIMEOUT=15 COURSES_DB_TIMEOUT=15
+if [[ "${COURSES_TTS_ISOLATED:-0}" == 1 && "$COURSES_ENGINE" == reference ]]; then
+  export COURSES_ROUTES=reference
+fi
 export COURSES_VOICE_SECRET="$(openssl rand -hex 32)"
 export PATH="$PWD/.venv/bin:$PATH"
 test -s apps/courses-web/dist/index.html
@@ -74,6 +86,10 @@ courseServer({port:Number(env.COURSES_VOICE_PORT),origin:env.COURSES_ORIGIN,
   inputUrl:'ws://127.0.0.1:'+env.VOICE_INPUT_PORT})
 JS
   else
+    if [[ "${COURSES_TTS_PILOT:-}" == synthetic ]]; then
+      : "${COURSES_TTS_DIRECTORY:?private pilot directory}"
+      [[ "${COURSES_TTS_ISOLATED:-0}" == 1 ]] || exit 2
+    fi
     exec node --import tsx scripts/course-voice/server.ts
   fi
 ) &

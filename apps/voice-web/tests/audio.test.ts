@@ -1,3 +1,4 @@
+import { base64ToInt16, preparePcmSource, stopPcmSource } from '@voice/voice-protocol/browser-audio';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
@@ -248,4 +249,21 @@ test('cursor follows the audio clock inside a segment and survives pause, resume
  context.currentTime=20;player.resume(1,2);context.currentTime=20.58;player.interrupt();
  assert.equal(cursors.at(-1).reason,'cancel');assert.ok(Math.abs(cursors.at(-1).playedSamples-24000)<=1);
  player.close();
+});
+
+test('shared browser audio keeps the independent lead policies and stops each source once', () => {
+  const ctx = new FakeContext();
+  assert.throws(() => base64ToInt16('AA=='), /Incomplete/);
+  const pcm = base64ToInt16('AID/fw==');
+  assert.deepEqual([...pcm], [-32768, 32767]);
+  const a = preparePcmSource(ctx,ctx.destination,pcm,24000,0.01,0.08);
+  const b = preparePcmSource(ctx,ctx.destination,pcm,24000,0.01,0.025,true);
+  assert.equal(a.startAt,0.01);
+  assert.equal(b.startAt,0.025);
+  assert.equal(b.endAt,0.025 + 2 / 24000);
+  let stops=0;
+  b.source.stop=()=>{ stops++; };
+  stopPcmSource(b.source);
+  stopPcmSource(b.source);
+  assert.equal(stops,1);
 });

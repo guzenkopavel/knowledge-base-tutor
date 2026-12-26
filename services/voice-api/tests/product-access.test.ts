@@ -201,11 +201,30 @@ test('revocation while audio is being produced prevents further chunks', {timeou
 
 test('an expired or unverifiable product lease is rejected', {timeout:10000}, async t=>{
   const f=await fixture(t);
-  f.entries.alice.scope.expiresAt=Date.now()+80;
-  const call=await f.connect('alice','text');
-  await f.until(()=>call.events.some(e=>e.type==='state'&&e.state==='listening'));
-  await f.until(()=>call.events.some(e=>e.type==='ended'&&e.reason==='access_revoked'));
-  assert.equal((await f.request('alice','/api/personas')).status,403);
+  let clock=Date.now();
+  const now=t.mock.method(Date,'now',()=>clock);
+  const until=async(predicate:()=>boolean)=>{
+    const deadline=performance.now()+3000;
+    while(!predicate()){
+      assert.ok(performance.now()<deadline,'Timed out waiting for lease expiry');
+      await new Promise<void>(resolve=>setTimeout(resolve,5));
+    }
+  };
+  try {
+    // Keep admission valid until the connection is listening. The real expiry
+    // timer still runs and rechecks Date.now when it fires.
+    f.entries.alice.scope.expiresAt=clock+80;
+    const call=await f.connect('alice','text');
+    await until(()=>call.events.some(e=>e.type==='state'&&e.state==='listening'));
+    assert.ok(!call.events.some(e=>e.type==='ended'));
+    const advancedAt=performance.now();
+    clock=f.entries.alice.scope.expiresAt;
+    await until(()=>call.events.some(e=>e.type==='ended'&&e.reason==='access_revoked'));
+    assert.ok(performance.now()-advancedAt<3000);
+    assert.equal((await f.request('alice','/api/personas')).status,403);
+  } finally {
+    now.mock.restore();
+  }
 });
 
 test('revocation cancels the active turn and removes its journal', {timeout:10000}, async t=>{

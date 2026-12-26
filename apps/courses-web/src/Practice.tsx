@@ -15,6 +15,7 @@ import {
 import { CoursesError, type DTO, type Mutation } from '@persea/courses-contracts'
 import { canAnswer, api as core } from './flow'
 import { lessonApi, type Lesson, type Mode, type Reply, type Settings } from './lesson-api'
+import { PreparedCall } from './prepared-call'
 import { LessonCall, type Speech, type Voice } from './lesson-call'
 
 import type { LiveSession } from './live-session'
@@ -107,6 +108,7 @@ export function Practice({ live, capabilities, attempt, accepted, view, session,
   const [partial, setPartial] = useState('')
   const [turn, setTurn] = useState<Final>()
   const [reply, setReply] = useState<Reply>()
+  const [shownReply, setShownReply] = useState<string>()
   const [sent, setSent] = useState('')
   const [listening, setListening] = useState(false)
   const [playing, setPlaying] = useState(false)
@@ -115,6 +117,9 @@ export function Practice({ live, capabilities, attempt, accepted, view, session,
   const [voice, setVoice] = useState<Voice>('auto')
   const admittedMode = useRef<number | undefined>(undefined)
   const line = useRef<LessonCall | undefined>(undefined)
+  const pendingCall = useRef<PreparedCall<LessonCall> | undefined>(undefined)
+  const preparedIntent = useRef<AbortSignal | undefined>(undefined)
+  const callRun = useRef(0)
   const pendingMessage = useRef<
     { text: string; modality: 'text' | 'speech'; scopeRev: string; write: Mutation } | undefined
   >(undefined)
@@ -146,6 +151,10 @@ export function Practice({ live, capabilities, attempt, accepted, view, session,
     setDraft('')
   }
   function disconnect() {
+    pendingCall.current?.cancel()
+    if (pendingCall.current) live.cancel()
+    pendingCall.current = undefined
+    setPreparing(false)
     line.current?.close()
     line.current = undefined
     setPlaying(false)
@@ -200,6 +209,10 @@ export function Practice({ live, capabilities, attempt, accepted, view, session,
     const close = () => {
       clearScope()
     }
+    const hide = () => {
+      if (document.hidden && pendingCall.current?.intention === live.signal) stopSpeech()
+    }
+    document.addEventListener('visibilitychange', hide)
     window.addEventListener('pagehide', close)
     return () => {
       mounted.current = false
@@ -207,6 +220,7 @@ export function Practice({ live, capabilities, attempt, accepted, view, session,
       live.replay = live.scope = live.stop = undefined
       runId.current++
       line.current?.close()
+      document.removeEventListener('visibilitychange', hide)
       window.removeEventListener('pagehide', close)
     }
   }, [])
@@ -267,6 +281,15 @@ export function Practice({ live, capabilities, attempt, accepted, view, session,
     }
     setNotice('')
   }, [current?.attemptId, view.paused, view.pendingOperation])
+  useEffect(() => {
+    const pending = pendingCall.current
+    if (pending && !pending.matches(lesson)) {
+      pending.cancel()
+      pendingCall.current = undefined
+      if (live.signal === pending.intention) live.cancel()
+      setPreparing(false)
+    }
+  }, [lesson?.lessonId, lesson?.scopeRev, lesson?.generation, lesson?.modeRev])
   useEffect(() => {
     disconnect()
     activeTurn.current = ''
@@ -425,38 +448,51 @@ export function Practice({ live, capabilities, attempt, accepted, view, session,
       if (id === runId.current) sync()
     }
   }
+  function createCall(lost?: () => void) {
+    const call: LessonCall = new LessonCall({
+      input: (e) => {
+        if (line.current === call) received.current(e)
+      },
+      playing: (value) => { if (line.current === call) setPlaying(value) },
+      listening: (value) => { if (line.current === call) setListening(value) },
+      speechFailed: () => {
+        if(line.current===call)setNotice('Озвучивание недоступно. Текст остаётся на экране. Можно повторить озвучивание.')
+      },
+      failed: (code) => {
+        if (line.current !== call) return lost?.()
+        line.current = undefined
+        const turnId = activeTurn.current
+        activeTurn.current = ''
+        setPartial('')
+        setNotice(
+          code === 'autoplay' ? 'Браузер заблокировал звук. Нажмите кнопку воспроизведения.'
+          : code === 'tts'
+            ? 'Озвучивание недоступно. Текст остаётся на экране.'
+            : 'Голосовая связь прервана. Проверьте состояние задания или ответьте текстом.',
+        )
+        if (code === 'authority') {
+          clearScope()
+          invalid()
+        } else if (turnId) void reconcile(turnId)
+        else sync()
+      },
+    })
+    return call
+  }
+
   async function withCall(action: (line: LessonCall) => Promise<void> | void, target = lesson) {
     if (!target || busy || blocked) return
+    const run = ++callRun.current
     setBusy(true)
     setNotice('')
+    let call = line.current
     try {
-      if (line.current && admittedMode.current !== target.modeRev && !listening) disconnect()
-      if (!line.current) {
-        const call: LessonCall = new LessonCall({
-          input: (e) => {
-            if (line.current === call) received.current(e)
-          },
-          playing: setPlaying,
-          listening: setListening,
-          failed: (code) => {
-            if (line.current !== call) return
-            line.current = undefined
-            const turnId = activeTurn.current
-            activeTurn.current = ''
-            setPartial('')
-            setNotice(
-              code === 'autoplay' ? 'Браузер заблокировал звук. Нажмите кнопку воспроизведения.'
-              : code === 'tts'
-                ? 'Озвучивание недоступно. Текст остаётся на экране.'
-                : 'Голосовая связь прервана. Проверьте состояние задания или ответьте текстом.',
-            )
-            if (code === 'authority') {
-              clearScope()
-              invalid()
-            } else if (turnId) void reconcile(turnId)
-            else sync()
-          },
-        })
+      if (call && admittedMode.current !== target.modeRev && !listening) {
+        disconnect()
+        call = undefined
+      }
+      if (!call) {
+        call = createCall()
         line.current = call
         admittedMode.current = target.modeRev
         const ticket = v2 ? await api.openLive(target, write()) : await api.open(target, write())
@@ -465,13 +501,15 @@ export function Practice({ live, capabilities, attempt, accepted, view, session,
           throw new Error('Voice ticket version mismatch')
         await call.connect(ticket)
       }
-      if (line.current) await action(line.current)
+      // A late connection must never operate on a replacement call.
+      if (line.current === call) await action(call)
     } catch (e) {
+      if (line.current !== call) return
       disconnect()
       if (e instanceof CoursesError) failure(e)
       else setNotice('Проверьте микрофон и доступ к звуку. Можно продолжить текстом.')
     } finally {
-      setBusy(false)
+      if (run === callRun.current && mounted.current) setBusy(false)
     }
   }
 
@@ -479,11 +517,14 @@ export function Practice({ live, capabilities, attempt, accepted, view, session,
   useShown(replyId, () => {
     if (!reply) return
     const id = runId.current
-    void api.shown(reply, write()).catch((e) => {
+    const intent = live.signal
+    void api.shown(reply, write()).then(() => {
+      if (runId.current === id) setShownReply(reply.messageId)
+    }).catch((e) => {
       if (runId.current === id) {
+        if (live.signal === intent) stopSpeech()
         setReply(undefined)
         setSent('')
-        line.current?.stop()
         failure(e)
       }
     })
@@ -510,7 +551,24 @@ export function Practice({ live, capabilities, attempt, accepted, view, session,
       ) {
         pendingMessage.current = { text, modality, scopeRev: lesson.scopeRev, write: write() }
       }
-      const response = await api.message(text, modality, lesson.scopeRev, pendingMessage.current!.write)
+      const responseJob = api.message(text, modality, lesson.scopeRev, pendingMessage.current!.write)
+      if (import.meta.env.VITE_COURSES_LIVE_PREPARE === '1' && autoSpeak && canSpeak &&
+          !document.hidden && !listening && !line.current && !signal.aborted &&
+          pendingCall.current?.intention !== signal) {
+        pendingCall.current?.cancel()
+        const mutation = write()
+        const pending = new PreparedCall(signal, lesson,
+          (cancel) => api.prepareLiveCall(lesson, mutation, cancel), createCall)
+        pendingCall.current = pending
+        preparedIntent.current = signal
+        signal.addEventListener('abort', () => {
+          if (pendingCall.current === pending) {
+            pendingCall.current = undefined
+            if (mounted.current) setPreparing(false)
+          }
+        }, { once: true })
+      }
+      const response = await responseJob
       if (id !== runId.current) return
       setSent(draft.trim())
       live.bind(response.messageId, signal)
@@ -518,7 +576,18 @@ export function Practice({ live, capabilities, attempt, accepted, view, session,
       setLesson((old) => old && { ...old, memoryState: response.memoryState })
       reset()
     } catch (e) {
-      failure(e)
+      // Only cancel this message's speculative connection. A newer intent
+      // may already own a different call.
+      if (id === runId.current && live.signal === signal) {
+        const pending = pendingCall.current
+        if (pending?.intention === signal) {
+          pending.cancel()
+          pendingCall.current = undefined
+        }
+        live.cancel()
+        setPreparing(false)
+        failure(e)
+      }
     } finally {
       setBusy(false)
     }
@@ -598,12 +667,41 @@ export function Practice({ live, capabilities, attempt, accepted, view, session,
     setHistorical(undefined)
   }
 
-  function play(id: string, revision: string) {
+  function play(id: string, revision: string, automatic = false) {
     setHistorical(undefined)
     const signal = live.signal
+    if (automatic && (document.hidden || signal.aborted)) return
     setPreparing(true)
+    const pending = pendingCall.current
+    // A failed or discarded preparation must never open a replacement call.
+    if (automatic && preparedIntent.current === signal && pending?.intention !== signal) {
+      setPreparing(false)
+      setNotice('Автоозвучивание недоступно. Ответ можно прочитать или воспроизвести вручную.')
+      return
+    }
+    if (pending && pending.intention === signal) {
+      const run = runId.current
+      const valid = () => mounted.current && !signal.aborted && runId.current === run &&
+        !document.hidden && pendingCall.current === pending && !line.current
+      void pending.take(() => valid() ? latest.current : undefined).then((call) => {
+        if (!valid()) return call?.close()
+        if (!call) {
+          setNotice('Автоозвучивание недоступно. Ответ можно прочитать или воспроизвести вручную.')
+          return
+        }
+        line.current = call
+        admittedMode.current = lesson?.modeRev
+        call.speak(id, voice, revision)
+      }).finally(() => {
+        if (pendingCall.current === pending) {
+          pendingCall.current = undefined
+          if (mounted.current) setPreparing(false)
+        }
+      })
+      return
+    }
     void withCall((call) => {
-      if (!signal.aborted) call.speak(id, voice, revision)
+      if (!signal.aborted && (!automatic || !document.hidden)) call.speak(id, voice, revision)
     }).finally(() => { if (mounted.current) setPreparing(false) })
   }
 
@@ -612,14 +710,14 @@ export function Practice({ live, capabilities, attempt, accepted, view, session,
   useEffect(() => {
     if (!lesson || !autoSpeak || !canSpeak || blocked || busy || listening ||
         view.paused || view.pendingOperation || partial || draft || turn) return
-    if (chat && reply && live.claim(reply.messageId, reply.contentRev, lesson))
-      play(reply.messageId, reply.digest)
+    if (chat && reply && shownReply === reply.messageId && live.claim(reply.messageId, reply.contentRev, lesson))
+      play(reply.messageId, reply.digest, true)
     else if (!current && feedback && attempt?.operationId &&
              feedback.resultRev === attempt.revision && live.claim(attempt.operationId, feedback.resultRev, lesson))
-      play(feedback.deliveryId, feedback.contentRev)
+      play(feedback.deliveryId, feedback.contentRev, true)
     else if (current?.shown && live.helpSource && live.claim(live.helpSource, current.deliveryId, lesson))
-      play(current.deliveryId, current.digest)
-  }, [lesson, autoSpeak, canSpeak, blocked, busy, listening, feedback, attempt, reply, current,
+      play(current.deliveryId, current.digest, true)
+  }, [lesson, autoSpeak, canSpeak, blocked, busy, listening, feedback, attempt, reply, shownReply, current,
       view.paused, view.pendingOperation, chat, draft, turn, partial])
 
   function toggleAudio() {

@@ -46,7 +46,7 @@ def url(kind):
         + user
         + ":"
         + os.environ[kind.upper().replace("-", "_") + "_DB_PASSWORD"]
-        + "@127.0.0.1:18639/"
+        + "@127.0.0.1:" + os.getenv("COURSE_MEMORY_DB_PORT","18639") + "/"
         + user
     )
 

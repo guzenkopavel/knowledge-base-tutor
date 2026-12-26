@@ -206,6 +206,7 @@ def main():
     import psycopg
     from services.common.migrate import verify_migrations
     from services.memory.hindsight import Hindsight
+    from services.memory.engine_wakeup import Listener, enabled
     from services.memory.engine_window_worker import run_window_once, schedule_window, recover_window
 
     logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s')
@@ -216,6 +217,7 @@ def main():
     signal.signal(signal.SIGTERM, stop)
     signal.signal(signal.SIGINT, stop)
     engine = Hindsight(os.environ['HINDSIGHT_API_URL'])
+    listener = Listener(os.environ.get('DATABASE_URL', '')) if enabled() else None
     while not stopping:
         try:
             with psycopg.connect(os.environ.get('DATABASE_URL', ''), autocommit=True) as connection:
@@ -234,12 +236,21 @@ def main():
                         else:
                             next_window_check = now + 0.2
                             if not retain_work:
-                                time.sleep(1)
+                                if listener is None:
+                                    time.sleep(1)
+                                elif listener.wait(1):
+                                    poll.next_read = 0.0
+                                    next_window_check = 0.0
         except (psycopg.Error, OSError, ValueError):
+            if listener is not None:
+                listener.close()
             # No exception text or request/response body in worker logs.
             logging.error('Memory engine worker unavailable; retrying')
             if not stopping:
                 time.sleep(5)
+
+    if listener is not None:
+        listener.close()
 
 
 if __name__ == '__main__':

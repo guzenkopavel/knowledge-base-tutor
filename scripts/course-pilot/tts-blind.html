@@ -1,0 +1,139 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Persea · Прослушивание</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#1a3432;font:16px/1.45 system-ui}main{max-width:750px;margin:32px auto;padding:0 18px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}header{font-weight:650}progress{width:100%;height:6px;accent-color:#167966}article{margin:20px 0;background:white;border:1px solid #dddcd6;border-radius:24px;padding:clamp(18px,5vw,36px)}h1{font-size:26px;margin:0 0 10px}small,p{color:#546c6a}small{font-size:14px}audio{width:100%;margin:12px 0}textarea,button,select{font:inherit;padding:10px;border:1px solid #c0cfcb;border-radius:10px}textarea{width:100%;margin:8px 0;resize:vertical}fieldset{border:0;margin:14px 0;padding:0}legend{font-weight:600;margin-bottom:6px}button{background:#106859;color:white;border:0;padding:13px 22px;font-weight:600;cursor:pointer}button:disabled{opacity:.45;cursor:default}.choice{display:inline-block;position:relative;cursor:pointer}.choice input{position:absolute;opacity:0}.choice span{display:inline-block;background:#f2f4f2;border-radius:10px;padding:8px 13px;margin:2px}.choice input:checked+span{background:#106859;color:white}.choice input:focus-visible+span{outline:2px solid #bc7719}.row{padding:9px 0;border-bottom:1px solid #ecede9;flex-wrap:wrap}.actions{margin-top:20px;text-align:right}#warn{color:#944019}
+
+#reference{font-size:1.22rem;line-height:1.5;padding:15px;background:#f1f5ef;border-left:3px solid #106859;border-radius:4px}
+#switches{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 0}
+#switches button{background:#f1f4f3;color:#254841;border:1px solid #d5e3de;flex:1}
+#switches [aria-pressed=true]{color:white;background:#106859;border-color:#106859}
+#hint{display:block;margin-top:12px}
+[hidden]{display:none!important}
+</style>
+<main><header><span>Persea · Английский A1</span><span id="count"></span></header><progress value="0" max="1"></progress>
+<article><h1 id="heading">Слепое прослушивание</h1><p id="note">Воспользуйтесь личной ссылкой слушателя.</p>
+<form hidden><audio controls controlslist="nodownload" preload="auto"></audio>
+<label>Что вы услышали? Укажите смысл, предмет, число и заметные ошибки.<textarea required name="heard" maxlength="400" rows="3"></textarea></label>
+<fieldset id="language"><legend>Язык записи</legend></fieldset>
+<small>1 — мешает продолжить · 3 — нужно усилие · 5 — понятно и удобно сразу</small>
+<div id="ratings"></div><fieldset id="defects"><legend>Какие дефекты вы заметили?</legend></fieldset>
+<small>Если дефектов нет, оставьте поле пустым. Сохранённые ответы изменить нельзя.</small>
+<div class="actions"><button disabled>Сохранить и продолжить</button></div></form>
+<form id="compare" hidden>
+<div id="reference"></div>
+<div id="switches"></div>
+<audio controls controlslist="nodownload"></audio>
+<div id="panels"></div>
+<fieldset><legend>Какой вариант вы выбрали бы для занятия?</legend><div id="preference"></div></fieldset>
+<small id="hint"></small>
+<div class="actions"><button type="submit" disabled>Сохранить сравнение</button></div>
+</form>
+<div role="alert" id="warn"></div></article></main>
+<script>
+const q=s=>document.querySelector(s),form=q('form'),audio=q('audio'),button=q('button')
+const token=location.hash.slice(1),headers={'X-Listener':token}
+let code,plays=0,url
+function chips(name,values,type='radio'){
+ return Object.entries(values).map(([value,text])=>'<label class="choice"><input '+(type==='radio'?'required ':'')+'type="'+type+'" name="'+name+'" value="'+value+'"><span>'+text+'</span></label>').join('')
+}
+q('#language').innerHTML+=chips('language',{EN:'Английский',RU:'Русский',mixed:'Оба'})
+const dims={clarity:'Разборчивость',natural:'Естественность',tempo:'Темп',identity:'Постоянство голоса'}
+for(const [k,label] of Object.entries(dims))q('#ratings').innerHTML+='<div class="row"><span>'+label+'</span><div>'+chips(k,{1:1,2:2,3:3,4:4,5:5})+'</div></div>'
+q('#defects').innerHTML+=chips('defects',{number:'Число',word:'Слово',negation:'Отрицание',start:'Начало',noise:'Шум или щелчок',tag:'Разметка',tempo:'Паузы',language:'Смена языка',other:'Другое'},'checkbox')
+async function request(path,options={}){
+ const response=await fetch(path,{headers,...options})
+ if(!response.ok)throw Error('Не удалось загрузить или сохранить запись. Проверьте ссылку и обновите страницу.')
+ return response
+}
+function problem(e){q('#warn').textContent=e.message}
+const compare=q('#compare'), player=q('#compare audio'), submit=q('#compare button[type=submit]')
+const names={intonation:'Интонация',english:'Английское произношение',russian:'Русское произношение',transition:'Переход между языками'}
+const faults={number:'Число',word:'Слово',ending:'Окончание',negation:'Отрицание',extra:'Добавление',omitted:'Пропуск',pronunciation:'Произношение',start:'Начало слова',noise:'Шум',tag:'Разметка',language:'Язык',tempo:'Темп',other:'Другое'}
+let blobs=[]
+async function showComparison(item){
+ q('#heading').textContent='Сверка с исходным текстом'
+ q('#note').textContent='Прослушайте четыре варианта. В исходнике возможна намеренная ошибка. Оцените, насколько точно она сохранена. 1 — мешает понять, 5 — понятно и удобно.'
+ q('#count').textContent='Сверка '+item.n+' из '+item.total
+ q('#reference').textContent=item.text
+ const buttons=q('#switches'),panels=q('#panels')
+ buttons.replaceChildren();panels.replaceChildren()
+ const letters=['А','Б','В','Г'],heard=new Set()
+ q('#preference').innerHTML=chips('preferred',{...Object.fromEntries(item.codes.map((id,i)=>[id,letters[i]])),tie:'Нет предпочтения'})
+ let selected=0
+ function refresh(){
+  const data=new FormData(compare)
+  const done=item.codes.map(id=>heard.has(id)&&[...item.metrics,'accuracy'].every(k=>data.has(id+k)))
+  Array.from(buttons.children).forEach((el,j)=>{
+   el.textContent=letters[j]+(done[j]?' ✓':'')
+   el.setAttribute('aria-pressed',String(selected===j))
+   panels.children[j].hidden=selected!==j
+  })
+  const count=done.filter(Boolean).length
+  q('#hint').textContent='Прослушано и оценено '+count+' из 4'
+  submit.disabled=count!==4||!data.has('preferred')
+ }
+ function select(i){
+  player.pause();selected=i;player.src=blobs[i];refresh()
+ }
+ for(const [i,id] of item.codes.entries()){
+  blobs.push(URL.createObjectURL(await (await request('/'+id)).blob()))
+  const tab=document.createElement('button')
+  tab.type='button';tab.onclick=()=>{select(i);player.play().catch(problem)}
+  buttons.append(tab)
+  const panel=document.createElement('section')
+  for(const k of item.metrics){
+   panel.innerHTML+='<div class="row"><span>'+names[k]+'</span><div>'+chips(id+k,{1:1,2:2,3:3,4:4,5:5})+'</div></div>'
+  }
+  panel.innerHTML+='<fieldset><legend>Совпадает ли речь с исходником?</legend>'+chips(id+'accuracy',{exact:'Дословно',changed:'Есть различия',unsure:'Не уверен'})+'</fieldset><fieldset><legend>Что заметили?</legend>'+chips(id+'defects',faults,'checkbox')+'</fieldset>'
+  panels.append(panel)
+ }
+ player.onended=()=>{heard.add(item.codes[selected]);refresh()}
+ compare.onchange=refresh
+ compare.onsubmit=async e=>{
+  e.preventDefault()
+  if(submit.disabled)return
+  submit.disabled=true
+  const data=new FormData(compare),versions={}
+  for(const id of item.codes){
+   const v={accuracy:data.get(id+'accuracy'),defects:data.getAll(id+'defects')}
+   for(const k of item.metrics)v[k]=Number(data.get(id+k))
+   versions[id]=v
+  }
+  try{await request('/compare/'+item.compare,{method:'POST',body:JSON.stringify({preferred:data.get('preferred'),versions})});await next()}
+  catch(err){problem(err);refresh()}
+ }
+ compare.hidden=false;select(0);window.scrollTo(0,0)
+}
+async function next(){
+ player.pause();audio.pause();compare.hidden=true;compare.reset();player.onended=null
+ for(const blob of blobs)URL.revokeObjectURL(blob)
+ blobs=[]
+ form.hidden=true;button.disabled=true;form.reset();plays=0
+ if(url)URL.revokeObjectURL(url)
+ const item=await (await request('/next')).json()
+ q('progress').value=item.done?1:(item.n-1)/item.total
+ if(item.compare)return showComparison(item)
+ if(item.done){
+  q('#heading').textContent='Все доступные образцы оценены'
+  q('#note').textContent='Спасибо! Оценки сохранены на этом компьютере.'
+  q('#count').textContent=item.total+' из '+item.total
+  return
+ }
+ code=item.code
+ q('#count').textContent=item.n+' из '+item.total
+ q('#heading').textContent='Запись '+code
+ q('#note').textContent=item.first?'Сначала прослушайте один раз и запишите, что поняли. Затем можно повторить.':'Сравните с предыдущими вариантами и отметьте различия.'
+ url=URL.createObjectURL(await (await request('/'+code)).blob())
+ audio.src=url;form.hidden=false;window.scrollTo(0,0)
+}
+audio.onended=()=>{plays++;button.disabled=false}
+form.onsubmit=async e=>{
+ e.preventDefault();if(!plays)return
+ button.disabled=true
+ const data=new FormData(form),score={plays,heard:data.get('heard'),language:data.get('language'),defects:data.getAll('defects')}
+ for(const k of Object.keys(dims))score[k]=Number(data.get(k))
+ try{await request('/'+code,{method:'POST',body:JSON.stringify(score)});await next()}
+ catch(error){problem(error)}
+}
+if(token)next().catch(problem)
+</script></html>

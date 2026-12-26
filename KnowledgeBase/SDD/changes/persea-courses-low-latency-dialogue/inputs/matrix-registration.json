@@ -1,0 +1,367 @@
+{
+  "absoluteRouteLimits": {
+    "F": {
+      "microUsd": 0,
+      "requests": 4492
+    },
+    "G": {
+      "microUsd": 539280000,
+      "requests": 4494
+    },
+    "X": {
+      "microUsd": 69104640,
+      "requests": 4499
+    },
+    "grader": {
+      "microUsd": 354506000,
+      "requests": 16093
+    },
+    "memory": {
+      "microUsd": 1041106000,
+      "requests": 47323
+    },
+    "tutor": {
+      "microUsd": 76846000,
+      "requests": 3493
+    }
+  },
+  "blockCapMicroUsd": 6500000,
+  "blockPairCounts": {
+    "1": 100,
+    "2": 68,
+    "3": 38,
+    "4": 88,
+    "5": 60,
+    "6": 1
+  },
+  "blocks": 355,
+  "coveragePerArm": {
+    "dynamicDialoguePairs": 288,
+    "feedbackPairsPerSeries": 288,
+    "feedbackSeries": 2,
+    "interruptionButtonPairs": 24,
+    "interruptionSpeechPairs": 120
+  },
+  "firstApproval": {
+    "approvalSha": "09d9dda53e7e26060efd7702e9168ef5874dd1c45f0b85765627b6e46547a8d2",
+    "blockDescriptorSha": "bd603fc7f7d5f1db399711f9220fc9d9b7a5b19a953c59518d2891e392221508",
+    "hashes": {
+      "candidateWeb": "aad3e19c7c8a2d8ccb39104a7fbf59f0986b2bfb4e9fc52c4eafc4a6f9c66ff3",
+      "deepRuntime": "90fbc39aa08514cf14fbbc0be9272b92e1eb02da27f80b212af942d0bf4d1434",
+      "deepTutor": "09045df02f012685078f253dd447dc2541c704fbacb712a00adb374032d1c0b1",
+      "operatorSha": "66b7638d655733cd7d3cea68294820c3059b1dabdf1ed00474f8b5915998b59a",
+      "parityTree": "100ac0c4c567613a56ddcbad1a045f021945ea7a6fdbf4f0f96172898919ed80",
+      "parityWeb": "ee8c7b75900cec72941092399f5ecdbbde13fb7e51f4e7a4ea88e9d7ccbfad9e",
+      "sourceTree": "2b0ffd8f154de13ff46efd9302ad5d92921bd6a0be8d7b06e1ef4e44df43250e"
+    },
+    "index": 0
+  },
+  "initial": {
+    "counts": {
+      "F": 460,
+      "G": 462,
+      "X": 467,
+      "grader": 2269,
+      "memory": 3547,
+      "tutor": 613
+    },
+    "globalLimitMicroUsd": 10000000,
+    "reconciledConservativeMicroUsd": 2336020,
+    "remainingConservativeMicroUsd": 7663980,
+    "routerReconciledMicroUsd": 615760,
+    "xaiBoundMicroUsd": 1720260
+  },
+  "initialBlocks": [
+    {
+      "holdMicroUsd": 2712000,
+      "index": 0,
+      "pairs": 1,
+      "profiles": [
+        "G"
+      ],
+      "stages": [
+        {
+          "arm": "D",
+          "slots": 1
+        },
+        {
+          "arm": "A",
+          "slots": 1
+        }
+      ],
+      "stratum": [
+        "role",
+        "first"
+      ],
+      "upper": {
+        "F": 0,
+        "G": 16,
+        "X": 0,
+        "grader": 0,
+        "memory": 32,
+        "tutor": 4
+      }
+    },
+    {
+      "holdMicroUsd": 6496000,
+      "index": 1,
+      "pairs": 1,
+      "profiles": [
+        "G"
+      ],
+      "stages": [
+        {
+          "arm": "D",
+          "slots": 1
+        },
+        {
+          "arm": "A",
+          "slots": 1
+        }
+      ],
+      "stratum": [
+        "personal",
+        "continuation"
+      ],
+      "upper": {
+        "F": 0,
+        "G": 16,
+        "X": 0,
+        "grader": 0,
+        "memory": 192,
+        "tutor": 16
+      }
+    },
+    {
+      "holdMicroUsd": 792000,
+      "index": 2,
+      "pairs": 1,
+      "profiles": [
+        "F"
+      ],
+      "stages": [
+        {
+          "arm": "A",
+          "slots": 1
+        },
+        {
+          "arm": "D",
+          "slots": 1
+        }
+      ],
+      "stratum": [
+        "role",
+        "first"
+      ],
+      "upper": {
+        "F": 16,
+        "G": 0,
+        "X": 0,
+        "grader": 0,
+        "memory": 32,
+        "tutor": 4
+      }
+    },
+    {
+      "holdMicroUsd": 4576000,
+      "index": 3,
+      "pairs": 1,
+      "profiles": [
+        "F"
+      ],
+      "stages": [
+        {
+          "arm": "A",
+          "slots": 1
+        },
+        {
+          "arm": "D",
+          "slots": 1
+        }
+      ],
+      "stratum": [
+        "personal",
+        "continuation"
+      ],
+      "upper": {
+        "F": 16,
+        "G": 0,
+        "X": 0,
+        "grader": 0,
+        "memory": 192,
+        "tutor": 16
+      }
+    },
+    {
+      "holdMicroUsd": 1037760,
+      "index": 4,
+      "pairs": 1,
+      "profiles": [
+        "X"
+      ],
+      "stages": [
+        {
+          "arm": "D",
+          "slots": 1
+        },
+        {
+          "arm": "A",
+          "slots": 1
+        }
+      ],
+      "stratum": [
+        "role",
+        "first"
+      ],
+      "upper": {
+        "F": 0,
+        "G": 0,
+        "X": 16,
+        "grader": 0,
+        "memory": 32,
+        "tutor": 4
+      }
+    },
+    {
+      "holdMicroUsd": 4821760,
+      "index": 5,
+      "pairs": 1,
+      "profiles": [
+        "X"
+      ],
+      "stages": [
+        {
+          "arm": "D",
+          "slots": 1
+        },
+        {
+          "arm": "A",
+          "slots": 1
+        }
+      ],
+      "stratum": [
+        "personal",
+        "continuation"
+      ],
+      "upper": {
+        "F": 0,
+        "G": 0,
+        "X": 16,
+        "grader": 0,
+        "memory": 192,
+        "tutor": 16
+      }
+    },
+    {
+      "holdMicroUsd": 2976000,
+      "index": 6,
+      "pairs": 1,
+      "profiles": [
+        "G"
+      ],
+      "stages": [
+        {
+          "arm": "D",
+          "slots": 1
+        },
+        {
+          "arm": "A",
+          "slots": 1
+        }
+      ],
+      "stratum": [
+        "feedback",
+        "review",
+        1
+      ],
+      "upper": {
+        "F": 0,
+        "G": 16,
+        "X": 0,
+        "grader": 16,
+        "memory": 32,
+        "tutor": 0
+      }
+    },
+    {
+      "holdMicroUsd": 1408000,
+      "index": 7,
+      "pairs": 1,
+      "profiles": [
+        "F"
+      ],
+      "stages": [
+        {
+          "arm": "D",
+          "slots": 1
+        },
+        {
+          "arm": "A",
+          "slots": 1
+        }
+      ],
+      "stratum": [
+        "feedback",
+        "review",
+        1
+      ],
+      "upper": {
+        "F": 16,
+        "G": 0,
+        "X": 0,
+        "grader": 32,
+        "memory": 32,
+        "tutor": 0
+      }
+    }
+  ],
+  "maxObservedBlockUpperMicroUsd": 6496000,
+  "maxPairsPerBlock": 24,
+  "measuredResults": null,
+  "ordering": "external-dialogue-first-v1",
+  "pairs": 1008,
+  "planSha": "4ef86e4652d973e27a393fd06b3be37e9459657903ab1ec9f5e2dafed377298a",
+  "plannedUpperMicroUsd": 1876331520,
+  "plannedUpperMicroUsdByRoute": {
+    "F": 0,
+    "G": 483840000,
+    "X": 61931520,
+    "grader": 304128000,
+    "memory": 963072000,
+    "tutor": 63360000
+  },
+  "plannedUpperRequests": {
+    "F": 4032,
+    "G": 4032,
+    "X": 4032,
+    "grader": 13824,
+    "memory": 43776,
+    "tutor": 2880
+  },
+  "registrationSha": "f712dda00f83e5f65d1b9c18af39d988f89ab67102076213b1e1f2a12121d6cb",
+  "schema": 1,
+  "scope": "registration_only",
+  "singletonBlocksAbovePreviousFourMillion": 72,
+  "slots": 2016,
+  "slotsSha": "30c223c4efb182b535ccf016bda9b1080cdd50a5789846c32413f74b94669ec1",
+  "tariffUpperMicroUsd": {
+    "F": 0,
+    "G": 120000,
+    "X": 15360,
+    "grader": 22000,
+    "memory": 22000,
+    "tutor": 22000
+  },
+  "voiceEvidence": {
+    "automaticTranscriptReplacesListening": false,
+    "independentListeningRequiredForDisputes": true,
+    "listeningCompleted": false,
+    "playbackWordRequired": true
+  },
+  "voiceProfiles": {
+    "F": "Fish Audio, free route",
+    "G": "Gemini TTS",
+    "L": "local control",
+    "X": "Grok TTS"
+  }
+}

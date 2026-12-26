@@ -41,3 +41,13 @@ test('one uncertain write and read by original key', async (t) => {
   assert.deepEqual(example('confirmed').result.credit, [])
   assert.equal(example('error').code, 'stale_version')
 })
+
+test('preparation is a distinct operation using the existing v2 envelope and write guards', () => {
+  const {paths} = JSON.parse(readFileSync(new URL('./openapi.json', import.meta.url),'utf8'))
+  const operation = (suffix:string) => paths['/enrollments/{e}/lesson/' + suffix].post
+  const prepare = operation('live-call-preparations')
+  const open = operation('live-calls')
+  assert.equal(prepare.operationId, 'prepareLiveCall')
+  assert.equal(open.operationId, 'openLiveCall')
+  for (const key of ['requestBody','parameters','responses']) assert.deepEqual(prepare[key],open[key])
+})

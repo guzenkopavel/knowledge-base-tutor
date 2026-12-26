@@ -628,7 +628,7 @@ export class CallSession {
       this.commitUser({role:'user', content:this.uncommittedInput.join(' ')});
       this.history.push({role:'assistant',content:heardReaction});
     }
-    const cancelled=this.turns.cancel();
+    const cancelled=this.turns.cancel(this.currentId);
     if(cancelled){this.currentId=cancelled+1;this.send({type:'interrupt',turnId:this.currentId});}
     this.reply=undefined;this.answerModel=undefined;this.playedSegments.clear();this.sentSegments.clear();
     this.playback=undefined;

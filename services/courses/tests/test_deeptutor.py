@@ -132,8 +132,8 @@ def test_gateway_rejects_cross_question_and_unlisted_stream_calls():
 
     expected = {"knowledge_point_id": "a", "question": "cue", "question_type": "open"}
 
-    def check(name, question):
-        args = json.dumps(dict(expected, question=question))
+    def check(name, question, answer="English response"):
+        args = json.dumps(dict(expected, question=question, expected_answer=answer))
         frames = []
         for func in [{"name": name, "arguments": args[:4]}, {"arguments": args[4:]}]:
             data = {
@@ -143,5 +143,7 @@ def test_gateway_rejects_cross_question_and_unlisted_stream_calls():
         return permitted("\n\n".join(frames).encode(), True, expected)
 
     assert check("mastery_quiz", "cue")
+    assert not check("mastery_quiz", "cue", " ")
+    assert not check("mastery_quiz", "cue", None)
     assert not check("mastery_quiz", "wrong")
     assert not check("mastery_profile", "cue")

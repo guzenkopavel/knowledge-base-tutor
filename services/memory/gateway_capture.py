@@ -224,7 +224,7 @@ def advance_packet(connection, packet_id):
            THEN COALESCE(p.vector_query_origin,p.packet_id) ELSE NULL END
       FROM memory_context_packets p JOIN memory_subject_versions v
       ON (v.app_id,v.tenant_id,v.user_id)=(p.app_id,p.tenant_id,p.user_id)
-      WHERE p.packet_id=%s AND p.expires_at>clock_timestamp() RETURNING packet_id''',
+      WHERE p.packet_id=%s AND NOT p.course_evidence AND p.expires_at>clock_timestamp() RETURNING packet_id''',
       (derived,packet_id)).fetchone()
     if not inserted:
         raise StaleContext()

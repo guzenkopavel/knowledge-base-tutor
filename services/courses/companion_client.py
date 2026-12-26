@@ -8,6 +8,7 @@ from pathlib import Path
 
 import httpx
 
+from services.common import course_timing
 from services.common.course_units import unit_tag
 
 
@@ -79,6 +80,8 @@ class Companion:
 
     def _post(self, name, path, body, key=None, timeout=15):
         headers = {"Authorization": "Bearer " + self.cfg[name + "_token"]}
+        if name == "memory" and path.endswith("/course-context") and course_timing.code():
+            headers[course_timing.HEADER] = course_timing.code()
         if key:
             headers["Idempotency-Key"] = key
         if name == "agent":
@@ -98,7 +101,8 @@ class Companion:
                 timeout=timeout,
             )
             request.headers.pop("cookie", None)
-            r = client.send(request)
+            with course_timing.span("companion_" + name):
+                r = client.send(request)
             if not r.is_success:
                 raise CompanionError(r.status_code)
             return r.json()

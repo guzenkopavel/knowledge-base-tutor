@@ -10,6 +10,14 @@
 
 ## Курсы и обучение
 
+- [Persea Courses Low Latency Dialogue — требования](SDD/changes/persea-courses-low-latency-dialogue/spec.md) · [Архитектура оптимизаций](SDD/changes/persea-courses-low-latency-dialogue/design.md) · [План Павла и Владимира](SDD/changes/persea-courses-low-latency-dialogue/tasks.md) · [Приёмка на A1](SDD/changes/persea-courses-low-latency-dialogue/inputs/acceptance.md). Скорость ответа внешним голосом, актуальность памяти и сохранение качества урока.
+
+- [Persea Courses Low Latency Dialogue — ответ за 2,5 секунды](discovery/persea-courses-low-latency-dialogue.md). Discovery и Elaborate для внешних голосов, параллельной работы памяти и подготовки звонка без потери качества урока.
+
+- [Persea Courses Multi-provider TTS — требования](SDD/changes/persea-courses-multi-provider-tts/spec.md) · [Архитектура](SDD/changes/persea-courses-multi-provider-tts/design.md) · [План на двух разработчиков](SDD/changes/persea-courses-multi-provider-tts/tasks.md) · [Приёмка на A1](SDD/changes/persea-courses-multi-provider-tts/inputs/acceptance.md). Gemini, Grok, Fish Audio и локальная озвучка, точность речи, прерывание и стоимость занятия.
+
+- [Persea Courses — Gemini TTS, Grok TTS и Fish Audio](discovery/persea-courses-tts.md) · [Протокол сравнения на двух уроках A1](discovery/persea-courses-tts-pilot.md). Discovery и Elaborate для голоса преподавателя, слепого прослушивания, скорости, перебиваний и стоимости занятия.
+
 - [Persea Courses Live Dialogue — требования](SDD/changes/archive/2026-12-24-persea-courses-live-dialogue/spec.md) · [Архитектура](SDD/changes/archive/2026-12-24-persea-courses-live-dialogue/design.md) · [План для двух разработчиков](SDD/changes/archive/2026-12-24-persea-courses-live-dialogue/tasks.md) · [Контрольные эпизоды, замеры скорости и уместность преподавателя](SDD/changes/archive/2026-12-24-persea-courses-live-dialogue/inputs/acceptance.md) · [Журнал приёмки](SDD/changes/archive/2026-12-24-persea-courses-live-dialogue/inputs/conformance.md).
 
 - [Persea Courses — темп живого занятия и поведение преподавателя](discovery/persea-courses-live-dialogue.md). Discovery и Elaborate для кафе и гостиницы A1, сценарии L01–L12, замеры и проверка естественности C1–C7.

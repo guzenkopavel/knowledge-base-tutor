@@ -7,15 +7,17 @@ import json
 import os
 import re
 import threading
+from time import monotonic
 from urllib.parse import urlsplit
 from uuid import uuid4
 
 import requests
+from urllib3.util import Timeout
 
 from services.memory.events import MemoryDisabled, StaleContext
 from services.memory.policies import lock_authorized_session
 from services.memory.scope import lock_current_identity
-from services.memory.packets import grant_fingerprint
+from services.memory.packets import course_grant_fingerprint, grant_fingerprint
 from services.memory.read_records import MinimumVersionUnavailable
 from services.user_profile.notice_worker import read_routes
 
@@ -76,16 +78,30 @@ def _post(url, **kwargs):
         session.cookies.clear()
 
 
-def _request(scope, body, *, post=_post):
+def remaining(deadline):
+    if deadline is None:
+        return None
+    value = deadline - monotonic()
+    if value <= 0:
+        raise ProfileUnavailable()
+    return value
+
+
+def _request(scope, body, *, post=_post, deadline=None):
     app, tenant, user = scope[:3]
     try:
         token = read_routes(os.environ['MEMORY_PROFILE_ROUTES_FILE']).get((app, tenant))
         root = os.environ['USER_PROFILE_API_URL'].rstrip('/')
         if not token or not _id(user):
             raise ValueError('missing route')
+        left = remaining(deadline)
+        if left is not None and left <= .002:
+            raise ProfileUnavailable()
+        timeout = Timeout(total=left, connect=min(5, left), read=min(20, left)) if left is not None else (5, 20)
         result = post(root + '/v1/users/' + user + '/views', json=body,
                       headers={'Authorization': 'Bearer ' + token, 'X-Expected-App':app,
-                               'X-Expected-Tenant':tenant}, timeout=(5,20), allow_redirects=False)
+                               'X-Expected-Tenant':tenant}, timeout=timeout, allow_redirects=False)
+        remaining(deadline)
         if result.status_code == 409:
             raise StaleContext()
         if result.status_code != 200:
@@ -129,7 +145,7 @@ def _request(scope, body, *, post=_post):
         raise ProfileUnavailable() from None
 
 
-def fetch(scope, stamp, body, snapshot=None):
+def fetch(scope, stamp, body, snapshot=None, *, deadline=None):
     """Read all pages from one pinned snapshot; no DB locks span HTTP."""
     command = dict(body)
     if snapshot:
@@ -140,7 +156,8 @@ def fetch(scope, stamp, body, snapshot=None):
         if cursor:
             command['cursor'] = cursor
             command['profile_snapshot'] = pinned[0]
-        response, expiry = _request(scope, command)
+        remaining(deadline)
+        response, expiry = _request(scope, command, deadline=deadline) if deadline is not None else _request(scope, command)
         current = (response['profile_snapshot'], response['profile_version'], response['dictionary_revision'], expiry)
         if pinned is None:
             pinned = current
@@ -166,13 +183,14 @@ def fetch(scope, stamp, body, snapshot=None):
     return Projection(scope, stamp, body, pinned[0], pinned[1], pinned[2], pinned[3], tuple(features), _digest(features))
 
 
-def capture(connection, identity, session_id, body):
+def capture(connection, identity, session_id, body, *, deadline=None, expected_stamp=None):
     """Authorize the recipient before using its application-specific credential."""
     enabled = identity.config.get('profile_integration', False)
     if enabled is False:
         return None
     if enabled is not True:
         raise ProfileUnavailable()
+    remaining(deadline)
     view = body.get('view') or {'mode':'live'}
     if body.get('anchor_packet_id'):
         profile, _ = revalidate_packet(connection, identity, session_id, body['anchor_packet_id'])
@@ -201,6 +219,8 @@ def capture(connection, identity, session_id, body):
           WHERE (app_id,tenant_id,user_id,persona_id)=(%s,%s,%s,%s) FOR SHARE''', scope).fetchone()[0]
         now = connection.execute('SELECT clock_timestamp()').fetchone()[0]
         stamp = (version, policy[1], branch_rev)
+        if expected_stamp is not None and stamp != expected_stamp:
+            raise StaleContext()
     known_at = view.get('known_at', now)
     if known_at > now:
         from services.memory.recall import InvalidRecallTime
@@ -217,7 +237,9 @@ def capture(connection, identity, session_id, body):
         request['before'] = view['before'].isoformat()
     elif mode == 'changes':
         request['since_profile_version'] = observed[0] if observed else 0
-    projection = fetch(scope, stamp, request)
+    projection = (fetch(scope, stamp, request, deadline=deadline) if deadline is not None
+                  else fetch(scope, stamp, request))
+    remaining(deadline)
     # A historical selection does not observe every value in the current
     # Profile version. Treating it as a live baseline could hide subsequent
     # changes when the caller resumes from this Memory stamp.
@@ -265,8 +287,10 @@ def _packet(connection, identity, session_id, packet_id):
         fingerprint = grant_fingerprint(connection, identity, scope)
         row = connection.execute('''SELECT app_id,tenant_id,user_id,persona_id,principal,credential_digest,
           session_id,config_revision,branch_rev,policy_epoch,version,grant_fingerprint,expires_at,
-          profile_request,profile_snapshot,profile_version,profile_dictionary,profile_value_hash
+          profile_request,profile_snapshot,profile_version,profile_dictionary,profile_value_hash,course_evidence
           FROM memory_context_packets WHERE packet_id=%s FOR SHARE''', (packet_id,)).fetchone()
+        if row and row[18]:
+            fingerprint = course_grant_fingerprint(connection, identity, scope, session_id, fingerprint)
         expected = scope + (identity.principal,identity.credential_digest,session_id,identity.config_revision,
                             session[3],policy[1],version,fingerprint)
         now = connection.execute('SELECT clock_timestamp()').fetchone()[0]

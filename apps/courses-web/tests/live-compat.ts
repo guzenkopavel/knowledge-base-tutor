@@ -15,7 +15,9 @@ const { COURSES_ORIGIN: origin, COURSES_MV_TEST, COURSES_ENGINE: engine } = proc
 const oldServer = origin === 'http://127.0.0.1:18750'
 const db = new URL(process.env.COURSES_DSN!)
 assert(COURSES_MV_TEST === '1' && (oldServer || origin === 'http://127.0.0.1:18850'))
-assert(db.hostname === '127.0.0.1' && db.port === (oldServer ? '18749' : '18849'))
+const isolated = process.env.COURSES_TTS_ISOLATED === '1'
+if (isolated) assert(!oldServer && process.env.PILOT_VOICE === 'L')
+assert(db.hostname === '127.0.0.1' && db.port === (isolated ? '19549' : oldServer ? '18749' : '18849'))
 assert(engine === 'reference' || engine === 'deeptutor')
 const baseline = join(homedir(), '.local/share/persea-live-dialogue/source')
 const dist = join(oldServer ? root : baseline, 'apps/courses-web/dist')
