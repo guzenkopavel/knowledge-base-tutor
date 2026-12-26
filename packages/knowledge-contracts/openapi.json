@@ -1,0 +1,1454 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Persea Knowledge Library",
+    "version": "1.0.0",
+    "description": "Server-to-server API. Credentials determine application and privileges. Tenant and optional subject are checked against server-side delegation for every request. Shared resources require explicit grants. Commands use scoped idempotency and return a current receipt on replay."
+  },
+  "security": [{"Bearer":[]}],
+  "paths": {
+    "/v1/capabilities": {
+      "get": {
+        "operationId": "capabilities",
+        "description": "Advertise supported vocabulary. Reject an unsupported required capability before dispatch.",
+        "x-permission": "knowledge.read",
+        "parameters": [{"$ref":"#/components/parameters/Tenant"},{"$ref":"#/components/parameters/Subject"}],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Capabilities"}}}
+          },
+          "401": {
+            "description": "Invalid bearer credential.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "403": {
+            "description": "Client lacks this operation or tenant permission.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "404": {
+            "description": "Unknown or hidden target.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "422": {
+            "description": "Malformed or unsupported input.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "503": {
+            "description": "Required authority unavailable. Do not serve cached content.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          }
+        }
+      }
+    },
+    "/v1/search": {
+      "post": {
+        "operationId": "search",
+        "description": "Filter by audience and current grants before counting or paginating. Exact objectId returns the applicable visible revision.",
+        "x-permission": "knowledge.read",
+        "parameters": [{"$ref":"#/components/parameters/Tenant"},{"$ref":"#/components/parameters/Subject"}],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Results"}}}
+          },
+          "409": {
+            "description": "Expired or invalid cursor. Restart search from the first page.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "401": {
+            "description": "Invalid bearer credential.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "403": {
+            "description": "Client lacks this operation or tenant permission.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "404": {
+            "description": "Unknown or hidden target.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "422": {
+            "description": "Malformed or unsupported input.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "503": {
+            "description": "Required authority unavailable. Do not serve cached content.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          }
+        },
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Search"}}}}
+      }
+    },
+    "/v1/resolve": {
+      "post": {
+        "operationId": "resolve",
+        "description": "One position per requested version. Hidden and missing objects return the same index-only result. Only authorized editors see decision history.",
+        "x-permission": "knowledge.read",
+        "parameters": [{"$ref":"#/components/parameters/Tenant"},{"$ref":"#/components/parameters/Subject"}],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Resolved"}}}
+          },
+          "401": {
+            "description": "Invalid bearer credential.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "403": {
+            "description": "Client lacks this operation or tenant permission.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "404": {
+            "description": "Unknown or hidden target.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "422": {
+            "description": "Malformed or unsupported input.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "503": {
+            "description": "Required authority unavailable. Do not serve cached content.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          }
+        },
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Resolve"}}}}
+      }
+    },
+    "/v1/read": {
+      "post": {
+        "operationId": "read",
+        "description": "Authorize each fragment and chunk afresh. A delivery never authorizes subsequent reads. Evaluation requires a separate verifier credential.",
+        "x-permission": "knowledge.read",
+        "parameters": [{"$ref":"#/components/parameters/Tenant"},{"$ref":"#/components/parameters/Subject"}],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Delivery"}}}
+          },
+          "401": {
+            "description": "Invalid bearer credential.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "403": {
+            "description": "Client lacks this operation or tenant permission.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "404": {
+            "description": "Unknown or hidden target.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "422": {
+            "description": "Malformed or unsupported input.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "503": {
+            "description": "Required authority unavailable. Do not serve cached content.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          }
+        },
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Read"}}}}
+      }
+    },
+    "/v1/imports": {
+      "post": {
+        "operationId": "importRevision",
+        "description": "Insert an immutable revision or reconcile changed rights on replay with a new key. Link-only inputs are never downloaded.",
+        "x-permission": "knowledge.import",
+        "parameters": [
+          {"$ref":"#/components/parameters/Tenant"},
+          {"$ref":"#/components/parameters/Subject"},
+          {"$ref":"#/components/parameters/Key"}
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Receipt"}}}
+          },
+          "401": {
+            "description": "Invalid bearer credential.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "403": {
+            "description": "Client lacks this operation or tenant permission.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "404": {
+            "description": "Unknown or hidden target.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "409": {
+            "description": "Same key with changed command, stale revision, or expired event cursor.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "422": {
+            "description": "Malformed or unsupported input.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "503": {
+            "description": "Required authority unavailable. Do not serve cached content.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          }
+        },
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Import"}}}}
+      }
+    },
+    "/v1/reviews": {
+      "post": {
+        "operationId": "review",
+        "description": "Propose or decide links and admission, merge or split without rewriting historical addresses.",
+        "x-permission": "knowledge.review",
+        "parameters": [
+          {"$ref":"#/components/parameters/Tenant"},
+          {"$ref":"#/components/parameters/Subject"},
+          {"$ref":"#/components/parameters/Key"}
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Receipt"}}}
+          },
+          "401": {
+            "description": "Invalid bearer credential.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "403": {
+            "description": "Client lacks this operation or tenant permission.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "404": {
+            "description": "Unknown or hidden target.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "409": {
+            "description": "Same key with changed command, stale revision, or expired event cursor.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "422": {
+            "description": "Malformed or unsupported input.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "503": {
+            "description": "Required authority unavailable. Do not serve cached content.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          }
+        },
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Review"}}}}
+      }
+    },
+    "/v1/enrichments": {
+      "post": {
+        "operationId": "enrich",
+        "description": "Register a consumer request, not a provider charge. Bind payer, budget and rights on the server.",
+        "x-permission": "knowledge.enrich",
+        "parameters": [
+          {"$ref":"#/components/parameters/Tenant"},
+          {"$ref":"#/components/parameters/Subject"},
+          {"$ref":"#/components/parameters/Key"}
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Receipt"}}}
+          },
+          "401": {
+            "description": "Invalid bearer credential.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "403": {
+            "description": "Client lacks this operation or tenant permission.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "404": {
+            "description": "Unknown or hidden target.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "409": {
+            "description": "Same key with changed command, stale revision, or expired event cursor.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "422": {
+            "description": "Malformed or unsupported input.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "503": {
+            "description": "Required authority unavailable. Do not serve cached content.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          }
+        },
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Enrichment"}}}}
+      }
+    },
+    "/v1/operations/{id}": {
+      "get": {
+        "operationId": "operation",
+        "description": "Reauthorize caller and all dependencies before disclosing even the current status.",
+        "x-permission": "knowledge.status",
+        "parameters": [
+          {"$ref":"#/components/parameters/Tenant"},
+          {"$ref":"#/components/parameters/Subject"},
+          {"$ref":"#/components/parameters/Id"}
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Receipt"}}}
+          },
+          "401": {
+            "description": "Invalid bearer credential.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "403": {
+            "description": "Client lacks this operation or tenant permission.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "404": {
+            "description": "Unknown or hidden target.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "422": {
+            "description": "Malformed or unsupported input.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "503": {
+            "description": "Required authority unavailable. Do not serve cached content.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          }
+        }
+      }
+    },
+    "/v1/operations/{id}/cancel": {
+      "post": {
+        "operationId": "cancel",
+        "description": "Detach only the caller’s request. Preserve uncertain reservations and other consumers.",
+        "x-permission": "knowledge.enrich",
+        "parameters": [
+          {"$ref":"#/components/parameters/Tenant"},
+          {"$ref":"#/components/parameters/Subject"},
+          {"$ref":"#/components/parameters/Id"},
+          {"$ref":"#/components/parameters/Key"}
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Receipt"}}}
+          },
+          "401": {
+            "description": "Invalid bearer credential.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "403": {
+            "description": "Client lacks this operation or tenant permission.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "404": {
+            "description": "Unknown or hidden target.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "409": {
+            "description": "Same key with changed command, stale revision, or expired event cursor.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "422": {
+            "description": "Malformed or unsupported input.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "503": {
+            "description": "Required authority unavailable. Do not serve cached content.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          }
+        },
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Cancellation"}}}}
+      }
+    },
+    "/v1/subscriptions/{id}/events": {
+      "get": {
+        "operationId": "events",
+        "description": "Read after an exclusive sequence. Redelivery is possible. A gap or expired cursor requires a fresh snapshot.",
+        "x-permission": "knowledge.subscribe",
+        "parameters": [
+          {"$ref":"#/components/parameters/Tenant"},
+          {"$ref":"#/components/parameters/Subject"},
+          {"$ref":"#/components/parameters/Id"},
+          {"$ref":"#/components/parameters/After"}
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Events"}}}
+          },
+          "401": {
+            "description": "Invalid bearer credential.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "403": {
+            "description": "Client lacks this operation or tenant permission.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "404": {
+            "description": "Unknown or hidden target.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "409": {
+            "description": "Same key with changed command, stale revision, or expired event cursor.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "422": {
+            "description": "Malformed or unsupported input.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "503": {
+            "description": "Required authority unavailable. Do not serve cached content.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          }
+        }
+      }
+    },
+    "/v1/subscriptions/{id}/snapshot": {
+      "post": {
+        "operationId": "snapshot",
+        "description": "Resolve existing references and the stream watermark consistently, including losses of access.",
+        "x-permission": "knowledge.subscribe",
+        "parameters": [
+          {"$ref":"#/components/parameters/Tenant"},
+          {"$ref":"#/components/parameters/Subject"},
+          {"$ref":"#/components/parameters/Id"}
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Snapshot"}}}
+          },
+          "401": {
+            "description": "Invalid bearer credential.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "403": {
+            "description": "Client lacks this operation or tenant permission.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "404": {
+            "description": "Unknown or hidden target.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "422": {
+            "description": "Malformed or unsupported input.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "503": {
+            "description": "Required authority unavailable. Do not serve cached content.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {"application/json":{"schema":{"$ref":"#/components/schemas/SnapshotQuery"}}}
+        }
+      }
+    },
+    "/v1/collections": {
+      "post": {
+        "operationId": "createCollection",
+        "description": "Bind owner to authenticated scope. Shared collections require explicit grants.",
+        "x-permission": "knowledge.admin",
+        "parameters": [
+          {"$ref":"#/components/parameters/Tenant"},
+          {"$ref":"#/components/parameters/Subject"},
+          {"$ref":"#/components/parameters/Key"}
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Receipt"}}}
+          },
+          "401": {
+            "description": "Invalid bearer credential.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "403": {
+            "description": "Client lacks this operation or tenant permission.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "404": {
+            "description": "Unknown or hidden target.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "409": {
+            "description": "Same key with changed command, stale revision, or expired event cursor.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "422": {
+            "description": "Malformed or unsupported input.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "503": {
+            "description": "Required authority unavailable. Do not serve cached content.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          }
+        },
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Collection"}}}}
+      }
+    },
+    "/v1/grants": {
+      "post": {
+        "operationId": "setGrant",
+        "description": "Replace recipient rights at a collection or single revision. Empty rights revoke. Commit event and policy together.",
+        "x-permission": "knowledge.admin",
+        "parameters": [
+          {"$ref":"#/components/parameters/Tenant"},
+          {"$ref":"#/components/parameters/Subject"},
+          {"$ref":"#/components/parameters/Key"}
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Receipt"}}}
+          },
+          "401": {
+            "description": "Invalid bearer credential.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "403": {
+            "description": "Client lacks this operation or tenant permission.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "404": {
+            "description": "Unknown or hidden target.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "409": {
+            "description": "Same key with changed command, stale revision, or expired event cursor.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "422": {
+            "description": "Malformed or unsupported input.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "503": {
+            "description": "Required authority unavailable. Do not serve cached content.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          }
+        },
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Grant"}}}}
+      }
+    },
+    "/v1/budgets": {
+      "post": {
+        "operationId": "setBudget",
+        "description": "Set a scoped spending ceiling. Zero prohibits purchases. Outstanding obligations remain reserved.",
+        "x-permission": "knowledge.budget",
+        "parameters": [
+          {"$ref":"#/components/parameters/Tenant"},
+          {"$ref":"#/components/parameters/Subject"},
+          {"$ref":"#/components/parameters/Key"}
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Receipt"}}}
+          },
+          "401": {
+            "description": "Invalid bearer credential.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "403": {
+            "description": "Client lacks this operation or tenant permission.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "404": {
+            "description": "Unknown or hidden target.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "409": {
+            "description": "Same key with changed command, stale revision, or expired event cursor.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "422": {
+            "description": "Malformed or unsupported input.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          },
+          "503": {
+            "description": "Required authority unavailable. Do not serve cached content.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+          }
+        },
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Budget"}}}}
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {"Bearer":{"type":"http","scheme":"bearer"}},
+    "parameters": {
+      "Tenant": {"name":"X-Tenant-Id","in":"header","required":true,"schema":{"$ref":"#/components/schemas/Id"}},
+      "Subject": {"name":"X-Subject-Id","in":"header","required":false,"schema":{"$ref":"#/components/schemas/Id"}},
+      "Key": {"name":"Idempotency-Key","in":"header","required":true,"schema":{"$ref":"#/components/schemas/Id"}},
+      "Id": {"name":"id","in":"path","required":true,"schema":{"$ref":"#/components/schemas/Id"}},
+      "After": {
+        "name": "after",
+        "in": "query",
+        "required": true,
+        "schema": {"type":"integer","minimum":0,"maximum":9007199254740991}
+      }
+    },
+    "schemas": {
+      "Id": {"type":"string","minLength":1,"maxLength":128,"pattern":"^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"},
+      "Ref": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["collectionId","objectId","revision"],
+        "properties": {
+          "collectionId": {"$ref":"#/components/schemas/Id"},
+          "objectId": {"$ref":"#/components/schemas/Id"},
+          "revision": {"type":"integer","minimum":1,"maximum":9007199254740991},
+          "fragmentId": {"$ref":"#/components/schemas/Id"}
+        }
+      },
+      "Role": {
+        "type": "string",
+        "enum": [
+          "topic",
+          "explain",
+          "demonstrate",
+          "example",
+          "practice",
+          "assess",
+          "feedback",
+          "evidence",
+          "prerequisite",
+          "related",
+          "translation",
+          "misconception"
+        ]
+      },
+      "Format": {
+        "type": "string",
+        "enum": ["text","image","audio","video","animation","quiz","document","link","simulation"]
+      },
+      "Purpose": {
+        "type": "string",
+        "enum": ["discover","display","teach","assess","evaluate","review","derive","model","store","link"]
+      },
+      "Right": {
+        "type": "string",
+        "enum": [
+          "discover",
+          "link",
+          "store",
+          "display",
+          "derive",
+          "model",
+          "evaluate",
+          "review",
+          "import",
+          "enrich",
+          "teach",
+          "assess"
+        ]
+      },
+      "Skill": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["namespace","skillId","revision"],
+        "properties": {
+          "namespace": {"$ref":"#/components/schemas/Id"},
+          "skillId": {"$ref":"#/components/schemas/Id"},
+          "revision": {"type":"integer","minimum":1,"maximum":9007199254740991},
+          "criterionId": {"$ref":"#/components/schemas/Id"}
+        }
+      },
+      "Access": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rights","policyRevision"],
+        "properties": {
+          "rights": {
+            "type": "array",
+            "items": {"$ref":"#/components/schemas/Right"},
+            "minItems": 0,
+            "maxItems": 12,
+            "uniqueItems": true
+          },
+          "policyRevision": {"type":"integer","minimum":1,"maximum":9007199254740991}
+        }
+      },
+      "Collection": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["collectionId","visibility","title"],
+        "properties": {
+          "collectionId": {"$ref":"#/components/schemas/Id"},
+          "visibility": {"type":"string","enum":["shared","tenant","personal"]},
+          "title": {"type":"string","minLength":1,"maxLength":500}
+        }
+      },
+      "Grant": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["collectionId","recipient","rights","expectedPolicyRevision"],
+        "properties": {
+          "collectionId": {"$ref":"#/components/schemas/Id"},
+          "recipient": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["application","tenant"],
+            "properties": {
+              "application": {"$ref":"#/components/schemas/Id"},
+              "tenant": {"$ref":"#/components/schemas/Id"},
+              "subject": {"$ref":"#/components/schemas/Id"}
+            }
+          },
+          "rights": {
+            "type": "array",
+            "items": {"$ref":"#/components/schemas/Right"},
+            "minItems": 0,
+            "maxItems": 12,
+            "uniqueItems": true
+          },
+          "expectedPolicyRevision": {"type":"integer","minimum":0,"maximum":9007199254740991},
+          "ref": {"$ref":"#/components/schemas/Ref"}
+        }
+      },
+      "Budget": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["budgetId","limitMicros","currency","expectedVersion"],
+        "properties": {
+          "budgetId": {"$ref":"#/components/schemas/Id"},
+          "limitMicros": {"type":"integer","minimum":0,"maximum":9007199254740991},
+          "currency": {"const":"USD"},
+          "expectedVersion": {"type":"integer","minimum":0,"maximum":9007199254740991},
+          "parentBudgetId": {"$ref":"#/components/schemas/Id"}
+        }
+      },
+      "Search": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role","format","purpose","query"],
+        "properties": {
+          "role": {"$ref":"#/components/schemas/Role"},
+          "format": {"$ref":"#/components/schemas/Format"},
+          "purpose": {"$ref":"#/components/schemas/Purpose"},
+          "query": {"type":"string","minLength":1,"maxLength":400},
+          "collectionId": {"$ref":"#/components/schemas/Id"},
+          "language": {"type":"string","minLength":1,"maxLength":35,"pattern":"^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"},
+          "kind": {"type":"string","enum":["concept","knowledge","resource","source"]},
+          "limit": {"type":"integer","minimum":1,"maximum":100},
+          "cursor": {"type":"string","minLength":1,"maxLength":1024},
+          "objectId": {"$ref":"#/components/schemas/Id"}
+        }
+      },
+      "Resolve": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role","format","purpose","refs"],
+        "properties": {
+          "role": {"$ref":"#/components/schemas/Role"},
+          "format": {"$ref":"#/components/schemas/Format"},
+          "purpose": {"$ref":"#/components/schemas/Purpose"},
+          "language": {"type":"string","pattern":"^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$","maxLength":35},
+          "criteria": {
+            "type": "array",
+            "items": {"allOf":[{"$ref":"#/components/schemas/Skill"},{"required":["criterionId"]}]},
+            "minItems": 1, "maxItems": 100, "uniqueItems": true
+          },
+          "refs": {"type":"array","items":{"$ref":"#/components/schemas/Ref"},"minItems":1,"maxItems":100}
+        }
+      },
+      "Read": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ref","role","format","purpose"],
+        "properties": {
+          "ref": {"$ref":"#/components/schemas/Ref"},
+          "role": {"$ref":"#/components/schemas/Role"},
+          "format": {"$ref":"#/components/schemas/Format"},
+          "purpose": {"$ref":"#/components/schemas/Purpose"},
+          "offset": {"type":"integer","minimum":0,"maximum":9007199254740991},
+          "limit": {"type":"integer","minimum":1,"maximum":65536}
+        }
+      },
+      "Decision": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["decisionId","state","reason","by","at","purpose"],
+        "properties": {
+          "decisionId": {"$ref":"#/components/schemas/Id"},
+          "state": {"type":"string","enum":["proposed","approved","rejected","suspended"]},
+          "reason": {"type":"string","minLength":1,"maxLength":500},
+          "by": {"$ref":"#/components/schemas/Id"},
+          "at": {"type":"string","format":"date-time"},
+          "purpose": {"$ref":"#/components/schemas/Purpose"}
+        }
+      },
+      "Link": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from","to","role","scope","basis","provenance"],
+        "properties": {
+          "from": {"$ref":"#/components/schemas/Ref"},
+          "to": {"oneOf":[{"$ref":"#/components/schemas/Ref"},{"$ref":"#/components/schemas/Skill"}]},
+          "role": {"$ref":"#/components/schemas/Role"},
+          "scope": {"type":"string","minLength":1,"maxLength":1000},
+          "basis": {"type":"string","minLength":1,"maxLength":1000},
+          "provenance": {"$ref":"#/components/schemas/Ref"},
+          "observedAction": {"type":"string","minLength":1,"maxLength":1000}
+        }
+      },
+      "Relation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["linkId","link","decision"],
+        "properties": {
+          "linkId": {"$ref":"#/components/schemas/Id"},
+          "link": {"$ref":"#/components/schemas/Link"},
+          "decision": {"$ref":"#/components/schemas/Decision"}
+        }
+      },
+      "Evidence": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source","location","basis"],
+        "properties": {
+          "source": {"$ref":"#/components/schemas/Ref"},
+          "location": {"type":"string","minLength":1,"maxLength":500},
+          "basis": {"type":"string","minLength":1,"maxLength":1000}
+        }
+      },
+      "Knowledge": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["concept","statement","conditions","limits","knowledgeType","evidence"],
+        "properties": {
+          "concept": {"$ref":"#/components/schemas/Ref"},
+          "statement": {"type":"string","minLength":1,"maxLength":4096},
+          "conditions": {"type":"string","minLength":1,"maxLength":4096},
+          "limits": {"type":"string","minLength":1,"maxLength":4096},
+          "knowledgeType": {"$ref":"#/components/schemas/Id"},
+          "evidence": {"type":"array","items":{"$ref":"#/components/schemas/Evidence"},"minItems":0,"maxItems":100},
+          "aliases": {"type":"array","items":{"type":"string","minLength":1,"maxLength":180},"minItems":0,"maxItems":100}
+        }
+      },
+      "Coverage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["state","role","format"],
+        "properties": {
+          "state": {"type":"string","enum":["available","partial","missing","pending","suspended"]},
+          "role": {"$ref":"#/components/schemas/Role"},
+          "format": {"$ref":"#/components/schemas/Format"},
+          "reason": {"type":"string","minLength":1,"maxLength":500},
+          "covered": {"type":"array","items":{"$ref":"#/components/schemas/Id"},"minItems":0,"maxItems":100},
+          "missing": {"type":"array","items":{"$ref":"#/components/schemas/Id"},"minItems":0,"maxItems":100}
+        }
+      },
+      "Hit": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ref","kind","title","language","format","coverage","access"],
+        "properties": {
+          "ref": {"$ref":"#/components/schemas/Ref"},
+          "kind": {"type":"string","enum":["concept","knowledge","resource","source"]},
+          "title": {"type":"string","minLength":1,"maxLength":500},
+          "language": {"type":"string","minLength":1,"maxLength":35,"pattern":"^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"},
+          "format": {"$ref":"#/components/schemas/Format"},
+          "coverage": {"$ref":"#/components/schemas/Coverage"},
+          "access": {"$ref":"#/components/schemas/Access"},
+          "decision": {"$ref":"#/components/schemas/Decision"}
+        }
+      },
+      "Results": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["items","total"],
+        "properties": {
+          "items": {"type":"array","items":{"$ref":"#/components/schemas/Hit"},"minItems":0,"maxItems":100},
+          "total": {"type":"integer","minimum":0,"maximum":9007199254740991},
+          "cursor": {"type":"string","minLength":1,"maxLength":1024}
+        }
+      },
+      "Entry": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["index","status","item","relations"],
+        "properties": {
+          "index": {"type":"integer","minimum":0,"maximum":99},
+          "status": {"const":"available"},
+          "item": {"$ref":"#/components/schemas/Hit"},
+          "relations": {"type":"array","items":{"$ref":"#/components/schemas/Relation"},"minItems":0,"maxItems":1000},
+          "knowledge": {"$ref":"#/components/schemas/Knowledge"},
+          "origin": {"type":"string","minLength":1,"maxLength":2048},
+          "observedAction": {"type":"string","minLength":1,"maxLength":1000},
+          "history": {"type":"array","items":{"$ref":"#/components/schemas/Decision"},"minItems":0,"maxItems":1000},
+          "dependencies": {"type":"array","items":{"$ref":"#/components/schemas/Ref"},"minItems":0,"maxItems":100},
+          "replacements": {"type":"array","items":{"$ref":"#/components/schemas/Ref"},"minItems":0,"maxItems":100},
+          "fragments": {"type":"array","items":{"$ref":"#/components/schemas/Fragment"},"minItems":0,"maxItems":1000}
+        }
+      },
+      "Missing": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["index","status"],
+        "properties": {"index":{"type":"integer","minimum":0,"maximum":99},"status":{"const":"unavailable"}}
+      },
+      "Resolved": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["items"],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {"oneOf":[{"$ref":"#/components/schemas/Entry"},{"$ref":"#/components/schemas/Missing"}]},
+            "minItems": 1,
+            "maxItems": 100
+          }
+        }
+      },
+      "Text": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind","ref","text","representation"],
+        "properties": {
+          "kind": {"const":"text"},
+          "ref": {"$ref":"#/components/schemas/Ref"},
+          "text": {"type":"string","minLength":1,"maxLength":65536},
+          "representation": {"type":"string","enum":["original","description","transcript"]},
+          "nextOffset": {"type":"integer","minimum":1,"maximum":9007199254740991}
+        }
+      },
+      "LinkOnly": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind","ref","url"],
+        "properties": {
+          "kind": {"const":"link"},
+          "ref": {"$ref":"#/components/schemas/Ref"},
+          "url": {"type":"string","minLength":1,"maxLength":2048,"format":"uri","pattern":"^https://[^\\s]+$"}
+        }
+      },
+      "Chunk": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind","ref","mediaType","digest","offset","data"],
+        "properties": {
+          "kind": {"const":"chunk"},
+          "ref": {"$ref":"#/components/schemas/Ref"},
+          "mediaType": {"type":"string","minLength":1,"maxLength":128},
+          "digest": {"type":"string","pattern":"^[0-9a-f]{64}$"},
+          "offset": {"type":"integer","minimum":0,"maximum":9007199254740991},
+          "data": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 87384,
+            "contentEncoding": "base64",
+            "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$"
+          },
+          "nextOffset": {"type":"integer","minimum":1,"maximum":9007199254740991}
+        }
+      },
+      "Evaluation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind","ref","key"],
+        "properties": {
+          "kind": {"const":"evaluation"},
+          "ref": {"$ref":"#/components/schemas/Ref"},
+          "key": {"type":"string","minLength":1,"maxLength":16384},
+          "explanation": {"type":"string","minLength":1,"maxLength":16384}
+        }
+      },
+      "Delivery": {
+        "oneOf": [
+          {"$ref":"#/components/schemas/Text"},
+          {"$ref":"#/components/schemas/LinkOnly"},
+          {"$ref":"#/components/schemas/Chunk"},
+          {"$ref":"#/components/schemas/Evaluation"}
+        ]
+      },
+      "Fragment": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["fragmentId","locator","classification"],
+        "properties": {
+          "fragmentId": {"$ref":"#/components/schemas/Id"},
+          "locator": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["unit","start","end"],
+                "properties": {
+                  "unit": {"const":"ms"},
+                  "start": {"type":"integer","minimum":0,"maximum":9007199254740991},
+                  "end": {"type":"integer","minimum":1,"maximum":9007199254740991}
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["unit","start","end"],
+                "properties": {
+                  "unit": {"const":"char"},
+                  "start": {"type":"integer","minimum":0,"maximum":9007199254740991},
+                  "end": {"type":"integer","minimum":1,"maximum":9007199254740991}
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["unit","start","end"],
+                "properties": {
+                  "unit": {"const":"page"},
+                  "start": {"type":"integer","minimum":1,"maximum":9007199254740991},
+                  "end": {"type":"integer","minimum":1,"maximum":9007199254740991}
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["unit","blockId"],
+                "properties": {"unit":{"const":"block"},"blockId":{"$ref":"#/components/schemas/Id"}}
+              }
+            ]
+          },
+          "classification": {"type":"string","enum":["open","prompt","explanation","key","solution","hint"]},
+          "label": {"type":"string","minLength":1,"maxLength":256}
+        }
+      },
+      "Asset": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind","url"],
+            "properties": {
+              "kind": {"const":"link"},
+              "url": {"type":"string","minLength":1,"maxLength":2048,"format":"uri","pattern":"^https://[^\\s]+$"}
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind","text","representation"],
+            "properties": {
+              "kind": {"const":"inline"},
+              "text": {"type":"string","minLength":1,"maxLength":500000},
+              "representation": {"type":"string","enum":["original","description","transcript"]}
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind","data","mediaType","digest"],
+            "properties": {
+              "kind": {"const":"file"},
+              "data": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 11184812,
+                "contentEncoding": "base64",
+                "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$"
+              },
+              "mediaType": {"type":"string","minLength":1,"maxLength":128},
+              "digest": {"type":"string","pattern":"^[0-9a-f]{64}$"}
+            }
+          }
+        ]
+      },
+      "ImportConcept": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind","collectionId","objectId","revision","title","language","rights","aliases"],
+        "properties": {
+          "kind": {"const":"concept"},
+          "collectionId": {"$ref":"#/components/schemas/Id"},
+          "objectId": {"$ref":"#/components/schemas/Id"},
+          "revision": {"type":"integer","minimum":1,"maximum":9007199254740991},
+          "title": {"type":"string","minLength":1,"maxLength":500},
+          "language": {"type":"string","minLength":1,"maxLength":35,"pattern":"^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"},
+          "rights": {
+            "type": "array",
+            "items": {"$ref":"#/components/schemas/Right"},
+            "minItems": 0,
+            "maxItems": 12,
+            "uniqueItems": true
+          },
+          "aliases": {"type":"array","items":{"type":"string","minLength":1,"maxLength":180},"minItems":0,"maxItems":100}
+        }
+      },
+      "ImportKnowledge": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind","collectionId","objectId","revision","title","language","rights","knowledge"],
+        "properties": {
+          "kind": {"const":"knowledge"},
+          "collectionId": {"$ref":"#/components/schemas/Id"},
+          "objectId": {"$ref":"#/components/schemas/Id"},
+          "revision": {"type":"integer","minimum":1,"maximum":9007199254740991},
+          "title": {"type":"string","minLength":1,"maxLength":500},
+          "language": {"type":"string","minLength":1,"maxLength":35,"pattern":"^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"},
+          "rights": {
+            "type": "array",
+            "items": {"$ref":"#/components/schemas/Right"},
+            "minItems": 0,
+            "maxItems": 12,
+            "uniqueItems": true
+          },
+          "knowledge": {"$ref":"#/components/schemas/Knowledge"}
+        }
+      },
+      "ImportSource": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "collectionId",
+          "objectId",
+          "revision",
+          "title",
+          "language",
+          "rights",
+          "format",
+          "asset",
+          "fragments",
+          "dependencies",
+          "origin"
+        ],
+        "properties": {
+          "kind": {"const":"source"},
+          "collectionId": {"$ref":"#/components/schemas/Id"},
+          "objectId": {"$ref":"#/components/schemas/Id"},
+          "revision": {"type":"integer","minimum":1,"maximum":9007199254740991},
+          "title": {"type":"string","minLength":1,"maxLength":500},
+          "language": {"type":"string","minLength":1,"maxLength":35,"pattern":"^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"},
+          "rights": {
+            "type": "array",
+            "items": {"$ref":"#/components/schemas/Right"},
+            "minItems": 0,
+            "maxItems": 12,
+            "uniqueItems": true
+          },
+          "format": {"$ref":"#/components/schemas/Format"},
+          "asset": {"$ref":"#/components/schemas/Asset"},
+          "fragments": {"type":"array","items":{"$ref":"#/components/schemas/Fragment"},"minItems":0,"maxItems":1000},
+          "dependencies": {"type":"array","items":{"$ref":"#/components/schemas/Ref"},"minItems":0,"maxItems":100},
+          "origin": {"type":"string","minLength":1,"maxLength":2048}
+        }
+      },
+      "ImportResource": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "collectionId",
+          "objectId",
+          "revision",
+          "title",
+          "language",
+          "rights",
+          "format",
+          "asset",
+          "fragments",
+          "dependencies"
+        ],
+        "properties": {
+          "kind": {"const":"resource"},
+          "collectionId": {"$ref":"#/components/schemas/Id"},
+          "objectId": {"$ref":"#/components/schemas/Id"},
+          "revision": {"type":"integer","minimum":1,"maximum":9007199254740991},
+          "title": {"type":"string","minLength":1,"maxLength":500},
+          "language": {"type":"string","minLength":1,"maxLength":35,"pattern":"^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"},
+          "rights": {
+            "type": "array",
+            "items": {"$ref":"#/components/schemas/Right"},
+            "minItems": 0,
+            "maxItems": 12,
+            "uniqueItems": true
+          },
+          "format": {"$ref":"#/components/schemas/Format"},
+          "asset": {"$ref":"#/components/schemas/Asset"},
+          "fragments": {"type":"array","items":{"$ref":"#/components/schemas/Fragment"},"minItems":0,"maxItems":1000},
+          "dependencies": {"type":"array","items":{"$ref":"#/components/schemas/Ref"},"minItems":0,"maxItems":100},
+          "observedAction": {"type":"string","minLength":1,"maxLength":1000},
+          "evaluation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["key"],
+            "properties": {
+              "key": {"type":"string","minLength":1,"maxLength":16384},
+              "explanation": {"type":"string","minLength":1,"maxLength":16384}
+            }
+          },
+          "origin": {"type":"string","minLength":1,"maxLength":2048}
+        },
+        "if": {"properties":{"format":{"const":"quiz"}}},
+        "then": {"required":["observedAction"]}
+      },
+      "Import": {
+        "oneOf": [
+          {"$ref":"#/components/schemas/ImportConcept"},
+          {"$ref":"#/components/schemas/ImportKnowledge"},
+          {"$ref":"#/components/schemas/ImportSource"},
+          {"$ref":"#/components/schemas/ImportResource"}
+        ],
+        "allOf": [
+          {
+            "if": {"required":["asset"],"properties":{"asset":{"properties":{"kind":{"const":"link"}}}}},
+            "then": {
+              "properties": {
+                "rights": {"contains":{"const":"link"},"items":{"type":"string","enum":["link","discover"]}},
+                "format": {"const":"link"}
+              }
+            }
+          },
+          {
+            "if": {
+              "required": ["asset"],
+              "properties": {"asset":{"properties":{"kind":{"type":"string","enum":["inline","file"]}}}}
+            },
+            "then": {"properties":{"rights":{"contains":{"const":"store"}}}}
+          }
+        ]
+      },
+      "Proposal": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["action","link","purpose","reason"],
+        "properties": {
+          "action": {"const":"propose"},
+          "link": {"$ref":"#/components/schemas/Link"},
+          "purpose": {"$ref":"#/components/schemas/Purpose"},
+          "reason": {"type":"string","minLength":1,"maxLength":500}
+        }
+      },
+      "ReviewDecision": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["action","ref","purpose","reason"],
+        "properties": {
+          "action": {"type":"string","enum":["approve","reject","suspend"]},
+          "ref": {"$ref":"#/components/schemas/Ref"},
+          "purpose": {"$ref":"#/components/schemas/Purpose"},
+          "reason": {"type":"string","minLength":1,"maxLength":500},
+          "linkId": {"$ref":"#/components/schemas/Id"},
+          "expectedDecisionId": {"$ref":"#/components/schemas/Id"}
+        }
+      },
+      "Merge": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["action","ref","into","reason"],
+        "properties": {
+          "action": {"const":"merge"},
+          "ref": {"$ref":"#/components/schemas/Ref"},
+          "into": {"$ref":"#/components/schemas/Ref"},
+          "reason": {"type":"string","minLength":1,"maxLength":500}
+        }
+      },
+      "Split": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["action","ref","parts","reason"],
+        "properties": {
+          "action": {"const":"split"},
+          "ref": {"$ref":"#/components/schemas/Ref"},
+          "parts": {
+            "type": "array",
+            "items": {"$ref":"#/components/schemas/Ref"},
+            "minItems": 2,
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "reason": {"type":"string","minLength":1,"maxLength":500}
+        }
+      },
+      "UndoReplacement": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["action","ref","reason"],
+        "properties": {
+          "action": {"const":"undo"},
+          "ref": {"$ref":"#/components/schemas/Ref"},
+          "reason": {"type":"string","minLength":1,"maxLength":500}
+        }
+      },
+      "Review": {
+        "oneOf": [
+          {"$ref":"#/components/schemas/Proposal"},
+          {"$ref":"#/components/schemas/ReviewDecision"},
+          {"$ref":"#/components/schemas/Merge"},
+          {"$ref":"#/components/schemas/Split"},
+          {"$ref":"#/components/schemas/UndoReplacement"}
+        ]
+      },
+      "Enrichment": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "collectionId",
+          "inputs",
+          "role",
+          "format",
+          "purpose",
+          "language",
+          "depth",
+          "policy",
+          "budgetId",
+          "signal",
+          "task"
+        ],
+        "properties": {
+          "collectionId": {"$ref":"#/components/schemas/Id"},
+          "inputs": {
+            "type": "array",
+            "items": {"$ref":"#/components/schemas/Ref"},
+            "minItems": 1,
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "role": {"$ref":"#/components/schemas/Role"},
+          "format": {"$ref":"#/components/schemas/Format"},
+          "purpose": {"$ref":"#/components/schemas/Purpose"},
+          "language": {"type":"string","minLength":1,"maxLength":35,"pattern":"^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"},
+          "depth": {"$ref":"#/components/schemas/Id"},
+          "policy": {"$ref":"#/components/schemas/Id"},
+          "budgetId": {"$ref":"#/components/schemas/Id"},
+          "signal": {"type":"string","enum":["request","curator","sourceChanged"]},
+          "task": {"type":"string","enum":["translate","narrate","illustrate","extract","generate","classify"]},
+          "target": {"$ref":"#/components/schemas/Ref"},
+          "criterion": {"$ref":"#/components/schemas/Skill"}
+        }
+      },
+      "Cancellation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["reason"],
+        "properties": {"reason":{"type":"string","minLength":1,"maxLength":500}}
+      },
+      "Receipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["operationId","state"],
+        "properties": {
+          "operationId": {"$ref":"#/components/schemas/Id"},
+          "state": {
+            "type": "string",
+            "enum": ["accepted","deferred","running","unknown","review","confirmed","rejected","cancelled","stale"]
+          },
+          "ref": {"$ref":"#/components/schemas/Ref"},
+          "linkId": {"$ref":"#/components/schemas/Id"},
+          "policyRevision": {"type":"integer","minimum":1,"maximum":9007199254740991},
+          "budgetVersion": {"type":"integer","minimum":1,"maximum":9007199254740991},
+          "reason": {"type":"string","minLength":1,"maxLength":500},
+          "cost": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["budgetId","currency","reservedMicros","chargedMicros"],
+            "properties": {
+              "budgetId": {"$ref":"#/components/schemas/Id"},
+              "currency": {"const":"USD"},
+              "reservedMicros": {"type":"integer","minimum":0,"maximum":9007199254740991},
+              "chargedMicros": {"type":"integer","minimum":0,"maximum":9007199254740991},
+              "workId": {"$ref":"#/components/schemas/Id"}
+            }
+          }
+        }
+      },
+      "Event": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["version","type","eventId","collectionId","objectId","revision","sequence"],
+        "properties": {
+          "version": {"const":1},
+          "type": {"type":"string","enum":["resource.revoked","revision.changed","review.changed"]},
+          "eventId": {"$ref":"#/components/schemas/Id"},
+          "collectionId": {"$ref":"#/components/schemas/Id"},
+          "objectId": {"$ref":"#/components/schemas/Id"},
+          "revision": {"type":"integer","minimum":1,"maximum":9007199254740991},
+          "sequence": {"type":"integer","minimum":1,"maximum":9007199254740991}
+        }
+      },
+      "Events": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["events","nextCursor","hasMore"],
+        "properties": {
+          "events": {"type":"array","items":{"$ref":"#/components/schemas/Event"},"minItems":0,"maxItems":1000},
+          "nextCursor": {"type":"integer","minimum":0,"maximum":9007199254740991},
+          "hasMore": {"type":"boolean"}
+        }
+      },
+      "SnapshotQuery": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["items"],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["ref","role","format","purpose"],
+              "properties": {
+                "ref": {"$ref":"#/components/schemas/Ref"},
+                "role": {"$ref":"#/components/schemas/Role"},
+                "format": {"$ref":"#/components/schemas/Format"},
+                "purpose": {"$ref":"#/components/schemas/Purpose"}
+              }
+            },
+            "minItems": 1,
+            "maxItems": 100
+          }
+        }
+      },
+      "Snapshot": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sequence","items"],
+        "properties": {
+          "sequence": {"type":"integer","minimum":0,"maximum":9007199254740991},
+          "items": {
+            "type": "array",
+            "items": {"oneOf":[{"$ref":"#/components/schemas/Entry"},{"$ref":"#/components/schemas/Missing"}]},
+            "minItems": 1,
+            "maxItems": 100
+          }
+        }
+      },
+      "Capabilities": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["version","formats","roles","purposes","eventsVersion","maxChunkBytes"],
+        "properties": {
+          "version": {"const":1},
+          "formats": {"type":"array","items":{"$ref":"#/components/schemas/Format"},"minItems":1,"maxItems":100},
+          "roles": {"type":"array","items":{"$ref":"#/components/schemas/Role"},"minItems":1,"maxItems":100},
+          "purposes": {"type":"array","items":{"$ref":"#/components/schemas/Purpose"},"minItems":1,"maxItems":100},
+          "eventsVersion": {"const":1},
+          "maxChunkBytes": {"type":"integer","minimum":1,"maximum":65536}
+        }
+      },
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code"],
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "unauthenticated",
+              "forbidden",
+              "not_found",
+              "key_reused",
+              "stale_version",
+              "unsupported",
+              "invalid_request",
+              "unavailable",
+              "cursor_expired"
+            ]
+          },
+          "requestId": {"$ref":"#/components/schemas/Id"}
+        }
+      }
+    }
+  }
+}

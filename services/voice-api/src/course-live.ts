@@ -37,6 +37,31 @@ type Context = {
   synthesize: typeof courseLocal
 }
 
+// Read common quantities explicitly while keeping cursor offsets on the
+// original public text. This transformation is used only for synthesis.
+export function speechReading(text: string, voice: 'auto' | 'ru' | 'en') {
+  const ru = voice === 'ru' || (voice === 'auto' && /\p{Script=Cyrillic}/u.test(text))
+  const units: [RegExp, string][] = ru ? [
+    [/(?<![\p{L}\p{N}/])м\/с(?:²|\^2)(?![\p{L}\p{N}/^])/gu, 'метров в секунду в квадрате'],
+    [/(?<![\p{L}\p{N}/])км\/ч(?![\p{L}\p{N}/^])/gu, 'километров в час'],
+    [/(?<![\p{L}\p{N}/])м\/с(?![\p{L}\p{N}/^])/gu, 'метров в секунду'],
+  ] : [
+    [/(?<![\p{L}\p{N}/])m\/s(?:²|\^2)(?![\p{L}\p{N}/^])/gu, 'meters per second squared'],
+    [/(?<![\p{L}\p{N}/])km\/h(?![\p{L}\p{N}/^])/gu, 'kilometers per hour'],
+    [/(?<![\p{L}\p{N}/])m\/s(?![\p{L}\p{N}/^])/gu, 'meters per second'],
+  ]
+  // Markdown formatting is not spoken. Keep operators inside ordinary text
+  // intact and leave the original offsets untouched.
+  let result = text
+    .replace(/\*\*([^*\n]+)\*\*/gu, '$1')
+    .replace(/__([^_\n]+)__/gu, '$1')
+    .replace(/`([^`\n]+)`/gu, '$1')
+    .replace(/^\s{0,3}#{1,6}\s+/gmu, '')
+  for (const [pattern, value] of units) result = result.replace(pattern, value)
+  return result.replace(/(?<![\p{L}\p{N}])(\d+)[.,](\d+)(?![\p{L}\p{N}])/gu,
+    (_, whole: string, fraction: string) => whole + (ru ? ' запятая ' : ' point ') + [...fraction].join(' '))
+}
+
 // Preserve all punctuation and spaces in the delivery span. In a mixed answer
 // only a change of script starts a new voice, including inside one sentence.
 export function spokenPhrases(text: string, voice: 'auto' | 'ru' | 'en' = 'auto') {
@@ -62,7 +87,25 @@ export function spokenPhrases(text: string, voice: 'auto' | 'ru' | 'en' = 'auto'
     }
     if (current) chunks.push({ text: current, voice: mixed && lang ? lang : voice, end })
   }
-  return chunks
+  // Intl also returns whitespace-only segments after paragraph breaks.
+  // Synthesis of such segments produces no PCM. Attach them to a neighboring
+  // spoken segment, preserving all original code-point offsets.
+  const spoken: typeof chunks = []
+  let leading = ''
+  for (const chunk of chunks) {
+    if (!/[\p{L}\p{N}]/u.test(chunk.text)) {
+      if (spoken.length) {
+        spoken[spoken.length - 1].text += chunk.text
+        spoken[spoken.length - 1].end = chunk.end
+      } else {
+        leading += chunk.text
+      }
+    } else {
+      spoken.push({ ...chunk, text: leading + chunk.text })
+      leading = ''
+    }
+  }
+  return spoken
 }
 
 export function stage(name: string, start: number) {
@@ -86,6 +129,7 @@ export class LiveOutput {
   private writes = Promise.resolve()
   private pending = 0
   private failed = false
+  private ending = false
   private at = 0
   private to = 0
   private remaining = 0
@@ -200,15 +244,25 @@ export class LiveOutput {
       })
       .catch(() => {
         this.failed = true
-        this.stop()
+        if (this.ending) {
+          // The local player finished, but the server did not confirm the
+          // cursor. Never report a successful completion on that evidence.
+          this.ctx.send({ type: 'course.v2.error', requestId: this.request.requestId, code: 'unavailable' })
+          this.ctx.finish(true)
+        } else {
+          this.stop()
+        }
       })
       .finally(() => {
         this.pending--
       })
     if (complete) {
+      this.ending = true
       this.window.close()
       this.gate.cancel(this.turn.id)
-      this.ctx.finish(false)
+      void this.writes.then(() => {
+        if (!this.failed) this.ctx.finish(false)
+      })
     }
   }
   async run() {
@@ -259,6 +313,7 @@ export class LiveOutput {
             end: p.end + (i + 1 < msg.parts!.length ? 1 : 0),
           }))
         : spokenPhrases(msg.text, this.request.voice)
+      if (!phrases.length) throw Error('Empty speech')
       if (
         msg.parts?.length &&
         (msg.parts.map((p) => p.text).join(' ') !== msg.text ||
@@ -346,7 +401,7 @@ export class LiveOutput {
         const prepare = async (i: number) => {
           signal.throwIfAborted()
           const t = performance.now()
-          const pcm = await this.ctx.synthesize(phrases[i].text, phrases[i].voice, signal)
+          const pcm = await this.ctx.synthesize(speechReading(phrases[i].text, phrases[i].voice), phrases[i].voice, signal)
           stage('synthesis', t)
           signal.throwIfAborted()
           if (!pcm.length || pcm.length % 2) throw Error('Invalid PCM')

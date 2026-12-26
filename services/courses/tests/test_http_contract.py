@@ -12,7 +12,12 @@ ROOT = Path(__file__).resolve().parents[3] / "packages/courses-contracts"
 def test_contract():
     api = json.loads((ROOT / "openapi.json").read_text())
     validate(api)
-    examples = list((ROOT / "examples").glob("*.json"))
+    # These Learning examples are checked against their own contracts separately.
+    learning_examples = {"learning.v2.json", "manifest.v2.physics.json", "manifest.v2.appsec.json"}
+    examples = [
+        path for path in (ROOT / "examples").glob("*.json")
+        if path.name not in learning_examples
+    ]
     assert examples
     for path in examples:
         data = json.loads(path.read_text())

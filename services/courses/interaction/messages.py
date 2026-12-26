@@ -14,6 +14,7 @@ from dotenv import dotenv_values
 from services.common import course_timing
 from services.common.course_units import unit_id
 
+from .. import local_model
 from ..companion_client import CompanionError
 from ..contracts import Failure
 from ..http.auth import hashed, require, resolve
@@ -51,8 +52,13 @@ def _router():
     )
 
 
-def _post(url, **options):
-    client = _router()
+@lru_cache(maxsize=1)
+def _loopback():
+    return httpx.Client(timeout=35, follow_redirects=False, trust_env=False)
+
+
+def _post(url, *, local=False, **options):
+    client = _loopback() if local else _router()
     request = client.build_request("POST", url, **options)
     # A provider may set cookies. Never replay them across learner requests.
     request.headers.pop("cookie", None)
@@ -74,8 +80,7 @@ def _ambiguous_promise(obj, text):
     )
 
 
-def generate(text, scene, style, packet, active, *, authorize=None):
-    prep = time.monotonic_ns()
+def _remote_credentials():
     cfg = (
         dotenv_values(os.environ.get("COURSES_ROUTER_ENV"))
         if os.getenv("COURSES_ROUTER_ENV")
@@ -85,6 +90,21 @@ def generate(text, scene, style, packet, active, *, authorize=None):
     token = os.getenv("OPENROUTER_API_KEY") or cfg.get("OPENROUTER_API_KEY")
     if not token or not model or not model.startswith("deepseek/"):
         raise Failure(503, "unavailable")
+    return model, token
+
+
+def generate(text, scene, style, packet, active, *, authorize=None):
+    prep = time.monotonic_ns()
+    try:
+        local = local_model.enabled()
+    except RuntimeError:
+        raise Failure(503, "unavailable") from None
+    if local:
+        model, headers, endpoint = local_model.MODEL, {}, local_model.URL
+    else:
+        model, token = _remote_credentials()
+        headers = {"Authorization": "Bearer " + token}
+        endpoint = "https://openrouter.ai/api/v1/chat/completions"
     current = next((p for p in packet.get("commitments", []) if p.get("current")), None)
     prior = {
         m["text"].strip().casefold()
@@ -156,29 +176,35 @@ Preserve necessary detail for explanations, commitments, examples and repeats.""
             if authorize:
                 authorize()
             network = time.monotonic_ns()
+            body = {
+                "model": model,
+                # Keep the authorized model and account provider filters.
+                **(
+                    {"provider": {"sort": "latency"}}
+                    if live_enabled() and not local
+                    else {}
+                ),
+                "messages": [
+                    {"role": "system", "content": policy},
+                    {
+                        "role": "user",
+                        "content": json.dumps(
+                            {"context": data, "message": text},
+                            ensure_ascii=False,
+                            separators=(",", ":"),
+                        ),
+                    },
+                ],
+                "temperature": 0.1,
+                "response_format": {"type": "json_object"},
+                "max_tokens": 512,
+                "reasoning": {"enabled": False},
+            }
             response = _post(
-                "https://openrouter.ai/api/v1/chat/completions",
-                headers={"Authorization": "Bearer " + token},
-                json=metered({
-                    "model": model,
-                    # Keep the authorized model and account provider filters.
-                    **({"provider": {"sort": "latency"}} if live_enabled() else {}),
-                    "messages": [
-                        {"role": "system", "content": policy},
-                        {
-                            "role": "user",
-                            "content": json.dumps(
-                                {"context": data, "message": text},
-                                ensure_ascii=False,
-                                separators=(",", ":"),
-                            ),
-                        },
-                    ],
-                    "temperature": 0.1,
-                    "response_format": {"type": "json_object"},
-                    "max_tokens": 512,
-                    "reasoning": {"enabled": False},
-                }, "tutor"),
+                endpoint,
+                local=local,
+                headers=headers,
+                json=body if local else metered(body, "tutor"),
                 timeout=35,
             )
             course_timing.emit("completion_http", network, size=len(response.content) if course_timing.code() else None)

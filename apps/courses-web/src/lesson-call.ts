@@ -104,15 +104,18 @@ export class LessonCall {
     this.close()
     this.hooks.failed(code)
   }
-  async listen() {
+  async listen(deviceId?: string) {
     if (this.closed || this.stream) return
     this.stop()
     const stream = await navigator.mediaDevices.getUserMedia({
       // Keep timbre stable across a pause. Adaptive gain and suppression
       // can transform adjacent short fragments differently for the guard.
-      audio: this.v2
-        ? { channelCount: 1, echoCancellation: true, noiseSuppression: false, autoGainControl: false }
-        : { channelCount: 1, echoCancellation: true, noiseSuppression: true },
+      audio: {
+        ...(this.v2
+          ? { channelCount: 1, echoCancellation: true, noiseSuppression: false, autoGainControl: false }
+          : { channelCount: 1, echoCancellation: true, noiseSuppression: true }),
+        ...(deviceId ? { deviceId: { exact: deviceId } } : {}),
+      },
     })
     if (this.closed) {
       stream.getTracks().forEach((t) => t.stop())
@@ -305,11 +308,11 @@ export class LessonCall {
       const terminal = (event: MessageEvent) => {
         try {
           const frame = live.courseOutput.parse(JSON.parse(event.data))
-          if ((frame.type === 'course.v2.interrupted' || frame.type === 'course.v2.audioEnd' ||
-               frame.type === 'course.v2.error') && frame.requestId === request) done()
+          if ((frame.type === 'course.v2.interrupted' || frame.type === 'course.v2.error') &&
+              frame.requestId === request) done()
         } catch { /* The main socket handler rejects invalid frames. */ }
       }
-      const timer = window.setTimeout(done, 100)
+      const timer = window.setTimeout(done, 1000)
       socket.addEventListener('message', terminal)
       socket.addEventListener('close', done)
     })

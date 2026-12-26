@@ -110,3 +110,4 @@ export class CoursesClient {
     return this.call<'lookup'>('/operations/by-key/' + segment(key), undefined)
   }
 }
+export * from './learning.ts'

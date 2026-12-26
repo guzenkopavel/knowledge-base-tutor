@@ -8,7 +8,64 @@
 - [Три внешних API — выбор компонентов, методы и примеры](discovery/service-api.md) и [коллекция Postman](discovery/service-api.postman_collection.json).
 - [Память v1 — руководство клиента](SDD/changes/archive/2026-12-07-memory-api-v1/client.md) и [исходный OpenAPI](SDD/changes/archive/2026-12-07-memory-api-v1/openapi.yaml). Дополнения v1 включают [чтение формы обращения](architecture/companion-services.md#форма-обращения-без-истории) ([OpenAPI](../services/memory/address-preference.openapi.yaml)), [отзыв событий при потере ответа](architecture/companion-services.md#отзыв-событий-при-потере-ответа) и [схема операции](../services/memory/event-revocations.openapi.yaml). Действующие требования: [Memory](SDD/specs/memory-api/spec.md), [User Profile](SDD/specs/user-profile/spec.md), [Agent Profile](SDD/specs/agent-profile/spec.md); [принятая дельта v1](SDD/changes/archive/2026-12-07-memory-api-v1/spec.md) сохранена в архиве.
 
+## Общие знания продуктов
+
+- [Подключение предметных парсеров](discovery/shared-knowledge-ingestion.md). Регистрация потоков, примеры входных материалов, повторная доставка, обновления и отзыв.
+
+- [Постоянный сбор и фоновое развитие библиотеки](discovery/shared-knowledge-operations.md). Роли агентов, проверка оснований, публикация и контроль затрат.
+
+- [Единицы знания, связи и поиск дублей](discovery/shared-knowledge-units.md). Рабочая гипотеза для общей библиотеки, которую продукты пополняют по мере появления запросов.
+
 ## Курсы и обучение
+
+- [Ручное прохождение трёх занятий](../scripts/learning_lab/pilot-mvp-guide.md) · [Фактические результаты MVP](../scripts/learning_lab/pilot-mvp-report.md) · [Открытые условия и ограничения](../scripts/learning_lab/pilot-mvp-backlog.md). Полная приёмка T-PILOT остаётся открытой.
+- **[Что ведёт DeepTutor и что проверяет Persea](SDD/changes/persea-learning-core/design.md#ревизия-учебного-цикла)**. [Границы первой версии](SDD/changes/persea-learning-core/spec.md#что-входит-в-первую-версию), [повторения и календарь](deeptutor/planning.md#как-получить-повторения-одного-пути), [приёмка на трёх маршрутах](SDD/changes/persea-learning-core/tasks.md#матрица-приёмки-t-023).
+- **[Как DeepTutor выявляет слабые места программы и предлагает новую редакцию](product/persea-learning-core.md#как-deeptutor-находит-слабые-места-курса)**. [Примеры А-17, Ф6 и Ф9](SDD/changes/persea-learning-core/spec.md#пересмотр-курса-по-результатам-обучения) · [Результаты перехода между темами](product/persea-material-effectiveness.md#как-проверять-переход-между-темами) · [Предпросмотр карты Mastery](deeptutor/mastery.md#как-проверить-предложение-об-изменении-пути).
+- **[Как развивается библиотека учебных инструментов](product/persea-learning-tools.md#как-библиотека-развивается-по-итогам-занятий)**. Где искать недостающие тренажёры, что можно улучшить без разработки и когда вернуться к заявке. [Оценка пользы](product/persea-material-effectiveness.md#как-оценивать-изменение-тренажёра) · [Что видно в Mastery](deeptutor/mastery.md#что-можно-узнать-о-недостающем-тренажёре) · [Три примера и расчёты](SDD/changes/persea-learning-core/spec.md#развитие-библиотеки-инструментов).
+- **[Генерация интерактивных инструментов через DeepTutor](product/persea-learning-tools.md#генерация-интерактивного-инструмента)**. Что запускать на стенде, как проверить поведение и выпустить общую версию без кода модели. [Book Engine](deeptutor/books.md#как-книга-готовит-интерактивный-блок) · [Сравнение с visualize](deeptutor/media.md#интерактивная-страница-и-граница-проверки) · [А-17, Ф6 и Ф9](SDD/changes/persea-learning-core/spec.md#генерация-интерактивных-инструментов).
+- **[Библиотека учебных инструментов Persea](product/persea-learning-tools.md)**. Когда достаточно готового инструмента, что DeepTutor может собрать или сгенерировать и как принять новый вариант. [Три сборки](SDD/changes/persea-learning-core/spec.md#три-воспроизводимые-сборки) · [Примеры данных](SDD/changes/persea-learning-core/inputs/lesson-tools.v1.json) · [Проверка генераторов DeepTutor](deeptutor/books.md#какие-данные-можно-перенести-в-занятие).
+
+- **[Образовательное пространство занятия](SDD/changes/persea-learning-core/spec.md#образовательное-пространство-занятия)** · [Как DeepTutor управляет инструментами через Persea](SDD/changes/persea-learning-core/design.md#68-как-deeptutor-выбирает-инструмент-и-управляет-показом) · [Проверка MCP](deeptutor/dialogue.md#как-преподаватель-вызывает-внешний-инструмент) · [График и визуальный вопрос](deeptutor/media.md#что-именно-вернулось-в-клиент). Доска, материалы, рабочий лист, управление и подсказки в трёх сценариях.
+
+- **[Создание и изменение курса в DeepTutor](SDD/changes/persea-learning-core/spec.md#как-создаются-три-программы)** · [Подбор материалов](product/persea-knowledge-composition.md#что-получает-ученик-при-создании) · [Голос, экран и управляемая демонстрация в Persea](SDD/changes/persea-learning-core/design.md#67-persea-как-внешний-интерфейс). Три примера и [проверка создания пути](discovery/experiments/persea-deeptutor-authoring.py).
+
+- **[DeepTutor — справочник всех возможностей](deeptutor/index.md)**. Поиск по задаче, [инструменту](deeptutor/catalog/tools.md), [HTTP API](deeptutor/catalog/http.md), [WebSocket, SDK и CLI](deeptutor/catalog/interfaces.md). Срез 1.7.7, границы возможностей и результаты локальных проверок.
+- **[DeepTutor — 34 примера и опыт внедрения](deeptutor/cases/index.md)**. [Как наполняют базу](deeptutor/cases/materials.md), [клиенты и голос](deeptutor/cases/clients.md), [данные исследований](deeptutor/cases/research.md) и [применение в трёх сценариях Persea](deeptutor/cases/persea.md).
+- **[DeepTutor ведёт занятие, Persea отвечает за общение и доступ](discovery/persea-deeptutor-first.md)**. Пересмотр направления. Тренировка видна сразу, подтверждение навыков следует после разбора. [Локальная проверка диалога и карточек](discovery/experiments/persea-deeptutor-dialogue.py).
+- **[Как теперь устроено образовательное ядро](product/persea-learning-core.md)** · [Архитектура с DeepTutor](SDD/changes/persea-learning-core/design.md) · [Возобновлённый план первой версии](SDD/changes/persea-learning-core/tasks.md). Два режима изменения обязательных результатов для любой программы. [Проверка смены цели с открытым вопросом](discovery/experiments/persea-deeptutor-path.py).
+- [Библиотека педагогических методик](product/persea-teaching-methods.md). Сценарии, сочетание методов и адаптация к паре ученика и преподавателя.
+- [Педагогическая эффективность и подбор материалов](product/persea-material-effectiveness.md). Профили ученика и преподавателя, самостоятельность, перенос и повторение.
+- [Карточка знания и фоновое обогащение](product/persea-knowledge-card.md). Минимум для применения, потребности курса, проверка и повторное использование.
+- [Границы знаний, ID и автоматическая разметка](product/persea-knowledge-graph.md). Примеры Mobile AppSec и физики для 6-го и 9-го классов.
+- **[Общие знания и учебные ресурсы → сборка курса](product/persea-knowledge-composition.md)**. Два слоя, связи с фрагментами, выбор ресурсов и интеграция с DeepTutor.
+
+- **[Общая концепция образовательного ядра Persea](product/persea-learning-core.md)** · [Доменная модель, программы России и Англии](product/persea-learning-domain.md) · [Принятая дельта и приёмка](SDD/changes/persea-learning-core/spec.md) · [Исследование двух сквозных кейсов](discovery/persea-learning-core.md).
+
+- [Практические занятия и образовательная среда](discovery/persea-practice-workspace.md). Общая модель для школы и профессии. [Школьная тетрадь, домашняя работа и роли взрослых](discovery/persea-school-practice.md) · [Рабочий лист Mobile AppSec](discovery/persea-appsec-practice-2-5.md).
+
+- [Мотивация и рост компетенций](discovery/persea-learning-growth.md). Как показать самостоятельность и перенос навыка, собрать портфолио и помочь вернуться к Mobile AppSec после паузы.
+
+- [Планирование нескольких курсов с персональным наставником](discovery/persea-learning-plan.md). Общая нагрузка, домашние задания, очередь повторений и перестройка недели после пропуска.
+
+- [Личность и методика AI-преподавателя](discovery/persea-teacher-profile.md). Agent Profile, педагогическая адаптация, инициатива и передача работы специалисту на примере Mobile AppSec.
+
+- [Занятие с AI-преподавателем](discovery/persea-tutor-session.md). Как выбрать следующий шаг, обсудить материал, прерваться и подтвердить навык на примере Mobile AppSec.
+
+- [Персональная образовательная библиотека и DeepTutor Book Engine](discovery/persea-learning-library.md). Как готовить общие материалы, личные пояснения и задания на примере Mobile AppSec.
+
+- [Модель курса и персональная программа Mobile AppSec](discovery/persea-course-model.md). Что фиксировать при согласовании, как готовить занятия и менять маршрут без потери прогресса.
+
+- [Диагностика и сквозная оценка навыков](discovery/persea-assessment.md). Проверка DeepTutor, выбор методов, задания и перенос результатов Mobile AppSec.
+
+- [Гипотезы о навыках из повседневного общения](discovery/persea-skill-hypotheses.md). Три режима ученика, основания, диагностика, исправления и отзыв.
+
+- [Модель ученика Persea](discovery/persea-learner-profile.md). Границы User Profile, Memory, Courses и DeepTutor, персонализация и перенос результатов между целями.
+
+- [Профили целей для профессии и школы](discovery/persea-target-profiles.md). Формирование специализаций Mobile AppSec, различия Junior, Middle и Senior, школьная программа и доказательства освоения.
+
+- [Компетенции, навыки и уровни Mobile AppSec](discovery/persea-competencies.md). Три типа целей, проверка Mastery Path, пример диагностики и переноса результатов.
+
+- [Persea — общая библиотека и персональные курсы](discovery/persea-course-authoring.md). Brainstorming по DeepTutor, импорту, языкам и оценке навыков на примере Mobile AppSec.
 
 - [Persea Courses Low Latency Dialogue — требования](SDD/changes/persea-courses-low-latency-dialogue/spec.md) · [Архитектура оптимизаций](SDD/changes/persea-courses-low-latency-dialogue/design.md) · [План Павла и Владимира](SDD/changes/persea-courses-low-latency-dialogue/tasks.md) · [Приёмка на A1](SDD/changes/persea-courses-low-latency-dialogue/inputs/acceptance.md). Скорость ответа внешним голосом, актуальность памяти и сохранение качества урока.
 
@@ -73,6 +130,8 @@
 
 | Когда читать | Документ |
 | --- | --- |
+| Уточнить, какие функции есть в DeepTutor, где находится реализация и что проверено на стенде | [Справочник DeepTutor](deeptutor/index.md) · [Методика и версия](deeptutor/evidence.md) |
+| Найти проект на DeepTutor, понять границы доработки и проверить первоисточник | [Указатель внедрений](deeptutor/cases/index.md) · [Интеграции](deeptutor/cases/integrations.md) · [Опыт пользователей](deeptutor/cases/field.md) |
 | Долгая память, изменения событий, уместность вопросов и смысл коротких ответов. Срез на 16 декабря 2026 года | [Публикации, код и обсуждения](discovery/voice-memory-continuity.md) · [Устройство и примеры разговора](SDD/changes/voice-personal-memory/design.md#память-о-событиях-и-людях) |
 | Основания общего характера/роли GLM/Jev, сменных TTS и согласованных реакций; передано в SDD; актуальное исполнение — в плане и voice-runtime | [Jev и координация голосового диалога — рабочий brief](discovery/jev-voice-coordination.md) |
 | Двуязычный банк Jev для Татьяны, смешанный разговор и адаптация манеры по памяти | [Исследование и план](discovery/jev-bilingual-phrase-library.md) · [Текстовый каталог](discovery/jev-bilingual-phrase-catalog.md) |

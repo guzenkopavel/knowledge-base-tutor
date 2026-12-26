@@ -148,3 +148,8 @@ async def lifespan(app):
             task.cancel()
             with suppress(asyncio.CancelledError):
                 await task
+        if (os.getenv("COURSES_PILOT") == "1" and os.getenv("LEARNING_LAB_POOL") == "1"
+                and os.getenv("COURSES_DSN")):
+            from services.common.pilot_pool import close_pool
+
+            await run_in_threadpool(close_pool, os.environ["COURSES_DSN"])

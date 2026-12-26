@@ -9,12 +9,30 @@ import re
 
 ROOT = Path(__file__).resolve().parents[2]
 OWNERS = {
+    "knowledge_library": "companion_knowledge_library",
     "courses": "companion_courses",
     "memory": "companion_memory",
     "user-profile": "companion_user_profile",
     "agent-profile": "companion_agent_profile",
 }
 MIGRATION_NAME = re.compile(r"^[0-9]{4}_[a-z0-9_]+\.sql$")
+
+# Main shipped this index as 0009 before the learning migrations were added.
+# Only the complete, unchanged main history may use this one-time rename.
+COURSES_RECORDING_OLD = "courses/0009_recording_turns.sql"
+COURSES_RECORDING_NEW = "courses/0056_recording_turns.sql"
+COURSES_RECORDING_DIGEST = "ce2f5ea4d63801aa1183292a424bec3309c28caf6d6c00b71086914049dfb454"
+COURSES_RECORDING_PREFIX = (
+    "common/0001_registry.sql",
+    "courses/0001_core.sql",
+    "courses/0002_diagnostics.sql",
+    "courses/0003_interaction.sql",
+    "courses/0004_delivery.sql",
+    "courses/0005_playback_fence.sql",
+    "courses/0006_call_mode.sql",
+    "courses/0007_live_dialogue.sql",
+    "courses/0008_dispatch_boundary.sql",
+)
 
 
 def migration_files(service: str, root: Path = ROOT):
@@ -50,6 +68,25 @@ def migrate(connection, service: str, root: Path = ROOT):
             )
         """)
         prior = dict(connection.execute("SELECT name, digest FROM schema_migrations").fetchall())
+        renamed_recording = False
+        paths = dict(files)
+        if service == "courses" and COURSES_RECORDING_OLD in prior and COURSES_RECORDING_OLD not in paths:
+            if (COURSES_RECORDING_NEW not in paths
+                    or sha256(paths[COURSES_RECORDING_NEW].read_bytes()).hexdigest() != COURSES_RECORDING_DIGEST
+                    or any(name not in paths for name in COURSES_RECORDING_PREFIX)):
+                raise ValueError("invalid courses recording migration rename")
+            legacy = {name: sha256(paths[name].read_bytes()).hexdigest()
+                      for name in COURSES_RECORDING_PREFIX}
+            legacy[COURSES_RECORDING_OLD] = COURSES_RECORDING_DIGEST
+            if prior != legacy:
+                raise ValueError("invalid legacy courses migration history")
+            # Preserve applied_at and never replay the already-created index.
+            # The rename and all intervening migrations commit together.
+            connection.execute("UPDATE schema_migrations SET name=%s WHERE name=%s AND digest=%s",
+                               (COURSES_RECORDING_NEW, COURSES_RECORDING_OLD, COURSES_RECORDING_DIGEST))
+            del prior[COURSES_RECORDING_OLD]
+            prior[COURSES_RECORDING_NEW] = COURSES_RECORDING_DIGEST
+            renamed_recording = True
         expected_names = {name for name, _ in files}
         if set(prior) - expected_names:
             raise ValueError("database contains migrations missing from this release")
@@ -62,6 +99,9 @@ def migrate(connection, service: str, root: Path = ROOT):
                 raise ValueError("untracked registry tables exist")
         found_gap = False
         for name, _ in files:
+            # The validated main history already contains this later index.
+            if renamed_recording and name == COURSES_RECORDING_NEW:
+                continue
             if name not in prior:
                 found_gap = True
             elif found_gap:

@@ -49,7 +49,7 @@ class CourseCall {
   private turn?:Turn;
   private timer?:NodeJS.Timeout;
   private heartbeat?:NodeJS.Timeout;
-  private opening=setTimeout(()=>this.fail('authority'),6000);
+  private opening:NodeJS.Timeout;
   private playback?:Playback;
   private spoken='';
   private echoUntil=0;
@@ -59,6 +59,8 @@ class CourseCall {
   private requests=new Set<string>();
   private vadAt=0;
   constructor(private ws:WebSocket,private o:Options,private v2=false){
+    // v2 admission can require a fresh Library authorization.
+    this.opening=setTimeout(()=>this.fail('authority'),v2?20000:6000);
     this.boundary=new CourseBoundary(!!o.diarized,v2);
     ws.on('close',()=>this.close());
     ws.on('error',()=>this.close());
@@ -254,6 +256,9 @@ class CourseCall {
   }
   private async confirm(t:Turn,author:'verified'|'echo'|'unknown',end:'complete'|'uncertain'){
     const checkAt=performance.now();
+    // Text dissimilarity only excludes an obvious echo. It cannot establish
+    // that the authorized learner spoke. Live input requires speaker evidence.
+    if(this.v2&&!this.guard&&author==='verified')author='unknown';
     if(this.guard&&author==='verified'&&(!t.checks.length||!(await Promise.all(t.checks)).every(Boolean)))author='unknown';
     if(this.scope.signal.aborted)return;
     stage('speaker_wait',checkAt);

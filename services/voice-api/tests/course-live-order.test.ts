@@ -227,3 +227,54 @@ test('server denial of cursor remains a denial', { timeout: 5000 }, async () => 
   assert.ok(f.processed.some((e) => e.kind === 'interrupted'))
   assert.ok(!f.sent.includes('course.v2.audioEnd'))
 })
+
+for (const externalTts of [undefined, { version: 1, allowed: false, purpose: "card" },
+  { version: 2, allowed: true, purpose: "card" },
+  { version: 1, allowed: true, purpose: "mastery" }]) {
+  test("cloud requires a current, recognized explicit grant " + JSON.stringify(externalTts), async () => {
+    let dispatched = 0
+    const sent: string[] = []
+    const output = new LiveOutput({
+      type: "course.v2.speak", requestId: "request", deliveryId: "delivery",
+      contentRev: "revision", voice: "auto",
+    }, new TurnGate(), {
+      callId: "call", scopeRev: "scope", generation: 1,
+      post: async (_event, _signal, external) => {
+        assert.equal(external, true)
+        return { ...grant, externalTts }
+      },
+      cloud: async () => { dispatched++ },
+      synthesize: async () => Buffer.alloc(2),
+      send: (event) => sent.push(event.type),
+      finish: () => {},
+      echo: () => {},
+    })
+    await output.run()
+    assert.equal(dispatched, 0)
+    assert.ok(sent.includes("course.v2.error") || sent.includes("course.v2.interrupted"))
+    assert.ok(!sent.includes("course.v2.audio"))
+  })
+}
+
+test("cloud stops when permission is revoked before provider dispatch", async () => {
+  let checks = 0, dispatches = 0
+  const sent: string[] = []
+  const output = new LiveOutput({
+    type: "course.v2.speak", requestId: "request", deliveryId: "delivery",
+    contentRev: "revision", voice: "auto",
+  }, new TurnGate(), {
+    callId: "call", scopeRev: "scope", generation: 1,
+    post: async () => ++checks === 1 ? grant : {
+      ...grant, externalTts: { version: 1, allowed: false, purpose: "feedback" },
+    },
+    cloud: async ({ authorize }) => { await authorize(); dispatches++ },
+    synthesize: async () => Buffer.alloc(2),
+    send: (event) => sent.push(event.type),
+    finish: () => {},
+    echo: () => {},
+  })
+  await output.run()
+  assert.equal(dispatches, 0)
+  assert.ok(sent.includes("course.v2.error"))
+  assert.ok(!sent.includes("course.v2.audio"))
+})

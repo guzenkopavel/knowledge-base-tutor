@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "2",
+  "course": "mobile-appsec",
+  "edition": "shared-1",
+  "title": "Mobile AppSec. Общий планшет",
+  "requiredCapabilities": ["appsec.v1", "text"],
+  "profile": {"id": "mobile-appsec", "revision": 1},
+  "origin": {"kind": "request", "source": {"id": "shared-tablet", "revision": 1}},
+  "goals": {
+    "privacy": {
+      "title": "Обосновать условия доступа к черновику",
+      "requirement": {"id": "private-document", "revision": 1},
+      "mandatory": true, "criteria": ["visibility"], "evidence": "single-work",
+      "prerequisites": [], "recommended": []
+    }
+  },
+  "criteria": {
+    "visibility": {
+      "criterion": {"id": "visibility", "revision": 1},
+      "action": "Перечислить места возможного раскрытия данных и описать проверку.",
+      "mandatory": true, "independence": "unassisted", "validDays": null
+    }
+  },
+  "placements": {
+    "task": {
+      "goal": "privacy",
+      "knowledge": {"collectionId": "mobile", "objectId": "A2", "revision": 1},
+      "resource": {"collectionId": "mobile", "objectId": "A-17", "revision": 1, "fragmentId": "prompt"},
+      "language": "ru", "role": "assess", "format": "text", "purpose": "assess",
+      "mandatory": true, "alternatives": [], "assists": []
+    }
+  },
+  "entry": "proposal",
+  "steps": {
+    "proposal": {
+      "module": "access", "lesson": "tablet", "type": "appsec.v1", "view": "text",
+      "mode": "assessment", "method": {"id": "M6", "revision": 1},
+      "variant": {"id": "A-17", "revision": 1},
+      "criteria": ["visibility"], "placements": ["task"],
+      "help": "clarify", "maxRepeats": 0, "minutes": 40,
+      "transitions": {"success": "@finish", "difficulty": "@pause", "decline": "@pause", "pause": "@pause", "exhausted": "@pause"}
+    }
+  }
+}

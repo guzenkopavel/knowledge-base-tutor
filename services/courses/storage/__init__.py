@@ -27,6 +27,12 @@ def digest(value):
 
 
 def connect():
+    if os.getenv("COURSES_PILOT") == "1" and os.getenv("LEARNING_LAB_POOL") == "1":
+        from services.common.pilot_pool import connection
+
+        return connection(
+            os.environ["COURSES_DSN"], int(os.getenv("COURSES_DB_TIMEOUT", "30"))
+        )
     return psycopg.connect(
         os.environ["COURSES_DSN"],
         connect_timeout=int(os.getenv("COURSES_DB_TIMEOUT", "4")),

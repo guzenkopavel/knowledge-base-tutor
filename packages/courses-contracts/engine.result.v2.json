@@ -1,0 +1,201 @@
+{
+  "$defs": {
+    "Observation": {
+      "additionalProperties": false,
+      "properties": {
+        "criterionId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Criterionid",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "part": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Part",
+          "type": "string"
+        },
+        "level": {
+          "enum": [
+            "unobserved",
+            "incorrect",
+            "partial",
+            "complete"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "uncertain": {
+          "title": "Uncertain",
+          "type": "boolean"
+        },
+        "assistance": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "type": "string"
+          },
+          "title": "Assistance",
+          "type": "array"
+        },
+        "reasonCode": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reasoncode"
+        }
+      },
+      "required": [
+        "criterionId",
+        "revision",
+        "part",
+        "level",
+        "reason",
+        "uncertain",
+        "assistance"
+      ],
+      "title": "Observation",
+      "type": "object"
+    },
+    "Scope": {
+      "additionalProperties": false,
+      "properties": {
+        "app": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "App",
+          "type": "string"
+        },
+        "tenant": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Tenant",
+          "type": "string"
+        },
+        "subject": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Subject",
+          "type": "string"
+        },
+        "enrollmentId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Enrollmentid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "app",
+        "tenant",
+        "subject",
+        "enrollmentId"
+      ],
+      "title": "Scope",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "scope": {
+      "$ref": "#/$defs/Scope"
+    },
+    "generation": {
+      "minimum": 1,
+      "title": "Generation",
+      "type": "integer"
+    },
+    "stateVersion": {
+      "minimum": 0,
+      "title": "Stateversion",
+      "type": "integer"
+    },
+    "editionId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Editionid",
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "2",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "operationId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Operationid",
+      "type": "string"
+    },
+    "submissionId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Submissionid",
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "confirmed",
+        "unknown",
+        "rejected",
+        "requires_review"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "observations": {
+      "items": {
+        "$ref": "#/$defs/Observation"
+      },
+      "title": "Observations",
+      "type": "array"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "scope",
+    "generation",
+    "stateVersion",
+    "editionId",
+    "schemaVersion",
+    "operationId",
+    "submissionId",
+    "state",
+    "observations",
+    "reason"
+  ],
+  "title": "Result",
+  "type": "object"
+}

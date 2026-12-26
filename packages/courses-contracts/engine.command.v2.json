@@ -1,0 +1,244 @@
+{
+  "$defs": {
+    "Attempt": {
+      "additionalProperties": false,
+      "properties": {
+        "attemptId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Attemptid",
+          "type": "string"
+        },
+        "stepId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Stepid",
+          "type": "string"
+        },
+        "variantId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Variantid",
+          "type": "string"
+        },
+        "variantRevision": {
+          "minimum": 1,
+          "title": "Variantrevision",
+          "type": "integer"
+        },
+        "mode": {
+          "enum": [
+            "training",
+            "assessment",
+            "diagnostic",
+            "transfer",
+            "review"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "workRevision": {
+          "minimum": 1,
+          "title": "Workrevision",
+          "type": "integer"
+        },
+        "criteria": {
+          "items": {
+            "$ref": "#/$defs/Criterion"
+          },
+          "minItems": 1,
+          "title": "Criteria",
+          "type": "array"
+        }
+      },
+      "required": [
+        "attemptId",
+        "stepId",
+        "variantId",
+        "variantRevision",
+        "mode",
+        "workRevision",
+        "criteria"
+      ],
+      "title": "Attempt",
+      "type": "object"
+    },
+    "Criterion": {
+      "additionalProperties": false,
+      "properties": {
+        "criterionId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Criterionid",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "assistance": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "type": "string"
+          },
+          "title": "Assistance",
+          "type": "array"
+        }
+      },
+      "required": [
+        "criterionId",
+        "revision",
+        "assistance"
+      ],
+      "title": "Criterion",
+      "type": "object"
+    },
+    "Scope": {
+      "additionalProperties": false,
+      "properties": {
+        "app": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "App",
+          "type": "string"
+        },
+        "tenant": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Tenant",
+          "type": "string"
+        },
+        "subject": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Subject",
+          "type": "string"
+        },
+        "enrollmentId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Enrollmentid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "app",
+        "tenant",
+        "subject",
+        "enrollmentId"
+      ],
+      "title": "Scope",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "scope": {
+      "$ref": "#/$defs/Scope"
+    },
+    "generation": {
+      "minimum": 1,
+      "title": "Generation",
+      "type": "integer"
+    },
+    "stateVersion": {
+      "minimum": 0,
+      "title": "Stateversion",
+      "type": "integer"
+    },
+    "editionId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Editionid",
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "2",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "operationId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Operationid",
+      "type": "string"
+    },
+    "subjectType": {
+      "enum": [
+        "motion.v1",
+        "appsec.v1"
+      ],
+      "title": "Subjecttype",
+      "type": "string"
+    },
+    "attempt": {
+      "$ref": "#/$defs/Attempt"
+    },
+    "submissionId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Submissionid",
+      "type": "string"
+    },
+    "work": {
+      "patternProperties": {
+        "^[A-Za-z0-9_.:-]+$": {
+          "type": "string"
+        }
+      },
+      "propertyNames": {
+        "maxLength": 128,
+        "minLength": 1
+      },
+      "title": "Work",
+      "type": "object"
+    },
+    "attachmentIds": {
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_.:-]+$",
+        "type": "string"
+      },
+      "title": "Attachmentids",
+      "type": "array"
+    },
+    "evaluationRef": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Evaluationref",
+      "type": "string"
+    }
+  },
+  "required": [
+    "scope",
+    "generation",
+    "stateVersion",
+    "editionId",
+    "schemaVersion",
+    "operationId",
+    "subjectType",
+    "attempt",
+    "submissionId",
+    "work",
+    "attachmentIds",
+    "evaluationRef"
+  ],
+  "title": "Command",
+  "type": "object"
+}

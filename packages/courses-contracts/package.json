@@ -5,11 +5,12 @@
   "type": "module",
   "exports": "./index.ts",
   "scripts": {
-    "generate": "openapi-typescript openapi.json -o schema.d.ts",
-    "check": "openapi-typescript openapi.json -o schema.d.ts --check && tsc --noEmit",
-    "test": "tsx --test contract.test.ts"
+    "generate": "openapi-typescript openapi.json -o schema.d.ts && openapi-typescript openapi.v2.json -o schema.v2.d.ts",
+    "check": "openapi-typescript openapi.json -o schema.d.ts --check && openapi-typescript openapi.v2.json -o schema.v2.d.ts --check && tsc --noEmit",
+    "test": "tsx --test contract.test.ts learning.test.ts"
   },
   "devDependencies": {
+    "ajv": "^8.20.0",
     "openapi-typescript": "^7.10.0"
   }
 }

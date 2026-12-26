@@ -270,6 +270,13 @@ def create_app():
             )
     app.add_api_route("/internal/course-v1/turn-events", ingress, methods=["POST"])
     app.add_api_route("/internal/course-v2/turn-events", ingress_v2, methods=["POST"])
+    if os.getenv("COURSES_LEARNING") == "1":
+        from ..learning import voice as learning_voice
+
+        from ..learning import http as learning_http
+
+        learning_http.mount(app)
+        learning_voice.mount(app)
     dist = CONTRACTS.parents[1] / "apps/courses-web/dist"
     if dist.exists():
         app.mount("/", StaticFiles(directory=dist, html=True))
