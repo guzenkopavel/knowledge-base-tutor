@@ -170,6 +170,7 @@ def prepare(
     base_revision=None,
     variant_id=None,
     variant_revision=None,
+    teacher_only=False,
 ):
     """Use after authorizing the pair. Outside SQL transactions, immediately before use."""
     result = Projection(
@@ -184,7 +185,7 @@ def prepare(
         )
     )
     if (
-        not settings.personalization
+        (not settings.personalization and not teacher_only)
         or not ID.fullmatch(teacher_id)
         or not ID.fullmatch(actor.subject)
         or purpose not in ("direct_answer", "initiative")
@@ -233,7 +234,7 @@ def prepare(
             )
     except ERRORS:
         return result
-    if settings.mode == "learning":
+    if teacher_only or settings.mode == "learning":
         return result
     try:
         result.user, result.initiative = _user(

@@ -291,6 +291,17 @@ test('v2 VAD during preparation aborts output before final, old ticket shape fai
   assert.equal(f.audio().length,0)
 })
 
+test('v2 does not verify a speaker from non-echo text alone',async t=>{
+  const f=await liveFixture(t)
+  f.emit(start)
+  f.emit({...end,text:'A new learner answer.'})
+  await f.until(()=>f.events.some(e=>e.type==='course.v2.final'))
+  const final=f.events.find(e=>e.type==='course.v2.final')
+  assert.ok(final?.type==='course.v2.final')
+  assert.equal(final.author,'unknown')
+  assert.equal(final.text,'')
+})
+
 test('v2 one 100 ms grant per packet, stop freezes prefix and replay needs a new request',async t=>{
   const f=await liveFixture(t)
   f.speak('r')
@@ -315,7 +326,38 @@ test('v2 one 100 ms grant per packet, stop freezes prefix and replay needs a new
   assert.equal(f.messages.filter(e=>e.type==='course.v2.speaking'&&e.requestId==='r').length,1)
 })
 
-import {spokenPhrases} from '../src/course-live.ts'
+test('v2 final local cursor does not turn a failed receipt into success',async t=>{
+  let reject!:()=>void
+  const receipt=new Promise<void>((_,fail)=>{reject=()=>fail(Error('Unavailable'))})
+  const f=await liveFixture(t,undefined,receipt)
+  f.speak('r')
+  await f.until(()=>f.audio().length===2)
+  f.play(0);f.play(1)
+  await f.until(()=>f.audio().length===4)
+  f.play(2);f.play(3)
+  // A pong follows the preceding cursor frames on the same connection.
+  const processed=once(f.ws,'pong')
+  f.ws.ping()
+  await processed
+  await f.until(()=>f.events.some(e=>e.type==='course.v2.playback'))
+  reject()
+  await f.until(()=>f.messages.some(e=>e.type==='course.v2.error'&&e.code==='unavailable'))
+  assert.equal(f.events.filter(e=>e.type==='course.v2.playback'&&e.complete).length,0)
+})
+
+import {spokenPhrases,speechReading} from '../src/course-live.ts'
+test('spoken quantities keep decimals and units while cursors use the original text',()=>{
+  const ru='Скорость 1,67 м/с, ускорение 2,5 м/с².'
+  assert.equal(speechReading(ru,'ru'),
+    'Скорость 1 запятая 6 7 метров в секунду, ускорение 2 запятая 5 метров в секунду в квадрате.')
+  assert.equal(speechReading('Speed 1.67 m/s and 20 km/h.','en'),
+    'Speed 1 point 6 7 meters per second and 20 kilometers per hour.')
+  assert.equal(speechReading('5 км/с, 3 см/с, 2 м/с^3, 4 км/ч.','ru'),
+    '5 км/с, 3 см/с, 2 м/с^3, 4 километров в час.')
+  assert.equal(speechReading('5 cm/s, 2 mm/s, 3 m/s^3, 4 km/h.','en'),
+    '5 cm/s, 2 mm/s, 3 m/s^3, 4 kilometers per hour.')
+  assert.equal(spokenPhrases(ru).at(-1)?.end,[...ru].length)
+})
 test('mixed dialogue preserves negation, quantity, every code point and voice changes',()=>{
   const text='Нет, скажи two towels, пожалуйста. 🧑‍🎓 Не одно.'
   const phrases=spokenPhrases(text)
@@ -326,6 +368,21 @@ test('mixed dialogue preserves negation, quantity, every code point and voice ch
     offset=part.end
   }
   assert.deepEqual(phrases.slice(0,3).map(p=>p.voice),['ru','en','ru'])
+})
+
+test('paragraph whitespace and Markdown never become empty synthesis requests',()=>{
+  const text='Первая строка.\n\n**Вторая** строка.\n\nПроверьте `x` и 1,67 м/с.'
+  const phrases=spokenPhrases(text)
+  assert.equal(phrases.map(p=>p.text).join(''),text)
+  let start=0
+  for(const phrase of phrases){
+    assert.match(phrase.text,/[\p{L}\p{N}]/u)
+    assert.equal([...text].slice(start,phrase.end).join(''),phrase.text)
+    assert.match(speechReading(phrase.text,phrase.voice),/[\p{L}\p{N}]/u)
+    start=phrase.end
+  }
+  assert.equal(speechReading('**Ответ** и `x`','ru'),'Ответ и x')
+  assert.deepEqual(spokenPhrases('\n\n***'),[])
 })
 
 test('v2 next phrase is prepared locally, not issued before progress or a fresh check',async t=>{

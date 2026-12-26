@@ -50,6 +50,21 @@
           },
           "title": "Assistance",
           "type": "array"
+        },
+        "reasonCode": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reasoncode"
         }
       },
       "required": [

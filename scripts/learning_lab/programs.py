@@ -1,6 +1,7 @@
 """Reviewed synthetic authoring inputs. Only variants()[selected_id] is learner-facing."""
 
 import json
+from copy import deepcopy
 from dataclasses import dataclass
 
 from services.courses.learning.catalog.profiles import Ref
@@ -91,6 +92,16 @@ def variants():
         "id": "bridge-graph",
         "points": {"t": [0, 2, 4, 5], "x": [4, 8, 8, 5]},
     }
+    for key, points in {
+        "dt3-distance-a": {"t": [0, 1, 2, 3], "x": [0, 2, 2, 5]},
+        "dt3-distance-b": {"t": [0, 2, 4, 6], "x": [0, 4, 4, 8]},
+    }.items():
+        items[key] = {"id": key, "language": "ru", "view": "distance-graph", "points": points,
+                      "text": "Укажи интервал покоя и среднюю путевую скорость за всю поездку."}
+    for key in ("dt3-notification", "dt3-notification-check"):
+        items[key] = {"id": key, "language": "ru", "view": "text",
+                      "text": "Анна создала уведомление о документе. Борис начал смену на общем планшете. "
+                              "Проверь, видит ли Борис заголовок и текст уведомления Анны."}
     return items
 
 
@@ -101,6 +112,7 @@ def families():
         "bridge-graph": "bridge",
         "start-tablet": "start-tablet",
         "homework": "homework",
+        **{key: key for key in ("dt3-distance-a", "dt3-distance-b", "dt3-notification", "dt3-notification-check")},
     }
 
 
@@ -116,6 +128,70 @@ class LessonMaterial:
     cases: tuple = ()
     discloses: tuple = ()
     fragment: str | None = None
+
+
+def _mastery_content():
+    """Reviewed conceptual examples for the new authoring edition."""
+    rows = {
+        "physics-intro-observe": ("K1", "Покой на линейке",
+            "На участке покоя отметка не меняется всё время. Сравни промежуточные положения, если начало и конец совпали."),
+        "physics-intro-measure": ("K2", "Сложение участков",
+            "Раздели движение в точках разворота. Для каждого участка найди модуль изменения координаты и сложи длины."),
+        "physics-intro-journey": ("K2", "Покой и путь в одной поездке",
+            "Сначала отметь интервалы неизменной координаты, затем сложи длины движения между остановками. Проверь единицы каждого ответа."),
+        "physics-9-read": ("K1", "Чтение участка графика",
+            "Горизонтальный участок графика координаты означает покой. Совпадение двух точек по высоте ещё не доказывает покой между ними."),
+        "physics-9-measure": ("K2", "Длина движения по графику",
+            "Раздели график в точках разворота. Сумма модулей изменений координаты даёт путь, даже если тело вернулось назад."),
+        "physics-9-vector": ("K4", "Проекция скорости",
+            "На прямом участке раздели изменение координаты на длительность. Знак проекции показывает направление. Перемещение за поездку равно разности конечной и начальной координат."),
+        "physics-9-average": ("K5", "Средняя путевая скорость",
+            "Раздели весь пройденный путь на полное время поездки. Время остановок входит в знаменатель. Проверь единицы и округли только итог."),
+        "mobile-appsec-retain": ("A1", "Возвращение к черновику",
+            "Сохранность проверяют от лица владельца после выхода и повторного входа. Он должен продолжить работу с той же редакцией черновика."),
+        "mobile-appsec-privacy": ("A2", "Проверка видимости",
+            "Для второго сотрудника отдельно проверь заголовок, превью и содержимое. Сохранённый черновик может оставаться недоступным другим пользователям."),
+        "mobile-appsec-dispatch": ("A3", "Автор отложенного действия",
+            "Отложенное действие сохраняет личность инициатора. При восстановлении сети проверь его действующие полномочия и не приписывай действие следующему пользователю."),
+        "dt3-distance": ("K1", "График пройденного пути",
+            "На графике пути горизонтальный участок означает, что путь не увеличивается. Средняя скорость равна всему пути, делённому на всё время."),
+        "dt3-notification": ("A2", "Видимость уведомления",
+            "На общем устройстве проверяй заголовок и текст уведомления отдельно. Следующий сотрудник не должен видеть уведомление владельца."),
+    }
+    return {"study-" + key: LessonMaterial(title, text, unit, "example")
+            for key, (unit, title, text) in rows.items()}
+
+
+def mastery_programs(seen=frozenset()):
+    """New editions with model-licensed teaching support for every goal."""
+    result = deepcopy(programs(seen=seen))
+    for course, m in result.items():
+        m["edition"] += "-dt2"
+        if course == "physics-intro" and "F2" in seen:
+            alternative = next((f"{family}-ruler" for family in ("F4", "F3")
+                                if family not in seen), None)
+            if alternative:
+                m["edition"] += "-" + alternative.split("-")[0]
+                m["steps"]["probe"]["variant"] = Ref(alternative).wire()
+                m["placements"]["probe-prompt"]["resource"] = ref(alternative)
+        for goal in m["goals"]:
+            resource = "study-" + course + "-" + goal
+            item = _mastery_content()[resource]
+            # Independent steps cannot include teaching resources. The support
+            # remains in the programme and is attached to a practice step.
+            candidates = [(key, step) for key, step in m["steps"].items()
+                          if step["method"]["id"] != "M6"]
+            _key, step = next(((k, s) for k, s in candidates
+                              if m["placements"][s["placements"][0]]["goal"] == goal),
+                             candidates[-1])
+            pid = "support-" + goal
+            m["placements"][pid] = {
+                "goal": goal, "knowledge": ref(item.unit), "resource": ref(resource),
+                "language": "ru", "role": "example", "format": "text",
+                "purpose": "teach", "mandatory": False, "alternatives": [], "assists": [],
+            }
+            step["placements"].append(pid)
+    return result
 
 
 def _content():
@@ -309,7 +385,7 @@ def _units():
 
 def materials():
     docs = list(_units())
-    for key, item in _content().items():
+    for key, item in (_content() | _mastery_content()).items():
         doc = _base(key, item.title, "resource", item.language)
         doc.update(
             format=item.format,
@@ -318,6 +394,8 @@ def materials():
             dependencies=[ref("source-" + item.unit[0])],
         )
         doc["rights"] = ["discover", "store", "display", "teach", "review", "derive"]
+        if key in _mastery_content():
+            doc["rights"].append("model")
         if key == "external-observe":
             ext = seed()["external"]
             source = "source-field-science-observe"
@@ -352,6 +430,8 @@ def materials():
         "report": ("Ольга", "Максим"),
         "start-tablet": ("Ирина", "Павел"),
         "homework": ("Нина", "Олег"),
+        "dt3-notification": ("Анна", "Борис"),
+        "dt3-notification-check": ("Анна", "Борис"),
     }
     for key, item in variants().items():
         if key in actors:
@@ -379,7 +459,7 @@ def materials():
 
 def supports(manifest):
     prompts = variants()
-    content = _content()
+    content = _content() | _mastery_content()
     approved = {}
     for pid, p in manifest["placements"].items():
         resource = p["resource"]
@@ -807,6 +887,8 @@ def publication_inputs():
     """Manifests to review via library.install(editor, publication_inputs(), materials())."""
     from services.courses.learning import authoring
 
+    from . import dt3_programs
+
     class Catalog:
         review = staticmethod(supports)
 
@@ -822,7 +904,12 @@ def publication_inputs():
     if not imported.ready:
         raise ValueError(imported.gaps)
     returning = programs(seen={"F1", "F2"})["physics-9"]
-    return [*templates.values(), returning, imported.manifest]
+    return [*templates.values(), returning, *mastery_programs().values(),
+            mastery_programs(seen={"F1", "F2"})["physics-9"],
+            mastery_programs(seen={"F1", "F2"})["physics-intro"],
+            dt3_programs.school("eng-school"), *dt3_programs.programs().values(),
+            *(dt3_programs.candidate(k) for k in ("physics-9-flex", "mobile-appsec-flex")),
+            imported.manifest]
 
 
 # Snapshot of the synthetic briefs explicitly reviewed by the lab editor.

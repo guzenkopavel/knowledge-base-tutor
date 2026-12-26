@@ -28,7 +28,7 @@ def _version(db, actor, course):
     return row[0] if row else 0
 
 
-def prepare(actor, data, programs):
+def prepare(actor, data, programs, *, source_edition=None):
     request = deepcopy(data)
     course = data["course"]
     origin = request["origin"]
@@ -40,8 +40,12 @@ def prepare(actor, data, programs):
         templates = programs.programs(seen=seen)
         if course not in templates:
             raise Failure()
+        if source_edition:
+            source = publication.edition(db, actor, source_edition)["manifest"]
+            work.check(source["course"] == course)
+            templates[course] = source
         if origin["kind"] == "template":
-            base = work.one(
+            base = templates[course] if source_edition == origin["editionId"] else work.one(
                 db,
                 """SELECT d.manifest FROM learning_courses c
                 JOIN learning_editions d ON (d.app_id,d.tenant_id,d.id)=(c.app_id,c.tenant_id,c.edition_id)
@@ -129,6 +133,10 @@ def save(db, actor, draft, data):
             Jsonb(request),
         ),
     )
+    if draft.author_blocks:
+        from . import authoring_jobs
+
+        authoring_jobs.save(db, key, draft.author_blocks, draft.report(version))
     return {"resourceId": key, "version": version}
 
 
@@ -146,9 +154,15 @@ def report(db, actor, draft_id):
     return _get(db, actor, draft_id)["report"]
 
 
-def check(db, actor, edition_id):
+def check(db, actor, edition_id, *, allow_intent=False):
+    if edition_id.startswith("personal-outcome-") and not allow_intent:
+        raise Failure(403, "action_denied")
     if not edition_id.startswith("personal-"):
         return
+    if not allow_intent and db.execute(
+        "SELECT 1 FROM learning_intent_previews WHERE preview=%s", (edition_id,)
+    ).fetchone():
+        raise Failure(403, "action_denied")
     row = _get(db, actor, edition_id)
     m = row["manifest"]
     if not row["compiled"] or not row["report"]["publishable"]:
@@ -187,7 +201,7 @@ def publish(actor, data, version, key, programs):
             return previous[1]
         source = _get(db, actor, data["draftId"])
         work.check(
-            source["digest"] == data["digest"]
+            source["report"]["digest"] == data["digest"]
             and source["report"]["version"] == version
         )
         if not source["request"] or not source["report"]["publishable"]:
@@ -196,13 +210,29 @@ def publish(actor, data, version, key, programs):
         if source["request"].get("observations"):
             raise Failure(403, "action_denied")
     draft = prepare(actor, request, programs)
+    from . import authoring_jobs
+
+    authoring_jobs.verify(actor, data["draftId"], draft)
     with connect() as db:
         require(authorize(db, *actor.owner, actor.revision), "publish")
 
         def apply():
+            locked = db.execute("""SELECT report FROM learning_previews WHERE id=%s FOR UPDATE""",
+                                (data["draftId"],)).fetchone()[0]
+            work.check(locked["publishable"] and locked["digest"] == data["digest"])
+            rows = db.execute("""SELECT block,topic,grants FROM learning_authoring_blocks
+                                 WHERE preview=%s ORDER BY block""", (data["draftId"],)).fetchall()
+            topic = authoring_jobs.outline_for(db, data["draftId"]) if rows else None
+            if topic:
+                work.check(digest([draft.fingerprint, topic["outline_digest"]]) == data["digest"])
             eid = publication.publish(
-                db, actor, draft, expected=version, fingerprint=data["digest"]
+                db, actor, draft, expected=version, fingerprint=draft.fingerprint,
+                content_digest=topic["outline_digest"] if topic else None,
             )
+            if rows:
+                db.execute("""INSERT INTO learning_mastery_editions(app_id,tenant_id,edition,preview,outline)
+                              VALUES(%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING""",
+                           (*actor.scope, eid, data["draftId"], Jsonb(topic)))
             return {
                 "resourceId": eid,
                 "version": _version(db, actor, draft.manifest["course"]),

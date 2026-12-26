@@ -25,7 +25,7 @@ COMMANDS = {
     "voice": ["scripts.learning_lab.voice"],
     **{
         worker: ["scripts.learning_lab.web", "--worker", worker]
-        for worker in ("learning", "a1", "transfer")
+        for worker in ("learning", "meeting-review", "a1", "transfer")
     },
     "web": ["scripts.learning_lab.web"],
 }
@@ -66,21 +66,32 @@ def probe(name):
         return False
     if name == "companions" and not (LAB / "companions/seeded").exists():
         return False
+    if name == "library":
+        # OpenAPI remains available when the Library database is disconnected.
+        # Use the same read-only authenticated operation as Courses.
+        from services.knowledge_library.auth import Failure
+
+        from .library import client
+
+        try:
+            with client(
+                {"COURSES_HOME": str(LAB)}, "courses", "learner", timeout=5
+            ) as library:
+                library.call("capabilities")
+            return True
+        except (Failure, OSError, ValueError):
+            return False
     if name == "voice" or name not in PORTS:
         return True
     try:
         with httpx.Client(trust_env=False, timeout=12) as client:
             for port in PORTS[name]:
-                path = {"library": "/openapi.json", "ollama": "/api/tags"}.get(
-                    name, "/health/ready"
-                )
+                path = "/api/tags" if name == "ollama" else "/health/ready"
                 result = (
                     client.get(f"http://127.0.0.1:{port}{path}")
                     .raise_for_status()
                     .json()
                 )
-                if name == "library":
-                    return result["info"]["title"] == "Persea Knowledge Library"
                 if name == "ollama":
                     return any(
                         m["digest"] == MODEL
@@ -107,12 +118,15 @@ def managed(name):
     if state.is_file():
         record = json.loads(state.read_text())
         pid = record["pid"]
-        if (
-            record["identity"]
-            and identity(pid) == record["identity"]
-            and os.getpgid(pid) == pid
-        ):
-            return pid
+        try:
+            if (
+                record["identity"]
+                and identity(pid) == record["identity"]
+                and os.getpgid(pid) == pid
+            ):
+                return pid
+        except ProcessLookupError:
+            pass
     return None
 
 
@@ -130,6 +144,8 @@ def external(name):
 
 def launch(name, env):
     if managed(name):
+        if not healthy(name):
+            raise RuntimeError(f"{name} is unhealthy; restart this owned service")
         return
     if external(name):
         print(name, "already running outside manager", flush=True)
@@ -139,6 +155,9 @@ def launch(name, env):
     child = {
         k: os.environ[k] for k in ("HOME", "PATH", "LANG", "TMPDIR") if k in os.environ
     }
+    if os.environ.get("LEARNING_LAB_REQUIRE_EXISTING") == "1":
+        child["LEARNING_LAB_REQUIRE_EXISTING"] = "1"
+        child["LEARNING_LAB_EXPECT_CONTAINER_ID"] = os.environ["LEARNING_LAB_EXPECT_CONTAINER_ID"]
     args = COMMANDS[name]
     if name == "ollama":
         OLLAMA.mkdir(exist_ok=True)
@@ -163,6 +182,10 @@ def launch(name, env):
             child.update(
                 {k: v for k, v in env.items() if k.startswith("KNOWLEDGE_LIBRARY_")}
             )
+        elif name == "learning" and os.environ.get("COURSES_MASTERY_DIAGNOSTICS") == "1":
+            child["COURSES_MASTERY_DIAGNOSTICS"] = "1"
+        elif name == "voice" and os.environ.get("COURSE_VOICE_TIMINGS") == "1":
+            child["COURSE_VOICE_TIMINGS"] = "1"
     log = RUN / (name + ".log")
     with log.open("a") as out:
         p = subprocess.Popen(

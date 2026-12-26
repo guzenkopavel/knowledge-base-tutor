@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { learning, LearningFailure, type LearningDTO } from '@persea/courses-contracts'
 
 type Props = { csrf: string; onRefresh: () => void; onOpen: (id: string) => void }
@@ -39,6 +39,7 @@ export default function LearningPlan({ csrf, onRefresh, onOpen }: Props) {
   const [working, lock] = useState(false)
   const [revision, refresh] = useState(0)
   const [removed, restore] = useState<Slot[]>([])
+  const windowsPanel = useRef<HTMLDetailsElement>(null)
   useEffect(() => {
     let active = true
     learning('plan', {})
@@ -122,7 +123,7 @@ export default function LearningPlan({ csrf, onRefresh, onOpen }: Props) {
         </p>
       ))}
       <div role="status">{notice}</div>
-      <details style={panel}>
+      <details style={panel} ref={windowsPanel}>
         <summary style={{ cursor: 'pointer' }}>Свободное время и устройства</summary>
         <form
           onSubmit={(e) => {
@@ -242,21 +243,18 @@ export default function LearningPlan({ csrf, onRefresh, onOpen }: Props) {
             </small>
             <h3>{item.title}</h3>
             <p>{item.description}</p>
-            {item.minutes > 0 && (
-              <strong>
-                {item.start
-                  ? date(item.start, data.timezone)
-                  : postponed
-                    ? 'Отложено'
-                    : 'Нужно окно'}{' '}
-                · {item.minutes} мин
-              </strong>
-            )}
-            {item.due && (
-              <div>
-                {item.source} · {date(item.due, data.timezone)}
-              </div>
-            )}
+            {item.minutes > 0 && <strong>{item.minutes} мин</strong>}
+            <dl className="lc-dates">
+              <div><dt>Окно в плане</dt><dd>{item.start ? date(item.start, data.timezone) :
+                postponed ? 'Пропущено по выбору' : 'Не назначено'}</dd></div>
+              {item.nativeReviewAt && <div><dt>Повторение DeepTutor</dt>
+                <dd>{date(item.nativeReviewAt, data.timezone)}</dd></div>}
+              {item.deadlineAt && <div><dt>Срок сдачи</dt><dd>{date(item.deadlineAt, data.timezone)}</dd></div>}
+              {item.decisionExpiresAt && <div><dt>Подтверждение действует до</dt>
+                <dd>{date(item.decisionExpiresAt, data.timezone)}</dd></div>}
+              {item.due && !item.nativeReviewAt && !item.deadlineAt && !item.decisionExpiresAt &&
+                <div><dt>{item.source}</dt><dd>{date(item.due, data.timezone)}</dd></div>}
+            </dl>
             <p>{item.reason}</p>
             {item.decisions.length > 0 && (
               <details>
@@ -287,9 +285,15 @@ export default function LearningPlan({ csrf, onRefresh, onOpen }: Props) {
                     })
                   }
                 >
-                  {postponed ? 'Вернуть в план' : 'Отложить'}
+                  {postponed ? 'Вернуть в план' : item.state === 'review' ? 'Пропустить рекомендацию' : 'Отложить'}
                 </button>
               )}
+              {item.minutes > 0 && !postponed && <button type="button" onClick={() => {
+                if (windowsPanel.current) {
+                  windowsPanel.current.open = true
+                  windowsPanel.current.scrollIntoView({ block: 'start' })
+                }
+              }}>Изменить окна</button>}
             </div>
           </article>
         )

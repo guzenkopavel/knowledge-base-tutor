@@ -77,7 +77,7 @@ def schedule(prefs, tasks, rest, now):
             continue
         if item["id"] in prefs["postponed"]:
             item["reason"] = "Отложено по просьбе ученика. Срок не изменён."
-            if item["due"] and item["state"] != "review":
+            if item.get("deadlineAt") or item["due"] and item["state"] != "review":
                 conflicts.append(
                     item["title"]
                     + " — согласуйте новый срок или верните задание в план."
@@ -85,12 +85,17 @@ def schedule(prefs, tasks, rest, now):
             continue
         demand += count
         needs = set(item["requiredCapabilities"])
-        deadline = (
-            _instant(item["due"]) if item["due"] and item["state"] != "review" else None
+        deadline_value = item.get("deadlineAt") or (
+            item["due"] if item["state"] != "review" else None
         )
+        deadline = _instant(deadline_value) if deadline_value else None
         run = []
         for t in starts:
             day = dates[t]
+            if (item["state"] == "review" and item.get("nativeReviewAt")
+                and t < _instant(item["nativeReviewAt"])):
+                run = []
+                continue
             if deadline and t + MINUTE > deadline:
                 break
             if t in used or not needs <= modes[t] or totals[day] + count > daily:
@@ -148,6 +153,10 @@ def _item(
     *,
     decisions=(),
     submission=None,
+    decision_expires_at=None,
+    native_review_at=None,
+    native_review_ids=(),
+    deadline_at=None,
 ):
     return {
         "id": key,
@@ -156,6 +165,10 @@ def _item(
         "minutes": minutes,
         "requiredCapabilities": [mode],
         "due": due,
+        "decisionExpiresAt": decision_expires_at,
+        "nativeReviewAt": native_review_at,
+        "nativeReviewIds": sorted(set(native_review_ids)),
+        "deadlineAt": deadline_at,
         "source": source,
         "state": state,
         "enrollmentIds": [r.enrollment["id"] for r in records],
@@ -227,15 +240,50 @@ def homework(record, task, attempt):
         reason,
         decisions=decisions,
         submission=submission,
+        deadline_at=task["external_due"],
     )
 
 
-def reviews(records, task, now):
+def _native_reviews(record, snapshot):
+    """Map native review dates to authored goals without inferring criterion evidence."""
+    state = (snapshot or {}).get("state") or {}
+    schedule = state.get("native_schedule") or {}
+    points = {p["id"]: p.get("client_ref") for m in state.get("map", [])
+              for p in m.get("knowledge_points", [])}
+    goals = record.manifest["goals"]
+    dates = {}
+    for review in schedule.get("reviews", []):
+        goal = points.get(review.get("point_id"))
+        if goal not in goals:
+            continue
+        try:
+            date = _instant(review["due_at"]).isoformat()
+        except (KeyError, ValueError, TypeError):
+            continue
+        ident = review.get("id")
+        if not isinstance(ident, str) or not ident:
+            continue
+        if goal not in dates or (_instant(date), ident) < (_instant(dates[goal]["date"]), dates[goal]["id"]):
+            dates[goal] = {"date": date, "id": ident}
+    return dates
+
+
+def reviews(records, task, now, native_snapshots=None):
     """Group only reviewed school actions with identical context-independent conditions."""
     groups = defaultdict(list)
+    native = {eid: _native_reviews(record, (native_snapshots or {}).get(eid))
+              for eid, record in records.items()}
+    # A bound path with no schedule receipt has unknown native recommendations.
+    # Do not manufacture a review from an expiring decision in that case.
+    native_known = set(native_snapshots or {})
     for r in records.values():
         m = r.manifest
         if m["profile"]["id"] not in ("physics-intro", "physics-9"):
+            continue
+        eid = r.enrollment["id"]
+        if eid in native_known and (
+            "measure" not in native[eid] or list(m["goals"]["measure"]["criteria"]) != ["distance"]
+        ):
             continue
         goal = m["goals"]["measure"]
         criterion = m["criteria"]["distance"]
@@ -247,6 +295,16 @@ def reviews(records, task, now):
         bases = [p for p in skill.history if p.accepted]
         effective = bases[-1] if bases else None
         groups[key].append((r, effective))
+    consumed = set()
+
+    def deadline(items, goal):
+        # External obligations are scoped to a specific course and goal.
+        deadlines = task.get("deadlines", {})
+        if not deadlines:
+            return None
+        values = [deadlines.get(r.manifest["course"], {}).get(goal) for r, _ in items]
+        return min((v for v in values if v), key=_instant, default=None)
+
     for key, items in groups.items():
         reasons = [p for _, p in items if p]
         # A due date is tied to the action's validity policy, not to a free slot.
@@ -255,37 +313,127 @@ def reviews(records, task, now):
             if len(reasons) == len(items)
             else None
         )
+        local_dates = []
+        cycles = []
+        for record, _ in items:
+            eid = record.enrollment["id"]
+            goal = record.manifest["goals"].get("measure")
+            if goal and list(goal["criteria"]) == ["distance"] and "measure" in native[eid]:
+                local = native[eid]["measure"]
+                local_dates.append(local["date"])
+                cycles.append((eid, local["id"], local["date"]))
+                consumed.add((eid, "measure"))
+        local_due = min(local_dates, key=_instant) if local_dates else None
+        cycle_key = digest([key, sorted(cycles)]) if cycles else key
         detail = "Заново проверить полный путь. Чтение графика и направление проверяются отдельно."
         if not due:
             detail = "Нужна самостоятельная проба по определению пути."
         yield _item(
-            "review-" + key,
+            "review-" + cycle_key,
             "Путь на прямой",
             [r for r, _ in items],
             "measure",
             "review",
             task["minutes"],
             task["mode"],
-            due,
-            "Срок действия подтверждения" if due else "Диагностика",
+            local_due or due,
+            "Повторение DeepTutor" if local_due else "Срок действия подтверждения" if due else "Диагностика",
             detail,
             decisions=[
                 p.observationId + ":" + str(p.decisionRevision) for p in reasons
             ],
+            decision_expires_at=due,
+            native_review_at=local_due,
+            native_review_ids=[local_id for _, local_id, _ in cycles],
+            deadline_at=deadline(items, "measure"),
         )
+    for eid, dates in native.items():
+        record = records[eid]
+        for goal, local in dates.items():
+            if (eid, goal) in consumed:
+                continue
+            date = local["date"]
+            yield _item(
+                "native-review-" + digest([eid, goal, local["id"], date])[:32],
+                record.manifest["goals"][goal]["title"],
+                [record], goal, "review", task["minutes"], task["mode"], date,
+                "Повторение DeepTutor",
+                "Повторить тему. Рекомендация сама по себе не подтверждает навык.",
+                native_review_at=date,
+                native_review_ids=[local["id"]],
+                deadline_at=deadline([(record, None)], goal),
+            )
 
 
-def _tasks(db, actor, rules, now):
+def refresh_native(actor):
+    """Read native schedules outside the projection transaction, without running a turn."""
+    import os
+    from pathlib import Path
+
+    import httpx
+
+    from services.knowledge_library.auth import Failure as LibraryFailure
+
+    from ..engine.deeptutor.mastery import MasteryAdapter
+    from ..storage import connect
+    from . import mastery_guard
+
+    with connect() as db:
+        require(authorize(db, *actor.owner, actor.revision), "learn")
+        bindings = db.execute("""SELECT b.enrollment,b.id,b.action_version,b.snapshot
+            ,b.provider,e.edition_id FROM learning_mastery_bindings b JOIN learning_enrollments e
+              ON e.id=b.enrollment AND e.generation=b.generation
+            WHERE (e.app_id,e.tenant_id,e.subject_id)=(%s,%s,%s)
+              AND e.activated AND NOT e.frozen AND e.executor='deeptutor'
+              AND e.stage<>'paused' AND b.status IN ('ready','waiting_input','rejected')
+              AND NOT EXISTS (SELECT 1 FROM learning_mastery_commands c
+                WHERE c.binding=b.id AND c.status IN ('queued','sent','unknown'))""",
+            actor.owner).fetchall()
+    result = {}
+    for eid, binding, version, snapshot, provider, edition in bindings:
+        schedule = None
+        try:
+            if provider == "portable":
+                guard = mastery_guard.read_guard(actor, binding)
+                guard.check(binding, "path_read")
+                schedule = (((snapshot or {}).get("state") or {}).get("native_schedule"))
+            elif os.getenv("COURSES_MASTERY_HOME"):
+                guard = mastery_guard.read_guard(actor, binding)
+                adapter = MasteryAdapter(Path(os.environ["COURSES_MASTERY_HOME"]), guard=guard)
+                schedule = adapter.read_schedule(binding)
+        except (Failure, LibraryFailure, RuntimeError, OSError, ValueError, httpx.HTTPError):
+            # Unavailable native state cannot establish a current recommendation.
+            pass
+        state = {**((snapshot or {}).get("state") or {}), "native_schedule": schedule}
+        result[eid] = (binding, version, {"state": state})
+    return result
+
+
+def _tasks(db, actor, rules, now, native_snapshots=None):
     records = progress._read(db, actor)
+    current = db.execute(
+        """SELECT b.enrollment,b.id,b.action_version,b.snapshot FROM learning_mastery_bindings b
+        JOIN learning_enrollments e ON e.id=b.enrollment AND e.generation=b.generation
+        WHERE b.enrollment=ANY(%s)""", (list(records),)
+    ).fetchall()
+    snapshots = {eid: snapshot for eid, _bid, _version, snapshot in current}
+    if native_snapshots is not None:
+        for eid, bid, version, snapshot in current:
+            fresh = native_snapshots.get(eid)
+            snapshots[eid] = fresh[2] if fresh and fresh[:2] == (bid, version) else {
+                "state": {**((snapshot or {}).get("state") or {}), "native_schedule": None}}
     spec = {item["id"]: item for item in rules["items"]}
     for r in records.values():
         m = r.manifest
         e = r.enrollment
         if "homework" in m["steps"]:
             attempt = db.execute(
-                """SELECT a.work_revision,s.id,o.status
+                """SELECT a.work_revision,s.id,CASE WHEN b.id IS NOT NULL THEN c.status ELSE o.status END
                 FROM learning_attempts a LEFT JOIN learning_submissions s ON s.attempt=a.id
                 LEFT JOIN outbox_v2 o ON o.operation=s.operation
+                LEFT JOIN learning_mastery_commands c ON c.id=s.operation
+                  AND c.kind='turn' AND c.payload->>'attemptId'=a.id
+                LEFT JOIN learning_mastery_bindings b ON b.id=c.binding AND b.enrollment=a.enrollment
                 WHERE a.enrollment=%s AND a.step='homework' ORDER BY a.created DESC LIMIT 1""",
                 (e["id"],),
             ).fetchone()
@@ -308,7 +456,7 @@ def _tasks(db, actor, rules, now):
                 "Занятие",
                 e["state"]["reason"],
             )
-    yield from reviews(records, spec["review"], now)
+    yield from reviews(records, spec["review"], now, snapshots)
 
 
 def _prefs(db, actor, rules):
@@ -329,11 +477,11 @@ def _prefs(db, actor, rules):
     }
 
 
-def report(db, actor, programs):
+def report(db, actor, programs, native_snapshots=None):
     rules = programs.seed()["schedule"]
     version, prefs = _prefs(db, actor, rules)
     now = datetime.now(UTC)
-    result = schedule(prefs, _tasks(db, actor, rules, now), rules["rest"], now)
+    result = schedule(prefs, _tasks(db, actor, rules, now, native_snapshots), rules["rest"], now)
     return contracts.Schedule(version=version, **prefs, **result).model_dump()
 
 

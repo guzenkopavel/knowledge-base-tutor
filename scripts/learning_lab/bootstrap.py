@@ -15,9 +15,35 @@ from .database import start
 from .fixtures import lab_actors
 
 
-def bootstrap(instance):
-    env = start(instance)
+def grants_for(actor):
+    return [{"learner": "learn", "teacher": "review", "author": "publish"}[actor["role"]],
+            *actor.get("extra_grants", [])]
+
+
+def provision_profile(env, key):
+    """Add one synthetic login without modifying existing accounts or history."""
+    actor = lab_actors()[key]
+    owner = actor["app_id"], actor["tenant_id"], actor["subject_id"]
+    grants = grants_for(actor)
+    path = Path(env["COURSES_HOME"]) / key
+    if not path.exists():
+        with os.fdopen(os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), "w") as f:
+            f.write(secrets.token_urlsafe(32))
+    token = path.read_text()
+    with connect() as db:
+        db.execute("""INSERT INTO accounts(app_id,tenant_id,subject_id,grants,login_hash)
+            VALUES(%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING""", (*owner, grants, hashed(token)))
+        with db.transaction(force_rollback=True):
+            principal = resolve(db, login(db, token))
+            if principal.owner != owner or set(principal.grants) != set(grants):
+                raise RuntimeError("Unexpected pilot authorization")
+
+
+def bootstrap(instance, *, disposable_token=None):
+    env = start(instance, disposable_token=disposable_token)
     os.environ.update(env)
+    if os.environ.get("LEARNING_LAB_REQUIRE_EXISTING") == "1":
+        return env
     actors = lab_actors()
     tenants = {"a": set(), "b": set()}
     for actor in actors.values():
@@ -28,11 +54,7 @@ def bootstrap(instance):
     with connect() as db:
         for key, actor in actors.items():
             owner = actor["app_id"], actor["tenant_id"], actor["subject_id"]
-            grants = [
-                {"learner": "learn", "teacher": "review", "author": "publish"}[
-                    actor["role"]
-                ]
-            ]
+            grants = grants_for(actor)
             path = home / key
             if not path.exists():
                 with os.fdopen(
@@ -68,4 +90,11 @@ def bootstrap(instance):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--instance", default="demo")
-    bootstrap(parser.parse_args().instance)
+    parser.add_argument("--profile", choices=sorted(lab_actors()))
+    args = parser.parse_args()
+    if args.profile:
+        os.environ.update(start(args.instance))
+        provision_profile(os.environ, args.profile)
+        print("Synthetic Courses profile verified")
+    else:
+        bootstrap(args.instance)

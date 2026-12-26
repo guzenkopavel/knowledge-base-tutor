@@ -59,6 +59,23 @@ COURSES_LIVE=1 .venv/bin/python -B -m pytest -q \
 
 Проверки недоступного поставщика и регрессии A1 выполнили 33 теста с кодом 0.
 
+## Повторная проверка 25 декабря 2026
+
+```sh
+export COURSES_LLM_PROVIDER=ollama COURSES_ENGINE=deeptutor
+export COURSES_ROUTES=reference,deeptutor COURSES_LIVE=1
+.venv/bin/python -B -m services.courses.engine.deeptutor.probe
+.venv/bin/python -B -m pytest -q services/courses/tests/test_deeptutor.py services/courses/tests/test_tutor_lease.py
+```
+
+Живые тесты прошли, 19 за 100,75 с. Отдельная проба подтвердила кафе, но гостиница не вернула разрешённый вызов `mastery_quiz` и завершилась с `ValueError` при разборе события. Генерация остаётся вероятностной. Этот риск требует повторной проверки гостиницы после освобождения локальной модели. Эталонный движок и проверки контракта прошли отдельным запуском, 52 теста прошли и 13 пропущены без флагов живой среды.
+
+Повтор гостиницы `run(1)` завершился успешно. Последующая полная проба дала для `cafe.order` и `hotel.towels` revision 5, по одной попытке, успешное восстановление потока и чистую память. Предыдущий отказ остаётся свидетельством нестабильности генерации.
+
+```sh
+COURSES_LLM_PROVIDER=ollama .venv/bin/python -B -c 'from services.courses.engine.deeptutor.probe import run; run(1)'
+```
+
 ```sh
 .venv/bin/python -B -m pytest -q services/courses/tests/{test_local_model,test_live_message_policy,test_engine_port,test_manifest,test_interaction_contract,test_rules}.py
 ```

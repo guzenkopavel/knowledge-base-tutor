@@ -120,6 +120,14 @@ def run(lease, *, access=gateway, after_execute=None):
 
 
 def tick(*, access=gateway):
+    from . import authoring_jobs, intents, mastery, personal_revision
+
+    if mastery.tick():
+        return True
+    if intents.tick_intent() or intents.tick_selection() or personal_revision.tick() or intents.tick_change():
+        return True
+    if authoring_jobs.tick():
+        return True
     with connect() as db:
         lease = assessment.claim(db, seconds=180)
     if not lease:

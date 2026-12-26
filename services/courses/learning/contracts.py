@@ -7,8 +7,8 @@ from pydantic import Field, TypeAdapter, ValidationError
 
 from ..contracts import Failure
 from .port import Count, Id, Mode, Record, Subject, Version
-from .progress import Progress
 from .profiles import Settings
+from .progress import Progress
 
 Text = Annotated[str, Field(min_length=1, max_length=16000)]
 Action = Literal[
@@ -68,6 +68,10 @@ class Choice(Record):
     requiredCapabilities: list[Id]
 
 
+class CourseChoice(Choice):
+    canPrepare: bool = True
+
+
 class Teacher(Record):
     id: Id
     name: Text
@@ -76,7 +80,7 @@ class Teacher(Record):
 class Catalog(Record):
     teachers: list[Teacher]
     version: Count
-    courses: list[Choice]
+    courses: list[CourseChoice]
     enrollments: list[Choice]
 
 
@@ -170,14 +174,23 @@ class Submission(Active):
     attachmentIds: list[Id]
 
 
-class Appeal(Record):
+class DecisionTarget(Record):
     submissionId: Id
     decisionRevision: Version
     criterionId: Id
     reason: Text
 
 
-class Review(Appeal):
+class Clarification(Record):
+    text: Annotated[str, Field(min_length=1, max_length=4000)]
+    confirmed: Literal[True]
+
+
+class Appeal(DecisionTarget):
+    clarification: Clarification | None = None
+
+
+class Review(DecisionTarget):
     correctedLevel: Literal["complete", "incorrect", "partial", "unobserved"] | None = (
         None
     )
@@ -188,6 +201,23 @@ class Confirmation(Record):
     criterionId: Id
     submissionId: Id
     decisionRevision: Version
+
+
+class DecisionHistory(Record):
+    revision: Version
+    status: Id
+    level: Id
+    reason: str
+    created: Text
+
+
+class WorkPart(Record):
+    id: Id
+    label: str
+    text: str
+    author: Literal["learner", "teacher"]
+    authorId: Id
+    editId: Id | None
 
 
 class Conclusion(Record):
@@ -201,9 +231,12 @@ class Conclusion(Record):
     level: Id
     reason: str
     request: str | None
+    clarification: str | None = None
+    canClarify: bool = False
     recommendation: str | None
     resolution: Id | None
     levelProposed: Id | None
+    history: list[DecisionHistory] = Field(default_factory=list)
 
 
 class SavedWork(Record):
@@ -216,6 +249,8 @@ class SavedWork(Record):
     input: Id
     attachments: list[Attachment]
     decisions: list[Conclusion]
+    parts: list[WorkPart] = Field(default_factory=list)
+    nativeVerdict: Literal["correct", "incorrect", "partial"] | None = None
 
 
 class Records(Record):
@@ -358,14 +393,36 @@ class Report(Record):
     actions: list[Action]
 
 
+class MaterialBlock(Record):
+    id: Id
+    title: Text
+    status: Literal["ready", "incomplete", "failed", "pending"]
+    required: bool
+    reason: str
+    retryable: bool
+
+
+class MaterialReadiness(Record):
+    blocks: list[MaterialBlock]
+
+
+class RetryDraft(Record):
+    blockId: Id
+
+
 class DraftReport(Report):
     digest: Annotated[str, Field(pattern="^[a-f0-9]{64}$")]
     publishable: bool
+    readiness: MaterialReadiness | None = None
 
 
 class PlannedItem(Choice):
     start: str | None
     due: str | None
+    decisionExpiresAt: str | None = None
+    nativeReviewAt: str | None = None
+    nativeReviewIds: list[Id] = Field(default_factory=list)
+    deadlineAt: str | None = None
     source: str
     state: Literal[
         "assigned", "draft", "waiting", "correction", "complete", "review", "lesson"
@@ -404,6 +461,12 @@ class VoiceGrant(Record):
     expiresAt: Text
 
 
+class Speech(Record):
+    deliveryId: Id
+    contentRev: Id
+    text: str
+
+
 class Transcript(Record):
     text: Text
     uncertain: bool
@@ -412,6 +475,288 @@ class Transcript(Record):
 
 class VoiceDraft(Record):
     draft: Transcript | None
+
+
+class LessonSpaceAddress(Record):
+    id: Id
+    revision: Version
+
+
+ToolCapability = Literal[
+    "manual-frames",
+    "numeric-position",
+    "static-plot",
+    "input.interval",
+    "input.event",
+    "text-view",
+    "input.text",
+    "case.view",
+    "motion.time",
+]
+
+
+class MasteryTurn(Record):
+    generation: Version
+    actionId: Id | None = None
+    purpose: Literal["message", "text_answer", "answer", "reply", "help", "diagnostic", "example_task"]
+    text: str = Field(max_length=16000)
+    questionId: Id | None = None
+    baseRevision: Count | None = None
+    useDraft: bool = False
+    answers: dict[Id, Text] = Field(default_factory=dict, max_length=100)
+    criterionParts: dict[Id, Id] | None = None
+    criterionAnswers: dict[Id, Text] = Field(default_factory=dict, max_length=100)
+    source: Literal["text", "voice_transcript", "edited_transcript"] = "text"
+    transcriptId: Id | None = None
+    lessonSpace: LessonSpaceAddress | None = None
+    toolCapabilities: list[ToolCapability] | None = None
+
+
+class MasteryObserve(Record):
+    generation: Version
+    actionId: Id
+    deliveryId: Id
+    sequence: Count
+    channel: Literal["web", "voice"]
+    kind: Literal["shown", "played", "interrupted", "stopped", "handoff"]
+    fragmentId: Id | None = None
+    from_: Count | None = Field(default=None, alias="from")
+    to: Count | None = None
+
+
+class MasteryTrainingConsent(Record):
+    generation: Version
+    actionId: Id
+    decision: Literal["accept", "decline"]
+
+
+class MasteryTrainingConsentView(Record):
+    status: Literal["available", "accepted", "declined"]
+    actionId: Id
+    generation: Version
+    version: Count
+
+
+class PresentationTransfer(Record):
+    presentationId: Id
+    presentationVersion: Id
+    revision: Version
+    partId: Id
+
+
+class SavedPresentationTransfer(PresentationTransfer):
+    id: Id
+    label: str
+
+
+class MasteryDraftOrigin(Record):
+    source: Literal["voice_transcript", "edited_transcript"]
+    transcriptId: Id
+
+
+class MasteryDraft(Record):
+    generation: Version
+    actionId: Id
+    questionId: Id
+    baseRevision: Count
+    text: str = Field(max_length=16000)
+    answers: dict[Id, Text] = Field(default_factory=dict, max_length=100)
+    criterionAnswers: dict[Id, Text] = Field(default_factory=dict, max_length=100)
+    transfer: PresentationTransfer | None = None
+    removeTransfers: list[Id] = Field(default_factory=list, max_length=100)
+    source: Literal["text", "voice_transcript", "edited_transcript"] = "text"
+    transcriptId: Id | None = None
+    sourcePartId: Id | None = None
+
+
+class MasteryRecover(Record):
+    generation: Version
+    restart: bool = False
+
+
+class MasterySaved(Record):
+    revision: Count
+    text: str
+    answers: dict[Id, str]
+    criterionAnswers: dict[Id, str] = Field(default_factory=dict)
+    transfers: list[SavedPresentationTransfer] = Field(default_factory=list)
+    origins: dict[Id, MasteryDraftOrigin] = Field(default_factory=dict)
+
+
+class MasteryPart(Record):
+    id: Id
+    prompt: str
+    options: list[str] = Field(default_factory=list)
+    multiSelect: bool = False
+    allowFreeText: bool = True
+
+
+class MasteryMessage(Record):
+    id: Id
+    text: str
+    role: Literal["teacher", "learner"]
+    actionId: Id | None
+
+
+class GraphPoint(Record):
+    time: float
+    position: float
+
+
+class MasteryVisual(Record):
+    id: Id
+    kind: Literal["distance-graph", "coordinate-graph"]
+    points: list[GraphPoint]
+    timeUnit: Literal["s"]
+    positionUnit: Literal["m"]
+
+
+class LessonResourceRef(Record):
+    id: Id
+    version: str
+    kind: Literal["text", "ruler", "graph"]
+
+
+class MasteryDelivery(Record):
+    deliveryId: Id
+    sequence: Count
+    actionId: Id
+    channel: Literal["web", "voice"]
+    kind: Literal["shown", "played", "interrupted", "stopped", "handoff"]
+    fragmentId: Id | None
+    from_: Count | None = Field(alias="from")
+    to: Count | None
+
+
+Address = dict[str, str | float | list[float]]
+Part = Literal["ruler", "position", "distance", "timeline", "before", "after"]
+
+
+class TeacherMark(Record):
+    id: Id
+    kind: Literal["focus", "compare", "annotate"]
+    addresses: list[Address]
+    label: str | None = None
+
+
+class PresentationControlState(Record):
+    parts: list[Part] = Field(max_length=6)
+    address: Address
+    controller: Literal["learner", "teacher"]
+    open: bool
+    offerControl: bool
+    teacherMarks: list[TeacherMark]
+    selection: Address | None
+    comparison: list[Address]
+    position: float
+    playing: bool
+    rate: Literal[0.5, 1] = 1
+    startedAt: float | None
+    motion: bool
+    deviceVersion: Version
+    revision: Version
+    serverTime: float
+
+
+class PresentationSource(Record):
+    id: Id
+    revision: Version
+    digest: str
+
+
+class PresentationMotionData(Record):
+    kind: Literal["motion.linear"]
+    units: list[str]
+    t: list[float]
+    x: list[float]
+
+
+class PresentationEvent(Record):
+    id: Id
+    time: str
+    label: str
+
+
+class PresentationCaseData(Record):
+    kind: Literal["case.events"]
+    timeBase: str
+    events: list[PresentationEvent]
+
+
+class PresentationPublic(Record):
+    template: str
+    source: PresentationSource
+    mode: Literal["training", "assessment"]
+    data: PresentationMotionData | PresentationCaseData
+    tools: list[dict[str, str]]
+    links: list[dict[str, str]]
+    submission: list[str]
+    capabilities: dict[str, list[str]]
+    selection: dict[str, str | float] | None = None
+
+
+class PresentationView(Record):
+    canRequestExampleTask: bool = False
+    sourceTitle: str | None = None
+    id: Id
+    status: Literal["queued", "shown", "interrupted", "unknown"]
+    shownParts: list[Part]
+    version: str
+    actionId: Id
+    requiredParts: list[Part]
+    address: Address
+    public: PresentationPublic
+    revision: Version
+    nextSequence: Count
+    control: PresentationControlState
+    consent: Literal["available", "accepted", "declined"] | None = None
+
+
+class MasteryLastAction(Record):
+    kind: Literal["turn", "help"]
+    purpose: str
+    status: Literal["queued", "sent", "unknown", "confirmed", "rejected", "review"]
+    reason: Literal["native_failed_unchanged", "not_started", "diagnostic_scope_unavailable"] | None = None
+
+
+class AssessmentCriterion(Record):
+    id: Id
+    title: Text
+    unit: str | None = None
+
+
+class MasteryView(Record):
+    questionDeferred: bool = False
+    canTransfer: bool = False
+    canAskHelp: bool = False
+    canStartDiagnostic: bool = False
+    canAnswerText: bool = False
+    diagnosticNotice: str | None = None
+    assessmentCriteria: list[AssessmentCriterion] = Field(default_factory=list)
+    generation: Version
+    version: Count
+    status: Literal[
+        "pending", "ready", "waiting_input", "unknown", "rejected", "requires_review", "frozen"
+    ]
+    lastAction: MasteryLastAction | None = None
+    actionId: Id | None
+    questionId: Id | None
+    prompt: str
+    parts: list[MasteryPart]
+    options: list[str]
+    messages: list[MasteryMessage]
+    delivery: list[MasteryDelivery]
+    draft: MasterySaved | None
+    recoveryDraft: MasterySaved | None = None
+    recoverable: bool = False
+    canReconcilePresentation: bool = False
+    canRestartRejectedAnswer: bool = False
+    blockedGoals: list[str] = Field(default_factory=list)
+    speeches: list[Speech] = Field(default_factory=list)
+    visuals: list[MasteryVisual] = Field(default_factory=list)
+    lessonResources: list[LessonResourceRef] = Field(default_factory=list)
+    presentations: list[PresentationView] = Field(default_factory=list)
+    trainingConsent: MasteryTrainingConsentView | None = None
 
 
 # Single source for gateway route bindings, generated OpenAPI and client types.
@@ -428,10 +773,21 @@ ROUTES = {
     "catalog": ("/catalog", None, Catalog),
     "preview": ("/previews", Preview, Receipt),
     "draftReport": ("/previews/{id}", None, DraftReport),
+    "retryDraft": ("/previews/{id}/retry", RetryDraft, Receipt),
     "publish": ("/publications", Publish, Receipt),
     "enroll": ("/enrollments", Enroll, Receipt),
     "operation": ("/operations/{key}", None, Receipt),
     "lesson": ("/enrollments/{id}/lesson", None, Lesson),
+    "mastery": ("/enrollments/{id}/mastery", None, MasteryView),
+    "masteryTurn": ("/enrollments/{id}/mastery/turn", MasteryTurn, Receipt),
+    "masteryObserve": ("/enrollments/{id}/mastery/observe", MasteryObserve, Receipt),
+    "masteryTrainingConsent": (
+        "/enrollments/{id}/mastery/training-consent",
+        MasteryTrainingConsent,
+        Receipt,
+    ),
+    "masteryDraft": ("/enrollments/{id}/mastery/draft", MasteryDraft, Receipt),
+    "masteryRecover": ("/enrollments/{id}/mastery/recover", MasteryRecover, Receipt),
     "material": ("/enrollments/{id}/materials/{materialId}/{offset}", None, Content),
     "note": ("/enrollments/{id}/notes", Note, Receipt),
     "share": ("/enrollments/{id}/selection", Selection, Receipt),
@@ -456,7 +812,9 @@ def adapter(model):
 
 def checked(model, data):
     try:
-        return adapter(model).validate_python(data).model_dump(mode="json")
+        return (
+            adapter(model).validate_python(data).model_dump(mode="json", by_alias=True)
+        )
     except ValidationError as exc:
         raise Failure(
             422,

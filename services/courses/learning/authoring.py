@@ -38,6 +38,7 @@ class Draft(publication.Preview):
     candidates: tuple
     remaining: tuple
     notes: tuple
+    author_blocks: tuple = ()
 
     def report(self, version):
         report = super().report(version)

@@ -120,11 +120,13 @@ def _read(db, actor):
     require(authorize(db, *actor.owner, actor.revision), "learn")
     query = """
     WITH owned AS (
-        SELECT e.id,e.edition_id,e.teacher,e.version,e.stage,e.state,e.frozen,coalesce(d.manifest,p.manifest) AS manifest,p.request->'observations' AS personal
+        SELECT e.id,e.edition_id,e.teacher,e.version,e.stage,e.state,e.frozen,
+          coalesce(d.manifest,p.manifest,pe.manifest) AS manifest,p.request->'observations' AS personal
         FROM learning_enrollments e LEFT JOIN learning_editions d
         ON (d.app_id,d.tenant_id,d.id)=(e.app_id,e.tenant_id,e.edition_id)
         LEFT JOIN learning_previews p ON (p.app_id,p.tenant_id,p.subject_id,p.id)=(e.app_id,e.tenant_id,e.subject_id,e.edition_id)
-        WHERE e.app_id=%s AND e.tenant_id=%s AND e.subject_id=%s AND coalesce(d.manifest,p.manifest) IS NOT NULL
+        LEFT JOIN learning_personal_editions pe ON (pe.app_id,pe.tenant_id,pe.subject_id,pe.id)=(e.app_id,e.tenant_id,e.subject_id,e.edition_id)
+        WHERE e.app_id=%s AND e.tenant_id=%s AND e.subject_id=%s AND e.activated AND coalesce(d.manifest,p.manifest,pe.manifest) IS NOT NULL
     ), attempts AS (
         SELECT a.id,a.enrollment,a.step,a.family,a.variant,a.variant_revision,a.mode,a.context,
         s.id AS submission,s.created AS observed,
@@ -146,18 +148,23 @@ def _read(db, actor):
       (SELECT payload FROM learning_events
         WHERE enrollment=e.id AND kind='programme-confirmed' ORDER BY version LIMIT 1) AS previous,
       a.id AS attempt,a.step,a.family,a.variant,a.variant_revision,a.mode,a.context,a.shown,
-      a.submission,a.observed,a.exposure,
+      a.submission,a.observed,a.exposure,CASE WHEN a.context->>'editionId' IS NULL THEN e.manifest
+        ELSE coalesce(od.manifest,op.manifest,personal.manifest) END AS source_manifest,
       o.id AS observation,o.criterion,o.revision AS criterion_revision,
       d.revision,d.decision,d.status,d.reason,
       max(d.revision) OVER (PARTITION BY o.id) AS latest
     FROM owned e LEFT JOIN ranked a ON a.enrollment=e.id
+    LEFT JOIN learning_editions od ON (od.app_id,od.tenant_id,od.id)=(%s,%s,a.context->>'editionId')
+    LEFT JOIN learning_previews op ON (op.app_id,op.tenant_id,op.subject_id,op.id)=(%s,%s,%s,a.context->>'editionId')
+    LEFT JOIN learning_personal_editions personal
+      ON (personal.app_id,personal.tenant_id,personal.subject_id,personal.id)=(%s,%s,%s,a.context->>'editionId')
     LEFT JOIN learning_observations o ON o.submission=a.submission
     LEFT JOIN decision_revisions d ON d.observation=o.id
     ORDER BY e.id,a.observed,a.submission,o.id,d.revision
     """
     data, steps = {}, {}
     with db.cursor(row_factory=dict_row) as cur:
-        for row in cur.execute(query, actor.owner):
+        for row in cur.execute(query, (*actor.owner, *actor.scope, *actor.owner, *actor.owner)):
             eid = row["id"]
             if eid not in data:
                 data[eid] = RecordSet(
@@ -200,7 +207,8 @@ def _proof(row, source, target, now):
     elif status not in {"current", "revoked", "disputed"}:
         status = "uncertain"
     elif status == "current":
-        if value["uncertain"] or row["observed"] > now:
+        if (value["uncertain"] or row["observed"] > now
+                or row["criterion"] in context.get("uncertainAssistance", [])):
             status = "uncertain"
         elif expires and expires <= now:
             status = "expired"
@@ -298,19 +306,42 @@ def _skill(key, target, sources, now):
         for item in record.rows:
             if permitted is not None and item["observation"] not in permitted:
                 continue
-            origin = record.manifest["criteria"].get(item["criterion"])
+            eligible = item["context"].get("eligibleCriteria")
+            if eligible is not None and key not in eligible:
+                continue
+            source = item.get("source_manifest")
+            if "source_manifest" not in item and item["context"].get("editionId") in (
+                None, record.enrollment.get("edition_id")
+            ):
+                # In-memory legacy records carry the source in RecordSet.
+                source = record.manifest
+            if not source:
+                continue
+            origin = source["criteria"].get(item["criterion"])
             if (
                 not origin
                 or origin["criterion"] not in allowed
                 or item["criterion_revision"] != origin["criterion"]["revision"]
             ):
                 continue
-            step = record.manifest["steps"].get(item["step"])
+            step = source["steps"].get(item["step"])
+            context = item["context"]
+            # Older or incomplete native attempts cannot establish the
+            # presentation conditions required for a skill proof.
+            if (not isinstance(context.get("view"), str)
+                or not isinstance(context.get("method"), dict)
+                or not {"id", "revision"} <= context["method"].keys()
+                or not isinstance(context.get("recommended"), list)):
+                continue
+            composite = bool(item["context"].get("reviewStep") == item["step"]
+                             and item["criterion"] in item["context"].get("eligibleCriteria", [])
+                             and item["mode"] == "assessment"
+                             and step and step["mode"] in {"assessment", "diagnostic", "transfer"})
             if (
                 not step
                 or item["criterion"] not in step["criteria"]
-                or item["mode"] != step["mode"]
-                or item["context"]["view"] != step["view"]
+                or (item["mode"] != step["mode"] and not composite)
+                or context["view"] != step["view"]
                 or item["variant"] != step["variant"]["id"]
                 or item["variant_revision"] != step["variant"]["revision"]
             ):
@@ -450,6 +481,37 @@ def _accepted(goals):
                     yield skill, item
 
 
+def _targets(db, actor):
+    """Published courses and owned, selectable personal previews only."""
+    from . import pilot_access, previews
+
+    with db.cursor(row_factory=dict_row) as cur:
+        published = cur.execute(
+            """SELECT d.id,d.manifest,d.compiled FROM learning_courses c
+            JOIN learning_editions d ON (d.app_id,d.tenant_id,d.id)=(c.app_id,c.tenant_id,c.edition_id)
+            WHERE c.app_id=%s AND c.tenant_id=%s ORDER BY c.course""", actor.scope,
+        ).fetchall()
+        personal = cur.execute(
+            """SELECT p.id,p.manifest,p.compiled FROM learning_previews p
+            WHERE p.app_id=%s AND p.tenant_id=%s AND p.subject_id=%s
+              AND p.id LIKE 'personal-%%' AND p.compiled IS NOT NULL
+              AND (p.report->>'publishable')::boolean
+              AND NOT EXISTS (SELECT 1 FROM learning_intent_previews i WHERE i.preview=p.id)
+            ORDER BY p.id""", actor.owner,
+        ).fetchall()
+    result = []
+    for target in [*published, *personal]:
+        if not pilot_access.allowed(actor, target["manifest"]["course"]):
+            continue
+        if target["id"].startswith("personal-"):
+            try:
+                previews.check(db, actor, target["id"])
+            except Failure:
+                continue
+        result.append(target)
+    return result
+
+
 def report(db, actor):
     from .session import seen
 
@@ -458,13 +520,7 @@ def report(db, actor):
     courses = []
     works = set()
     exposed = seen(db, actor)
-    with db.cursor(row_factory=dict_row) as cur:
-        published = cur.execute(
-            """SELECT d.id,d.manifest,d.compiled FROM learning_courses c
-        JOIN learning_editions d ON (d.app_id,d.tenant_id,d.id)=(c.app_id,c.tenant_id,c.edition_id)
-        WHERE c.app_id=%s AND c.tenant_id=%s ORDER BY c.course""",
-            actor.scope,
-        ).fetchall()
+    published = _targets(db, actor)
     for current in data.values():
         e, m = current.enrollment, current.manifest
         goals = score(m, _sources(data, current), now)

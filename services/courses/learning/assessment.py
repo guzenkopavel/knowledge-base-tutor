@@ -157,7 +157,7 @@ def finish(db, lease, result: Result, *, advance=None):
     return receipt
 
 
-def revise(db, actor, eid, sid, criterion, revision, reason, *, correction=None):
+def revise(db, actor, eid, sid, criterion, revision, reason, *, correction=None, clarification=None):
     """Caller validates reviewer assignment before resolving an appeal."""
     require(authorize(db, *actor.owner, actor.revision), "review")
     enrollment = one(
@@ -165,9 +165,16 @@ def revise(db, actor, eid, sid, criterion, revision, reason, *, correction=None)
         "SELECT * FROM learning_enrollments WHERE app_id=%s AND tenant_id=%s AND id=%s FOR UPDATE",
         (*actor.scope, eid),
     )
-    if enrollment["teacher"] != actor.subject:
+    assigned = one(
+        db,
+        """SELECT s.conditions->>'teacher' AS teacher FROM learning_submissions s
+        JOIN learning_attempts a ON a.id=s.attempt WHERE a.enrollment=%s AND s.id=%s""",
+        (eid, sid),
+    )["teacher"]
+    if assigned != actor.subject:
         raise Failure(403, "action_denied")
-    check(not enrollment["frozen"] and enrollment["stage"] != "checking")
+    detached = enrollment["executor"] == "deeptutor"
+    check(not enrollment["frozen"] and (detached or enrollment["stage"] != "checking"))
     row = one(
         db,
         """SELECT o.id,d.revision,d.decision FROM learning_observations o
@@ -184,6 +191,22 @@ def revise(db, actor, eid, sid, criterion, revision, reason, *, correction=None)
         or correction.uncertain
     ):
         raise Failure(422, "invalid_input")
+    verified_correction = False
+    if correction is not None and clarification is not None:
+        from .meeting_review import clarification_evidence
+
+        evidence = clarification_evidence(db, sid, criterion, row["decision"], clarification)
+        if evidence is None or correction.level != evidence.level:
+            raise Failure(422, "invalid_input")
+        verified_correction = True
+    elif correction is not None and (row["decision"].get("uncertain") or (
+            correction.level == "complete" and row["decision"]["level"] != "complete")):
+        from .meeting_review import disagreement_evidence
+
+        evidence = disagreement_evidence(db, sid, criterion, row["decision"])
+        if evidence is None or correction.level != evidence.level:
+            raise Failure(422, "invalid_input")
+        verified_correction = True
     decision = correction.model_dump() if correction else row["decision"]
     db.execute(
         """INSERT INTO decision_revisions(observation,revision,decision,status,reason)
@@ -199,7 +222,10 @@ def revise(db, actor, eid, sid, criterion, revision, reason, *, correction=None)
     db.execute(
         "UPDATE learning_credits SET stale=true WHERE observation=%s", (row["id"],)
     )
-    event(
-        db, enrollment, "revision", {"observation": row["id"], "revision": revision + 1}
-    )
+    if verified_correction and correction.level == "complete" and not correction.assistance:
+        db.execute("""INSERT INTO learning_credits(observation,revision,enrollment,criterion)
+            VALUES(%s,%s,%s,%s) ON CONFLICT DO NOTHING""",
+            (row["id"], revision + 1, eid, criterion))
+    if not detached:
+        event(db, enrollment, "revision", {"observation": row["id"], "revision": revision + 1})
     return revision + 1

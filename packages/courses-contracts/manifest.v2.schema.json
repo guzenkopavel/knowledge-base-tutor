@@ -10,6 +10,7 @@
     "course": {"$ref": "#/$defs/id"},
     "edition": {"$ref": "#/$defs/id"},
     "title": {"$ref": "#/$defs/text"},
+    "outcomePolicy": {"enum": ["fixed", "learner_consent"]},
     "requiredCapabilities": {"$ref": "#/$defs/nonemptyIds"},
     "profile": {"$ref": "#/$defs/version"},
     "curriculum": {"$ref": "#/$defs/version"},

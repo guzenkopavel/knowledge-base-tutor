@@ -51,6 +51,10 @@ async def _ingress(request, validator):
         raise Failure(422, "invalid_input")
     if not validator.is_valid(event):
         raise Failure(422, "invalid_input")
+    if validator is schema_v2 and event["callId"].startswith(("mastery-", "intent-")):
+        from ..learning.voice_mastery import receive as mastery_voice
+
+        return await run_in_threadpool(mastery_voice, event)
     learning = getattr(request.app.state, "learning_voice", None)
     if learning and validator is schema and event["callId"].startswith("learning-"):
         return await run_in_threadpool(learning, event)

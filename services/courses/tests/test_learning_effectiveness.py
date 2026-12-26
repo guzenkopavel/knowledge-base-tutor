@@ -36,19 +36,23 @@ def test_scopes_and_uncertainty():
     assert effects._metric([True, None, False]) == {"state": "insufficient"}
 
 
-def cohort(db, scope, teacher):
-    manifest = programs()["mobile-appsec"]
-    manifest["steps"]["repeat"] = dict(
-        manifest["steps"]["homework"],
-        mode="review",
-        variant={"id": "repeat", "revision": 1},
-    )
+def cohort(db, scope, teacher, *, placement=None, published=None):
+    manifest = published[1] if published else programs()["mobile-appsec"]
+    if placement is not None:
+        manifest["placements"][PLAN.placement] = placement
+    if not published:
+        manifest["steps"]["repeat"] = dict(
+            manifest["steps"]["homework"],
+            mode="review",
+            variant={"id": "repeat", "revision": 1},
+        )
     rev = manifest["criteria"]["visibility"]["criterion"]["revision"]
-    for edition in ("cohort", "next"):
+    for edition in (() if published else ("cohort", "next")):
         db.execute(
             "INSERT INTO learning_editions VALUES(%s,%s,%s,'mobile-appsec',%s,'digest',%s,'{}',now())",
             (*scope, edition, edition, J(manifest)),
         )
+    edition_id = published[0] if published else "cohort"
     db.execute(
         "INSERT INTO accounts(app_id,tenant_id,subject_id,grants) SELECT %s,%s,'person'||i,'{learn}' FROM generate_series(1,20) i",
         scope,
@@ -56,9 +60,9 @@ def cohort(db, scope, teacher):
     db.execute(
         """
     INSERT INTO learning_enrollments(id,app_id,tenant_id,subject_id,edition_id,teacher,stage,state)
-    SELECT 'e'||i,%s,%s,'person'||i,'cohort',%s,'feedback','{}' FROM generate_series(1,20) i
+    SELECT 'e'||i,%s,%s,'person'||i,%s,%s,'feedback','{}' FROM generate_series(1,20) i
     """,
-        (*scope, teacher),
+        (*scope, edition_id, teacher),
     )
     for step_id, count, passed, days in (
         ("proposal", 20, 0, 10),
@@ -104,7 +108,11 @@ def cohort(db, scope, teacher):
     db.execute("""INSERT INTO learning_operations SELECT a.id,e.app_id,e.tenant_id,e.subject_id,a.id,a.id,'{}'
         FROM learning_attempts a JOIN learning_enrollments e ON e.id=a.enrollment""")
     db.execute(
-        """INSERT INTO learning_submissions SELECT id,id,1,id,'{}',created FROM learning_attempts WHERE mode<>'training'"""
+        """INSERT INTO learning_submissions
+        SELECT a.id,a.id,1,a.id,CASE WHEN a.id='homework3' THEN '{}'::jsonb
+        ELSE jsonb_build_object('teacher',e.teacher) END,a.created
+        FROM learning_attempts a JOIN learning_enrollments e ON e.id=a.enrollment
+        WHERE a.mode<>'training'"""
     )
     db.execute(
         """INSERT INTO learning_observations(id,submission,criterion,revision,observation)
@@ -117,6 +125,9 @@ def cohort(db, scope, teacher):
         'level',case when substr(a.enrollment,2)::int <= case a.step when 'homework' then 12
           when 'transfer' then 5 when 'repeat' then 6 else 0 end then 'complete' else 'incorrect' end),
         'current','initial' FROM learning_observations o JOIN learning_attempts a ON a.id=o.id""")
+    if published:
+        db.execute("""INSERT INTO learning_credits SELECT 'homework1',1,'e1','visibility',false""")
+        return rev
     db.execute("""INSERT INTO learning_enrollments(id,app_id,tenant_id,subject_id,edition_id,teacher,stage,state)
         SELECT 'prior',app_id,tenant_id,subject_id,'next',teacher,'complete','{}' FROM learning_enrollments WHERE id='e1'""")
     db.execute(
@@ -191,6 +202,11 @@ def test_live_decisions_and_revocations(monkeypatch):
             with pytest.raises(Failure):
                 effects.consent(
                     db, participant, "e2", "practice2", PLAN.placement, allowed=True
+                )
+            # An unsigned legacy submission cannot authorize a reviewer.
+            with pytest.raises(Failure), db.transaction():
+                assessment.revise(
+                    db, teacher, "e3", "homework3", "visibility", 1, "review"
                 )
             db.execute("""INSERT INTO decision_revisions(observation,revision,decision,status,reason)
                 SELECT observation,2,decision,'disputed','appeal' FROM decision_revisions WHERE observation='homework1'""")

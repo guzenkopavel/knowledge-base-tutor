@@ -3,7 +3,7 @@ import { ArrowRight, CheckCircle2, CircleDashed } from 'lucide-react'
 import { learning, LearningFailure, type LearningDTO } from '@persea/courses-contracts'
 
 type Course = LearningDTO['CourseProgress']
-type Props = { csrf: string; onRefresh: () => void; onOpen?: (id: string) => void }
+type Props = { csrf: string; onRefresh: () => void; onOpen?: (id: string) => void; masterySupported?: boolean }
 const capabilities = ['appsec.v1', 'motion.v1', 'text', 'graph', 'ruler', 'table', 'distance-graph']
 const date = (value: string) =>
   new Date(value).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' })
@@ -125,7 +125,7 @@ function Goals({ goals }: { goals: LearningDTO['GoalResult'][] }) {
   )
 }
 
-export default function LearningProgress({ csrf, onRefresh, onOpen }: Props) {
+export default function LearningProgress({ csrf, onRefresh, onOpen, masterySupported }: Props) {
   const [data, setData] = useState<LearningDTO['Progress']>()
   const [revision, reload] = useState(0)
   const [busy, setBusy] = useState(false)
@@ -156,7 +156,7 @@ export default function LearningProgress({ csrf, onRefresh, onOpen }: Props) {
           previousEnrollmentId: course.enrollmentId,
           editionId,
           teacherId: course.teacherId,
-          capabilities,
+          capabilities: [...capabilities, ...(masterySupported ? ['mastery.v1'] : [])],
         },
         { csrf, key, version: course.version },
       ).catch((error) => {

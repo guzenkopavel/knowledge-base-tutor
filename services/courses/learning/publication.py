@@ -153,7 +153,16 @@ def save_preview(db, actor, preview, version):
     return draft
 
 
-def publish(db, actor, preview, *, expected, fingerprint):
+def register_mastery_executor(db, actor, edition):
+    """Explicit publisher registration for a static DeepTutor edition."""
+    require(authorize(db, *actor.owner, actor.revision), "publish")
+    one(db, "SELECT id FROM learning_editions WHERE app_id=%s AND tenant_id=%s AND id=%s",
+        (*actor.scope, edition))
+    db.execute("""INSERT INTO learning_edition_executors(app_id,tenant_id,edition,executor)
+        VALUES(%s,%s,%s,'deeptutor') ON CONFLICT DO NOTHING""", (*actor.scope, edition))
+
+
+def publish(db, actor, preview, *, expected, fingerprint, content_digest=None, mastery_executor=False):
     from . import release
 
     release.require("publish")
@@ -172,8 +181,11 @@ def publish(db, actor, preview, *, expected, fingerprint):
         WHERE app_id=%s AND tenant_id=%s AND course=%s FOR UPDATE""",
         params,
     ).fetchone()
-    eid = digest([course, manifest["edition"], fingerprint])
+    effective = digest([fingerprint, content_digest]) if content_digest else fingerprint
+    eid = digest([course, manifest["edition"], effective])
     if current and current[0] == eid:
+        if mastery_executor:
+            register_mastery_executor(db, actor, eid)
         return eid
     check((current[1] if current else 0) == expected)
     created = db.execute(
@@ -184,7 +196,7 @@ def publish(db, actor, preview, *, expected, fingerprint):
             eid,
             course,
             manifest["edition"],
-            fingerprint,
+            effective,
             Jsonb(manifest),
             Jsonb(preview.plan),
         ),
@@ -201,6 +213,8 @@ def publish(db, actor, preview, *, expected, fingerprint):
         ON CONFLICT(app_id,tenant_id,course) DO UPDATE SET version=excluded.version,edition_id=excluded.edition_id""",
         (*params, eid, expected + 1),
     )
+    if mastery_executor:
+        register_mastery_executor(db, actor, eid)
     return eid
 
 
@@ -214,8 +228,13 @@ def edition(db, actor, eid):
               AND compiled IS NOT NULL AND (report->>'publishable')::boolean""",
             (*actor.owner, eid),
         )
-    return one(
+    result = one(
         db,
         "SELECT * FROM learning_editions WHERE app_id=%s AND tenant_id=%s AND id=%s",
         (*actor.scope, eid),
     )
+    from . import pilot_access
+
+    if not pilot_access.allowed(actor, result["manifest"]["course"]):
+        raise Failure()
+    return result

@@ -61,6 +61,18 @@ sources:
 
 [Распределение ответственности](../discovery/persea-deeptutor-first.md) · [Техническая сверка](evidence.md)
 
+### Привязка Mastery в Courses
+
+[Новый адаптер](../../services/courses/engine/deeptutor/mastery.py) создаёт тему через HTTP в отдельном хранилище поколения. Клиенту выдаются непрозрачные ID Courses. Сопоставление пути, беседы, вопроса и хода остаётся в закрытом журнале. При обычной реплике адаптер отправляет один `start_turn`. Ответ на карточку идёт в новом ходе с `mastery_answer`. Уточнение внутри открытого хода получает `submit_user_reply` с прежним `turn_id` и отдельным ключом команды.
+
+Курсор потока `turn_id + seq`, версия пути и курсор выдачи Courses независимы. События пути читаются с перекрытием ревизий и дедуплицируются по ID события. Два предпросмотра могут иметь одну ревизию. Квитанция команды хранится отдельно от журнала пути. После потери первого события адаптер ищет пользовательскую строку по `client_submission_id` в беседах данного пути. При отсутствии однозначного подтверждения исход остаётся неизвестным. Повторный вызов с тем же ключом читает квитанцию.
+
+Проверка синтетического Ф6 на закреплённой ревизии с локальной Ollama получила карточку и одну попытку после ответа. Свободный выбор инструмента остаётся вероятностным. [Команда и ограничения](../../services/courses/engine/deeptutor/README.md#адаптер-mastery-для-courses).
+
+Для подготовки карты [адаптер](../../services/courses/engine/deeptutor/mastery_authoring.py) вызывает нативный генератор черновика и инструмент сборки. Клиентские ссылки сверяются с результатом разбора и сохранённой картой. Проверяются предпосылки, опоры и визуальные требования. После потери квитанции сборка сверяется по событию пути. Потерянный ответ генератора остаётся неизвестным до получения сохранённой квитанции.
+
+В учебном процессе [шлюз](../../services/courses/engine/deeptutor/mastery_gateway.py) передаёт модели выбранные опоры и ограничивает бюджет. [Проверка исполнения](../../services/courses/engine/deeptutor/tool_gate.py) повторно проверяет полномочия перед инструментом. На macOS процесс ограничен системным профилем. Для исходных изображений требуется отдельный канал показа и подтверждения пикселей.
+
 ## Исходники и руководство
 
 [reference/turn-protocol.md](https://github.com/HKUDS/DeepTutor/blob/37d9d984/docs/pages/en/docs/developers/reference/turn-protocol.md) · [contracts/turn_protocol.py](https://github.com/HKUDS/DeepTutor/blob/37d9d984/deeptutor/api/contracts/turn_protocol.py) · [app/facade.py](https://github.com/HKUDS/DeepTutor/blob/37d9d984/deeptutor/app/facade.py) · [session/turn_runtime.py](https://github.com/HKUDS/DeepTutor/blob/37d9d984/deeptutor/services/session/turn_runtime.py) · [guides/sdk.md](https://github.com/HKUDS/DeepTutor/blob/37d9d984/docs/pages/en/docs/developers/guides/sdk.md) · [deeptutor_cli/main.py](https://github.com/HKUDS/DeepTutor/blob/37d9d984/deeptutor_cli/main.py)

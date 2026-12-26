@@ -6,12 +6,14 @@ type Props = {
   course: string
   teacher: string
   csrf: string
+  masterySupported: boolean
   onOpen: (id: string) => void
   onClose: () => void
 }
 type Origin = LearningDTO['Preview']['origin']
 type Route = { id: string; draft: LearningDTO['DraftReport'] }
 const capabilities = ['appsec.v1', 'motion.v1', 'text', 'graph', 'ruler', 'table', 'distance-graph']
+const materialStatus = { ready: 'Готово', incomplete: 'Не завершено', failed: 'Ошибка', pending: 'В работе' }
 const defaults: Record<string, string> = {
   'physics-intro': 'Научиться находить остановку и полный путь по линейке',
   'physics-9': 'Объяснить движение и возвращение по графику координаты',
@@ -41,6 +43,7 @@ export default function LearningPreview({
   course,
   teacher,
   csrf,
+  masterySupported,
   onOpen,
   onClose,
   author = false,
@@ -53,6 +56,18 @@ export default function LearningPreview({
   const [route, show] = useState<Route>()
   const [busy, setBusy] = useState(false)
   const [notice, tell] = useState('')
+  const [retryKeys, setRetryKeys] = useState<Record<string, string>>({})
+  useEffect(() => {
+    const id = new URLSearchParams(location.search).get('preview')
+    if (!id) return
+    let active = true
+    void learning('draftReport', { id }).then(draft => {
+      if (active) show({ id, draft })
+    }).catch(() => {
+      if (active) tell('Не удалось восстановить предпросмотр. Проверьте доступ и обновите страницу.')
+    })
+    return () => { active = false }
+  }, [course])
   useEffect(() => {
     const box = dialog.current
     box?.showModal()
@@ -75,11 +90,55 @@ export default function LearningPreview({
   const target = catalog?.courses.find((c) => c.description === course)
   const source = progress?.courses.find((c) => c.enrollmentId === previous)
   const matches = source?.comparisons.find((c) => c.editionId === target?.id)
+  const routeId = route?.id
+  const preparing = route?.draft.readiness?.blocks.some(b => b.status === 'pending') ?? false
+  useEffect(() => {
+    if (!routeId || !preparing) return
+    let active = true
+    const timer = setInterval(() => {
+      void learning('draftReport', { id: routeId }).then(draft => {
+        if (active) show(old => old?.id === routeId ? { id: routeId, draft } : old)
+      }).catch(() => {
+        if (active) tell('Не удалось обновить готовность материалов. Проверьте статус вручную.')
+      })
+    }, 3000)
+    return () => { active = false; clearInterval(timer) }
+  }, [routeId, preparing])
+  async function refreshDraft() {
+    if (!routeId) return
+    const draft = await learning('draftReport', { id: routeId })
+    show(old => old?.id === routeId ? { id: routeId, draft } : old)
+  }
+  async function retryBlock(blockId: string) {
+    if (!route || busy) return
+    const key = retryKeys[blockId] || crypto.randomUUID()
+    setRetryKeys(old => ({ ...old, [blockId]: key }))
+    setBusy(true)
+    tell('')
+    const clear = () => setRetryKeys(old => {
+      const next = { ...old }
+      delete next[blockId]
+      return next
+    })
+    try {
+      if (retryKeys[blockId]) await learning('operation', { key })
+      else await learning('retryDraft', { id: route.id }, { blockId },
+        { key, csrf, version: route.draft.version })
+      clear()
+      await refreshDraft()
+    } catch (error) {
+      if (!retryKeys[blockId] && error instanceof LearningFailure && error.status > 0 && error.code !== 'unknown') clear()
+      tell('Проверьте статус запроса. Повторная подготовка не запущена автоматически.')
+    } finally {
+      setBusy(false)
+    }
+  }
   async function preview(form: FormData) {
     if (!target) return
     tell('')
     setBusy(true)
     show(undefined)
+    setRetryKeys({})
     try {
       const origin: Origin =
         kind === 'template'
@@ -110,6 +169,10 @@ export default function LearningPreview({
       if (!receipt.resourceId || receipt.state !== 'confirmed') throw new Error()
       const id = receipt.resourceId
       show({ id, draft: await learning('draftReport', { id }) })
+      const url = new URL(location.href)
+      url.searchParams.set('course', course)
+      url.searchParams.set('preview', id)
+      history.replaceState(null, '', url)
     } catch {
       tell('Сверьте исходные данные и доступ к материалам. Предпросмотр пока недоступен.')
     } finally {
@@ -158,7 +221,7 @@ export default function LearningPreview({
         {
           editionId: route.id,
           teacherId: teacher,
-          capabilities,
+          capabilities: [...capabilities, ...(masterySupported ? ['mastery.v1'] : [])],
           previousEnrollmentId: source?.enrollmentId ?? null,
         },
         csrf,
@@ -193,7 +256,12 @@ export default function LearningPreview({
       <h2 id="preview-title">Собрать маршрут</h2>
       <p>{target?.title}</p>
       <form
-        onChange={() => show(undefined)}
+        onChange={() => {
+          show(undefined)
+          const url = new URL(location.href)
+          url.searchParams.delete('preview')
+          history.replaceState(null, '', url)
+        }}
         onSubmit={(event) => {
           event.preventDefault()
           void preview(new FormData(event.currentTarget))
@@ -302,6 +370,20 @@ export default function LearningPreview({
       {route && (
         <section>
           <h3>{route.draft.title}</h3>
+          {route.draft.readiness && <section aria-label="Готовность материалов">
+            <h4>Готовность материалов</h4>
+            <ul>{route.draft.readiness.blocks.map(b => <li key={b.id} data-block-id={b.id}>
+              <strong>{b.title}</strong> · {materialStatus[b.status]} · {b.required ? 'Обязательно' : 'Дополнительно'}
+              {b.reason && <p>{b.reason}</p>}
+              {(b.retryable || retryKeys[b.id]) && <button type="button" disabled={busy}
+                onClick={() => void retryBlock(b.id)}>
+                {retryKeys[b.id] ? 'Проверить запрос' : 'Повторить этот блок'}
+              </button>}
+            </li>)}</ul>
+            <button type="button" disabled={busy} onClick={() => {
+              void refreshDraft().catch(() => tell('Не удалось обновить готовность материалов.'))
+            }}>Обновить готовность</button>
+          </section>}
           {matches && (
             <>
               <b>Что меняется</b>

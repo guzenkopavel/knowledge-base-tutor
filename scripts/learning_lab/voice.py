@@ -7,7 +7,7 @@ import json
 import os
 from pathlib import Path
 
-from .database import ROOT
+from .database import lab_instance, lab_root
 
 
 def configure(env, port=19562):
@@ -26,13 +26,14 @@ def configure(env, port=19562):
 
 
 def run(instance, origin, port):
-    home = (ROOT / instance).resolve()
-    if home.parent != ROOT.resolve():
+    root = lab_root()
+    home = (root / lab_instance(instance, os.environ)).resolve()
+    if home.parent != root.resolve():
         raise ValueError("Expected a learning lab instance")
     data = json.loads((home / "private.json").read_text())
     env = configure({"COURSES_SERVER_A": data["a"]}, port)
     del env["COURSES_SERVER_A"]
-    for k in ["HOME", "PATH", "TMPDIR", "LANG"]:
+    for k in ["HOME", "PATH", "TMPDIR", "LANG", "COURSE_VOICE_TIMINGS"]:
         if k in os.environ:
             env[k] = os.environ[k]
     env.update(

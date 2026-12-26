@@ -369,7 +369,42 @@ JOURNEY = Requirement(
 INTRO_JOURNEY = replace(
     INTRO, ref=Ref("physics-intro", 2), goals=(*INTRO.goals, ("journey", JOURNEY))
 )
-PROFILES = (INTRO, INTRO_JOURNEY, NINTH, KS3, YEAR6, APPSEC, APPSEC_COMBINED)
+# Separate synthetic programmes for consent-based changes. Existing revisions
+# keep their original obligations and criteria.
+FLEX_NINTH = replace(
+    NINTH, ref=Ref("physics-9-flex"),
+    kind="introductory",
+    title="Физика · гибкий маршрут",
+    goals=tuple((k, r) for k, r in NINTH.goals if k in {"measure", "average"}),
+)
+FLEX_NINTH_GRAPH = replace(
+    FLEX_NINTH, ref=Ref("physics-9-flex", 2),
+    goals=(("read", READ), *FLEX_NINTH.goals),
+)
+FLEX_APPSEC = replace(APPSEC, ref=Ref("mobile-appsec-flex"), title="Mobile AppSec · гибкий маршрут")
+NOTIFICATION = Requirement(
+    Ref("notification-privacy"), "Проверить видимость уведомления",
+    "visibility", "проверить",
+    (Criterion(Ref("notification-visibility"), "Проверить заголовок и текст уведомления при смене сотрудника."),),
+    evidence="single-work", source=Ref("brief"),
+)
+FLEX_APPSEC_NOTIFICATION = replace(
+    FLEX_APPSEC, ref=Ref("mobile-appsec-flex", 2),
+    goals=tuple((k, NOTIFICATION if k == "privacy" else r) for k, r in FLEX_APPSEC.goals),
+)
+FLEX_INTRO = replace(INTRO_JOURNEY, ref=Ref("physics-intro-flex"),
+                     title="Вводная физика для 6-го класса · гибкий маршрут")
+FLEX_INTRO_GRAPH = replace(
+    FLEX_INTRO, ref=Ref("physics-intro-flex", 2),
+    goals=(*FLEX_INTRO.goals, ("read", Requirement(
+        Ref("intro-graph-reading"), "Прочитать остановку по графику координаты",
+        "rest", "интерпретировать",
+        (Criterion(Ref("graph-stop"), "Указать начало и конец остановки по графику координаты."),),
+        prerequisites=("observe",),
+    ))),
+)
+PROFILES = (INTRO, INTRO_JOURNEY, FLEX_INTRO, FLEX_INTRO_GRAPH, NINTH, KS3, YEAR6, APPSEC, APPSEC_COMBINED,
+            FLEX_NINTH, FLEX_NINTH_GRAPH, FLEX_APPSEC, FLEX_APPSEC_NOTIFICATION)
 
 
 @dataclass(frozen=True)

@@ -2,6 +2,7 @@
 
 import os
 import re
+from contextlib import asynccontextmanager
 
 import psycopg
 from fastapi import FastAPI, Request
@@ -100,8 +101,19 @@ def _route(operation, method):
     return handle
 
 
+@asynccontextmanager
+async def lifespan(app):
+    try:
+        yield
+    finally:
+        if os.getenv("LEARNING_LAB_POOL") == "1" and os.getenv("KNOWLEDGE_LIBRARY_DSN"):
+            from services.common.pilot_pool import close_pool
+
+            await run_in_threadpool(close_pool, os.environ["KNOWLEDGE_LIBRARY_DSN"])
+
+
 def create_app():
-    app = FastAPI(docs_url=None, redoc_url=None, redirect_slashes=False)
+    app = FastAPI(docs_url=None, redoc_url=None, redirect_slashes=False, lifespan=lifespan)
     app.openapi = lambda: wire.API
 
     @app.exception_handler(Failure)

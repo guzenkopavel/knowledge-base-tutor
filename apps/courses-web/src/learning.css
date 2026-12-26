@@ -22,6 +22,7 @@
 .lc select,.lc textarea,.lc input:not([type=checkbox],[type=radio],[type=range]){padding:10px;border:1px solid #bfc7d7;background:white;border-radius:10px;max-width:100%;font:inherit;color:inherit}
 .lc textarea,.lc input[type=range]{width:100%;display:block;margin:9px 0;font-weight:400}
 .lc-field{display:block;font-weight:600;margin:20px 0}
+.lc-speech-fragment{display:block;text-align:left;white-space:normal;margin:.4rem 0;max-width:100%}
 .lc .lc-outline{border:1px solid #cbc9f0;color:var(--blue)}
 .lc-prompt,.lc-feedback,.lc-alert,.lc-motion{padding:16px;background:#f1f3fa;white-space:pre-wrap;border-radius:12px;margin:15px 0}
 .lc-prompt{font-size:17px}
@@ -32,4 +33,25 @@
 .lc-busy{position:fixed;top:16px;left:50%;transform:translateX(-50%);padding:10px 20px;background:#25213f;color:white;border-radius:18px;z-index:10}
 .lc details{margin:16px 0}
 .lc summary{cursor:pointer}
+.lc-tutor-text{font-weight:400;white-space:pre-wrap;line-height:1.5}
+.lc-tutor-text > div + div{margin-top:.65em}
+.lc-tutor-text ul{padding-left:1.5em}
+.lc-fraction{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.15;margin:0 .2em}
+.lc-fraction > span:first-child{border-bottom:1px solid currentColor;padding:0 .2em .1em}
 @media(max-width:790px){.lc-grid,.lc-columns{grid-template-columns:1fr}.lc main{padding:20px 0}.lc article{padding:15px}.lc .lc-row{gap:4px}}
+.lc-dates {
+  display: grid;
+  gap: .5rem;
+  margin-block: .75rem;
+}
+.lc-dates > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+}
+.lc-dates dt {
+  font-weight: 600;
+}
+.lc-dates dd {
+  margin: 0;
+}

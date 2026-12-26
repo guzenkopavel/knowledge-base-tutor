@@ -21,6 +21,39 @@ UNITS = {
     "секунд": "s",
 }
 
+# Reviewed answer form definitions. The unit is part of the issued field,
+# never supplied by the client as answer metadata. Other forms require the
+# learner to write the unit. Existing attempts retain their original form.
+FORM_UNITS = {
+    ("physics-9-new-F4-1-dt2-dt4", "F1-graph", 1): {"mean-speed": "м/с"},
+}
+
+
+def form_units(edition, variant, revision):
+    return dict(FORM_UNITS.get((edition, variant, revision), {}))
+
+
+def issued_units(context, variant, revision, subject, edition=None):
+    form = context.get("answerForm")
+    if not form:
+        return {}
+    if (subject != "motion.v1" or form.get("revision") != 1
+            or (edition is not None and form.get("edition") != edition)
+            or form.get("units") != form_units(form.get("edition"), variant, revision)):
+        raise ValueError("invalid issued answer form")
+    return form["units"]
+
+
+def field_value(text, unit):
+    """Apply a unit printed on an issued field only to a unitless number."""
+    if not unit or not text.strip():
+        return text
+    try:
+        _value, entered_unit = parse(text)
+    except (ValueError, ZeroDivisionError):
+        return text
+    return text + " " + unit if not entered_unit else text
+
 
 def clean(text):
     return text.lower().strip().replace("−", "-").replace("–", "—").rstrip(".")
@@ -92,6 +125,12 @@ def interval(text):
     return parse(match[1])[0], parse(match[2])[0], bool(match[3])
 
 
+MISSING_UNIT_REASONS = frozenset({
+    "Границы верны. Назови единицу времени.",
+    "Число верно. Проверь единицу величины.",
+})
+
+
 def score(key, text, expected, precision):
     if not text.strip():
         return "unobserved", "Ответа по этому критерию пока нет."
@@ -120,8 +159,41 @@ def score(key, text, expected, precision):
                 "complete",
                 "Объяснена связь изменения координаты с длительностью участка.",
             )
+        if (len(words) <= 600
+                and re.search(r"горизонтальн\w*\s+оси\s+[^.!?]{0,35}врем", words)
+                and re.search(r"вертикальн\w*\s+(?:оси\s+)?[^.!?]{0,35}координат", words)
+                and re.search(r"наклон\w*", words)
+                and not re.search(r"\b(?:не|нет|нельзя|вместо)\b", words)):
+            return ("partial", ("Оси и наклоны названы. Уточни, как из изменения "
+                    "координаты и длительности участка получаешь наклон."))
         raise ValueError
     if key == "velocity":
+        if ":" in text:
+            entries = [s.strip() for s in text.split(";")]
+            times = expected["_times"]
+            if len(entries) != len(target):
+                return "partial", "Укажи интервал времени и проекцию для каждого участка."
+            details = []
+            count = 0
+            for index, entry in enumerate(entries):
+                match = re.fullmatch(r"(.+?):\s*(.+)", entry)
+                if not match:
+                    raise ValueError
+                start, end, time_unit = interval(match[1])
+                value, unit = parse(match[2])
+                same_interval = (start, end) == (times[index], times[index + 1])
+                same_value = number(value, target[index], precision)
+                if not same_interval:
+                    note = "проверь границы интервала"
+                elif not time_unit or unit != "m/s":
+                    note = "проверь единицы времени и скорости"
+                elif not same_value:
+                    note = "проверь знак и наклон"
+                else:
+                    note = "верно"
+                    count += 1
+                details.append(f"{index + 1} — {note}")
+            return ("complete" if count == len(target) else "partial" if count else "incorrect"), ", ".join(details)
         values = [parse(s) for s in re.split(r";|,\s+", text)]
         if len(values) != len(target):
             return (
@@ -180,26 +252,25 @@ def evaluate(command: Command, points: dict, *, precision=2, confirmed=True) -> 
             or not 0 <= precision <= 6
         ):
             raise ValueError
-        expected = model(points)
-        for criterion in command.attempt.criteria:
-            key = criterion.criterionId
-            text = command.work.get(key, "")
-            level, reason = score(key, text, expected, precision)
-            observations.append(
-                Observation(
-                    **criterion.model_dump(),
-                    part=key,
-                    level=level,
-                    reason=reason,
-                    uncertain=False,
-                )
-            )
+        expected = {**model(points), "_times": [Fraction(str(t)) for t in points["t"]]}
     except (ValueError, TypeError, KeyError, ZeroDivisionError, OverflowError):
         state = "requires_review"
         reason = "Нужно уточнить условие или запись ответа перед оценкой."
     else:
         state = "confirmed"
         reason = "Проверка по участкам движения."
+        for criterion in command.attempt.criteria:
+            key = criterion.criterionId
+            try:
+                level, note = score(key, command.work.get(key, ""), expected, precision)
+                uncertain = False
+            except (ValueError, TypeError, KeyError, ZeroDivisionError, OverflowError):
+                level, note, uncertain = "unobserved", "Нужно уточнить запись этой части.", True
+                state = "requires_review"
+            observations.append(
+                Observation(**criterion.model_dump(), part=key, level=level,
+                            reason=note, uncertain=uncertain)
+            )
     return Result(
         **{k: getattr(command, k) for k in Binding.model_fields},
         schemaVersion="2",

@@ -19,7 +19,10 @@ export function courseChannel(origin:string,secret:string):Ingress & LiveIngress
     // No automatic retries. Queue dependent events behind the same lease
     // read, without extending the lifetime of any actual authorization.
     const write=kind==='playback'||kind==='interrupted'||kind==='start';
-    const deadline=AbortSignal.timeout(kind==='final'?30000:(write||kind==='lease')?15000:5000);
+    // Speak performs a fresh permission check, including the Library. Keep
+    // the request bounded while allowing the same time as a lease check.
+    // Every packet still requires its own authorization.
+    const deadline=AbortSignal.timeout(kind==='final'?30000:(write||kind==='lease'||(v2&&(kind==='speak'||kind==='open')))?15000:5000);
     let outcome='transport';
     try{
       const res=await fetch(origin+(v2?'/internal/course-v2/turn-events':'/internal/course-v1/turn-events'),{

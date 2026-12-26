@@ -92,7 +92,7 @@ def result(cmd):
     )
 
 
-def test_two_phase(start):
+def test_two_phase(start, monkeypatch):
     actor, teacher, eid, aid = start
     with connect() as db:
         work.mutate(db, actor, eid, 0, uid(), "save", draft(aid))
@@ -133,6 +133,10 @@ def test_two_phase(start):
     assert a == b and a["state"] == "queued"
     with pytest.raises(Failure, match="version_conflict"):
         submit(uid())
+    monkeypatch.setenv("COURSES_LEARNING_READONLY", "1")
+    with connect() as db:
+        assert assessment.claim(db) is None  # A queued operation cannot be dispatched.
+    monkeypatch.delenv("COURSES_LEARNING_READONLY")
     with connect() as db:
         initial = assessment.claim(db)
         assert initial.command.submissionId == a["resourceId"]
@@ -141,9 +145,15 @@ def test_two_phase(start):
         db.execute(
             "UPDATE outbox_v2 SET expires=now() WHERE operation=%s", (a["operationId"],)
         )
+    monkeypatch.setenv("COURSES_LEARNING_READONLY", "1")
     with connect() as db:
         retry = assessment.claim(db)
         assert retry.reconcile and retry.token != initial.token
+        db.execute("UPDATE outbox_v2 SET status='unknown',expires=now() WHERE operation=%s",
+                   (a["operationId"],))
+    with connect() as db:
+        retry = assessment.claim(db)
+        assert retry.reconcile  # Unknown may be reconciled without a second dispatch.
     with pytest.raises(Failure), connect() as db:
         assessment.mark_sent(db, retry)
     with pytest.raises(Failure), connect() as db:
@@ -151,6 +161,7 @@ def test_two_phase(start):
     with connect() as db:
         final = assessment.finish(db, retry, result(retry.command))
     assert submit(key) == final and final["state"] == "confirmed"
+    monkeypatch.delenv("COURSES_LEARNING_READONLY")
     with connect() as db:
         work.mutate(db, actor, eid, 5, uid(), "save", draft(aid, 2))
         assert (

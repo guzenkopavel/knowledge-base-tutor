@@ -11,6 +11,7 @@ from scripts.learning_lab.programs import (
     authoring_inputs,
     cases,
     families,
+    mastery_programs,
     materials,
     programs,
     supports,
@@ -21,11 +22,43 @@ from services.courses.learning.contracts import Preview
 from services.courses.learning.curriculum import compare_profiles, validate_bindings
 from services.courses.learning.methods import compile_methods, transition
 from services.courses.learning.port import Command
+from services.courses.storage import digest
 from services.knowledge_library import fragments, wire
 
 
 class Local:
     review = staticmethod(supports)
+
+
+def test_legacy_library_revisions_unchanged():
+    legacy = [d for d in materials() if not d["objectId"].startswith(("study-", "dt3-"))]
+    assert digest(legacy) == "124cdd62c84f2ae18dc3f176d8abf201a9d4550c6d5de19f1a760c51882d21fa"
+
+
+@pytest.mark.parametrize("seen", [set(), {"F1", "F2"}])
+def test_mastery_editions_have_licensed_teaching_for_each_goal(seen):
+    docs = {d["objectId"]: d for d in materials()}
+    for manifest in mastery_programs(seen=seen).values():
+        assert prepare(manifest, seen).ready
+        for goal in manifest["goals"]:
+            candidates = [p for p in manifest["placements"].values()
+                          if p["goal"] == goal and p["purpose"] == "teach"
+                          and p["format"] == "text" and not p["assists"]
+                          and p["resource"]["objectId"].startswith("study-")]
+            assert len(candidates) == 1
+            doc = docs[candidates[0]["resource"]["objectId"]]
+            assert {"model", "teach", "review"} <= set(doc["rights"])
+            assert all("model" in docs[d["objectId"]]["rights"] for d in doc["dependencies"])
+        for step in manifest["steps"].values():
+            if step["method"]["id"] == "M6":
+                assert all(manifest["placements"][p]["purpose"] == "assess" for p in step["placements"])
+
+
+def test_known_intro_probe_is_replaced_only_in_new_edition():
+    assert not prepare(programs()["physics-intro"], seen={"F2"}).ready
+    updated = mastery_programs(seen={"F2"})["physics-intro"]
+    assert updated["steps"]["probe"]["variant"]["id"] == "F4-ruler"
+    assert prepare(updated, seen={"F2"}).ready
 
 
 def prepare(manifest, seen=()):

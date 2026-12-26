@@ -53,6 +53,46 @@ def lab_actors():
     actors = _actors()
     for key in ("qa-mobile", "qa-motion", "qa-new"):
         actors[key] = actors["learner"] | {"subject_id": _id(key), "name": key}
+    for key, name in (("pilot-f6", "Алина"), ("pilot-f6-recheck", "Даниил"),
+                      ("pilot-f9", "Никита"), ("pilot-appsec", "Ева"),
+                      ("pilot-intent-request", "Проверка цели"),
+                      ("pilot-intent-template", "Проверка программы"),
+                      ("pilot-intent-import", "Проверка источника"),
+                      ("pilot-intent-change", "Проверка школьной программы"),
+                      ("pilot-intent-flex-request", "Проверка гибкой физики"),
+                      ("pilot-intent-flex-template", "Проверка гибкого AppSec"),
+                      ("pilot-intent-f6-manual", "Проверка Ф6 вручную"),
+                      ("pilot-intent-voice", "Проверка голосового замысла"),
+                      ("pilot-intent-voice-t022", "Проверка голосового маршрута А-17"),
+                      ("pilot-tools-f6", "Проверка инструментов Ф6"),
+                      ("pilot-tools-f6-web", "Проверка показа Ф6"),
+                      ("pilot-tools-f6-assess", "Проверка самостоятельной Ф6"),
+                      ("pilot-tools-f6-compose", "Проверка композиции Ф6"),
+                      ("pilot-dt5-f6", "Проверка разбора Ф6"),
+                      ("pilot-dt5-f6-next", "Повторная проверка разбора Ф6"),
+                      ("pilot-dt5-f6-assessment", "Самостоятельная проверка разбора Ф6"),
+                      ("pilot-dt5-f6-diagnostic", "Проверка диагностики Ф6"),
+                      ("pilot-dt5-f6-diagnostic-next", "Повторная диагностика Ф6"),
+                      ("pilot-dt5-f6-card", "Проверка карточки Ф6"),
+                      ("pilot-transfer-f6", "Проверка переноса Ф6"),
+                      ("pilot-f6-f1", "Проверка самостоятельной F1"),
+                      ("pilot-f9-import-check", "Проверка импорта Ф9"),
+                      ("pilot-f6-f1-recheck", "Повторная проверка самостоятельной F1"),
+                      ("pilot-f6-f1-ac02", "Проверка ответа и диктовки F1"),
+                      ("pilot-f6-f1-ac03", "Проверка средней скорости F1"),
+                      ("pilot-f9-ac03", "Проверка самостоятельной работы Ф9"),
+                      ("pilot-f9-ac03-recheck", "Проверка средней скорости Ф9"),
+                      ("pilot-manual-f6", "Ручной урок Ф6"),
+                      ("pilot-manual-f6-transfer", "Ручной перенос Ф6"),
+                      ("pilot-a17-privacy-check", "Проверка защиты превью А-17"),
+                      ("pilot-manual-f9", "Ручной урок Ф9"),
+                      ("pilot-manual-appsec", "Ручной урок А-17"),
+                      ("pilot-tools-f9", "Проверка инструментов Ф9"),
+                      ("pilot-tools-appsec", "Проверка инструментов AppSec"),
+                      ("pilot-channel", "Проверка смены канала")):
+        actors[key] = actors["learner"] | {"subject_id": _id(key), "name": name}
+    # Only this dedicated synthetic owner may operate executor transfers.
+    actors["pilot-transfer-f6"]["extra_grants"] = ["transfer"]
     actors["author"] = actors["learner"] | {
         "subject_id": "author",
         "name": "Редактор",

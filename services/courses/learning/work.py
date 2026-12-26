@@ -24,7 +24,7 @@ def owner(db, actor, eid, *, write=True):
     return one(
         db,
         """SELECT * FROM learning_enrollments
-        WHERE app_id=%s AND tenant_id=%s AND subject_id=%s AND id=%s"""
+        WHERE app_id=%s AND tenant_id=%s AND subject_id=%s AND id=%s AND activated"""
         + (" FOR UPDATE" if write else ""),
         (*actor.owner, eid),
     )
@@ -92,7 +92,7 @@ def begin(
             subject,
             evaluation_ref,
             Jsonb(criteria),
-            Jsonb(context),
+            Jsonb({**context, "editionId": enrollment["edition_id"]}),
         ),
     )
     return attempt
@@ -116,6 +116,28 @@ def assist(db, attempt, criteria, source):
         "UPDATE learning_attempts SET assistance=%s WHERE id=%s",
         (Jsonb(attempt["assistance"]), attempt["id"]),
     )
+
+
+def uncertain_assist(db, attempt, criteria):
+    """Unclassified delivered material cannot establish independent work."""
+    context = dict(attempt["context"])
+    context["uncertainAssistance"] = sorted(set(context.get("uncertainAssistance", [])) | set(criteria))
+    db.execute("UPDATE learning_attempts SET context=%s WHERE id=%s", (Jsonb(context), attempt["id"]))
+    attempt["context"] = context
+
+
+def assistance_source(db, attempt, source):
+    """Retain delivery provenance without treating it as a criterion verdict."""
+    context = dict(attempt["context"])
+    sources = list(context.get("assistanceSources", []))
+    if source in sources:
+        return
+    if len(sources) >= 256:
+        return
+    sources.append(source)
+    context["assistanceSources"] = sources
+    db.execute("UPDATE learning_attempts SET context=%s WHERE id=%s", (Jsonb(context), attempt["id"]))
+    attempt["context"] = context
 
 
 def selection(db, actor, eid, attempt_id, part, attachment_ids):
@@ -299,6 +321,8 @@ def lookup(db, actor, key):
 
 def mutate(db, actor, eid, version, key, kind, data):
     enrollment = owner(db, actor, eid)
+    if enrollment["executor"] == "deeptutor":
+        raise Failure(409, "capability_missing")
     fingerprint = digest([eid, version, kind, data])
     db.execute(
         "SELECT pg_advisory_xact_lock(hashtextextended(%s,2))",

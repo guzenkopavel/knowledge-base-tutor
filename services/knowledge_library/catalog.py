@@ -2,6 +2,7 @@
 
 import base64
 import json
+from contextvars import ContextVar
 from hashlib import sha256
 
 from psycopg.types.json import Jsonb
@@ -9,6 +10,41 @@ from psycopg.types.json import Jsonb
 from . import assets, fragments
 from .access import access, identity, missing
 from .auth import Failure
+
+_locked_revisions = ContextVar("library_locked_revisions", default=None)
+_locked_access = ContextVar("library_locked_access", default=None)
+
+
+def _access(db, actor, cid, purpose, ref):
+    # access() holds a shared collection lock. Grant changes take an exclusive
+    # lock on that collection, so this result remains valid until commit.
+    rows = _locked_access.get()
+    key = (id(db), actor.app, actor.tenant, actor.subject, actor.principal,
+           actor.permissions, cid, purpose, ref["objectId"], ref["revision"])
+    if rows is not None and key in rows:
+        rights, policy = rows[key]
+        return set(rights), policy
+    rights, policy = access(db, actor, cid, purpose, ref)
+    if rows is not None:
+        rows[key] = frozenset(rights), policy
+    return rights, policy
+
+
+def _revision(db, cid, oid, rev):
+    # The document is immutable and the license is locked until this request's
+    # transaction ends. Cache only that row, never an authorization decision.
+    rows = _locked_revisions.get()
+    key = (id(db), cid, oid, rev)
+    if rows is not None and key in rows:
+        return rows[key]
+    row = db.execute(
+        """SELECT r.document,l.rights FROM revisions r JOIN licenses l USING(collection,object_id,revision)
+        WHERE (collection,object_id,revision)=(%s,%s,%s) FOR SHARE OF l""",
+        (cid, oid, rev),
+    ).fetchone()
+    if row and rows is not None:
+        rows[key] = row
+    return row
 
 
 def reference(doc):
@@ -20,16 +56,12 @@ def authorized(db, actor, ref, purpose, seen=frozenset()):
     if purpose == "review":
         if "knowledge.review" not in actor.permissions:
             missing()
-        access(db, actor, cid, "review", ref)
+        _access(db, actor, cid, "review", ref)
         purpose = "discover"
-    rights, policy = access(db, actor, cid, purpose, ref)
+    rights, policy = _access(db, actor, cid, purpose, ref)
     if (cid, oid, rev) in seen or len(seen) > 64:
         missing()
-    row = db.execute(
-        """SELECT r.document,l.rights FROM revisions r JOIN licenses l USING(collection,object_id,revision)
-        WHERE (collection,object_id,revision)=(%s,%s,%s) FOR SHARE OF l""",
-        (cid, oid, rev),
-    ).fetchone()
+    row = _revision(db, cid, oid, rev)
     if not row:
         missing()
     doc, license_rights = row
@@ -211,6 +243,23 @@ def inspect_ref(db, actor, ref, request):
 
 
 def resolve(db, actor, body):
+    # A graph can revisit the same immutable revision many times. Retain its
+    # locked row and collection-locked grants only while building this response.
+    # Graph and publication decisions still run at each use. New requests
+    # authenticate and acquire fresh locks independently.
+    # In autocommit mode FOR SHARE ends with each statement. Do not reuse
+    # anything unless the connection holds the locks for the whole response.
+    cache = not db.autocommit
+    token = _locked_revisions.set({} if cache else None)
+    access_token = _locked_access.set({} if cache else None)
+    try:
+        return _resolve(db, actor, body)
+    finally:
+        _locked_access.reset(access_token)
+        _locked_revisions.reset(token)
+
+
+def _resolve(db, actor, body):
     entries = []
     for index, ref in enumerate(body["refs"]):
         try:

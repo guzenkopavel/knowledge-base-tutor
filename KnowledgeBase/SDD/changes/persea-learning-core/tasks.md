@@ -1,6 +1,6 @@
 # Persea Learning Core — план реализации
 
-Status: paused
+Status: active
 Spec: spec.md
 Design: design.md
 Execution profile: adaptive
@@ -8,9 +8,9 @@ Execution scope: change
 Evidence profile: strict
 Knowledge update: `KnowledgeBase/architecture/persea-courses.md`, `KnowledgeBase/architecture/service-contracts.md`, `KnowledgeBase/product/persea-learning-core.md`, `KnowledgeBase/product/persea-learning-domain.md`, `KnowledgeBase/product/persea-knowledge-graph.md`, `KnowledgeBase/product/persea-knowledge-card.md`, `KnowledgeBase/product/persea-knowledge-composition.md`, `KnowledgeBase/product/persea-material-effectiveness.md`, `KnowledgeBase/product/persea-teaching-methods.md`, `KnowledgeBase/deeptutor/dialogue.md`, `KnowledgeBase/deeptutor/media.md`, `KnowledgeBase/product/persea-learning-tools.md`, `KnowledgeBase/deeptutor/books.md`, `KnowledgeBase/deeptutor/evidence.md`, `KnowledgeBase/deeptutor/mastery.md`, `KnowledgeBase/deeptutor/planning.md`, `KnowledgeBase/index.md` — T-002 контракты, T-004 граф и карточка, T-008 программы, T-009 методики, T-010 и T-014A компоновка, T-019 эффективность, T-DT3A библиотека и сборка из готовых частей, T-DT3B генерация, проверка и выпуск интерактивных сборок, T-DT4A инструменты занятия и наблюдения на границе DeepTutor, T-DT5A выявление пробелов и оценка результатов, T-DT5B пересмотр программы и проверка выпуска, T-PILOT первая версия, T-023 совместимость и навигация по полной поставке.
 
-**Реализация на паузе по решению владельца.** Пересмотр по [SRC-18–38](spec.md) и [новой границе DeepTutor](design.md). Создание курса и интерфейс отражены в T-DT2–DT5 и трёх сквозных проверках. T-DT3A отвечает за библиотеку, T-DT3B за генерацию и выпуск, T-DT4A за управление, T-DT5A за развитие библиотеки по итогам занятий, T-DT5B за предложения новых редакций программы. До остановки в рабочем дереве 22 задачи имели отметку done. Их Completion сохранены как свидетельства прежней сборки, часть которой ещё вне Git. У T-017A, T-019B и T-020 был статус active без итоговой приёмки. Рабочие изменения оставить на месте, при возобновлении проверить фактическое состояние этих трёх задач. Исполнение возобновляется только по отдельному поручению.
+**Возобновлена только первая версия.** По поручению владельца выполняем зависимости T-PILOT и саму T-PILOT на ветке `codex/persea-learning-core` от `27358aa`. Astra ведёт план, ревью и приёмку. Luna выполняет реализацию, тесты и исправления. После пилота вернуть план на паузу. На T-DT3B, T-DT5A, T-DT5B, T-023, T-FINAL и T-ARCHIVE это поручение не распространяется. Все 22 прежних Completion относятся к исходной сборке. Незаконченные T-017A, T-019B и T-020 проверяем с учётом [новой границы DeepTutor](design.md#ревизия-учебного-цикла).
 
-**С чего продолжать.** Первой проверить T-DT1 на текущем дереве. При переносе задачи в другую рабочую копию сначала проверить наличие заготовок v2 и применимость результатов. Задачи T-001–019A, отмеченные done, не запускают прежний сценарий. Доказательства T-007, T-009, T-014A, T-015, T-016, T-017, T-018, T-019 и T-019A недостаточны для нового ведущего преподавателя. Результаты повторно проверяются на границах T-DT1–DT6 и в общей матрице.
+**Текущий результат — MVP трёх занятий.** Отдельные проходы Ф6, Ф9, переноса и А-17 описаны в [отчёте](../../../../scripts/learning_lab/pilot-mvp-report.md). Для ручного прохода доступна [инструкция](../../../../scripts/learning_lab/pilot-mvp-guide.md). Общая сборка, отрицательные ветви и полная матрица 92 условий ещё не приняты. [Открытые проверки](../../../../scripts/learning_lab/pilot-mvp-backlog.md).
 
 **Первая версия.** Для инструментов до T-PILOT достаточно базового каталога и сборки из готовых действий на трёх маршрутах. Сначала подтвердить зачисление, первый вопрос и восстановление без местного преподавателя. После T-DT5 можно проходить предметные маршруты параллельно проверкам переноса и выпуска. Три расширения T-DT3B, T-DT5A и T-DT5B выполняются после T-PILOT. Первая версия не закрывает изменение.
 
@@ -502,7 +502,7 @@ Knowledge update: `KnowledgeBase/architecture/persea-courses.md`, `KnowledgeBase
 
 ### T-DT1: Провести и восстановить один настоящий ход DeepTutor
 
-- Status: pending
+- Status: done
 - Depends on: T-001, T-002, T-015, T-016
 - Covers: REQ-COURSE-034, REQ-COURSE-061, REQ-COURSE-063, REQ-COURSE-102, REQ-COURSE-105
 - Knowledge: `KnowledgeBase/architecture/persea-courses.md`, `KnowledgeBase/architecture/service-contracts.md`, `KnowledgeBase/deeptutor/mastery.md`, `KnowledgeBase/deeptutor/interfaces.md`, `KnowledgeBase/deeptutor/cases/clients.md`
@@ -512,16 +512,16 @@ Knowledge update: `KnowledgeBase/architecture/persea-courses.md`, `KnowledgeBase
 
 #### Completion
 
-- Changed: pending
-- Contract: pending
-- Boundaries: pending
-- Leading risk: pending
-- Evidence: не проверено — задача добавлена при перепроектировании
-- verify_now: no — проверка при реализации на локальном стенде
+- Changed: Изолированный адаптер пути, журнал событий, серверная привязка при зачислении и переносе, очередь команд, Web и публичный контракт mastery.v1.
+- Contract: У ученика публичные ID и версии. Разделены сообщение, ответ на карточку, уточнение внутри хода, черновик и квитанции доставки. При неизвестном исходе допускается сверка.
+- Boundaries: Проверено на синтетической Ф6. Прежний выбор шага заблокирован. Реальные права и расходы проверяет T-DT2, смену программы T-DT3, общий голосовой поток T-DT4. Сквозные AC остаются на приёмке пилота.
+- Leading risk: Потеря ответа после отправки. Сверены одна попытка, повторное чтение после перезапуска и две квитанции одной ревизии. Неопределённая операция остаётся на сверке.
+- Evidence: Подтверждено запуском — `LEARNING_LAB_TEST=1 .venv/bin/python -B -m pytest -q -rs --tb=short -p no:cacheprovider services/courses/tests/test_mastery_transport.py` 13 passed с нативным процессом и сценарной моделью. Отдельно тем же способом `test_mastery_binding.py` 8 passed с PostgreSQL и тестовым поставщиком. Свободный выбор Ollama, исходные пробы и ограничения приведены в разделе проверок ниже.
+- verify_now: yes — повторить на единой сборке трёх маршрутов и A1
 
 ### T-DT2: Ограничить источники, инструменты и стоимость учебного пути
 
-- Status: pending
+- Status: done
 - Depends on: T-DT1, T-005, T-006, T-007, T-010A
 - Covers: REQ-COURSE-030, REQ-COURSE-031, REQ-COURSE-043, REQ-COURSE-044, REQ-COURSE-045, REQ-COURSE-048, REQ-COURSE-051, REQ-COURSE-052, REQ-COURSE-061, REQ-COURSE-063, REQ-KLIB-001, REQ-KLIB-002, REQ-KLIB-003, REQ-COURSE-067, REQ-COURSE-068, REQ-COURSE-073, REQ-COURSE-074, REQ-COURSE-075, REQ-COURSE-077, REQ-COURSE-105
 - Knowledge: `KnowledgeBase/product/persea-knowledge-composition.md`, `KnowledgeBase/deeptutor/authoring.md`, `KnowledgeBase/deeptutor/cases/materials.md`, `KnowledgeBase/deeptutor/cases/integrations.md`, `KnowledgeBase/architecture/service-contracts.md`, `KnowledgeBase/deeptutor/books.md`, `KnowledgeBase/deeptutor/reading.md`, `KnowledgeBase/deeptutor/mastery.md`
@@ -531,16 +531,16 @@ Knowledge update: `KnowledgeBase/architecture/persea-courses.md`, `KnowledgeBase
 
 #### Completion
 
-- Changed: pending
-- Contract: pending
-- Boundaries: pending
-- Leading risk: pending
-- Evidence: не проверено — задача добавлена при перепроектировании
-- verify_now: no — проверка при реализации на локальном стенде
+- Changed: Изолированные среды подготовки и обучения DeepTutor, проверка каждой связи с библиотекой, журнал передачи, резерв на ход и блок, восстановление черновиков, порядок предпосылок и проверка сохранённой карты. Web показывает готовность и повтор отдельного блока.
+- Contract: В модель допускаются проверенные опоры активной цели. Отзыв ограничивает производное содержание, сохраняет работу ученика и допускает чистое поколение с независимой целью. Обязательный пробел препятствует выпуску. Подтверждённые блоки и неизвестные расходы защищены от повторной отправки.
+- Boundaries: Проверены контекст и доступ на границе Courses, Library и адаптера. Для новой привязки прежний голосовой канал диктовки закрыт. Отзыв во время воспроизведения, после разбора и в поиске на общей сборке повторить в T-DT4, T-DT5 и T-PILOT. Полная приёмка AC-53, AC-127 и AC-128 остаётся открытой.
+- Leading risk: Неизвестная стоимость после разрыва удерживает резерв. Прекращение выдачи не доказывает прекращение вычисления поставщиком. Нативный отчёт покрытия без точных ссылок не принимается.
+- Evidence: См. [проверки T-DT2](#проверки-в-ходе-t-dt2-и-t-017a). Дополнительно `test_mastery_authoring.py -k appsec_interrupted` прошёл на отдельной PostgreSQL с HTTP Library и сценарным поставщиком. После отзыва обязательного homework нет выпуска, при зачислении получен 409. Положительная ветвь с прерыванием и необязательным аудио отдельно прошла с реальным поставщиком.
+- verify_now: yes — проверены живые создание, повтор и доступ, тесты отказов, синхронность схем и Ruff. Сквозной повтор запланирован на общей сборке.
 
 ### T-DT3: Разделить обязательства программы и персональный путь
 
-- Status: pending
+- Status: done
 - Depends on: T-DT2, T-008, T-009, T-010, T-014A
 - Covers: REQ-COURSE-029, REQ-COURSE-031, REQ-COURSE-033, REQ-COURSE-037, REQ-COURSE-040, REQ-COURSE-041, REQ-COURSE-042, REQ-COURSE-058, REQ-COURSE-061, REQ-COURSE-062, REQ-COURSE-063, REQ-COURSE-066, REQ-COURSE-067, REQ-COURSE-068, REQ-COURSE-071, REQ-COURSE-102, REQ-COURSE-105
 - Knowledge: `KnowledgeBase/product/persea-learning-domain.md`, `KnowledgeBase/product/persea-learning-core.md`, `KnowledgeBase/deeptutor/mastery.md`, `KnowledgeBase/deeptutor/authoring.md`, `KnowledgeBase/product/persea-knowledge-composition.md`
@@ -550,16 +550,16 @@ Knowledge update: `KnowledgeBase/architecture/persea-courses.md`, `KnowledgeBase
 
 #### Completion
 
-- Changed: pending
-- Contract: pending
-- Boundaries: pending
-- Leading risk: pending
-- Evidence: не проверено — задача добавлена при перепроектировании
-- verify_now: no — проверка при реализации на локальном стенде
+- Changed: Courses и Web поддерживают замысел, версионный предпросмотр, явный выбор, режим обязательств, сравнение и личную редакцию. DeepTutor готовит путь и проверяемую перестановку в отдельной рабочей области.
+- Contract: Включение пути после чтения сохранённой карты с точной проверкой целей, ссылок, предпосылок и визуальных условий. При изменениях проверяются версия, состав требований, условия решения и граница открытой работы.
+- Boundaries: Проверена часть AC на границе зачисления и смены программы. Голосовой ввод, доставка, реальная сдача с последующим разбором и совместный повтор обеих политик входят в следующие шаги. Открытые проверки AC-11, AC-47–49 и AC-62 сохранить в T-PILOT.
+- Leading risk: После помощи Web мог использовать прежнюю версию зачисления. Вручную подтверждена сверка без потери данных. Проверить автоматическое обновление и закрытие встречи на общей сборке.
+- Evidence: См. [журнал проверок](#контрольные-проверки-при-переходе-к-t-dt3). Три входа на demo, изменение обязательств двух гибких программ, нативная перестановка Ф6 и раздельные проверки сбоя и гонки при сдаче.
+- verify_now: yes — локальный Web, DeepTutor, Ollama, PostgreSQL, HTTP Library и отдельные сценарные проверки
 
 ### T-DT3A: Собрать библиотеку инструментов и проверить сгенерированные варианты
 
-- Status: pending
+- Status: done
 - Depends on: T-DT2, T-DT3, T-009, T-011
 - Covers: REQ-COURSE-043, REQ-COURSE-045, REQ-COURSE-048, REQ-COURSE-051, REQ-COURSE-052, REQ-COURSE-058, REQ-COURSE-067, REQ-COURSE-068, REQ-COURSE-073, REQ-COURSE-076, REQ-COURSE-077, REQ-COURSE-078, REQ-COURSE-079, REQ-COURSE-080, REQ-COURSE-081, REQ-COURSE-082, REQ-COURSE-083
 - Knowledge: `KnowledgeBase/product/persea-learning-tools.md`, `KnowledgeBase/product/persea-knowledge-composition.md`, `KnowledgeBase/product/persea-knowledge-card.md`, `KnowledgeBase/product/persea-teaching-methods.md`, `KnowledgeBase/architecture/persea-courses.md`, `KnowledgeBase/architecture/service-contracts.md`, `KnowledgeBase/deeptutor/books.md`, `KnowledgeBase/deeptutor/media.md`, `KnowledgeBase/deeptutor/evidence.md`
@@ -569,16 +569,16 @@ Knowledge update: `KnowledgeBase/architecture/persea-courses.md`, `KnowledgeBase
 
 #### Completion
 
-- Changed: pending
-- Contract: pending
-- Boundaries: pending
-- Leading risk: pending
-- Evidence: не проверено — задача добавлена при проектировании библиотеки инструментов
-- verify_now: no — проверка при реализации на локальном стенде
+- Changed: [Каталог](../../../../services/courses/learning/tool_catalog.py), [экземпляры и варианты](../../../../services/courses/learning/tool_store.py), чтение разрешённых источников, выпуск редактором через Library, миграция 0042 и [описание библиотеки](../../../product/persea-learning-tools.md).
+- Contract: Версии и типы компонентов, связи, действия клиента, область работы, исходные данные и контрольные значения разделены. Перед выдачей общей версии проверяются обе редакции — сборки и исходника.
+- Boundaries: А-17 и кусочно-линейное движение. Работа редактора отделена от прав преподавателя. Исполнение кода модели и автоматическая публикация исключены. Фактические команды преподавателя и доставка остаются в T-DT4A.
+- Leading risk: Каталог может разрешать действие, которого нет у конкретного клиента. Для проверки в уроке нужны согласованные возможности, факты показа и актуальные права.
+- Evidence: [Проверки каталога](#проверки-каталога-t-dt3a). При повторе 13 проверок с двумя выпусками Library экземпляр первой версии сохранился, второй получил новый ID. Повторная проверка уже выданного смысла под другим ключом отклонена.
+- verify_now: yes — повторены проверки каталога, публикации, отзыва и приёма материалов на изолированном стенде.
 
 ### T-DT4: Провести одну беседу в чате и голосом с учётом помощи
 
-- Status: pending
+- Status: done
 - Depends on: T-DT2, T-011, T-014, T-016
 - Covers: REQ-COURSE-034, REQ-COURSE-035, REQ-COURSE-045, REQ-COURSE-053, REQ-COURSE-054, REQ-COURSE-057, REQ-COURSE-058, REQ-COURSE-059, REQ-COURSE-060, REQ-COURSE-061, REQ-COURSE-063, REQ-COURSE-066, REQ-COURSE-069, REQ-COURSE-070, REQ-COURSE-072, REQ-COURSE-074, REQ-COURSE-075, REQ-COURSE-104, REQ-COURSE-105
 - Knowledge: `KnowledgeBase/product/persea-teaching-methods.md`, `KnowledgeBase/architecture/persea-courses.md`, `KnowledgeBase/deeptutor/dialogue.md`, `KnowledgeBase/deeptutor/media.md`, `KnowledgeBase/deeptutor/cases/clients.md`, `KnowledgeBase/architecture/voice-runtime.md`, `KnowledgeBase/product/voice-service.md`, `KnowledgeBase/architecture/service-contracts.md`
@@ -588,16 +588,16 @@ Knowledge update: `KnowledgeBase/architecture/persea-courses.md`, `KnowledgeBase
 
 #### Completion
 
-- Changed: pending
-- Contract: pending
-- Boundaries: pending
-- Leading risk: pending
-- Evidence: не проверено — задача добавлена при перепроектировании
-- verify_now: no — проверка при реализации на локальном стенде
+- Changed: Одна беседа Mastery в Courses и Web, голос замысла и занятия через course.v2, версионные черновики, границы доставленных фраз, управление встречей и учебными представлениями.
+- Contract: Подтверждение расшифровки меняет ввод. Для сдачи нужно отдельное действие. При смене встречи старый голосовой допуск закрывается. Для учёта помощи сохраняются исходная реплика, границы фрагмента и состояние воспроизведения.
+- Boundaries: Проверены транспорт и управление на заданных выдачах. Выбор опоры и фактическую связь с критерием проверяем в T-DT4A и T-DT5. Качество вопроса на диагностической карточке Ф6 для зачёта недостаточно.
+- Leading risk: При потере квитанции нельзя доказать самостоятельность. При смене устройства не следует повторно отправлять ответ или автоматически запускать звук.
+- Evidence: [Проверки голоса](#предварительная-проверка-голоса-t-dt4), в том числе два клиента Chrome, PostgreSQL, локальные STT и TTS, закрытие встречи и повторное открытие.
+- verify_now: yes — сверены очередь, одна карточка и отсутствие сдач, два полных воспроизведения и один отзыв допуска при скрытии страницы.
 
 ### T-DT4A: Дать DeepTutor управлять учебными инструментами через Persea
 
-- Status: pending
+- Status: done
 - Depends on: T-DT2, T-DT3, T-DT3A, T-DT4
 - Covers: REQ-COURSE-035, REQ-COURSE-045, REQ-COURSE-051, REQ-COURSE-059, REQ-COURSE-061, REQ-COURSE-063, REQ-COURSE-069, REQ-COURSE-070, REQ-COURSE-072, REQ-COURSE-073, REQ-COURSE-074, REQ-COURSE-075, REQ-COURSE-076, REQ-COURSE-077, REQ-COURSE-078, REQ-COURSE-079, REQ-COURSE-080, REQ-COURSE-081, REQ-COURSE-082, REQ-COURSE-102, REQ-COURSE-105
 - Knowledge: `KnowledgeBase/deeptutor/dialogue.md`, `KnowledgeBase/deeptutor/media.md`, `KnowledgeBase/deeptutor/extensions.md`, `KnowledgeBase/architecture/service-contracts.md`, `KnowledgeBase/architecture/persea-courses.md`, `KnowledgeBase/product/persea-teaching-methods.md`, `KnowledgeBase/product/persea-learning-core.md`, `KnowledgeBase/product/persea-learning-tools.md`
@@ -607,16 +607,16 @@ Knowledge update: `KnowledgeBase/architecture/persea-courses.md`, `KnowledgeBase
 
 #### Completion
 
-- Changed: pending
-- Contract: pending
-- Boundaries: pending
-- Leading risk: pending
-- Evidence: не проверено — задача добавлена при проектировании пространства занятия
-- verify_now: no — проверка при реализации на локальном стенде
+- Changed: Добавлены выбор представления в Mastery через MCP, проверка допуска в Courses, составной показ в Web, управление ученика, квитанции частей, личная отметка и явный перенос в работу.
+- Contract: Показ и действие версионируются независимо. Наблюдение доступно в пределах подтверждённой выдачи. Карточка связана с выбранным примером через проверенную ссылку. Восстановление не инициирует платный ход.
+- Boundaries: Разрешённые компоненты и их композиции. Проверка самостоятельности сдачи относится к T-DT5, повторная проверка всех каналов на общей сборке к T-PILOT.
+- Leading risk: Модель иногда ограничивается репликой или задаёт неоднозначный вопрос. Сохраняем фактическую выдачу и оставляем преподавателю выбор при следующем обращении.
+- Evidence: См. [проверки инструментов](#предварительная-проверка-подключения-инструментов), включая реальную сборку трёх представлений, подтверждения Chrome и связанную тренировочную карточку.
+- verify_now: yes — независимая сверка журналов, браузера и PostgreSQL при реализации
 
 ### T-017A: Довести пересмотр до портфолио и зависимых зачётов
 
-- Status: pending
+- Status: done
 - Depends on: T-016, T-017, T-018, T-019, T-DT1
 - Covers: REQ-COURSE-035, REQ-COURSE-036, REQ-COURSE-037, REQ-COURSE-039, REQ-COURSE-042, REQ-COURSE-055, REQ-COURSE-064, REQ-COURSE-065
 - Knowledge: `KnowledgeBase/architecture/persea-courses.md`, `KnowledgeBase/product/persea-learning-domain.md`, `KnowledgeBase/product/persea-learning-core.md`
@@ -626,16 +626,16 @@ Knowledge update: `KnowledgeBase/architecture/persea-courses.md`, `KnowledgeBase
 
 #### Completion
 
-- Changed: pending
-- Contract: pending
-- Boundaries: pending
-- Leading risk: pending
-- Evidence: не проверено — прежняя работа остановлена до приёмки. При возобновлении сверить имеющиеся изменения с новой архитектурой
-- verify_now: no — решение о запуске при завершении задачи
+- Changed: Добавлены история решений, авторство частей сданной редакции, представление в Web и проверка полномочий по назначению на момент сдачи. Обновлена статья о доменной модели.
+- Contract: Проверяющий получает оспоренную часть. Решение подтверждает владелец. Правка преподавателя сохраняет авторство при следующем сохранении, пока ученик не изменит эту часть.
+- Boundaries: Реальные PostgreSQL и Web с синтетической сдачей v2. Подготовка сдачи использует тестовый порт библиотеки. Проверку решений по итогам живой встречи продолжает T-DT5.
+- Leading risk: При смене преподавателя нельзя дать новому проверяющему старую работу. Проверен отказ без назначения, сохранение открытого вопроса, отмена зависимого переноса и сохранение независимой работы Ф9 в общем плане.
+- Evidence: Подтверждено запуском — `LEARNING_LAB_TEST=1 .venv/bin/python -B -m pytest -q -rs --tb=short -p no:cacheprovider services/courses/tests/test_learning_{reviews,progress,plan,session,work,contracts,effectiveness}.py` 32 passed. Первоначальный 403 в проверке сводок устранён указанием назначенного преподавателя в данных сдачи, отсутствие назначения проверено отдельно. Два повторных запуска `node apps/courses-web/tests/reviews-live.mjs` на разных синтетических учениках дали по четыре POST 200 для портфолио, оспаривания, предложения и подтверждения. В обоих случаях видна третья версия решения.
+- verify_now: yes — перепроверить связи с живым путём и итогом встречи в T-DT5 и T-PILOT
 
 ### T-DT5: Подтвердить отдельные навыки после занятия и вернуть объяснимый результат
 
-- Status: pending
+- Status: done
 - Depends on: T-DT3, T-DT4, T-DT4A, T-012, T-013, T-017A, T-018, T-019
 - Covers: REQ-COURSE-035, REQ-COURSE-036, REQ-COURSE-037, REQ-COURSE-038, REQ-COURSE-039, REQ-COURSE-042, REQ-COURSE-055, REQ-COURSE-056, REQ-COURSE-060, REQ-COURSE-061, REQ-COURSE-064, REQ-COURSE-065, REQ-COURSE-067, REQ-COURSE-069, REQ-COURSE-070, REQ-COURSE-071, REQ-COURSE-075, REQ-COURSE-076, REQ-COURSE-081, REQ-COURSE-082, REQ-COURSE-083, REQ-COURSE-103, REQ-COURSE-104, REQ-COURSE-105
 - Knowledge: `KnowledgeBase/product/persea-material-effectiveness.md`, `KnowledgeBase/product/persea-learning-domain.md`, `KnowledgeBase/deeptutor/cases/research.md`, `KnowledgeBase/deeptutor/assessment.md`
@@ -645,16 +645,16 @@ Knowledge update: `KnowledgeBase/architecture/persea-courses.md`, `KnowledgeBase
 
 #### Completion
 
-- Changed: pending
-- Contract: pending
-- Boundaries: pending
-- Leading risk: pending
-- Evidence: не проверено — задача добавлена при перепроектировании
-- verify_now: no — проверка при реализации на локальном стенде
+- Changed: Выделены очередь разбора встречи и сверка поздних свидетельств. Добавлены закреплённые формы, причины по критериям, отдельное исправление объяснений, рекомендации для DeepTutor и чтение расписания темы.
+- Contract: Подтверждённая сдача сохраняет редакцию, способ ввода и помощь. Тренировка сама не даёт зачёт. Остановка разбора не блокирует занятие. Новая рекомендация не заменяет текущий вопрос.
+- Boundaries: В Web с локальной моделью проверена тренировка. Для проверки зачётов использованы закреплённые работы в изолированной БД. Выдачу, сдачу и перенос самостоятельной работы живого преподавателя проверяем в T-020–022 и T-PILOT.
+- Leading risk: Преподаватель может ограничиться репликой. Без проверенной связи карточки и задания самостоятельный результат не создаётся.
+- Evidence: [Проверки разбора](#проверки-разбора-t-dt5), включая остановку worker на встрече eb91ba17, позднюю голосовую квитанцию, разные формы Ф9 и чтение плана при открытом вопросе.
+- verify_now: yes — проверены PostgreSQL, Library, Web, отдельный обработчик и граница адаптера
 
 ### T-DT6: Проверить перенос из живого пути и безопасный откат
 
-- Status: pending
+- Status: done
 - Depends on: T-DT5, T-019A
 - Covers: REQ-COURSE-034, REQ-COURSE-035, REQ-COURSE-036, REQ-COURSE-037, REQ-COURSE-059, REQ-COURSE-060, REQ-COURSE-061, REQ-COURSE-062, REQ-COURSE-063, REQ-COURSE-064, REQ-COURSE-074, REQ-COURSE-075, REQ-COURSE-077, REQ-COURSE-082, REQ-COURSE-083, REQ-COURSE-102, REQ-COURSE-103, REQ-COURSE-105
 - Knowledge: `KnowledgeBase/architecture/persea-courses.md`, `KnowledgeBase/architecture/service-contracts.md`, `KnowledgeBase/deeptutor/interfaces.md`, `KnowledgeBase/deeptutor/cases/field.md`
@@ -664,16 +664,16 @@ Knowledge update: `KnowledgeBase/architecture/persea-courses.md`, `KnowledgeBase
 
 #### Completion
 
-- Changed: pending
-- Contract: pending
-- Boundaries: pending
-- Leading risk: pending
-- Evidence: не проверено — задача добавлена при перепроектировании
-- verify_now: no — проверка при реализации на локальном стенде
+- Changed: Реализованы подготовка снимка DeepTutor, проверка импортированной работы независимым исполнителем, сверка изменений при возврате и восстановление показа и ввода в Web.
+- Contract: Смена поколения аннулирует прежний допуск. Перенос сохраняет редакцию, критерии, помощь и сроки. Неразрешённая отправка блокирует переключение. После сдачи на втором исполнителе возврат требует проверенной разницы.
+- Boundaries: Проверена открытая самостоятельная работа. Если исполнитель не может продолжить текущую работу с решением о тренировке, до её завершения сохраняется прежняя привязка. Второй исполнитель не назначает первую попытку.
+- Leading risk: Повтор после потерянной квитанции может повторно сдать ответ. Проверены чтение журнала, сверка происхождения и единственность сдачи после возврата.
+- Evidence: Подтверждено проверкой. См. «Перенос T-DT6 и совместимость» ниже. На стенде зачисление `5f0db66b` прошло поколения 1 → 2 → 3 с одной сдачей и следующим показом F1 от DeepTutor. Потери, запреты и сравнение сроков проверены дополнительно на управляемых сбоях.
+- verify_now: yes — Web, локальная модель и DeepTutor, PostgreSQL, перенос при недоступной Memory и независимый разбор.
 
 ### T-019B: Подготовить независимый выпуск v2 и сохранение A1
 
-- Status: pending
+- Status: done
 - Depends on: T-010A, T-016, T-019A, T-DT6
 - Covers: REQ-COURSE-030, REQ-COURSE-031, REQ-COURSE-034, REQ-COURSE-035, REQ-COURSE-037, REQ-COURSE-044, REQ-COURSE-045, REQ-KLIB-002, REQ-COURSE-069, REQ-COURSE-070, REQ-COURSE-077, REQ-COURSE-078, REQ-COURSE-079, REQ-COURSE-083, REQ-COURSE-105
 - Knowledge: `KnowledgeBase/architecture/persea-courses.md`, `KnowledgeBase/architecture/service-contracts.md`, `KnowledgeBase/architecture/application-isolation.md`
@@ -683,16 +683,16 @@ Knowledge update: `KnowledgeBase/architecture/persea-courses.md`, `KnowledgeBase
 
 #### Completion
 
-- Changed: pending
-- Contract: pending
-- Boundaries: pending
-- Leading risk: pending
-- Evidence: не проверено — прежняя работа остановлена до приёмки. При возобновлении сверить имеющиеся изменения с новой архитектурой
-- verify_now: no — решение о запуске при завершении задачи
+- Changed: Добавлены отдельные условия допуска для v2, новых записей, DeepTutor и голоса. Проверены выпуск поверх A1 и возврат к чтению с незавершённой работой.
+- Contract: Прежний обработчик не забирает v2. Выключение DeepTutor не переводит урок на другого преподавателя. Черновик остаётся доступен. Версия голосового канала согласуется независимо.
+- Boundaries: Синтетические профили, архив A1 `a685864`, локальная копия PostgreSQL. Для проверки голосовых протоколов использованы контролируемые STT и ingress. Сквозная речь с живой моделью проверяется в маршрутах пилота.
+- Leading risk: Между выдачей задания обработчику и обращением к провайдеру могут измениться допуски. Проверены повторная проверка допуска, сохранение очереди и сверка отправленного без новой генерации.
+- Evidence: Подтверждено проверкой. [Совместимость](../../../../scripts/learning_lab/compatibility-verification.md), прогоны review239, review241, review242 в разделе «Перенос T-DT6 и совместимость».
+- verify_now: yes — обе последовательности обновления, миграция, отключение и возврат.
 
 ### T-020: Пройти первый полный цикл на физике 6-го класса
 
-- Status: pending
+- Status: done
 - Depends on: T-007, T-012, T-016, T-017, T-DT5
 - Covers: REQ-COURSE-029, REQ-COURSE-030, REQ-COURSE-031, REQ-COURSE-033, REQ-COURSE-034, REQ-COURSE-035, REQ-COURSE-036, REQ-COURSE-043, REQ-COURSE-044, REQ-COURSE-045, REQ-COURSE-049, REQ-COURSE-050, REQ-COURSE-052, REQ-COURSE-054, REQ-COURSE-059, REQ-COURSE-060, REQ-COURSE-061, REQ-COURSE-062, REQ-COURSE-063, REQ-COURSE-064, REQ-COURSE-065, REQ-COURSE-066, REQ-COURSE-067, REQ-COURSE-068, REQ-COURSE-069, REQ-COURSE-070, REQ-COURSE-071, REQ-COURSE-072, REQ-COURSE-074, REQ-COURSE-075, REQ-COURSE-076, REQ-COURSE-077, REQ-COURSE-078, REQ-COURSE-079, REQ-COURSE-080, REQ-COURSE-081, REQ-COURSE-082, REQ-COURSE-103, REQ-COURSE-104, REQ-COURSE-105
 - Knowledge: `KnowledgeBase/product/persea-teaching-methods.md`, `KnowledgeBase/product/persea-knowledge-card.md`, `KnowledgeBase/architecture/persea-courses.md`, `KnowledgeBase/deeptutor/cases/persea.md`, `KnowledgeBase/deeptutor/interfaces.md`, `KnowledgeBase/product/persea-knowledge-composition.md`
@@ -702,16 +702,16 @@ Knowledge update: `KnowledgeBase/architecture/persea-courses.md`, `KnowledgeBase
 
 #### Completion
 
-- Changed: pending
-- Contract: pending
-- Boundaries: pending
-- Leading risk: pending
-- Evidence: не проверено — прежняя работа остановлена до приёмки. При возобновлении сверить имеющиеся изменения с новой архитектурой
-- verify_now: no — решение о запуске при завершении задачи
+- Changed: Пройдены вводная работа и свежая F1, а на отдельном профиле тренировка F1 и самостоятельная F2. Проверены разбор, возврат после перезапуска и следующий шаг.
+- Contract: Вопрос и оценку выдаёт DeepTutor. Положение часов, переданное выделение и помощь различаются. Голосовой ответ и ручной интервал привязаны к своим критериям. Подтверждение переносится в профиль после разбора.
+- Boundaries: Синтетические профили, Chrome, локальные распознавание и модель. Звук для тестового микрофона синтетический. Отдельные проверки отказов не являются общим прогоном T-PILOT. Дополнительные отрицательные варианты AC-02 и единый обрыв AC-125 остаются в матрице пилота.
+- Leading risk: Запись о показе со слов преподавателя, помощь на старой опоре и повторное использование засвеченного варианта. Проверены фактические квитанции, разные источники и отдельные попытки.
+- Evidence: [Живой маршрут T-020](#живой-маршрут-t-020), [инструкция стенда](../../../../scripts/learning_lab/stand.md). Встречи 15fa3c2d и 1b712f7c завершены, сдачи 97b9dad0 и 595ae601 разобраны по двум критериям. Подготовлен профиль 102647b2 для проверки переноса в T-021.
+- verify_now: yes — выполнен основной цикл, для матрицы T-PILOT потребуется повтор на общей сборке.
 
 ### T-021: Проверить физику 9-го класса и сквозной перенос
 
-- Status: pending
+- Status: active
 - Depends on: T-020, T-018
 - Covers: REQ-COURSE-029, REQ-COURSE-030, REQ-COURSE-032, REQ-COURSE-034, REQ-COURSE-035, REQ-COURSE-036, REQ-COURSE-037, REQ-COURSE-038, REQ-COURSE-039, REQ-COURSE-040, REQ-COURSE-041, REQ-COURSE-042, REQ-COURSE-044, REQ-COURSE-053, REQ-COURSE-058, REQ-COURSE-059, REQ-COURSE-061, REQ-COURSE-062, REQ-COURSE-063, REQ-COURSE-064, REQ-COURSE-065, REQ-COURSE-066, REQ-COURSE-067, REQ-COURSE-068, REQ-COURSE-069, REQ-COURSE-070, REQ-COURSE-071, REQ-COURSE-073, REQ-COURSE-074, REQ-COURSE-075, REQ-COURSE-076, REQ-COURSE-077, REQ-COURSE-078, REQ-COURSE-079, REQ-COURSE-080, REQ-COURSE-081, REQ-COURSE-082, REQ-COURSE-103, REQ-COURSE-104
 - Knowledge: `KnowledgeBase/product/persea-learning-domain.md`, `KnowledgeBase/product/persea-teaching-methods.md`, `KnowledgeBase/product/persea-material-effectiveness.md`, `KnowledgeBase/deeptutor/cases/persea.md`, `KnowledgeBase/deeptutor/interfaces.md`, `KnowledgeBase/product/persea-knowledge-composition.md`
@@ -725,12 +725,12 @@ Knowledge update: `KnowledgeBase/architecture/persea-courses.md`, `KnowledgeBase
 - Contract: pending
 - Boundaries: pending
 - Leading risk: pending
-- Evidence: не проверено — исполнение не начато
+- Evidence: [Импорт и перенос T-021](#импорт-и-перенос-t-021). Проверка продолжается после выдачи F1 на отдельном профиле. Перенос с Ф6 и живая сдача не приняты.
 - verify_now: no — решение о запуске при завершении задачи
 
 ### T-022: Пройти Mobile AppSec с независимыми критериями
 
-- Status: pending
+- Status: active
 - Depends on: T-013, T-016, T-017, T-007, T-017A, T-018, T-DT5
 - Covers: REQ-COURSE-029, REQ-COURSE-034, REQ-COURSE-035, REQ-COURSE-036, REQ-COURSE-037, REQ-COURSE-039, REQ-COURSE-047, REQ-COURSE-050, REQ-COURSE-052, REQ-COURSE-054, REQ-COURSE-055, REQ-COURSE-057, REQ-COURSE-059, REQ-COURSE-060, REQ-COURSE-061, REQ-COURSE-062, REQ-COURSE-063, REQ-COURSE-064, REQ-COURSE-065, REQ-COURSE-066, REQ-COURSE-067, REQ-COURSE-068, REQ-COURSE-069, REQ-COURSE-070, REQ-COURSE-071, REQ-COURSE-072, REQ-COURSE-073, REQ-COURSE-074, REQ-COURSE-076, REQ-COURSE-078, REQ-COURSE-079, REQ-COURSE-080, REQ-COURSE-081, REQ-COURSE-082, REQ-COURSE-083, REQ-COURSE-102, REQ-COURSE-104
 - Knowledge: `KnowledgeBase/product/persea-material-effectiveness.md`, `KnowledgeBase/product/persea-teaching-methods.md`, `KnowledgeBase/product/persea-learning-core.md`, `KnowledgeBase/deeptutor/cases/persea.md`, `KnowledgeBase/deeptutor/interfaces.md`, `KnowledgeBase/product/persea-knowledge-composition.md`
@@ -744,7 +744,7 @@ Knowledge update: `KnowledgeBase/architecture/persea-courses.md`, `KnowledgeBase
 - Contract: pending
 - Boundaries: pending
 - Leading risk: pending
-- Evidence: не проверено — исполнение не начато
+- Evidence: [Проверки пути T-022](#проверки-пути-t-022). Подтверждена сохранность на начальном задании. Вопрос о доступе после смены пользователя, тренировку и независимую пробу проверяем отдельно.
 - verify_now: no — решение о запуске при завершении задачи
 
 ### T-PILOT: Проверить первую версию на трёх маршрутах без расширений
@@ -759,11 +759,11 @@ Knowledge update: `KnowledgeBase/architecture/persea-courses.md`, `KnowledgeBase
 
 #### Completion
 
-- Changed: pending
-- Contract: pending
-- Boundaries: pending
-- Leading risk: pending
-- Evidence: не проверено — исполнение не начато
+- Changed: подготовлены ручные профили и маршруты MVP, инструкция и отчёт.
+- Contract: отдельные проходы Ф6, Ф9, переноса и А-17 зафиксированы, полный T-PILOT остаётся открытым.
+- Boundaries: факты относятся к разным профилям и редакциям. Изолированные проверки и синтетические голоса отмечены отдельно.
+- Leading risk: для всех 92 условий нет полного сквозного доказательства на одной сборке.
+- Evidence: [отчёт MVP](../../../../scripts/learning_lab/pilot-mvp-report.md), [живой журнал](../../../../scripts/learning_lab/pilot-live-journal.md), [открытые условия](../../../../scripts/learning_lab/pilot-mvp-backlog.md).
 - verify_now: no — решение о запуске при завершении задачи
 
 ### T-DT3B: Проверить интерактивный прототип и выпустить сборку без кода поставщика
@@ -872,6 +872,455 @@ Knowledge update: `KnowledgeBase/architecture/persea-courses.md`, `KnowledgeBase
 
 ## Проверки
 
+### Контрольная проверка при возобновлении T-DT1
+
+Основа `27358aa`, закреплённый DeepTutor `37d9d984`, локальные веса Ollama `qwen3:4b-instruct-2507-q4_K_M`, начало работы над адаптером. Ниже указаны независимые проверки исходных компонентов. Они не закрывают пункты сквозной приёмки.
+
+| Команда из корня | Результат и граница |
+| --- | --- |
+| `PYTHONPATH=. .venv/bin/python -B KnowledgeBase/discovery/experiments/persea-deeptutor-dialogue.py` и тем же способом `persea-deeptutor-path.py` | Код 0 у обеих проб. В А-17 сохранились ID четырёх частей, повторное подключение завершило оставшиеся три. Устаревшая карта отклонена с 409. После смены цели в истории осталась старая реплика. Модель сценарная |
+| Проба SRC-38 по команде ниже | Код 0. На всех трёх путях два просмотра исходной версии не попадают в выдачу после этой версии. Наступление срока меняет действие Ф6 при неизменной версии |
+| `.venv/bin/python -B -m pytest -q services/courses/tests/{test_manifest,test_engine_port,test_reference,test_interaction_contract,test_learning_contracts,test_local_model,test_methods,test_learning_motion,test_curriculum,test_appsec_learning}.py packages/courses-contracts/test_manifest_v2.py` | Код 0, 137 тестов. Исходные предметные правила и контракты |
+| `npm run test --workspace @persea/courses-contracts`, `npm run check --workspace @persea/courses-contracts`, `npm run check --workspace @persea/courses-web` | Код 0, пять тестов и обе проверки типов до изменения API |
+| `LEARNING_LAB_TEST=1 .venv/bin/python -B -m pytest -q -rs services/courses/tests/test_learning_{authoring,effectiveness,plan,previews,profiles,progress,publication,reviews,session,transfer,voice,work}.py scripts/learning_lab/test_{programs,fixtures}.py` | Код 0, 82 прошли, реальная диктовка пропущена. Выделенные PostgreSQL, прежний путь v2, часть поставщиков тестовые |
+| [Диктовка на отдельной инстанции](../../../../scripts/learning_lab/voice.md#проверка) и `LEARNING_LAB_TEST=1 LEARNING_LIVE_VOICE=1 .venv/bin/python -B -m pytest -qs services/courses/tests/test_learning_voice.py` | При первом повторе обнаружена правка уже применённой миграции 0023. Восстановлена исходная версия, канал вынесен в 0024. Повтор с обеими миграциями завершён с кодом 0, два теста. На исходном v2 и A1 запись c09-ru распознана как «Спасибо за уточнение.» и осталась на проверке. Микрофон, воспроизведение и новый маршрут требуют отдельной приёмки |
+
+### Промежуточные проверки адаптера
+
+| Проверка | Наблюдение Astra |
+| --- | --- |
+| `PYTHONPATH=. .venv/bin/python -B -m scripts.learning_lab.mastery_probe` | На локальной модели DeepTutor предложил вопрос про 10 м за 6 с, принял «1,67 м/с» один раз и продолжил задачей про 30 м за 15 с. Код 0. Это вызов адаптера без Web и голоса |
+| Вход в Web под синтетическим профилем Миры, Ф6 | Видны заголовок занятия и диалог. Обнаружены предложение настроить веб-поиск и склеенные реплики. Требуется повтор на новой сессии |
+| Набор из 137 тестов выше с добавлением `test_deeptutor.py` и `test_tutor_lease.py` из того же каталога | 152 прошли, 4 с условием COURSES_LIVE пропущены. Сверка схем и типов Web прошла. Отдельно npm test в contracts и Web дал 5 и 15 успешных тестов |
+| `LEARNING_LAB_TEST=1 .venv/bin/python -B -m pytest -q -rs services/knowledge_library/tests` | 44 прошли на изолированном стенде библиотеки. Проверка отзыва в контексте живого преподавателя остаётся в T-DT2 |
+| `PYTHONPATH=. .venv/bin/python -B KnowledgeBase/discovery/experiments/persea-deeptutor-authoring.py` | Код 0. HTTP DeepTutor при сценарной модели отбросил один модуль при заявленном покрытии двух документов. Ссылка без соответствия дала 422 без нового пути. После сохранения исчезло требование table_graph. В T-DT2 отдельно сверять покрытие и требования программы |
+| `COURSES_LLM_PROVIDER=ollama COURSES_ENGINE=deeptutor COURSES_ROUTES=reference,deeptutor COURSES_LIVE=1 .venv/bin/python -B -m services.courses.engine.deeptutor.probe` | Повтор после исправлений T-DT1 завершён с кодом 0. В cafe.order и hotel.towels по одной попытке, revision 5, replay OK, memory clean. Сохраняем в истории [предыдущий сбой гостиницы](../../../../scripts/learning_lab/local-model.md) и проверяем повторно в пилоте |
+
+### Проверки в ходе T-DT2 и T-017A
+
+- `LEARNING_LAB_TEST=1 .venv/bin/python -B -m pytest -q -rs --tb=short -p no:cacheprovider services/courses/tests/test_learning_{authoring,publication,previews}.py services/knowledge_library/tests packages/knowledge-contracts/test_contract.py` — 133 прошли, код 0. Проверены исходные правила выпуска и доступа, контракты библиотеки и обработка материалов. Этот набор не проверяет новый контекст живого занятия.
+- `.venv/bin/python -B -m services.courses.learning.generate --check` и `.venv/bin/python -B -m pytest -q services/courses/tests/test_learning_contracts.py` — код 0, три теста. Схемы с историей решения и авторством частей совпали. Обе проверки типов и npm test в courses-contracts и courses-web прошли, 5 и 15 тестов соответственно.
+- Повтор `test_mastery_binding.py` с миграциями 0026 и 0027 — 8 прошли на отдельной PostgreSQL. У тестового поставщика нет вложенных вызовов модели. Расход и повтор после утраты квитанции требуют отдельной проверки.
+
+- `scripts/learning_lab/test_programs.py` и `services/courses/tests/test_learning_authoring.py` — 37 прошли. `LAB_REVIEW_PORT=19653 node apps/courses-web/tests/readiness-ui.mjs` — код 0 на заданных состояниях HTTP. Это проверка отображения пробелов. Для AC-57 требуется ещё прерывание реальной сборки.
+- `LEARNING_LAB_TEST=1 .venv/bin/python -B -m pytest -q -rs --tb=short -p no:cacheprovider services/courses/tests/test_mastery_transport.py` — 18 прошли без пропусков на закреплённой версии DeepTutor. Проверены запрет запуска внешнего процесса и чтения соседнего файла, запрет прямого и загруженного инструмента, отзыв доступа, потеря квитанции при сборке двух одноимённых целей с зависимостью, ссылками и требованием `table_graph`. Подмена связи отклонена. Модель в этих проверках сценарная.
+- Стенд demo, Web → готовая Ф6, синтетический профиль Алины. В первой генерации три цели и три узла. В PostgreSQL подтверждены `create` и `turn`, три обращения к локальной модели, 27 442 токена без открытых резервов. В журнале передачи один фрагмент из трёх. Получен повторный вводный опрос о расписании вместо начала занятия. Повторить на чистом пути после исправления профиля DeepTutor. Этот запуск не подтверждает прохождение Ф6.
+
+- Повтор `PYTHONPATH=. .venv/bin/python -B KnowledgeBase/discovery/experiments/persea-deeptutor-authoring.py` — код 0. При покрытии 2/2 исходный движок отбросил модуль, при подтверждении потерял требование `table_graph`, при неизвестной ссылке вернул 422. В первом живом импорте Ф9 (demo, до исправления меток документов) обнаружены четыре черновика с нулём документов в отчёте. Все четыре блока остались неполными. В журнале четыре вызова на 4 690 токенов, нет открытых резервов.
+- Повторная проверка Ф6 на чистом профиле Даниила. Нативный профиль устранил вводный опрос, получен предметный вопрос о пути и единицах измерения. В журнале три вызова на 27 919 токенов. Проверка выявила неверную начальную цель `journey` вместо её предпосылки `observe` после чтения JSONB. На этой же сборке проверка отзыва вводного материала показала расхождение. Нужен новый запуск после исправления порядка. Изолированные тесты сохранения профиля и восстановления после обрыва между сборкой и инициализацией прошли (2). `node apps/courses-web/tests/switch-profile.mjs` — код 0, при смене ученика адрес прежнего занятия очищен, перезагрузка без ошибки доступа.
+
+- После исправления порядка проверены два живых входа на demo. Готовая Ф6 (Саша) после ухода в каталог и возврата сохранила одно зачисление, одну команду создания и один ход. Первая цель и единственный переданный фрагмент — `observe`, два обращения к Ollama, 12 873 токена. Личный Mobile AppSec (Ева) — в каждом из трёх блоков одна опора, точное совпадение, покрытие 1/1. Три обращения на 3 286 токенов. После зачисления активна `retain`, переданы только текст этой цели и производное предложение, два обращения на 13 063 токена. Неопределённых расходов в этих запусках нет. `apps/courses-web/tests/preview-reload.mjs` сохранил версию черновика и занятия Евы. Первые ответы содержали внутренние параметры преподавания. Приёмка качества диалога, голоса и последующих действий остаётся открытой.
+- Повторная проверка после исправления входной цели — 30 тестов `test_mastery_{binding,authoring,transport}.py` без пропусков. Отдельно повторены 133 проверки Library, публикации и сборки, 32 проверки работы, оценивания и прогресса, 5 проверок контрактов и 15 Web. Код 0. Набор использует как реальные процессы, так и сценарные ответы. Показания живых ходов указаны отдельно.
+
+- Живой импорт Ф9 на demo. В исходном неполном предпросмотре последовательно повторены `read`, `measure`, `vector`, `average` через `apps/courses-web/tests/preview-retry.mjs`. После каждого POST проверены перезагрузка и статусы соседних блоков. В журнале по одному дополнительному вызову на блок, 1 042, 1 000, 1 168 и 1 130 токенов соответственно. У всех четырёх блоков статус ready, точные привязки, покрытие 1/1. Открытых резервов нет. Возможность выпуска появилась только после четвёртого блока. Это проверка подготовки, без подтверждения активации и переноса.
+- `LEARNING_LAB_TEST=1 .venv/bin/python -B -m pytest -q -rs --tb=short -p no:cacheprovider services/courses/tests/test_mastery_binding.py services/courses/tests/test_mastery_authoring.py services/courses/tests/test_mastery_transport.py` — 35 прошли без пропусков. Проверены дополнительные отказы при подмене связи, отзыве одной из двух опор производного материала, превышении лимита и незавершённом запросе. При медленном тестовом HTTP-поставщике отменена выдача после отзыва. Остановка расчёта внутри Ollama после разрыва не доказана.
+
+- `PYTHONPATH=. .venv/bin/python -B scripts/learning_lab/mastery_budget_probe.py` — код 0. На отдельной PostgreSQL команда в состоянии отправки подготовлена фикстурой. Через рабочую проверку Courses и локальную Ollama прошёл первый запрос (200, резерв 2 315, использовано 264 из 10 000 токенов). Следующий запрос на 10 000 и повтор отклонены (403, 403) до обращения к модели. Счётчик HTTP и журнал расходов показали по одной записи. Это проверка общего лимита одного хода, без свободного выбора инструмента преподавателем.
+- AC-57, [изолированный запуск](../../../../scripts/learning_lab/stand.md). В `ac57-tests` штатный процесс остановлен после сохранения первого блока и ускорено истечение его аренды. После перезапуска три готовых обязательных блока, по одному обращению к локальной модели на каждый, суммарно 3 542 токена. Отсутствующее необязательное аудио не помешало выпуску. Перезагрузка через `apps/courses-web/tests/ac57-live.mjs` сохранила доступную кнопку начала без зачисления. Повторное чтение от другого ученика вернуло 404. Проверка недостающей обязательной работы отделена от этого прогона.
+- `LEARNING_LAB_TEST=1 .venv/bin/python -B -m pytest -q -rs --tb=short -p no:cacheprovider services/courses/tests/test_mastery_binding.py services/courses/tests/test_mastery_authoring.py services/courses/tests/test_mastery_transport.py services/courses/tests/test_learning_{authoring,publication,previews}.py scripts/learning_lab/test_programs.py` — 80 прошли, код 0, до добавления отрицательной ветви AC-57. Отдельно 19 проверок исходных механизмов переноса, профилей и движения прошли. `mastery_draft_probe.py` на двух синтетических опорах вернул два модуля с разными точными ссылками. Чтение квитанции и повтор с тем же ключом не вызвали генерацию заново. При явном русском языке изменился язык имён и описаний.
+
+### Предварительная проверка голоса T-DT4
+
+- Финальная сверка T-DT4 на demo с миграциями по 0047. В `apps/courses-web/tests/channel-live.mjs` и `channel-close.mjs` у зачисления `546d463e…` одна карточка `4b2537f2…` в обоих клиентах и после закрытия и возврата. Версия действия 3 → 5. После синтетической диктовки через реальный Whisper черновик редакции 4 совпал с расшифровкой. После уточнения селектора повторили озвучку с `LAB_CHANNEL_RESUME_DRAFT=1`. Две выдачи `843d13…` с разными запросами закончились `complete` на позиции 60, третья — `revoked` на позиции 0 после синтетического события скрытия страницы. В базе по-прежнему два хода, ноль сдач. Отдельный прогон синтеза с двойными переводами строки дал непустой PCM на границах 60, 159 и 207. До исправления разбиения на двух переводах строки обрывался звук.
+- Общий прогон Courses в отдельной тестовой области `review62` дал 187 успешных проверок. Целевой прогон `review64` с локальным голосовым входом дал 15 успешных проверок голосового канала, встречи, управления, согласия и помощи. После изменений повторены отдельные проверки видимости и семантических границ. Сквозной прогон на окончательной сборке остаётся в T-PILOT.
+
+- Владелец `81b0abb8…` после исправления вошёл по полной ссылке, увидел восстановленный предпросмотр и открыл его после перезагрузки. Другой профиль получил отказ без содержимого. Подтверждены 81 минута нагрузки, 60 минут до срока и дефицит 21 минута. Для изменения окон или переноса остатка предусмотрен явный выбор. В изолированном расчёте также проверены пересечение двух окон, отсечение по сроку и запас времени.
+- Независимый запуск `PYTHONPATH=. .venv/bin/python -B scripts/learning_lab/mastery_card_probe.py` с настоящими DeepTutor и локальной Ollama на синтетическом входе и с тестовым допуском. Карточка F1 содержала t = [0, 2, 4, 6] с и x = [0, 6, 6, 2] м. После единственной отправки «1,67 м/с» получены `ready`, одна попытка и совпадение при чтении. Три вызова, 24 119 токенов. Следующий запуск с проверкой перезапуска остановлен до сдачи на отклонённых аргументах `mastery_quiz` и `capability_incomplete`. Восстановление после перезапуска на живой модели пока не подтверждено.
+
+- AC-54, повтор в Chrome через `LAB_VOICE_LIVE=1 node apps/courses-web/tests/intent-voice-live.mjs` с синтезированным русским микрофонным входом. На demo в PostgreSQL у `81b0abb8…` две подтверждённые диктовки. В версии 2 есть «два часа в неделю», в версии 3 — «два занятия по 30 минут». Уточнение сохранено с явной правкой окон в форме. В версиях 1–2 по 120 минут, в версии 3 — 60, два занятия. Английский разрешён только для чтения. Выбора курса нет. В отдельном браузере после входа повторно открыт `personal-552bca11…`, видны все три раздела и изменение 120 → 60. До приёмки исправить потерю ссылки при входе, повтор общего перечня вместо первой пробы по разделу и отсутствие пояснения о 81 минуте программы при 60 доступных.
+- `LEARNING_LAB_TEST=1 .venv/bin/python -B -m pytest -q -rs --tb=short -p no:cacheprovider services/courses/tests/test_mastery_terminal.py services/courses/tests/test_tool_store.py services/courses/tests/test_tool_catalog.py` — 10 прошли на промежуточной версии до выноса общей сборки в Library. В тесте с PostgreSQL и подставным поставщиком при неизменном действии получен отказ без повторной отправки, при неопределённом эффекте — требование разбора.
+- `LEARNING_LAB_TEST=1 .venv/bin/python -B -m pytest -q -rfEs --tb=short -p no:cacheprovider services/courses/tests/test_mastery_transport.py services/courses/tests/test_tool_catalog.py -k 'terminal_failure or failed_reply or native_tool_schema or tool_gate or structured_source or snipped_status or native_status_then_card or editor_never'` — 8 прошли. Включены реальный процесс DeepTutor с программно заданным ответом модели для перехода от статуса к карточке и отдельная проверка восстановления усечённого статуса. Прямой проверкой `authorize_tool` подтверждён запрет вызовов `mastery_grade` и `mastery_assess` моделью при старте без работы ученика. Это не подтверждает самостоятельный выбор карточки локальной моделью.
+
+- После разделения транзакций подготовки диктовки и вызова Voice повторены `LEARNING_LAB_TEST=1 .venv/bin/python -B -m pytest -q -rs --tb=short -p no:cacheprovider services/courses/tests/test_intent_voice_init.py services/courses/tests/test_lesson_space.py::test_dictated_work_keeps_scoped_provenance_until_submission`. Прошли обе проверки, включая привязку диктовки к работе до сдачи. Самостоятельно это не проверяет распознавание микрофона в браузере.
+- В Chrome на demo переданы две русские диктовки через Voice до зачисления. Сверка PostgreSQL по `aba8b8c4…` показала черновик без сообщений и расходов, затем цель А-17 и уточнение про два занятия по 30 минут. На первых трёх версиях выбор курса отсутствует. В первых двух ходах израсходованы 3294 и 4014 токенов соответственно. Уже в черновике выставлено 60 минут. Для AC-54 остаётся проверить фактическую смену 120 → 60 и повторное открытие.
+
+- Ф6 на demo, второе поколение, привязка `307d1d98…`. После возобновления получена история и одна новая реплика с учётом предпочтения наблюдать самостоятельно. Первый ход стоил 28 365 токенов. На просьбу дать данные для задачи зафиксированы одна команда, три вызова с учтённым расходом 49 259 токенов, статус `unknown`, позднее `confirmed`. Повторно из Web не отправляли. В журнале поставщика найдено неуспешное завершение. В Courses нет выданной карточки и нет попытки, показан текст без данных и с ошибочным примером остановки. Это дефект сверки и выдачи, живую проверку задания не засчитывать.
+
+### Проверки каталога T-DT3A
+
+- `LEARNING_LAB_TEST=1 .venv/bin/python -B -m pytest -q -rs --tb=short -p no:cacheprovider services/courses/tests/test_tool_store.py services/courses/tests/test_tool_catalog.py services/courses/tests/test_deeptutor_artifacts.py` — 13 прошли. В изолированных PostgreSQL и Library проверены явный выпуск редактором, доступ другого ученика только к чистому описанию, повторное открытие в ручном режиме, раздельный отзыв публикации и исходного ресурса, запрет на подтверждение варианта после показа его в тренировке. В части выбора учебной цели поставщик сценарный.
+- При прямой передаче результата поиска каталога в `mastery_gateway._tool_options` все три ресурса первоначально отклонены. После разделения возможностей клиента и имён действий повторно приняты два описания движения с семью действиями и А-17 с тремя действиями. Эта проверка не включает выполнение команды DeepTutor.
+
+- На обновлённой версии `.venv/bin/python -B -m pytest -q -p no:cacheprovider --tb=short services/courses/tests/test_{deeptutor_artifacts,tool_catalog}.py` — 10 успешных проверок. Повтор двух браузерных проверок на стабильной сборке прошёл после перезапуска теста во время изменения фикстуры. Chrome по фактической геометрии SVG на 5 с в G9 подтвердил 1 м и 9 м, горизонтальные отрезки пропорциональны 2, 1, 4. На G6 выделение не заполнило работу до нажатия кнопки переноса границ.
+
+- После повторения [проб поставщика](../../../discovery/experiments/persea-deeptutor-library.py) выполнены `.venv/bin/python -B -m pytest -q -p no:cacheprovider services/courses/tests/test_deeptutor_artifacts.py` (3 прошли) и `node apps/courses-web/tests/assembly-ui.mjs && node apps/courses-web/tests/lesson-space-ui.mjs` (код 0). Браузер получает открытые проекции компилятора через фикстуру. Выбор инструмента из Mastery и возврат результата не проверены.
+- Отдельно в `tool_catalog.compile` удалено по одному компоненту или связи из трёх описаний. Отклонены 7 вариантов для А-17, 5 для G6 и 10 для G9. Для G6 вычислены 1–4 с и 7 м. После исправления на ручных кадрах у часов остались только `seek` и `step`. Лишний календарь событий на линейке и три некорректных типа отклонены контролируемо.
+
+### Проверки взаимодействия Voice и Courses
+
+- После 0047 через `scripts/course-voice/input.sh` на отдельном порту и с локальным Whisper выполнена команда `COURSES_VOICE_LIVE=1 LEARNING_LAB_TEST_NAMESPACE=review64 LEARNING_LAB_TEST=1 .venv/bin/python -B -m pytest -q -rs --tb=short -p no:cacheprovider services/courses/tests/test_voice_mastery.py services/courses/tests/test_lesson_space.py services/courses/tests/test_lesson_meeting.py services/courses/tests/test_training_consent.py services/courses/tests/test_assistance.py`. Прошли 15 проверок. Отдельно `LEARNING_LAB_TEST=1 .venv/bin/python -B -m pytest -q -rs --tb=short -p no:cacheprovider services/courses/tests/test_voice_mastery.py::test_voice_help_for_text_prompt_respects_training_consent services/courses/tests/test_training_consent.py services/courses/tests/test_assistance.py services/courses/tests/test_intent_schedule.py scripts/learning_lab/test_database_namespace.py` — 7 прошли, в том числе голосовая помощь к текстовому вопросу и смена режима на подготовленной проверочной работе. Настоящая выдача самостоятельной проверки и её связь с данными остаются в T-DT4A.
+- `.venv/bin/python -B -m pytest -q -p no:cacheprovider services/courses/tests/test_intent_schedule.py && node apps/courses-web/tests/training-consent-ui.mjs && node apps/courses-web/tests/mastery-recovery-ui.mjs` — 2 проверки расчёта и проб, сценарии согласия и восстановления встречи в Chrome на тестовом HTTP. `npm run check` и `npm run test` для `@persea/courses-contracts` и `@persea/courses-web` — 5 и 17 тестов соответственно.
+- На demo у зачисления `546d463e…` после одного текстового вопроса и явной просьбы о карточке получена `short` с ID `4b2537f2…`, потрачено 33 252 токена. В первой ревизии черновика ноль сдач. Вопрос не предъявляет данные F1 и не служит доказательством чтения линейки. Две выдачи звука одной реплики с разными ID прерваны до подтверждённой текстовой границы. Нужна повторная проверка.
+
+### Предварительная проверка подключения инструментов
+
+- Для попытки `39d8e73a…` перенос `3943edf9…` появился в версии работы 1 и остался в версии 2 с текстом. Второй клиент перемотал показ на 1 с. В БД на обеих версиях работы сохранился интервал 2–4 с, сдач нет. При быстром вводе после переноса замечен конфликт версий (409), проверка исправления открыта.
+
+- На обновлённом стенде по явному запросу задания на показе `d1a16142…` DeepTutor вызвал `mastery_quiz`, команда завершена, расход 13 388 токенов. На версии действия 5 сверены обе связи в PostgreSQL между показом и текущим вопросом, публичная карточка `ca3e297c…`. Осталась отметка 5 с, создана одна тренировочная попытка с нулевой версией работы. После выделения [2, 4] с версия показа выросла до 6, сдач по-прежнему нет.
+
+- После уточнения ученика о двух графиках на `bf0c482c…` реальный вызов `mcp_persea_lesson_present` от DeepTutor собрал `d1a16142…` из линейки F1, графика координаты и графика пути. Расход 13 169 + 13 449 = 26 618 токенов. В БД пять связей (три общих часа, два выделения). Сначала подтверждена только панель пути. Тест `tools-live.mjs` после прокрутки ждёт отдельную серверную квитанцию каждой части. В двух клиентах Chrome подтверждены три вида. Щелчок по графику установил 5 с на обоих SVG и линейке. На данных F1 проверены расчёт 4 м координаты, 8 м пути и геометрия тележки. В PostgreSQL версия действия 4, версия показа 5, личная отметка 5 с, квитанции 8–10 содержат все три части по этому адресу. При проверке браузера дополнительных обращений к модели и сдач не было. `review128` после правок описаний и наблюдения дал 20 успешных проверок `test_mastery_mcp.py` и `test_dt4_programs.py`.
+
+- После проверки исходного и публичного ID действия, версии, отсутствия замены и текущего доступа на `2f731413…` прошла явная сверка. Один запрос восстановления, ноль ходов преподавателя. Оба клиента вновь получили `cb02eac2…` с отметкой на 3 с и версией показа 5. При следующем запросе задания (7 378 + 13 492 токена) модель дословно повторила прежний отказ. Показ теперь сохранился вместе с отметкой на версии действия 5, версия показа 6. Сдачи нет.
+- В `review126` после 35 проверок остановлен устаревший прогон без пула подключений (719,71 с). В `review127` с пулом 61 успешная, 1 ошибка за 360,12 с. При завершении процесса получены предупреждения об ожидании остановки потоков пула. В тесте предыдущего действия для примера без панелей ошибочно ожидались две подписи. После исправления проверена выдача подписей с панелями и без них, пройдены 14 локальных проверок `test_mastery_mcp.py` с `-k "not confined and not followup and not existing_binding"`.
+
+- Реальный запрос совместного показа в чистом профиле «Проверка композиции Ф6» на зачислении `bf0c482c…`. После старта (11 099 + 11 551 токен) в логах есть `lesson_options → lesson_present`, использовано 11 952 + 12 014 + 12 442 токена. В записи `31798a06…` только `ruler` и связь `clock.time → cart.time`. Фактическая доставка и управление на 3 с подтверждены. Упомянутый преподавателем путь отдельной панелью не выдан. Проверка совместного показа осталась открытой. Повтора модели по тайм-ауту не было.
+
+- После исправления авторизации повтор на стенде `2f731413…` выполнен отдельной командой `example_task`. Вызовы 4 946 + 12 919 + 13 076 = 30 941 токен. Ход получил `confirmed` на версии 4. Преподаватель сообщил об отсутствии показа, карточку не создал. В БД осталась версия действия 3 у линейки с четырьмя квитанциями. При ревью обнаружены потеря признака активного объекта при чтении наблюдения и потеря связи с показом в диалоге без нового вопроса. Отказ от задания допустим, ложная информация о показе требует исправления.
+- `review125` с отдельным процессом `scripts/course-voice/input.sh` на свободном порту 19674 и флагами `COURSES_LIVE_DIALOGUE=1 COURSES_VOICE_LIVE=1 LEARNING_LAB_TEST=1`, тесты `test_{voice_mastery,lesson_space,lesson_meeting,training_consent,assistance}.py` прошли, 18 за 26,55 с. В том числе живая проверка голосового сервиса и Courses с синтетическим звуком. Учебный ответ в этом тесте задаёт фикстура.
+
+- При одном явно выбранном учеником и подтверждённом показе сервер передаёт ссылку в подтверждение `mastery_quiz` по правам этого хода. DeepTutor выбирает вызов и формулировку. Подмена ID, отсутствие подтверждения, несколько объектов и обычный ход без явного выбора не получают такой привязки. Отдельная проба `--two-turn` с локальной LLM и тестовым обработчиком показа получила связанную карточку после 10 649 + 10 703 + 10 984 + 11 395 = 43 731 токена. Пятый вызов принял ответ, одна попытка. Его расход не сохранён. Холодное чтение в этом прогоне не проверено из-за ошибки импорта в скрипте. После исправления импорта проверка восстановления с программируемой моделью прошла.
+- В `review121` 25 успешных проверок работы с помощью, голосом и встречами, отдельно исключён `test_real_voice_and_courses`. В `review122` 56 успешных за 186,32 с (`test_mastery_transport.py`, `test_mastery_mcp.py`, `test_dt4_programs.py`). Проверка нового исхода команды после обновления стенда в Chrome на прежней записи `2f731413…` показала отказ без выдуманной причины, исходная версия и отметка сохранены. Пройдены 5 контрактных и 17 Web-проверок, типы, оба браузерных теста показа и черновика.
+
+- На `2f731413…` одно явное действие `example_task` из Web после квитанции. HTTP 200 означает приём запроса. Завершение поставщика `failed`, команда Courses `rejected`, 12 657 + 12 786 + 12 908 + 13 066 = 51 417 токенов. Прежний вопрос в тексте сохранён, версия действия 3, личная отметка 3 с, карточки и сдачи нет. Служебная диагностика причин в этом запуске выключена. Старое состояние не засчитано как результат запроса.
+
+- Чистый профиль «Проверка самостоятельной Ф6», зачисление `2f731413…` в demo с 0050. Через `apps/courses-web/tests/tools-live.mjs` два контекста Chrome. Старт с 11 000 + 11 401 токенами, затем одна просьба ученика, передано 9 возможностей, расход 11 785 + 11 847 + 12 133. DeepTutor выбрал тренировочную `physics.ruler@1` по `F1-ruler`. В PostgreSQL для `cb02eac2…` и версии действия 3 есть квитанция 0 с `ruler` на интервале 0–6 с. После смены управления зафиксированы `controller=learner`, версия показа 4 и личный выбор 3 с, квитанции 1–3 с адресом 3 с. При повторном чтении во втором окне совпали версия и объект, попыток и сдач нет. В тексте модель упомянула график, хотя показана только линейка.
+- На версии с явным запросом задания `review117` дал 23 успешных проверки `test_lesson_presentations.py` и `test_mastery_mcp.py`. Контракты (5), Web (17) и показ в Chrome прошли. В тесте конфликта черновиков однажды пропущена краткая надпись статуса, после замены ожидания на HTTP 200 нужной команды и сверки отправленного состава два последовательных прогона `node apps/courses-web/tests/mastery-draft-ui.mjs` прошли. Это браузерная проверка с управляемым сервером.
+
+- После добавления предварительного чтения вариантов на каждом ходе `review116` дал 16 успешных проверок `test_mastery_mcp.py` и `test_dt4_programs.py` за 29,45 с. В отдельной живой пробе `--two-turn` с тестовым обработчиком после 4 обращений (10 572 + 10 626 + 10 905 + 11 326 = 43 429 токенов) появилась карточка, но DeepTutor не указал предложенную ссылку на показ. Работа не сдана. Для запроса задания по конкретному показу проверять явный выбор контекста учеником и переданную движком ссылку на доступный объект.
+
+- На demo с 0050 первоначальная запись `2e65bf96…` сохранена. В Chrome при повторном открытии `6104105a…` получен HTTP 200 вместо 409 без нового хода. Диагностика скрыта до явного запроса. После одного нового сообщения (12 595 токенов) получено `ready` на версии 4, вопроса нет, активных представлений нет. Модель сослалась на прежнее обещание показа. В БД осталась только первая запись без доставки. Показ не засчитан.
+- В `review113` из 56 проверок прошли 55. После исправления отсутствовавшего в тесте соответствия цели в `review114` успешно прошли 16 проверок. Сводный прогон `LEARNING_LAB_TEST_NAMESPACE=review115 LEARNING_LAB_TEST=1 .venv/bin/python -B -m pytest -q -p no:cacheprovider --tb=short -rs services/courses/tests/test_mastery_binding.py services/courses/tests/test_mastery_terminal.py services/courses/tests/test_lesson_controls.py services/courses/tests/test_tool_catalog.py services/courses/tests/test_tool_store.py services/courses/tests/test_lesson_meeting.py services/courses/tests/test_lesson_space.py services/courses/tests/test_mastery_read_scope.py services/courses/tests/test_lesson_presentations.py services/courses/tests/test_mastery_mcp.py scripts/learning_lab/test_dt4_programs.py` дал 57 успешных за 174,18 с и одно предупреждение о Starlette. Включены раздельная диагностика, скрытие невыпущенной проверки, дополнительный график с линейкой, возобновление тренировки и защита от потери черновика. Выборы преподавателя в этих проверках заданы программно. Прогон предшествует передаче вариантов в начале каждого хода.
+
+- При исправлении `review107` в `review108` прошли 12 из 15. Выявлены два несогласованных начальных состояния проверки и вызов `reference` для постороннего ресурса при поиске заголовка. В `review109` прошли 3 из 4 выбранных проверок, включая удаление старого текста при замене листа. В оставшейся проверке продолжения обнаружено несоответствие ID вопроса в фикстуре.
+- Вторая изолированная проба `--two-turn` с управляемой квитанцией, 42 560 токенов. Связь не появилась, прежний идентификатор хода был очищен к моменту чтения. После исправления условие проверено отдельно с программируемой моделью в `test_followup_quiz_uses_prefetched_current_display`. Живое продолжение в этом опыте не доказано.
+- После синхронизации типов 0050 и исправления пропуска `sourcePartId` при переносе прошли `npm run check` и `npm run test` для `@persea/courses-contracts` (5) и `@persea/courses-web` (17). В Chrome `node apps/courses-web/tests/presentation-ui.mjs` и `node apps/courses-web/tests/mastery-draft-ui.mjs` прошли на подготовленных данных. Проверены перекрытие, узкий экран, ручное управление, обновление чистого листа, конфликт двух вкладок и отсутствие удалённого текста при сдаче.
+
+- До предварительного чтения активных ссылок в `mastery_mcp_probe.py --two-turn` первый ход запросил показ, на втором появилась карточка без ссылки на него. 4 обращения, 42 723 токена. Проверка остановилась до сдачи. Отдельная проверка `review106` с программируемой моделью, `test_mastery_transport.py`, `test_mastery_mcp.py`, `test_dt4_programs.py` дала 53 успешных за 244,71 с. После изменений проекции нужен повтор.
+- `review107` на отдельном PostgreSQL с 0050, 27 успешных и 5 отказов. В `test_mastery_binding.py` и `test_mastery_terminal.py` ожидалась отправка сообщения при активной карточке, сервер вернул 409. Сохранить запрет обхода учёта помощи, проверить законное уточнение, свободный диалог, отказ, повтор и сохранение работы.
+
+- Второй ход Ф6 `6104105a…` из Chrome с девятью возможностями устройства, без имени инструмента в тексте. Получены три обращения к локальной модели на 11 570 + 11 719 + 12 060 токенов. На версии действия 3 DeepTutor выбрал `physics.ruler@1`, размещение `diagnostic-prompt`, режим самостоятельной проверки. В `learning_lesson_presentations` запись `2e65bf96…` без вопроса и попытки. Чтение занятия вернуло 409, в журнале показов нет квитанции. Так обнаружена привязка проверочного материала без вопроса. Проверить после исправления чтение того же зачисления, отдельно успешный показ и обратное наблюдение, отсутствие утечки условия и зачёта.
+
+- На новом зачислении Ф6 `6104105a…` в demo до чтения данных не хватало разрешений Library для двух новых синтетических профилей. После адресной регистрации обоих учётных записей исходное создание перешло из `unknown` в `confirmed`. В БД одна команда создания, один автоматический вводный ход без возможностей клиента, ноль показов. Расход 10 890 + 11 386 токенов. Это поведение сборки до 0050, новую ветку обработки отказа до отправки надо проверить отдельно.
+- На изолированном адаптере после перехода на короткие ссылки `mastery_mcp_probe.py --natural` с локальной моделью получил `options → present` за 31 503 токена. Тестовая сторона приняла запрос в очередь. В `--cold-answer` за 31 714 токенов создан запрос показа, обещанный вопрос отсутствовал. Сдача и восстановление после перезапуска в этом запуске не проверены. Отдельно прошли 13 проверок `test_mastery_mcp.py` и `test_dt4_programs.py`. После ужесточения проверки возможностей в `review99` обнаружена неполная фикстура, в `review100` повтор `test_lesson_controls.py` с явными возможностями прошёл.
+
+- Смена управления и сохранение работы. После подключения контроллера сначала получен `version_conflict` при проверке старой квитанции. При повторе в отдельной области `review90` прошли 15 проверок. Расширенный запуск `LEARNING_LAB_TEST_NAMESPACE=review95 LEARNING_LAB_TEST=1 .venv/bin/python -B -m pytest -q -p no:cacheprovider --tb=short -rs services/courses/tests/test_{lesson_presentations,lesson_controls,tool_catalog,tool_store,lesson_meeting,lesson_space,mastery_read_scope}.py` дал 28 успешных проверок. В частности, пройдены переход от принятой тренировки к отдельной работе, запрет старого запуска после смены устройства и раздельные пометки. В тесте перехода выбор модели задан программно. В Chrome на подготовленных данных дополнительно проверены личная отметка на 3 с, ограничение анимации и отсутствие ввода.
+- Пробы `mastery_mcp_probe.py --natural` с Ollama до упрощения схем. В первом запуске израсходовано 42 429 токенов, модель запросила состояние объекта без создания показа. После ограничения доступных операций второй запуск (42 976 токенов) не дал запросить неизвестный объект, но показа по-прежнему нет. Отдельно `Draft202012Validator.check_schema` отклонил повторённое шесть раз поле `presentation_id` в `required` карточки. После исправления проверены три схемы. Без доступного объекта это поле отсутствует, после выдачи оно указано один раз.
+
+- Контроль A1 по [базовому сценарию](../../../../scripts/learning_lab/a1-baseline.md) на отдельном временном PostgreSQL 16.4, Python из `.venv`. При первом прогоне 34 проверки прошли и 2 пропущены. При повторе вместо отключения переноса выставлены `COURSES_TRANSFER_TEST=1 COURSES_ROUTES=reference,deeptutor COURSES_LLM_PROVIDER=ollama`. На миграциях до 0049 все 36 прошли за 70,52 с, одно предупреждение Starlette. Этот прогон не включает совместный выпуск T-019B.
+- Первый Web-запуск с инструментами `LAB_TOOLS_LIVE=1 node apps/courses-web/tests/tools-live.mjs` на новом зачислении Ф6 `b10785a8…` с активным `lesson_tools`. После входа и просьбы ученика управлять линейкой в PostgreSQL одна команда создания, два подтверждённых хода и ноль показов. Использовано 11 063 + 11 523 + 12 149 = 34 735 токенов. Текст только обещал поиск демонстрации. Повторной отправки не было. Это отрицательный результат, ученик не получил управление.
+- При отдельных пробах адаптера с Ollama после `options → present → quiz` (31 463 токена) отсутствовала связь представления с вопросом. В следующем запуске (31 363 токена) вопрос не возник. В проверке с программно заданными ответами реальная карточка с идентификатором показа принята, неверное основание и отсутствие квитанции поставщика отклонены.
+
+- После применения 0048 на demo подтверждены 5 редакций с суффиксом `-dt4`. Предыдущее зачисление `546d463e…` открылось со статусом `ready`, прежним вопросом `4b2537f2…` и версией действия 5. Полномочие `lesson_tools` осталось выключено, показов нет.
+- Повтор набора `review79` в `review85` дал 21 успешную проверку. Для проверки допуска к F2-ruler в PostgreSQL заранее создана самостоятельная работа, проверены оценщик Library, отказ после помощи и совпадение данных F2-ruler и F2-graph. Это не доказательство назначения работы движком. В отдельном запуске `test_mastery_mcp.py` и `scripts/learning_lab/test_dt4_programs.py` прошли 5 проверок, включая связь вопроса с показом при заданных решениях модели.
+- Обе версии сгенерированных типов соответствуют OpenAPI. Проверки TypeScript, 5 тестов контрактов, 17 тестов Web и `node apps/courses-web/tests/presentation-ui.mjs` прошли после обновления схемы и разделения имён фикстур. Chrome на ширине 375 px различил видимые части G9, прозрачного предка и перекрытие, проверены управление и конфликт, два макета A-17. Проверка использует контролируемый обработчик.
+- Повтор пробы Ollama с одновременным объявлением трёх операций MCP дал `options → present → observe`, 41 657 токенов за 4 запроса. Карточки нет. Обработчик тестовый, показ в Web этой пробой не подтверждается.
+
+- После заморозки миграции 0048 запуск `LEARNING_LAB_TEST_NAMESPACE=review79 LEARNING_LAB_TEST=1 .venv/bin/python -B -m pytest -q -p no:cacheprovider --tb=short -rs services/courses/tests/test_{lesson_presentations,lesson_meeting,lesson_space,tool_store,tool_catalog,training_consent,assistance}.py` дал 19 успешных проверок и предупреждение Starlette о httpx. В тесте представления использованы настоящие PostgreSQL и Library с заданными вопросом и квитанциями. В 3 проверках `test_mastery_mcp.py` подтверждены изоляция прежних привязок, отказ при повторном использовании и истечении разрешения, вызовы stdio MCP.
+- До разделения редакций обе школы могли получить F2 и F4 как учебные материалы. После исправления сверены все пять результатов `dt4_programs.editions()`. В двух вариантах каждой школьной программы ресурсы F2 или F4 используются только как `assess`. Техническая проверка состава не доказывает перенос между курсами.
+- Первый запуск `PYTHONPATH=. .venv/bin/python -B scripts/learning_lab/mastery_mcp_probe.py` с Ollama и тестовым обработчиком вызвал `options`, но не создал показ или карточку. Пять запросов, 52 160 токенов. Статус `ready` при неуспехе проверки не считается прохождением.
+
+- Независимый прогон `services/courses/tests/test_mastery_transport.py` с локальным DeepTutor и управляемыми ответами модели. При потере первого события и сразу после создания сессии действовавший ход лишался допуска до вызовов `mastery_status` и `mastery_quiz`. После исправления прошли все четыре варианта `test_replay_after_lost_stream`. Остальные проверки разбиты по выражению `gate or schema or terminal_failure or failed_reply or structured_source or card_submission or source_descriptor` (12) и его дополнению без четырёх обрывов (22). Итого 38 успешных проверок в трёх запусках. Изменения после этих запусков проверяются повторно на общей сборке.
+- В `services/courses/tests/test_mastery_mcp.py::test_confined_mcp_roundtrip_and_turn_ticket` до исправления обязательный служебный аргумент прерывал вызов до исполнения. В повторном запуске изолированный DeepTutor и локальный stdio MCP выполнили три вызова на тестовом обработчике с заданной последовательностью ответов. До настоящей клиентской квитанции статус остался `queued`. Тест проверяет транспорт, без утверждения о выборе модели или видимости в Web.
+- После исправления разбиения речи `npm run check -w @voice/api` и `npm test -w @voice/api` — 635 успешных проверок и 16 пропусков. В контрольной точке до включения API управления показом проверены типы, 5 тестов контрактов и 17 тестов Web.
+
+- При переходе к T-DT4A повторены `PYTHONPATH=. .venv/bin/python -B KnowledgeBase/discovery/experiments/persea-deeptutor-tools.py` и проба ограниченного подключения ниже. Оба процесса завершились с кодом 0. В первом случае пустой список MCP сохранил инструменты рабочей области. Синтетическая операция показа вернула квитанцию сценарию модели, неподдерживаемый вид оставил ноль попыток. В отдельном режиме получены данные Chart.js без событий управления. Квитанция этого опыта не доказывает показ в браузере.
+- Независимый повтор `mastery_card_probe.py` с Ollama при переходе к T-DT4A завершился `native_card_not_proven`. После `mastery_status` модель описала поле ввода без создания карточки или открытого действия. Указаны верные данные F1. Расход 9 995 + 10 580 токенов. Ответ не отправлялся. Требуется проверить создание настоящего поля и повторное открытие после остановки процесса.
+
+- `PYTHONPATH=. .venv/bin/python -B KnowledgeBase/discovery/experiments/persea-deeptutor-scoped-tools.py` — код 0. В изолированной беседе DeepTutor с настоящим FastMCP и сценарной моделью последовательно вызваны `lesson_options`, `lesson_present` и `lesson_observe`. Чужой источник и истёкший допуск отклонены. До квитанции клиента показ остался в очереди, попыток нет. Эта проба не включает рабочую авторизацию Courses и Web.
+
+### Проверки пути T-022
+
+- На обновлённом стенде команда `d76eacb0` подтверждена. В версии 11 DeepTutor выбрал перенос по цели privacy, источник report, представление `e86a879f`, экземпляр `f7f81cb1`, открытая попытка `89d3ac47` и публичный вопрос `b9358b95`. Три вызова модели использовали 33 142 токена. Задание относится к пяти событиям отчёта Ольги и Максима. Его нельзя зачесть за тренировку на А-17. До открытия этой работы нет квитанций показа. Вопрос повторяет заголовки четырёх полей. Для будущих карточек требуется убрать повторы без переписывания выданного задания.
+
+- На `26211ca2` v10 после сокращения контекста DeepTutor повторно выбрал доступ к черновику, объект `dd33849a`. При составлении вопроса использовано 11 673 входных и 524 выходных токена. Шлюз отклонил набор вопросов (категория questions). Ученической попытки нет. Для повтора проверяем адресацию по ID каждого поля и порядок предъявления по манифесту.
+
+- В review258 прошли 23 проверки из test_motion_reference, test_mastery_question_scope и test_diagnostic_decision_phases за 39,13 с. Числовые ключи отсутствуют в запросе к модели выбора инструмента. Проверяется отклонение ответа внутри текста вопроса. Для отклонённого показа A-17 нет доставки, наблюдения, привязанного вопроса или резерва свежести. Поставлена отдельная проверка длинного диалога.
+
+- На `26211ca2` после явного запроса про доступ к черновику DeepTutor выбрал privacy и вызвал инструмент показа proposal-prompt (`1ff2c646`). Запросы выбора использовали 14 867 и 15 162 входных токена. При построении вопроса шлюз отклонил решение. В журнале 35 сообщений, 84 429 байт, причина other. Переполнение контекста не доказано. Команда rejected, версия осталась 10, вопроса и новой попытки нет. Единственный прежний зачёт retention сохранён. Выбор показа не засчитан как приёмка занятия.
+
+- review252 выявил два сбоя. При подтверждении вопроса на другой цели проверка адаптера теперь требует совпадения маршрута, ID выданного вопроса и разрешённой точки в next. Отзыв только одного отчёта оставлял другие разрешённые цели. В отрицательной ветви изолированной проверки теперь приостанавливаются все альтернативы. В review256 обе проверки прошли (SDK с заданным решением и PostgreSQL с HTTP Library). В этом наборе 86 прошли и одна устаревшая проверка ожидала, что модель выбора получит числовой ключ. Ключ теперь вычисляется на стороне сервера после выбора.
+
+- Зачисление `26211ca2`. На версиях 7 и 8 DeepTutor не создал новую самостоятельную работу. Диагностика запрашивала текущую цель retain, хотя для неё уже не было свежего задания. Уточнение темы в обычном сообщении не даёт права начать оценивание. По данным Library и разрешённым целям доступны privacy и dispatch. Для повторной проверки необходим диагностический запрос с фактически доступными целями.
+
+- В review222 прошли 25 проверок за 64,55 с (live_contract, live_message_policy, review_units, mastery_read_scope, late_voice_review, mastery_review_availability, learning_transfer, lesson_meeting, training_consent). В том числе [проверка доступности А-17](../../../../scripts/learning_lab/mastery-availability.md) с реальными PG и Library. Проверены открытая работа при пересмотре, два отказа без новой покупки и доступность report после восстановления прав. Выбор варианта задаёт тест, самостоятельный выбор DeepTutor по AC-124 остаётся открытым.
+
+- В живом `26211ca2` Chrome подтвердил окончание речи преподавателя (38 квитанций воспроизведения). Диктовка через синтетический микрофон и распознавание создала черновик 1, после reload и явной отправки редакция 2 содержала тот же текст, источник `voice_transcript` сохранён. У сдачи `a3f29344` одна операция confirmed. DeepTutor дал partial и добавил требование об автоматической проверке сохранения, отсутствующее в условии. Два обращения к модели стоили 2 200 + 14 224 токена. До закрытия `97d6f8a5` нет наблюдений и зачётов. После закрытия в Web завершился один разбор. В БД одна запись retention, ревизия 1, current, complete, без помощи и один зачёт. В Chrome показано подтверждение. Новая встреча `4f33fe18` открыта без дополнительного хода. Остальные критерии и защита А-17 остаются открытыми.
+
+- На персональном зачислении `26211ca2` после нажатия кнопки диагностики два ответа локальной модели (11 459 + 12 215 = 23 674 токена) привели к показу `ce02dbb7` и вопросу `626c2f67`. В версии 3 на временной шкале виден вводный случай Ирины и Павла `start-tablet`. Попытка `6c6f400c` проверяет только сохранность. Это ещё не защита А-17.
+
+- В изолированном `mastery_appsec_probe.py` с локальной моделью DeepTutor зарегистрировал карточку А-17 с первого вызова после показа. Четыре поля касались хранения, видимости, автора и обоснования. Израсходовано 9 799 + 10 763 = 20 562 токена. Получение показа моделировал стенд пробы. Доставка через Web и сдача работы этим опытом не подтверждены.
+
+- Во второй изолированной пробе А-17 после показа три вызова quiz отклонены по идентификатору цели. 42 612 токенов, следующая покупка остановлена резервом, работы нет. При однозначной привязке цель теперь берётся из проверенного состояния, при неоднозначной это запрещено. В review203 тест отложенного решения получил 403 после предыдущего отказа в той же команде. В review205 все 15 целевых проверок прошли за 7,53 с, включая отказ без нового запроса к модели и разрешение отложить по новой команде.
+
+- В review201 все 34 проверки test_mastery_mcp прошли за 54,10 с, включая заданные ответы локального транспорта и проверку вопросов для каждого поля. В review202 скрипт intent-link-ui.mjs на реальном Web открыл ссылку на `87664e8c` владельцу и отказал другому профилю. manual-catalog-ui.mjs открыл формы «Ручной урок Ф6», «Ручной урок Ф9» и «Ручной урок А-17» без создания программ или зачислений.
+
+- Проверена [карта приёмки](../../../../scripts/learning_lab/pilot-verification.md). Ровно 92 разных номера, ссылки на файлы и имена проверок найдены. В review195 прошли 19 проверок за 194,84 с (замысел, окна, подтверждение диктовки, фиксированные требования, предпросмотр, подготовка и ограничение диагностики). В review197 Chrome не дождался предпросмотра после перезагрузки за 30 с. При повторе review198 владелец восстановил ссылку на `81b0abb8`, чужому профилю отказано, формы Ф9 и А-17 открыты без зачислений. В review199 прошли проверка схем, 5 и 17 тестов контрактов и Web и восемь проверок Chrome с управляемыми данными. Для AC-57 проверены блокировка при обязательном пробеле, потеря ответа на повтор одного блока, перезагрузка и сверка без повторной записи.
+
+- В изолированной пробе `mastery_appsec_probe.py` реальный DeepTutor с Ollama выбрал показ и создал вопрос (9 757 + 10 886 токенов). Показ передавался через тестовый обработчик без Web. Модель запросила время событий вместо проверки требуемых действий. Не засчитывается как сдача А-17.
+
+- Продолжили с `personal-a608cbe5` без повторения двух диктовок. Принят перенос 21 минуты. Один select, одно активное зачисление `26211ca2`, поколение 1. Занятие открыто и повторно загружено в Chrome. На первой цели retain нативный преподаватель спросил о готовности к диагностике. Версия 2, создание и первый ход confirmed, два запроса на 11 440 и 11 814 токенов. Это начало курса. Выдача самостоятельной работы и защита ещё не проверены.
+
+- А-17, замысел `87664e8c`. Через микрофон Chrome с синтетической речью получены две подтверждённые диктовки, два ответа локальной модели (3 245 и 3 989 токенов), версия 3. Один предпросмотр `personal-a60…` с тремя готовыми блоками. Нагрузка 81 мин при двух окнах по 30 мин. Автоматическая проверка ожидала доступность запуска до согласия на перенос 21 минуты. Повторный запуск требуется с сохранённого предпросмотра.
+
+- В review193 прошли 34 проверки за 106,50 с (test_appsec_scoped_presentations, test_tool_catalog, test_tool_store, test_lesson_controls, test_curriculum). Устранена ошибочная передача первого события в качестве выбора при независимой работе. В изолированной Library и PostgreSQL проверены пять событий А-17, состав полей и отказ при неверной версии. Действие преподавателя в этом тесте задано.
+
+- В review188 прошли 57 проверок за 27,38 с (test_appsec_learning, test_fixed_course_policy, test_methods, test_deeptutor_artifacts). Проверены отдельные критерии, альтернативные решения, фиксированные требования и отказ при неполной шкале событий. Это предметные и контрактные проверки. Живой выбор преподавателя, сдача и защита через Web ещё открыты.
+
+### Перенос T-DT6 и совместимость
+
+- Повтор review259 прошёл с двумя вариантами переноса открытой работы, включая отметку после отдельной квитанции. Тест согласия ожидал регулировку времени без объявленной возможности motion.time и получил 409. После исправления условий устройства и проверки 409 без этой возможности в review263 с LEARNING_LAB_POOL=1 прошли все четыре проверки test_mastery_handoff за 77,80 с. В review261 отдельно прошёл test_pinned_presentation_delivery_and_continuation с запретом переноса до показа, проверкой адреса, другой панелью и прерыванием. Защита на сервере сохранена.
+
+- После добавления решения преподавателя в попытку review255 выявил регрессию. Старый набор дал 7 успешных проверок и 5 сбоев. В review257 отдельно воспроизведено расхождение при возврате из резервного режима. В подписанном представлении сдачи отсутствовало поле correct, в представлении DeepTutor было явно указано отсутствие ответа проверки. Форматы выровнены без подстановки оценки. В review259 оба обратных перехода и ограничители прошли (первые 8 тестов). Повтор HTTP после изменения квитанций видимости выделения проверяется отдельно.
+
+- В review244 два отдельных процесса pytest повторили ветку False-True с HTTP rate=0,5, согласием, показом помощи и задержанной отправкой. Оба прошли (279,45 с и 319,80 с). После обнаруженной неоднозначности запрос проверяет работу, перешедшую из самостоятельной в тренировочную, в пределах нового зачисления. Тест не оценивает скорость браузерного воспроизведения.
+
+- review239 — 2 теста исторического и текущего Voice и 2 теста Courses с прежним обработчиком. review241 — независимый повтор `CHROME_CHANNEL=chrome .venv/bin/python -B -m scripts.learning_lab.mixed` завершился с кодом 0. Новый клиент со старым сервером не записывал данные, миграция копии сохранила зачисление, A02, A07, A04, A05, A06 и A09 прошли. review242 — ещё 4 теста отключения и отзыва прав за 159,62 с.
+- В review238 проверена блокировка переключения при queued, sent и unknown после предыдущей закрытой работы. После подтверждения переключение разрешено. При добавлении проверки HTTP rate выявлена неоднозначность выборки исторической работы в тесте. Требуется повтор с явным идентификатором.
+
+- После расширения ветки False-True тест сначала остановился на экспорте. Причиной был выбор настоящего адаптера для созданного двойником задания. После исправления границы теста повтор за 63,53 с на review234 прошёл. Показ помощи подтверждён через HTTP, после сдачи и переключения в PostgreSQL совпадают состояние закрытой работы, контекст и помощь. В review236 прошли сверка схем, 5 тестов contracts, 17 Web и 13 сценариев Chrome с контролируемыми ответами.
+
+- В review234 при недоступной Memory все 11 проверок переноса, навигации и HTTP прошли за 343,16 с. В открытой работе после отказа и после принятия предложения о тренировке несовместимый исполнитель получает отказ до переключения. Прежнее задание остаётся доступным. Отдельно проверяется завершение такой работы после помощи.
+
+- При остановленном разборе закрыта встреча `5e36c0ca`. В PostgreSQL одна граница, одна принятая сдача `31352921` и одна запись queued. Перед возвратом Web сверил идентификаторы работы. Обратный перенос `285f2936` ссылается на `e661cd32`. Проверены checksum, verified, delta с одной квитанцией для distance и stop, сохранение очереди. Активно поколение 3 DeepTutor, в нативной истории один ответ с исходным ID вопроса, без имитации оценки и без старой открытой задачи. До и после возврата список повторений был пуст. Встреча `1b712f7c` возобновлена до запуска обработчика.
+- В review231 с `MEMORY_URL=http://127.0.0.1:1` прошли 11 тестов за 104,01 с (`test_mastery_{transfer,navigation,handoff_guards,handoff}.py`). Проверка через SDK с управляемой моделью отклоняет расхождение ID, точки или срока повторения. Допускается пересчёт следующего действия после сдачи и флага наступления срока по часам. Отдельные HTTP-проверки включают отказ при пропавшем показе, сохранение происхождения диктовки, снятие прежнего управления и отказ по чужому полю или тексту. Перенос уже принятого или отклонённого согласия на тренировку требует отдельной проверки.
+
+- После сверки квитанции на живом `5f0db66b` Chrome отправил сохранённую редакцию 3. Одна сдача `31352921` в поколении 2 подтверждена, попытка закрыта, работа имеет версию 4. В редакциях 1–4 одинаковое происхождение `criterion:stop`. До закрытия `5e36c0ca` ноль наблюдений и зачётов. Это приём ответа независимым исполнителем, без выдачи им следующей задачи.
+- В review228 прошли проверка генерации и типов, 5 тестов contracts, 17 Web и 13 сценариев Chrome с контролируемыми ответами, включая явный выбор тренировки, отказ, повторный вход и форматы полей.
+
+- В review223 проверка HTTP `test_http_handoff_preserves_open_work_and_fences_old_generation[False]` с исчезнувшим показом прошла за 321,37 с. В живой сессии следующая штатная сверка вернула ту же линейку `8e792bb3` с ревизией 2 и управлением у преподавателя. Версия привязки и унаследованного показа совпали (6). После временного 409 при чтении состояние подтверждено через GET без повторной записи.
+- Следующая сдача остановлена до постановки команды. Для неизменного голосового поля сверка контрольного значения подтвердила совпадение только с версией 5, сохранённой в отклонённой операции, при текущей версии 6. Допуск повторной отправки привязан к исходной квитанции rejected/not_started, владельцу, действию, вопросу, попытке, редакции, полю и сохранённому тексту.
+- В review224 повтор [контроля A1](../../../../scripts/learning_lab/a1-baseline.md) на временной PostgreSQL 16.4 с `COURSES_TRANSFER_TEST=1 COURSES_ROUTES=reference,deeptutor COURSES_LLM_PROVIDER=ollama`, без ключей внешней модели. На 51 миграции Courses по 0053 включительно все 36 проверок прошли без пропусков за 141,20 с. Это дополняет review212.
+
+- В review218 прошли HTTP с общим интервалом и нативное восстановление после потери квитанции. Проверка возврата после сдачи остановилась на неполной карте целей тестовой редакции. В review219 после приведения тестового пути к опубликованным целям прошли обе проверки за 237,85 с. HTTP с отказом перед записью и явной сдачей того же черновика использует тестового преподавателя. Нативная проверка использует реальный SDK и заданный ответ модели.
+- После `rejected/not_started` в Web выполнена одна штатная сверка `read` без повторной сдачи. На `5f0db66b` версия действия сменилась с 5 на 6. Сохранились вопрос, действие и редакция 3 с диктовкой, однако из проекции исчезла линейка. До восстановления обязательного показа сдача блокируется.
+- В review221 `COURSES_EMPTY_MIGRATION_TEST=1` и `test_live_migration.py` на отдельной пустой PostgreSQL 16.4 прошли за 1,56 с. Сравнение чистой схемы и обновления с записей 0001–0006, сохранение прежней работы, ограничения по владельцу и устаревший голосовой допуск. База пилота не менялась.
+
+- После холодного старта с редакцией 2 на `5f0db66b` первая сдача в поколении 2 получила rejected/not_started. Подтверждённая редакция 3 с тем же источником диктовки осталась открытой, в learning_submissions ноль строк. Проверены отдельно пары native и public ID, обе совпали. Исполнитель требовал подмножество критериев активной цели observe (только stop), хотя опубликованная диагностика также проверяет distance. Проверка привязана к полному составу шага, размещению, варианту и редакциям критериев.
+- В review217 прошли 193 теста за 280,20 с. Проверены модули авторинга, привязок, очереди, намерений, занятия, правил обучения, прогресса, переноса, каталога, программ и предметных критериев. Это регрессия на изолированных данных, не повтор живых маршрутов.
+
+- Восстановление через Web (`mastery-transfer-recover-live.mjs`) завершило именно `e661cd32`, без второй подготовки. Проверены переходы paused → prepared → switched, ревизия 5, verified, контрольная сумма `f768ac806cdf…`. На поколениях 1 и 2 совпали вопрос `8ee5ce96`, действие `f5f1cd05` и сохранённая работа `8f15f940` версии 1. Прежний голосовой канал закрыт. До явного действия на новой стороне число команд равно нулю.
+- В review215 прошли проверка формата числовых полей на контролируемом HTTP и чтение живого Web без отправки работ. Ссылка на личный предпросмотр восстановлена после входа владельца, второй профиль доступа не получил. Три ручных профиля открывают каталог и форму.
+
+- После `paused` на `e661cd32` перезагрузка Chrome восстановила состояние ожидания и панель сверки без учебных действий и без POST. На приватной копии выявлен отказ `invalid_source_fragment`. Журнал сохранил ссылку на показанный фрагмент, а в разрешениях были только идентификатор и хеш. После повторной проверки прав, чтения в Library и сверки хеша на копии совпали экспорт DeepTutor и обратное чтение из переносимого исполнителя, включая открытый вопрос. Живое переключение проверяется отдельно. В review213 прошла HTTP-проверка `test_http_handoff_preserves_open_work_and_fences_old_generation[True]` за 52,89 с, включая загрузку показанного фрагмента и имитированный отзыв.
+- В review212 по `scripts/learning_lab/a1-baseline.md` на временной PostgreSQL прошли 34 теста A1 за 58,10 с, применена 51 миграция Courses по 0053 включительно. Две проверки очереди с изолированным DeepTutor пропущены при отключённом флаге, этот запуск их не покрывает.
+
+- В review206 первый HTTP-тест с общим интервалом использовал версию до сохранения, получен `version_conflict`. После чтения текущей версии в review208 прошли все три проверки `test_mastery_handoff.py` за 188,87 с. Проверены обе ветви переноса через HTTP, сверка старого предложения и привязка опубликованного исполнителя. Внешний исполнитель в тесте контролируется фикстурой.
+- В review210 прошли проверки схем и типов, 5 тестов contracts, 17 Web и 11 проверок Chrome на контролируемых данных. Среди них сверка предложения с повторным согласием, восстановление замороженного занятия, отказ без права и получение состояния операции после потери ответа.
+
+- В review200 три проверки test_mastery_handoff прошли за 118,08 с. Отдельно проверены сохранённое голосовое поле и интервал из линейки без набора границ в тексте. Смена исполнителя, закрытие и возобновление встречи, сдача, возврат и разбор дали решение complete по остановке во второй ветви. Не разрешена подмена исходной привязки показа. Условия те же, что в review194.
+
+- В review194 прошли 10 проверок за 98,15 с (test_mastery_handoff, test_voice_assessment_cycle, test_mastery_read_scope). Проверено сохранение отредактированного голосового поля при смене поколения и повторном открытии встречи, с единственной квитанцией при явной сдаче. Голосовые события заданы тестом, нативный преподаватель подставлен. Живую сдачу пока не засчитываем.
+
+- В review190 прошли 8 проверок за 126,16 с (test_mastery_handoff, test_meeting_review, test_plan_mastery_read, test_late_voice_review, test_explanation_review, test_lesson_meeting). На заморозке GET возвращает пустую проекцию с полномочиями, попытка записать ответ блокируется. Проверены отмена и новый перенос, блокировка подготовки при активном разборе, сохранение очереди в заморозке и единственный разбор после переключения. В review191 прошли генерация, типы, 5 + 17 тестов и 7 проверок Chrome с заданными ответами, включая утрату ответа на подготовку, перезагрузку и явную правку диктовки. В реальном пути осталось проверить сдачу сохранённого голосового поля после смены поколения.
+
+- В review182–186 выявлены рассинхронизация типов и лишний запрос списка переносов старым клиентом без признака доступа. После добавления canTransfer и проверки на явное true в review187 прошли генерация и типы контрактов, 5 тестов контрактов, типы и 17 тестов Web, шесть сценариев Chrome с заданными ответами (показ, черновик, разбор, объяснение, диагностика и перенос). Открыты восстановление после заморозки и гонка с фоновым разбором.
+
+- `review178` прошёл после исправления проверки сдачи при смене поколения (3 за 39,63 с). Ревью выявило риск пропуска предыдущих работ при закрытии встречи после обратного переключения. Доработан проход проверенной цепочки переключений с границами владельца, встречи и редакции. В `review179` из восьми проверок одна фикстура не передала исходную привязку. После исправления план и голос прошли в `review180`. Тогда же проверка переключения обнаружила несовместимость ответа 503 с новой схемой отчёта. После синхронизации `review181` прошли два теста `test_mastery_handoff.py` за 25,42 с. Проверены отключение до первого зачисления, заблокированная прямая запись, повторное открытие встречи после перехода, блокировка старой команды, сдача в независимом исполнителе, возврат и ровно один разбор каждой работы. Подстановка на стороне исходного преподавателя сохраняется. На demo миграция 0054, для шести редакций зарегистрирован DeepTutor.
+
+- `review172` обнаружил чтение привязки без регистрации доступа в фикстуре. После исправления порядка `review174` прошёл `test_mastery_handoff.py` за 12,95 с. HTTP, PostgreSQL, Library и независимый исполнитель сохранили ID вопроса, отвергли ответ старого поколения и вернули путь ещё под одним новым поколением. В этом тесте нативная сторона задана подстановкой, между переключениями сдачи не было.
+
+- На `review166` прошли оба теста `test_mastery_transfer.py` и проверка допуска диагностики в MCP, 3 за 19,97 с. Проверены утрата квитанции после транзакции SDK, чтение результата без повторной записи, сдача в независимом исполнителе без локальной оценки, возврат с проверенной квитанцией и отказ при её изменении. Исходную связь с критерием задал тест. Открыта проверка переключения и привязки по фактической работе через HTTP, Library и БД.
+
+- Ревью выявило обращение к отсутствующей версии исходного переключения. Для неё до применения на стенде закрепили поле boundary_version. В `review164` проверена [базовая последовательность A1](../../../../scripts/learning_lab/a1-baseline.md) на отдельном PostgreSQL с окончательной миграцией 0053 (`310b0f06841b39a77a35915cf62088a67e9d9c93ca068e521d8f7e91d85fa3e1`). 34 прошли за 7,17 с, две ветви очереди с изолированным DeepTutor пропущены. Полный повтор A1 остаётся открытым. На стенде обнаружена миграция 0053, все десять процессов под управлением стенда.
+
+### Проверка восстановления редакции AC-126
+
+Сопутствующая проверка каналов review278–279. Пройдены пять тестов contracts, TypeScript Voice и 32 из 33 тестов course*.test.ts. Пропущенный тест синтеза запущен после сборки штатного помощника по [инструкции](../../../../scripts/course-voice/README.md). Повтор course-warm.test.ts прошёл, проверены отдельные русская и английская фразы, отмена, возобновление и отсутствие исполняемого файла. Это отдельная проверка синтеза, без учебной сдачи.
+
+В review271 прошли три проверки за 103,21 с. Команда `.venv/bin/python -B -m pytest -v -p no:cacheprovider --tb=short -rs services/courses/tests/test_mastery_transport.py -k 'revision_receipts_with_shared_base or unresolved_revision_does_not_resend or revision_content_preview_commit_and_stale_guard'`. Работал настоящий SDK DeepTutor с управляемым шлюзом. Два предпросмотра одной базовой версии имеют разные ID. Строгая граница событий скрывает оба, чтение с перекрытием возвращает оба. Другая сессия не может подтвердить или восстановить чужое предложение. Если неизвестно, состоялась ли запись, адаптер не повторяет вызов.
+
+В review272 команда `PYTHONPATH=. .venv/bin/python -B scripts/learning_lab/mastery_revision_probe.py` проверила закреплённый DeepTutor без обращения к LLM. Обрыв смоделирован после реальной записи отдельно для preview и commit. Новый адаптер нашёл результат, версия изменилась с 3 до 4 один раз, current_matches=true, устаревшее предложение отклонено. Это проверка восстановления на границе адаптера. Одновременная работа двух вкладок в неё не входит.
+
+### Импорт и перенос T-021
+
+- На общей сборке при возврате к `4c96c4ca` в Chrome последовательно подтверждены position и distance. Открыты шесть полей вопроса `5153d5f1`. Сохранилась одна попытка `d68cbc36`, повторного хода диагностики нет. Первая попытка озвучки прервана до аудиоквитанции, прослушивание не засчитано.
+
+- Для переноса опубликованы отдельные редакции `b444fe7a` (F5 → F2) и `2a30dd06` (F5 → F4). В каждой итоговая работа включает шесть критериев. До испытания в обеих ноль зачислений. Проверены четыре пустых профиля для ручной проверки. Редакции переноса доступны в «Ручной перенос Ф6» и скрыты в «Ручной урок Ф6».
+
+- До исправления при возврате на `985157da` обнаружена преждевременная доставка текста. Три последовательных диапазона 0–236, 236–487 и 487–717 у действия `9260b37c` подтверждены до обеих панелей графика. Первый диапазон включает правило чтения остановки. Прежние квитанции сохраняем для разбора. Из контекста самостоятельной диагностики убраны общие объяснения, введена проверка раскрытия метода и отложенная выдача связанного вопроса.
+
+- review274–277. Проверки схем Courses и TypeScript Web прошли. В Chrome с тестовым транспортом прошли presentation-transfer-ui, presentation-ui и mastery-held-ui после уточнения селектора поля. Пока видна только одна часть графика, зависимый вопрос и голос недоступны. Возврат к тому же вопросу сохраняет ввод, отзыв доступа очищает его. Необязательный показ не прячет прежнюю беседу. Ещё 45 проверок прошли за 6,59 с, включая диапазоны помощи и блокировку технического текста до озвучивания с управляемым ответом поставщика.
+
+- В test_g9_unit_review на отдельной публикации G9 с PostgreSQL и Library повторно подтверждены пять критериев при пропущенной единице средней скорости, отдельная необходимость уточнения, недоступность G9 для свежего зачёта и возможность проверки на F4. После второй сдачи подтверждены все шесть. Входное решение DeepTutor задано фикстурой. Условия AC-123 о живом завершении пути и последующем предложении повтора проверяются отдельно.
+
+- На том же зачислении Chrome закрылся сразу после квитанции запроса диагностики `cfd527ea`. Реальная модель последовательно выбрала список, показ и вопрос. Расход 11 742 + 11 829 + 11 737 токенов. В версии 2 подтверждены показ в очереди `4c96c4ca`, вопрос `5153d5f1`, попытка `d68cbc36` F1-graph с шестью критериями. Пока вкладка закрыта, в learning_mastery_delivery нет записей, ревизия работы 0. В первом вопросе есть метод нахождения остановки, надо проверить учёт помощи отдельно от остальных пяти критериев.
+
+- review269. Прошли 89 тестов за 462 с, включая реальный SDK с управляемой моделью, ограничение контекста, привязку вопросов к полям и защиты показа. Отдельно прошла проверка переменной окружения частного процесса DeepTutor. Его таймаут ожидания потока увеличен с 90 до 180 с при пределе шлюза 150 с. Прежний таймаут истёк до ответа за 110,45 с на первом ходе. При повторном обращении действовал незавершённый резерв, повторного списания нет.
+
+- Подготовлены четыре блока, 5 826 токенов на их генерацию, программа на 39 минут. После единственного выбора в Chrome зачисление `985157da` активно. Повторное чтение списка программ после устранения лишней загрузки заголовков заняло 26 с, из них около 25 с на проверку доступа. Первый ход `9b1d950d` отклонён до предъявления. Сверка PostgreSQL выявила один резерв 56 850, списано 11 922 при лимите 250 000. Отказ budget_exhausted появился до ответа первой генерации. Фактическое исчерпание лимита не подтверждается.
+
+- Регрессия review264 на изолированных базах заняла 43 мин 22 с. Из 231 проверки прошли 229. Устаревшая имитация ответа в test_mastery_terminal исправлена, отдельный повтор review266 прошёл. В test_fixed_course_policy контейнер PostgreSQL не принял соединение при запуске, независимый повтор review268 прошёл. Полный набор одним запуском остаётся без зелёного результата.
+
+- В Chrome на чистом профиле pilot-f9-import-check отправлен замысел `4d80d3ca`, версия 1, импорт field-science ревизии 1 с разрешённой итоговой проверкой, RU, год 9, физика. В PostgreSQL зафиксированы один расход на обсуждение и предпросмотр `personal-51a68bc6-34fa-4f75-a89a-551b81c3f4f0`. Все четыре авторских блока read, measure, vector и average готовы. Отдельный учёт подготовки показал четыре завершённых обращения к модели, суммарно 5 826 токенов. Это ещё не подтверждает прохождение занятия. [Порядок проверки](../../../../scripts/learning_lab/f9-import-verification.md).
+
+### Живой маршрут T-020
+
+- На профиле `5f0db66b` третье поколение вернулось из portable в DeepTutor. После обучения по F1 пройдена F2. Единственная сдача `595ae601` ревизии 3 подтверждена преподавателем. До закрытия новых наблюдений нет. После закрытия встречи `1b712f7c` Chrome показал полный разбор. В PostgreSQL два действующих независимых зачёта stop `451163f7` и distance `33fce407`, без помощи. Первая работа `31352921` и её два подтверждения сохранились. Версия 15, следующий шаг probe. На другом профиле `102647b2` независимой остаётся F1. В review266 прошли 47 проверок проекции, длинной истории, явной диагностики и ограничений формулировки задания. В том числе повторён test_mastery_terminal после обновления тестовой подстановки целей.
+
+- Новый явный запрос на `5f0db66b` после исправления ограничения контекста. Локальная модель вызвала options, present, quiz. На третьей фазе было 63 954 байта сообщений до сокращения и 55 979 после, 11 725 входных токенов. Версия 13, вопрос `35f6947d`, показ `7e3a9f50`, попытка `57671e36` на F2-ruler. Chrome сверил координаты 5, 2, 2, 6 м в моменты 0, 1, 3, 5 с, отсутствие отметок учителя и перенесённого выделения. Обнаружена ошибка видимости линейки при выборе части шкалы. После исправления без повторного выбора получены две квитанции для шкалы 0–5 с и отдельно выбора 1–3 с в ревизии 3. В черновике ревизии 2 один перенос и «7 м». Сдача проверяется отдельно. В первоначальной формулировке дополнительно упомянута длительность. Для следующих вопросов добавлено ограничение на лишние величины.
+
+- Гибкая Ф6, отдельная проверка `LEARNING_LAB_TEST=1 COURSES_LIVE_F6_CHANGES=1 .venv/bin/python -m pytest -q services/courses/tests/test_live_f6_changes.py` прошла за 318 с. Подготовлены две опубликованные редакции Ф6 и выполнен настоящий старт DeepTutor с Ollama. Через HTTP TestClient проверены предложение, отказ, новое предложение, согласие, повтор ключа и применение личной редакции с чтением графика. Сценарий фиксированной Ф6 с графиком как дополнением и проверки А-17 прошли в изолированном test_personal_changes_f6 с управляемым исполнителем. Прежняя проверка Ф9 вместо Ф6 не использовалась.
+
+- При первой явной диагностике после готовности `5f0db66b` v12 зарегистрирован model_input_limit перед обращением к модели. Сохранены предыдущий показ и версия. Команда отклонена, вопроса нет. Учёт размера истории в адаптере отделён от схемы ответа. Сокращается только копия запроса выбора, сохраняются системные правила, последний запрос и актуальные факты. В review262 прошли 97 тестов, включая изолированные SDK, PostgreSQL, назначение заданий и права. Число тестов не соответствует числу условий приёмки. Живая F2 проверяется отдельно.
+
+- AC-125, сбой между настоящей локальной моделью и адаптером. `COURSES_LIVE_PROVIDER_FAULT=1 .venv/bin/python -m pytest -q services/courses/tests/test_live_provider_fault.py` прошёл за 98,15 с. На loopback единственный успешный ответ Ollama потерян до получения адаптером. Восстановление и повтор ключа не отправили дополнительных запросов, открытой попытки не появилось. Проверка двух HTTP-сессий в review253 использовала контролируемые события. Единого прогона с живым голосом и переключением клиента здесь нет.
+
+- review260. После отдельной квитанции выделения прошли TypeScript, обе схемы и Chrome presentation-transfer-ui.mjs, presentation-ui.mjs с тестовым транспортом. Для переноса недостаточно видимости исходной панели. Скрытое выделение и незавершённая квитанция блокируют действие.
+
+- На `5f0db66b` после готовности ученика v12 текст DeepTutor заявил о показе F2. В сохранённом состоянии по-прежнему только учебная опора F1 `d3fbdd03` ревизии 35. Вопроса и показа F2 нет. Текст не используется как подтверждение.
+
+- Продолжение тренировки `5f0db66b`. После самостоятельного выделения отрезка и явного запроса помощи на F1 преподаватель в ответе `d7ff41d3` разобрал постоянную координату 6 м на интервале 2–4 с. Команда help подтверждена один раз, самостоятельной сдачи F1 здесь нет. Этот прогон предшествует отдельной квитанции видимости выбранной области. Проверка нового правила и снятия помощи на F2 остаётся отдельной.
+
+- Самостоятельная F1 на `102647b2` прошла живой маршрут с Chrome, локальными ASR, моделью и DeepTutor. Ровно одна сдача `97b9dad0` ревизии 3 из сохранённого черновика. Без загрузки файла в урок и без подсказок. Преподаватель подтвердил 2–4 с и 10 м, спросил об осях графика. В версии 8 совпали ссылка на попытку, точку, поколение и положительное решение DeepTutor. До закрытия встречи `15fa3c2d` новых наблюдений и зачётов не было. После закрытия одно задание complete, два наблюдения complete с пустой помощью и два действующих зачёта stop `9f7b99fa` и distance `eb17da16`. В обеих встречах суммарно четыре наблюдения по двум признакам. В guidance два разных подтверждённых критерия, открытых нет. Чтение наклона здесь не проверялось. Для AC-02 отдельно проверяются ошибочный ответ 2 м и сомнение в диктовке.
+
+- Восстановление черновика F1 в Chrome. После короткой фразы без принятой расшифровки с повторным захватом синтетического микрофона через локальное распознавание получено «Весь путь составил 10 метров.» В ревизии 2 работы `e2562a11` одна отметка 2–4 с из ревизии 1 и поле пути «10 м» с явной правкой расшифровки `99e2c8b5` (edited_transcript). Сдач на момент проверки 0, прежние два зачёта относятся к вводной пробе.
+
+- review253, 12 passed за 180,08 с. Проверены test_lesson_meeting, test_plan_dates_pg, test_learning_motion. Исправлен конфликт контрольной суммы при повторном HTTP-завершении встречи. С прежней квитанцией другой запрос возвращает 409. Проверены два клиента, разбор принятой работы, несданная диктовка, позднее подтверждение и повторяемость чтений. Проверены четыре даты, возврат прежнего ID рекомендации и новый срок. В этих проверках применяются контролируемый исполнитель, события голосового ввода, тестовые часы и подстановка чтения расписания. Подробности в scripts/learning_lab/t020-dates-and-channels.md.
+
+- На второй встрече `102647b2` после запроса самостоятельной пробы DeepTutor выбрал journey. В версии 7 подтверждены вопрос `ab71a503`, показ `e06bd795` и отдельная попытка `e2562a11` с вариантом pilot-f1-assess. В PostgreSQL у показа на ревизии 3 управление у ученика, выбран интервал 2–4 с. В ревизии 1 черновика пустой текст и ровно один перенос в criterion:stop с теми же границами. Проверка браузера ошибочно ожидала скрытое поле address и остановилась до диктовки. Повторно добавлять интервал не требуется.
+
+- Повторная проверка Web и контрактов прошла. Обе схемы OpenAPI соответствуют типам, TypeScript без ошибок, 5 тестов контрактов, 17 тестов клиента и 13 отдельных сценариев Chrome с контролируемым транспортом. Сценарии включают потерянную квитанцию, черновик, отказ от помощи, смену встречи и ограничение доступа. Полный голосовой маршрут проверяется отдельно.
+
+- Восстановление `102647b2` проверено. После отдельной проверки HTTP с двумя отказами на одном задании, конфликтом ключа, заморозкой и чужим аккаунтом (232,51 с) перезапущены Web и обработчик разбора. Одно нажатие в Chrome через `intro-review-retry-live.mjs` вернуло confirmed. В PostgreSQL та же сдача `6361694b`, то же задание `0b0b59fa` теперь complete, одна граница встречи и одна попытка. Ровно два наблюдения и два зачёта (stop и distance). Уполномоченное чтение guidance показало подтверждённые observe, measure и journey. Это всё ещё вводная линейка, не F1.
+
+- Повтор AC-59 через `apps/courses-web/tests/ac59-live.mjs` на `5f0db66b` прошёл. За 6,0012 с при скорости 0,5× видимая шкала показала 3,0 с, пауза сохранила 2,9916 с. По двум фактическим SVG в точке 3 с получено x = 6 м и S = 6 м, в точке 5 с x ≈ 4 м и S ≈ 8 м. Проверены предыдущий кадр, перемотка, выделение и возврат управления. PostgreSQL после проверки — ревизия 34, скорость 0,5×, позиция 5 с, интервал 2–4 с, управление у ученика. Команды преподавателю не отправлялись.
+
+- В `102647b2` по вопросу `000e7804` Chrome восстановил черновик и отправил один ответ (версия работы 2). DeepTutor верно принял интервал 1–2 с и 3 м. Для сдачи `6361694b` сохранён явный положительный результат по совпадающей точке. Без подсказок. При закрытии встречи `acd722a5` задача `0b0b59fa` попала в review_required без наблюдений. Изначальный код ошибки не определяет причину. После обновления профилей штатная проверка неизменного входа без записи вернула два полных результата. До явного повтора обработки подтверждения не засчитаны.
+- AC-59 на `d3fbdd03`. Первоначально сервер не принимал rate в команде HTTP. Затем задержка чтения приводила к преждевременному окончанию воспроизведения. При первой реализации паузы с указанием видимого кадра сервер отвергал его после истечения модельных часов. После исправления сохранён кадр 3,31 с при скорости 0,5×. Для точного измерения отдельно проверяются видимые часы, положение обеих панелей и передача управления.
+
+- Проверка с чистым профилем `pilot-f6-f1-recheck` на той же опубликованной редакции. В review245 прошли четыре теста доступа и новизны F1, в том числе отказ вне разрешённого списка. На зачислении `102647b2` DeepTutor самостоятельно выбрал вводную линейку. Вопрос `000e7804` о времени остановки и полном пути связан с показом `dfb1cf47` и попыткой `ba2e5706`. В отличие от предыдущего случая, явно запрошен весь интервал. Показанные данные проверены в Chrome. Отдельно в review248 прошли три проверки интерфейса с контролируемым транспортом (пауза с задержкой, жалоба, разбор).
+
+- Продолжение ошибки в `78bfd23a`. Встреча `5fbbf6a1` закрыта один раз. Для последней реплики DeepTutor пришлось выделить отдельное объяснение из хода с вопросом. В Chrome ученик создал жалобу `c5d4ed97` на сообщение `37b5f59e`, другой синтетический аккаунт вынес решение correct. В Web исходное объяснение отозвано, видна поправка про 1–2 с, текущий вопрос об единицах остался. Проверка БД по сдаче `cdda8822` — один завершённый разбор, два наблюдения, ноль зачётов. Проверки воспроизводятся через intro-help-live, intro-answer-live, intro-explanation-live и intro-explanation-resolve-live при соответствующей ошибке модели.
+- В review243 прошли 33 проверки, одна устаревшая фикстура без координат остановилась при вычислении ключа. После исправления отдельно прошли 37 проверок motion_reference, mastery_question_scope, learning_motion и motion_speech. Это проверка алгоритмов, новая самостоятельная работа с моделью ещё требуется.
+
+- На `78bfd23a` в вводной работе `4b5f96dc` ученик явно согласился перейти в тренировку. После одного help остались прежний вопрос и черновик. В ответе ученик различил остановку 1–2 с, путь 0 м за остановку и 3 м за весь интервал. Одна закрытая тренировка, обе части с отметкой неопределённой помощи. В версии 4 DeepTutor ошибочно назвал остановкой 0–3 с. Нужны исправление объяснения и проверка ключа до выдачи новой задачи. Свежая F1 этим не проверена.
+
+- На вернувшемся из переноса зачислении `5f0db66b` в поколении 3 один ход message из Chrome привёл к показу `d3fbdd03` (F1-ruler, training, версия хода 11). В PostgreSQL нет нового вопроса и новой попытки. DeepTutor предложил перейти к разбору по готовности. Два клиента открыли тот же показ, получены квитанции ruler, position и distance. Это наблюдение, отдельной проверки самостоятельности в этом ходе не было.
+
+- После запуска обработчика в `5f0db66b` единственная запись разбора получила complete. Два наблюдения и два зачёта, distance и stop, редакция 1, current, complete, без помощи. Chrome показал оба подтверждения. По штатному чтению рекомендаций подтверждены три цели observe, measure и journey, доступны цели observe и journey для новых проб при наличии свежего разрешённого варианта. Результат относится к start-ruler. Учебный показ F1, самостоятельная F1 на отдельном профиле и F2 им не подтверждены.
+
+- В review226–227 выявлены несовместимость шага после возврата с нативной точкой и ошибки проверки дат на неполной тестовой редакции и незаконченной операции создания. После исправлений в review229 прошли 53 проверки за 50,90 с (guidance_goals, mastery_mcp, mastery_question_scope, mastery_handoff_guards, mastery_schedule). В review230 прошли 3 проверки за 35,54 с (mastery_navigation, plan_dates_pg, training_consent). В сценарии AC-122 используются PostgreSQL, политика повторений SDK и подача готовых проекций вместо транспорта чтения, с датами 2/3/5/7 и переносом окна на 4-е. В навигации после сдачи у другого исполнителя SDK принимает выбор следующей доступной цели без выдуманной оценки. Выбор модели в этом тесте задан.
+
+- На `78bfd23a` из отдельной редакции `07329890` DeepTutor в первом ходе попросил объяснить признак остановки. На явной диагностике показана `start-ruler`, попытка `4b5f96dc`. Модель спросила путь за время остановки вместо всего интервала. Сдачу остановили до проверки, F1 пока не предъявляли. Уточнение через Web получило 409 без новой команды. Отдельный дефект допуска к тренировке — сравнение двух критериев с одной целью вместо проверки опубликованного составного задания.
+
+- На поколении 2 явная правка только расстояния до «3 м» сохранила редакцию 2. У обеих версий в `criterion:stop` сохранены одинаковые источник `edited_transcript` и идентификатор расшифровки `4f4cce40`. Общий канал последней правки — текст.
+
+- После исправления на той же записи `5f0db66b` DeepTutor зарегистрировал один вопрос `8ee5ce96`. Три обращения к модели стоили 7 330 + 10 719 + 11 397 = 29 446 токенов. В версии 4 показ `8e792bb3` связан с заданием, в Chrome открыта попытка `8f15f940`. На линейке от 0 до 3 с видны координаты 1, 3, 3, 4 м. Вопросы о границах остановки и пути с единицей соответствуют двум критериям.
+- В Chrome сохранена версия 1 с явной правкой распознанного интервала до «1–2 с» и отдельной фразой о пути. Подготовка переноса `e661cd32` перешла в `paused` до записи снимка. Смена поколения и сдача не выполнялись. Отдельная проверка `motion.parse` показала, что поле пути допускает «3 м», а полное предложение с двумя величинами не распознаётся.
+- В review209 три проверки `scripts/learning_lab/test_pilot_f1.py` прошли за 27,86 с после публикации отдельных ресурсов для показа и проверки. У самостоятельной F1 остаётся семейство F1. Приёмка живого переноса в Ф9 остаётся открытой.
+
+- На `5f0db66b` четвёртая диагностика из версии 3 вызвала показ и десять попыток `mastery_quiz` без регистрации вопроса. Всего 12 обращений к модели и 159 981 токен. После `capability_incomplete` сохранилась версия 3 без выданной работы. Причина — одиночный вызов DeepTutor проверяет непустой `expected_answer`, хотя пакетная схема допускает его отсутствие. В адаптере одиночного вызова поле обязательно, проверяется принадлежность вопроса текущей точке, отказ останавливает дальнейшую генерацию. В review207 прошли 14 проверок контракта и диагностики в `test_mastery_mcp.py`. Это отдельная проверка от выдачи вживую.
+
+- В review204 проверена семантическая идентичность F1 для разных представлений. Публикация самостоятельной F1 для отдельного профиля остановлена на отсутствующем ресурсе watch-prompt. Штатный маршрут с тренировкой на F1 и проверкой на F2 сохраняется.
+
+- В review196 прошли 11 проверок формата и выбора диагностики за 25,22 с. На стенде в `5f0db66b` нативный выбор mastery_status отложил диагностику. В версии 3 преподаватель описал доступный самостоятельный вариант как демонстрацию. Команда confirmed, но работы и показа нет. Расход 11 805 + 11 708 токенов. Требуется уточнить описания вариантов и проверить связь вопроса с полями.
+
+- Явный повтор в `5f0db66b` после отказа вернул текст без вызова инструмента при tool_choice=required. Один запрос, 11 829 токенов, rejected, состояние не изменилось. Суммарно с вводной частью и первым отказом 70 161 токен. Для следующей проверки требуется структурированный выбор самой модели.
+
+- В review189 после изменения схемы инструмента прошли 8 проверок диагностики за 39,42 с (test_mastery_mcp и test_lesson_presentations с -k diagnostic). Проверены серверная привязка к единственной карточке, отказ при несовпадающем или неполном наборе полей и недоступность незавершённого показа. Для проверки протокола SDK ответы модели заданы тестом.
+
+- На 0054 в Ф6 `5f0db66b` вводная часть использовала 22 729 токенов, диагностика 35 603. После создания приватного показа `1462b348` вызов quiz отклонён с presentation_scope. Точная причина прежним журналом не различается. Команда rejected, версия 2 сохранена, ученику ничего не выдано. Повтор возможен явным действием.
+
+- Ф6 `45a3d6b7`: первая сессия диктовки не дала черновика. После однократного воспроизведения синтетической фразы через Chrome и реальный Whisper восстановили исходную диктовку в поле остановки. Черновик v1 и подтверждённая работа v2 содержат одни и те же части. Без автоматической сдачи до явного подтверждения. Одна работа `227b7978` за встречу `0a9ad2f0`, два обращения к модели на 15 996 токенов. DeepTutor дал partial за отсутствие объяснения, хотя форма запрашивала интервал и путь. Через Web встреча закрыта и возобновлена при остановленном разборе. После запуска одна задача review, оба критерия uncertain с запросом уточнения формата, ноль зачётов. Это открытый дефект согласованности вопроса и формата. Вручную результат не изменяли. `test_motion_speech.py` и `test_learning_motion.py` после добавления подсказки нормализации прошли, 19 проверок. `manual-catalog-ui.mjs` открыл формы на чистых Ф9 и А-17, записи не создавались.
+
+- На стенде 0053 в `45a3d6b7` подтверждён вызов диагностического показа и `mastery_quiz`. Вводная часть 22 648 токенов, диагностика 22 919, неподтверждённых списаний нет. Версия 3, задание `be81bc2e`, показ `b5a7b3da`, попытка `9e87a107`. После открытия в Chrome получена фактическая квитанция shown для линейки. Поля требуют начала и конца остановки и длины пути с единицами. Вопрос модели сформулирован как совет, требует доработки. Это вводная `start-ruler`, не F1 и не F2. Четыре защитные проверки `test_mastery_mcp.py -k diagnostic` успешны.
+
+- В отдельной пробе Luna `mastery_mcp_probe --assessment` локальная модель за 20 842 токена выбрала показ и карточку. Брокер и клиент заданы пробой, исход оценки не подтверждён. Лимит 70 000 оказался недостаточным для резерва следующего вызова. На стенде по строкам `learning_mastery_turns` урока `d732304a` исходный лимит 250 000 на ход, сдача получила свой бюджет.
+- В `review167` на 0053 прошли 19 проверок за 25,91 с, включая реальный Whisper на 19674, синтетическую речь и проверку происхождения черновика. Учебный поставщик в тесте задан. Отдельный голосовой процесс завершён.
+- В `review168` прошли четыре Chrome-проверки `lesson-space`, `assembly`, `mastery-recovery`, `training-consent` на контролируемых данных. `readiness-ui` не нашёл старую кнопку в новом процессе. `review171` подтвердил показ готовности и повтор одного блока по сохранённой ссылке на заданном ответе API. Новый процесс AC-57 остаётся открытым. `review169` на реальном Web с прежней ссылкой из проверки 0046 восстановил предпросмотр владельцу и закрыл доступ чужому профилю.
+- `review170` проверил `test_{intent_schedule,intent_lifecycle,intent_voice_init,fixed_course_policy,learning_previews,mastery_authoring}.py` и ограничение фаз диагностики. 18 успешных и дубль вопроса в старой переписке. После исправления совпадения по границе предложения отдельно прошли `test_legacy_prompt_deduplicates_before_later_help` и `test_help_cannot_replace_current_task_stimulus`.
+
+- Ф6 `4b0aa8ae` на 0053 распознала доступность линейки. После чтения вариантов модель описала задание с рисунком, не вызвав показ. Четыре обращения, 45 400 токенов, нет предъявления и работы. Фиксируем как дефект. Уточнение инструкции модели само по себе не решило проблему.
+
+- На чистой Ф6 `c58e29d8` подтверждена передача режима диагностики. До выбора разрешённого показа инструмент создания карточки не предлагался. После чтения вариантов преподаватель ошибочно счёл отсутствие ранее показанного объекта отсутствием доступных инструментов и ограничился текстом. За четыре вызова израсходовано 45 209 токенов. Работы и зачёта нет. Следующая проверка должна различать доступный вариант, назначенный показ и фактическую доставку.
+
+### Проверки разбора T-DT5
+
+- В review245 тест AC-52 остановился до оценки из-за отсутствующего submission во входе задания теста. После исправления на изолированной Library и PG проверены обе редакции Ф9 через закрытие встречи, обработку и чтение разбора. Ввод «1,67» в поле с единицей даёт полный результат. Без единицы частичный расчёт виден, требуется уточнение, зачёта за него нет. Соседняя неопределённость не отменяет подтверждённого пути. Сигнал DeepTutor в этом тесте задавался явно. Живая проверка входит в T-021.
+- В review246 прошли 74 проверки целей, фактов движения, отдельного сигнала преподавателя, предпочтений, MCP, ограничений вопроса, переноса и расписания за 185,75 с.
+
+- AC-39. В review211 домашняя работа не прошла проверку доставки, в review214 после добавления квитанции первый разбор оставил состояние waiting. Подготовка и самостоятельная работа создают разные записи очереди. В review216 после обработки очереди `test_native_homework_plan_after_review` прошёл за 14,43 с. Одна сдача перешла из ожидания в исправление. Использованы PostgreSQL, Library и заданные ответы преподавателя. Это не сквозное подтверждение AC-39.
+
+- На исправленном диспетчере `review159` прошли 55 за 158,34 с (`test_{lesson_presentations,mastery_binding,meeting_review,plan_mastery_read,mastery_mcp,lesson_meeting,review_units,mastery_read_scope}.py`). При недоступности свежего варианта две команды не запустили модель. Возврат варианта открыл выбор в MCP. Признак доступности для первой части подменён тестом.
+- `review160` повторил `review154` с дополнительной проверкой `diagnostic-notice-ui.mjs` в Chrome. Уведомление обновилось без смены версии, обычная реплика, предметный ответ и диагностика различимы. `review161` прошли три теста за 29,56 с (`test_mastery_terminal.py`, `test_mastery_transfer.py`). На тестовом провайдере подтверждена передача признака диагностики, согласие «Да» не оценивалось. Отдельно реальный SDK с заданными ответами модели восстановил вопрос в другом экземпляре DeepTutor. После удаления исходной рабочей папки новый экземпляр принял ответ один раз, повтор импорта его сохранил. Это предварительная проверка T-DT6, независимого исполнителя она не покрывает.
+
+- Ф6 `5bb077da` на следующей сборке выбрала самостоятельный показ `9260ec2c`, но DeepTutor задал вопрос обычным текстом без ID задания. В Web нет открытой проверочной работы. За пять обращений к модели израсходовано 59 005 токенов. При ревью обнаружили, что worker не передавал признак диагностики в адаптер. Требуется новый проход после исправления.
+- `review157` прошёл 59 проверок за 23,84 с на `test_{appsec_learning,learning_motion,learning_progress,learning_effectiveness,learning_plan,review_units,assistance,training_consent}.py`. Это отдельная проверка предметных правил, прогресса и согласия. Живой диалог в этот набор не входит.
+
+- На Ф6 `d732304a` при остановленном `meeting-review` через Chrome закрыли встречу `eb91ba17`. В PostgreSQL одна граница, одна запись queued и ноль зачётов. Снова открыли урок через Web, стадия вернулась с paused на mastery при всё ещё ожидающем разборе. После запуска обработчика зафиксированы одна работа, одно завершённое задание, одно наблюдение и ноль зачётов. Версия действия 7, новых команд DeepTutor нет. Следующий вопрос в этом сеансе не был выдан, сохранность активной карточки проверяется отдельно.
+
+- `review156` прошёл 15 проверок за 54,34 с. Это `test_{plan_mastery_read,mastery_schedule,learning_plan,learning_transfer}.py`, фильтр диагностики MCP и возврат после показа без вопроса. После `review155` исправлены адрес чтения разбора в тесте и состав строки выборки в подстановке расписания. В HTTP-тесте ранее принятая работа задана фикстурой, чтение плана, разбор и оспаривание не подменили открытый вопрос. `test_interaction_transfer.py` требует отдельного пилота A1 и здесь не засчитан.
+- `review154` прошли проверки типов и генерации контрактов, 5 тестов контрактов, 17 Web и четыре проверки Chrome на заданных ответах API (`presentation-ui`, `mastery-draft-ui`, `meeting-review-ui`, `explanation-feedback-ui`). На живом пути Ф6 `d732304a` после явно запрошенного упражнения по примеру DeepTutor выдал вопрос `855ef16e`. Подтверждена одна работа `ff2624e7` версии 1 на встрече `eb91ba17`. До закрытия встречи нет заданий разбора и зачётов.
+
+- В браузере на стенде Ф6 `d732304a` DeepTutor завершил запрос диагностики без оценки служебной команды. Суммарно за вводную и диагностику 59 572 токена, пять вызовов. Показ `01613f1c` синхронизирован в двух клиентах, но выдан режим training без вопроса. Это проверка показа, самостоятельная диагностика остаётся открытой.
+- В `review152` прошли `test_{meeting_review,late_voice_review,explanation_review}.py` (3 за 79,09 с). PostgreSQL, Library и обработчик разбора работали с тестовыми исходными свидетельствами. Дубль поздней голосовой квитанции не создал второй пересмотр, спор по A-17 сохранён. Исправление объяснения закрыло прежний текст и озвучку, подтверждённый результат остался прежним.
+
+- После исправления классификации команд `review151` прошла 21 проверка за 84,45 с. Набор `test_{lesson_meeting,assistance,review_units,learning_motion}.py` и адресные проверки `test_control_turns_cannot_assess_a_text_prompt`, `test_assessment_binding_requires_unique_current_server_authority`, `test_engine_selects_fresh_assessment_after_confirmed_training`. На F1 и значении 1,67 отдельно проверены поле с м/с в закреплённой форме и поле без единицы, защита от подмены и явно неверная единица. При потере подтверждения тест проверил очередь после закрытия встречи и продолжение на другой карточке. Учебные ответы для проверок протокола заданы тестом.
+
+- На общем стенде после холодного запуска с 0052 и отдельным обработчиком `meeting-review` для `bf0c482c…` проверены Web без новой отправки, версия 6 и единственная сдача `70561567…` версии 3. Свежий профиль `e956a954…` в Web получил вступление (11 136 + 11 548 токенов), одна команда `diagnostic` (12 439 + 12 620). При параллельном GET получен 409. При чтении после завершения версия 3, 0 показов, 0 нативных попыток и 0 работ. Шлюз разрешил `mastery_assess` после служебного запроса, преподаватель ошибочно приписал ученику объяснение. Причина в разрешении оценивать произвольный непустой текст после вопроса. Самостоятельная работа на этом зачислении не подтверждена.
+
+- `review148` проверил `test_{explanation_review,mastery_binding,lesson_meeting,learning_plan,learning_reviews,lesson_http}.py`, 23 успешных за 79,24 с. В `review150` повторён комплект `review125` после изменений приёма поздних голосовых квитанций, 18 успешных за 41,68 с. Отдельный голосовой процесс на 19674 завершён. При этом служба распознавания реальная, а учебный ответ и звук для проверки подготовлены тестом.
+
+- `review143` (transport, MCP, расписание, пилотные манифесты dt4) прошёл, 65 за 532,62 с. Процесс начат до последней правки привязки вопроса. В повторной изолированной пробе выбора с локальной моделью получены запросы выбора и показа, до обработчика показа второй не дошёл, расход 10 793 + 10 856 = 21 649 токенов. Причина не установлена, в тестовой выдаче исправлен лишний список панелей. Зачёта нет.
+- В `review146` недоставало зависимостей при импорте материалов (`not_found`). После исправления `review147` прошёл за 117,21 с на новой БД с 0051 и 0052 (`20451b5c0703035465b135d98ebecae0e5a119d9c5dd245d01f293501b098549` для 0052). В `test_meeting_review.py` реальные HTTP Library, PostgreSQL, закрытие, обработка очереди и чтение профиля. Ф9 дала шесть решений, подтверждён путь, непонятное обоснование осталось открыто. В А-17 подтверждена сохранность. Повторное чтение очереди не создало второй разбор. Принятые работы загружены тестом, живую сдачу проверяем отдельно.
+
+- После увеличения локального тайм-аута модели до 150 с `review141` прошли 6 проверок часов, разрешённой рекомендации, отмены по отзыву и отсутствия повторного вызова за 31,55 с. В отдельной пробе `--assessment` локальная модель вызвала выбор, показ и вопрос, но не связала вопрос с показом. Расход 10 731 + 10 785 + 11 100 + 11 874 = 44 490 токенов, сдачи нет. Обработчик показа тестовый. Отдельно проверены 14 размещений пяти пилотных редакций через `review_step`, для всех найден единственный шаг. В Ф9 каждый содержит шесть критериев.
+- Сборки `review142/144` обнаружили отсутствие новых полей в старых типах и необработанные необязательные критерии. После обновления `review145` прошли проверки типов, 5 контрактных, 17 Web и браузерные `presentation-ui.mjs`, `mastery-draft-ui.mjs`, `meeting-review-ui.mjs`. Проверены поля одной работы, закрытие и скрытие ранее выданного разбора при отказе. В браузерном тесте разбора API задан фикстурой.
+
+- `review138` на миграции 0051 прошёл, 25 проверок за 194,83 с (`test_{learning_reviews,learning_work,assistance,training_consent,lesson_meeting,lesson_presentations,mastery_terminal,mastery_read_scope}.py`). `review139` повторил `test_mastery_schedule.py`, 4 успешных за 19,06 с. Дополнительный тест читает настоящую тему через адаптер до и после назначенного времени при неизменной редакции. Часы изолированного процесса и ответы модели в этом тесте управляемые.
+- В Web после повторного входа в `bf0c482c…` виден ответ преподавателя о стоянке тележки. На один запрос диагностики в версии 6 локальный шлюз зафиксировал `upstream_unknown` через 75,85 с, затем `budget_exhausted` до повторного обращения. В PostgreSQL один резерв 69 568, расход неизвестен, команда отклонена. Web показал отказ и сохранение занятия. Версия 6, единственная сдача `70561567…` и предыдущая попытка сохранились. Диагностическая работа не выдана. Проверку выбора нужно повторить на новом профиле.
+
+- Полный повтор второго комплекта [памятки Library](../../../../scripts/learning_lab/library-verification.md) после исправления продолжения А-17, `review135`, 103 успешных за 158,56 с. В `review137` прошли 9 за 41,56 с (`test_mastery_schedule.py`, `test_guidance_fingerprint_and_pending_question_are_fenced`, `test_learning_plan.py`). В проверке часов вызвана реальная функция политики на заданном состоянии, в проверке подсказки используется управляемый ответ модели. Проход через чтение темы и выдачу рекомендации на живом пути проверяется отдельно.
+
+- На `bf0c482c…` одна явная сдача через Web (`useDraft=true`, база 2, команда `b8d8217a…`) получила `queued → confirmed`. На стороне DeepTutor зарегистрирована одна попытка, в Courses одна команда ответа и одна закрытая тренировочная работа `70561567…` версии 3. Содержимое равно версии 2 по сравнению в PostgreSQL, перенос `3943edf9…` и интервал 2–4 с сохранены. Статус пути `ready`, версия 6, активного вопроса нет. До разбора 0 наблюдений. Расход ответа 4 702 + 2 045 + 13 714 = 20 461 токен. Это проверка принятия работы, холодный старт и независимый зачёт ещё проверяются.
+- `review133` из [памятки Library](../../../../scripts/learning_lab/library-verification.md) прошёл на изолированном PostgreSQL и HTTP, 103 проверки библиотеки и контрактов за 18,12 с. Во втором комплекте памятки `review134` прошли 102 проверки, на уточнении А-17 возник неверный отказ `fresh_task_required`. Для уточнения проверяем уже показанную задачу в том же зачислении по исходной попытке.
+
+- `review130` (комплект Mastery, инструментов, встреч, пространства и программ) дал 62 успешных проверки и ошибку создания тестовой БД из-за кавычек в 0051. Исправленная 0051, SHA-256 `157766cf28fa890795c086df68e1bd3e77a646b0db6bf82359ac655ffbc20409`, проверена отдельно. `review131` с повтором `test_engine_selects_fresh_assessment_after_confirmed_training` и файлом `test_learning_motion.py` дал 9 успешных за 10,44 с. Повтор перестановки непонятого обоснования сохраняет обе соседние оценки `complete`, а неопределённость остаётся у обоснования. Это уровень предметной проверки, запись в профиль проверяется отдельно.
+- `review132` после исправления гонки черновика прошли проверки типов, 5 тестов контрактов и 17 Web, `presentation-ui.mjs` и `mastery-draft-ui.mjs`. В Chrome с тестовым API удержан старый ответ чтения до сохранения, последующий ввод отправлен с актуальной версией 4.
+
+- На входе в этап вызов `test_learning_motion.check` для F1 с непонятой формулировкой обоснования в начале дал `requires_review` без наблюдений, при перестановке того же поля за верный путь сохранено только наблюдение пути. Верная остановка после него потеряна в обоих случаях. Для 1,67 без единицы и двух остальных правильных полей возвращены `partial, complete, complete`. Передано на исправление независимости критериев.
+
+### Дополнительные проверки учебного диалога
+
+- `LEARNING_LAB_TEST_NAMESPACE=review62 LEARNING_LAB_TEST=1 .venv/bin/python -B -m pytest -q -rfEs --tb=line -p no:cacheprovider services/courses/tests/test_mastery_{authoring,binding,terminal}.py services/courses/tests/test_intent_{lifecycle,voice_init}.py services/courses/tests/test_lesson_{http,space,meeting}.py services/courses/tests/test_learning_{authoring,contracts,effectiveness,motion,plan,previews,profiles,progress,publication,reviews,session,transfer,work}.py services/courses/tests/test_{appsec_learning,curriculum}.py scripts/learning_lab/test_{programs,dt3_programs}.py services/courses/tests/test_tool_{catalog,store}.py services/courses/tests/test_deeptutor_artifacts.py services/courses/tests/test_fixed_course_policy.py` — 187 прошли, одно предупреждение Starlette о TestClient. Запуск в новой тестовой области после обнаружения промежуточной 0045 в шести старых тестовых БД. Проверка контрольных сумм сохранена, старые БД не исправляли вручную. Это промежуточная сборка, до оптимизации чтения и выдачи звука.
+- После закрытия и возобновления встречи `546d463e…` в Web проверен новый идентификатор встречи. Независимая сверка PostgreSQL подтвердила версию действия 3 → 5, тот же вопрос `4b2537f2…`, первую ревизию работы, прежние два хода и ноль сдач.
+- `PYTHONPATH=. .venv/bin/python -B KnowledgeBase/discovery/experiments/persea-deeptutor-scoped-tools.py && .venv/bin/python -B -m pytest -q -p no:cacheprovider services/courses/tests/test_mastery_read_scope.py && npm run check -w @voice/api` — изолированная трасса MCP повторена, 6 проверок доступа и версии прошли, TypeScript Voice без ошибок. При изменении поколения, версии действия или состояния чтение прерывается. Повторное использование проверки источника ограничено одним запросом с итоговой сверкой.
+
+- На demo после 0046 выполнены `LAB_INTENT_ID=81b0abb8-a397-4ee1-b3f7-e33805e296dd LAB_PREVIEW_ID=personal-552bca11-b67b-46a9-b5ff-a792afc88e6f node apps/courses-web/tests/intent-link-ui.mjs && LAB_VOICE_INTENT_ID=81b0abb8-a397-4ee1-b3f7-e33805e296dd node apps/courses-web/tests/voice-playback-live.mjs`. Обе проверки завершились с кодом 0. В Chrome для озвучки замысла проверены фактический вывод и прерывание с ненулевой позицией в PostgreSQL. Уведомление о смене устройства и отказ соединения при синтезе внесены тестом. Результат не доказывает доставку ключевой фразы на карточке.
+
+- `LEARNING_LAB_TEST=1 .venv/bin/python -B -m pytest -q -rs --tb=short -p no:cacheprovider services/courses/tests/test_voice_mastery.py::{test_assistance_stops_before_phrase_and_lost_receipt_is_unknown,test_played_hints_survive_same_card_version_change}` — 2 прошли. В PostgreSQL подтверждены сохранение уже прослушанных подсказок при смене версии той же карточки и запрет новой выдачи по старому допуску. Позиции воспроизведения в этих проверках заданы тестом.
+
+- После изменения обработки терминального события `LEARNING_LAB_TEST=1 .venv/bin/python -B -m pytest -q -rfEs --tb=short -p no:cacheprovider services/courses/tests/test_mastery_transport.py -k "replay_after or lost_before or card_submission or text_question or ask_user"` — 9 прошли. Эти тесты подтверждают обычную сдачу карточки и возврат после разрывов на закреплённом движке со сценарной моделью. Для отказа в середине генерации нужна отдельная проверка.
+
+- На отдельном процессе распознавания с теми же настройками запущено `COURSES_VOICE_LIVE=1 LEARNING_LAB_TEST=1 .venv/bin/python -B -m pytest -q -rs --tb=short -p no:cacheprovider services/courses/tests/test_voice_mastery.py`. Прошли 5 проверок, включая HTTP Courses, PostgreSQL, WebSocket Voice, локальные TTS, распознавание и проверку голоса. Работа на стороне преподавателя в этом наборе создана сценарием. Проверены остановка до существенных слов, неопределённая доставка, черновик и закрытие допуска при выборе.
+- На demo в Web через «Проверка замысла» → «Проверка Ф6 вручную» открыт замысел `74b193a4-1c2d-4b2f-b2fa-f7d85632c661`, страница перезагружена. Подтверждены русский язык объяснения, просьба начать с наблюдения и два занятия по 30 минут. Включено озвучивание первой реплики без микрофона, нажато «Остановить озвучивание». В БД Courses запись `learning_mastery_voice_outputs` имеет `terminal=true`, `segment=44`, `played=551`, `span_end=18`, `last_seq=93`. Это квитанция остановки в браузере до зачисления. В первой реплике DeepTutor ошибочно потребовал физический эксперимент, инструкция замысла изменена, нужен повтор.
+- После включения проверки говорящего `.venv/bin/python -B scripts/course-voice/speaker-probe.py` на синтетических голосах принял повтор того же голоса, отклонил другой голос, наложение и тишину. Повтор живой пробы с Voice и Whisper дал один завершённый ввод и одну остановку. Это проверка согласованности голоса внутри звонка, личность владельца аккаунта она не удостоверяет. Повтор тестов Voice дал 632 успешных и 16 пропущенных.
+- Собран веб-клиент Voice через `npm run build -w @voice/web`. Тест учётных записей до сборки получил 404, после сборки прошли все 8 проверок файла. В новом тесте отказа квитанции обнаружена гонка обработки последнего кадра. После синхронизации WebSocket через pong `npm run check -w @voice/api && npm test -w @voice/api` завершились с кодом 0. Прошли 632 проверки, пропущены 16.
+- На отдельном локальном порту 19674 с `scripts/course-voice/input.sh`, моделью `.venv/cv-base` и `COURSES_LIVE_DIALOGUE=1` выполнен `node --import tsx scripts/course-voice/mastery-live-probe.ts`. Voice прервал синтез, Whisper распознал «Please repeat the question.», получены одна квитанция воспроизведения и одна остановки, позднего звука нет. В этой проверке использованы синтезированный вход, тестовый обработчик допуска и программная позиция проигрывателя. Проверка фактической доставки в Web, полномочий Courses и работы с учебным диалогом продолжается.
+
+### Контрольные проверки при переходе к T-DT3
+
+- Независимый повтор `LEARNING_LAB_TEST=1 .venv/bin/python -B -m pytest -q -rs --tb=short -p no:cacheprovider services/courses/tests/test_intent_lifecycle.py -k "not recovery_selection" -x` — 5 прошли, включая AC-49 со сценарием потери обеих квитанций, активной карточкой, сохранением ответа и задержкой следующей карточки до смены поколения. У исполнителя `LEARNING_LAB_TEST=1 .venv/bin/python -m pytest -q services/courses/tests/test_fixed_course_policy.py` подтвердил отказ 403 при принятии сравнения с изменёнными обязательствами фиксированных Ф9 и А-17.
+
+- После «Проверить изменения» в Ф6 принято предложение `b7c46b04…` на 22 минуты. В DeepTutor получены предпросмотр и применение 3 → 4. Пока вопрос открыт, статус `accepted`, поколение 1. После явного закрытия встречи без сдачи получены `applied`, поколение 2 и порядок `observe → measure → journey` вместо `observe → journey → measure`. Сохранилась старая карта. Встреча закрыта, `pendingMasteryStart=true`, новых попыток нет. В английском курсе `ab66ac55…` сохранены England, Year 9, Science, eng-school@1 и русский язык объяснения.
+- `LEARNING_LAB_TEST=1 .venv/bin/python -B -m pytest -q -rs --tb=short -p no:cacheprovider services/courses/tests/test_lesson_meeting.py services/courses/tests/test_intent_lifecycle.py::test_intent_recovery_selection_and_policy` — 2 успешных проверки. Изолированный `test_personal_change_policy_and_schedule` после добавления открытого вопроса, ожидания принятой сдачи и временного скрытия следующей карточки прошёл у исполнителя на управляемом транспорте. В тестах восстановления замысла несовместимый выбор только EN для русских опор проверяется отдельно. Проверка артефактов API дала 3 успешных теста, в TypeScript прошли 5 проверок контрактов и 17 проверок Web.
+
+- На Ф6 после сверки повторный запрос помощи в Web подтверждён. После перезагрузки доступна переписка и незаполненный ответ. В журнале у помощи три отметки `shown`, одна подтверждённая команда и один дополнительный вызов на 2951 токен, попыток 0. В объяснении ошибочно отождествлены совпадение двух положений и покой. Качество объяснения и работу на новой версии с полным контекстом проверить заново.
+- В Chrome через `apps/courses-web/tests/changes-live.mjs` на гибких программах проверены отказ, устаревшее согласие второй вкладки (409) и отдельное принятие. Сверка PostgreSQL показала по одной применённой редакции, одно создание и один начальный ход на каждое поколение. У Ф9 `7877b8df…` добавлена `read` с изменением нагрузки 17 → 25 мин. В А-17 `7dd33968…` при прежнем ключе `privacy` критерий `visibility` заменён на `notification-visibility`, 81 → 97 мин. На этих сохранённых программах с синтетическими наблюдениями из `test_learning_progress` старое свидетельство принимает исходная редакция, новая его отклоняет и принимает собственное. Реальной принятой работы при переходе в этих двух профилях не было.
+
+- В Web для Ф6 после отклонённой подсказки выполнена «Сверить журнал занятия». Зачисление и поколение прежние. Команда `read` подтверждена, статус `ready`, в снимке появился `text_prompt`, 0 попыток и те же 2 вызова (13 477 токенов). Обнаружен повтор последней фразы в истории. Повторить просмотр и запрос помощи после обновления.
+- Независимая проверка `mastery.valid_map` на двух связанных целях выявила допуск дублирующегося ID точки и незапрошенного источника. После исправления эталон принят, семь вариантов с потерей источника, графика или предпосылки, совпадением ID, подменой привязки, пустым ID и добавлением постороннего источника отклонены. Из 11 сохранённых карт demo проверку прошли 10. У старой `3d54894…` нет ни ID в целях, ни привязок к ним. По порядку точек соответствие не устанавливать.
+- С локальной службой распознавания из `scripts/course-voice/input.sh` и моделью `.venv/cv-base` команда `COURSES_VOICE_LIVE=1 LEARNING_LAB_TEST=1 .venv/bin/python -B -m pytest -q -rs --tb=short -p no:cacheprovider services/courses/tests/test_voice_mastery.py services/courses/tests/test_lesson_space.py` дала 8 успешных проверок. В тестах пространства БД настоящая, ресурс и учебный исполнитель подставлены. Для F1 координата на 4–6 с меняется с 6 до 2 м, путь с 6 до 10 м. Отдельно в Chrome на А-17 `apps/courses-web/tests/course-voice-live.mjs` с синтезированным английским входом проверил озвучку, позицию и перенос расшифровки в форму без отправки. Для русского ввода черновик пока не подтверждён.
+
+- В том же Web на demo через запрос А-17 получен `personal-23f75a74-bb45-4dc5-a6ba-e1c2489bf13b` (три блока, 4119 токенов), через импорт Ф9 — `personal-2a57020f-f65a-4fba-a5ad-d9aeada5e619` (четыре блока, 5754 токена). В Courses у каждого из трёх замыслов один активный путь. У Ф9 в карте четыре цели, сохранены отдельная проверка `table_graph` и зависимость направления движения от чтения графика. В первом ходе Ф9 подтверждены 28 778 токенов, ещё один резерв на 5992 без квитанции. Это проверка создания, прохождение занятия не засчитано.
+- `LEARNING_LAB_TEST=1 .venv/bin/python -B -m pytest -q -rs --tb=short -p no:cacheprovider services/courses/tests/test_intent_lifecycle.py services/courses/tests/test_mastery_transport.py -k 'intent or revision or private_personal or help or gateway_scope'` — 13 прошли. Проверки транспорта с управляемым ответом модели и PostgreSQL не подтверждают помощь в уже открытом занятии. В Web на Ф6 при первой просьбе о подсказке старый снимок без `text_prompt` привёл к отклонению команды и остановке занятия, попыток по-прежнему ноль. Проверить восстановление, сохранение вопроса и перестановку целей на этом же зачислении.
+
+- В Web на demo выбран шаблон Ф6. У предпросмотра `personal-6850b4f7-1240-4f62-8694-69e458853b75` три готовых блока, по одному вызову модели, суммарно 4247 токенов. При повторном открытии зачисления нет. После явного выбора и перезагрузки в ходе активации получено одно зачисление `9143e33d-a20c-440e-a5ee-165221be53d0`, одно создание и один первый ход. Повторное открытие сохранило вопрос. У исходного замысла закрыто озвучивание, новый запрос к его `voice-call` получил 409. Первая реплика дала подсказку до наблюдения и упомянула ещё не показанную линейку. AC-30 остаётся открытым.
+- Синтетический профиль с русским интерфейсом получил через `school-options` для England / Year 9 / Science две разные редакции и для RU / 9 / Физика одну. Попытки использовать редакцию eng-school как eng-science и наоборот через `POST /intents` дали 409 `incomplete_mapping` в обоих направлениях. Переход с открытой работой проверять отдельно.
+- На исходном demo `GET /v2/courses/records` вернул 503 для peer, pilot-appsec и pilot-f9. После обновления стенда и миграций все 15 чтений `catalog`, `plan`, `progress`, `shelf` и `records` этих профилей вернули 200. Сохранились 19 подтверждённых команд DeepTutor. В Web замыслы А-17 и Ф6 получили по первой реплике, до выбора нет зачисления.
+- После применения 0037 на `lesson-tests` проверка миграций выявила расхождение. Восстановлен исходный файл, дополнения вынесены в 0038. Исходная сумма 0037 сверена с журналом без изменения базы. После исправления импорта DTO получены 10 успешных проверок на 0039 через `LEARNING_LAB_TEST=1 .venv/bin/python -B -m pytest -q services/courses/tests/test_learning_{reviews,contracts}.py services/courses/tests/test_intent_lifecycle.py scripts/learning_lab/test_dt3_programs.py`. Проверены повторный выбор одного предпросмотра, отказ в обходе через прямое зачисление и видимость пути только после чтения. В тесте транспорт DeepTutor сценарный.
+- Отдельный повтор нового `services/courses/tests/test_intent_lifecycle.py::test_personal_change_policy_and_schedule` на PostgreSQL и HTTP Library с тем же флагом дал код 0. Смена требований фиксированной программы отклонена с 403, при разрешённом согласии применена личная редакция второго поколения. Для окна в 30 минут проверено наличие оценки дефицита. Этот тест с подстановкой поставщика не подтверждает выпуск изменения на реальном DeepTutor.
+- `LEARNING_LAB_TEST=1 .venv/bin/python -B -m pytest -q -rs --tb=short -p no:cacheprovider services/courses/tests/test_mastery_transport.py -k 'intent or revision'` — 6 прошли. После замены идентификатора темы Ф6 проверена связь предпосылки с новой точкой, пересылка после потери ответа и повторное чтение пути. Независимый прогон `test_mastery_binding.py`, `test_mastery_authoring.py` и `test_learning_reviews.py` с теми же параметрами без фильтра дал 19 успешных проверок. Личный выбор в Web остаётся отдельным испытанием.
+- `PYTHONPATH=. .venv/bin/python -B scripts/learning_lab/mastery_intent_probe.py` с локальной моделью после исправления расчёта — 4 вызова за два сообщения, после повторного открытия новых вызовов нет. Два окна по 30 минут дали 60 минут в неделю. В этом прогоне исправленные окна переданы адаптеру явно, языки чтения и аудио переданы строками. Для AC-54 ещё требуется пройти путь через публичный контракт с массивами языков, голосом и повторным открытием в Web.
+- `.venv/bin/python -B -m pytest -q --tb=short -p no:cacheprovider services/courses/tests/test_curriculum.py` — 21 прошла. Для England и Year 9 по Science исходный справочник различает две программы. Для общего AppSec класс не нужен. Выбор пользователем в диалоге и сохранение попытки при изменениях проверять отдельно.
+- `R="$HOME/.local/share/persea-deeptutor"; PYTHONPATH="$R/src" "$R/venv/bin/python" -B KnowledgeBase/discovery/experiments/persea-deeptutor-revisions.py` — код 0 на закреплённом DeepTutor. Для трёх сценариев получены два предложения на одной версии, пустая дельта, переход 1 → 2 и согласованный повтор. У Ф6 переход к повторению при неизменной версии. Это отдельная проверка механизма поставщика без выбора в Persea.
+- На отдельном `voice-tests` повторена [проверка диктовки](../../../../scripts/learning_lab/voice.md) через Voice, WebSocket и локальное распознавание. Два теста прошли, запись распознана и в учебной попытке, и в A1. Это контроль совместимости до T-DT4, без доказательства разговора с Mastery или озвучивания новой карточки.
+
+- Ф9, учебный профиль Никиты на demo. Из ранее восстановленного предпросмотра создан путь с четырьмя целями и требованием `table_graph`. Активна `read`, переданы только две опоры этой цели. Создание и два хода подтверждены, 5 вызовов на 39 680 токенов, незакрытых резервов нет. Повтор `apps/courses-web/tests/preview-reload.mjs` подтвердил версию и поколение. Обнаружены обращение к ещё не показанному тексту и вывод внутренних названий инструментов. Проверка исправленной выдачи и переноса остаётся открытой.
+- `scripts/learning_lab/mastery_intent_probe.py` до сверки условий — два хода и четыре обращения к модели. Уточнение «два раза по полчаса» дало противоречивые два часа. Успешный код выхода проверял повтор и историю, AC-54 не принят. После доработки сверки с журналом нативных сообщений отдельно прошёл `test_intent_cold_recovery_and_reverse_command_order` с потерей ответа и новым процессом (сценарная модель).
+
+### Предыдущие исследования
+
 При перепроектировании на локальном DeepTutor `37d9d984` прошли [диалог](../../../discovery/experiments/persea-deeptutor-dialogue.py) и [смена карты](../../../discovery/experiments/persea-deeptutor-path.py) на синтетических входах. Проверены HTTP, WebSocket, два пути оценки, частичная сдача и расхождение истории с активным вопросом. Сценарная модель задавала вызовы. Свободный выбор реальной модели, произнесение голосом, контроль разрешений и полный маршрут Persea требуют отдельных проверок T-DT1–DT6 и T-020–023.
 
 Проба создания курса на той же ревизии со сценарной моделью воспроизвела расхождение отчёта 2/2 с одним сохранённым в черновике модулем, отсутствие сведений о покрытии, выдачу новых ID и сохранение двух связей, отказ по неизвестной ссылке и потерю `table_graph` при создании темы. Команда из корня — `PYTHONPATH=. .venv/bin/python -B KnowledgeBase/discovery/experiments/persea-deeptutor-authoring.py`. Это проверка границы поставщика, сквозные AC-54–63 остаются в плане.
@@ -938,3 +1387,51 @@ PY
 Исходная функция вернула только «Шагов в маршруте — 3 → 3». Это исходное наблюдение для AC-112. Нужны видимые последовательности до и после изменения. Приёмка AC-109–120 остаётся в плане.
 
 Повтор пробы SRC-34 той же командой с дополнительными входами SRC-36 дал одинаковые общие сводки. Среди двенадцати ранее справившихся совпали пять известных успехов, но различались число проверенных и охват, соответственно 10/12 и 6/12. Расчёт на искусственных строках показывает ограничение агрегированных данных. Это не проверка полномочий или рабочей аналитики перехода.
+
+
+### Дополнительная проверка ответа и отзыва после 09:40
+
+- Изолированный PostgreSQL и Library: `test_device_capabilities_limit_the_available_composition` и `test_engine_selects_fresh_assessment_after_confirmed_training` прошли после добавления квитанции выбранного интервала в тест.
+- `LEARNING_LAB_TEST=1 LEARNING_LAB_POOL=1 .venv/bin/python -m pytest -q services/courses/tests/test_mastery_source_revocation.py` — 1 passed, 94,46 с. Поиск и чтение цитируемого документа Library успешны до отзыва, тот же поиск после отзыва пуст. Проверены новая сессия Courses и поздняя выдача TTS. Memory содержит независимую заметку, цитата туда не отправлялась. Преподаватель и голосовые события управляемые.
+- `test_mastery_unverified_answer.py` и проверка уточнения в `test_mastery_binding.py` дали 4 passed за 422,64 с в изолированной БД. Дополнительно проверены явный отказ с новым поколением и отрицательные условия проверки точки и версии, 2 passed за 86,88 с. При отсутствии доказанной оценки работа остаётся черновиком. Сверка не повторяет отправку. Новый старт разрешён после подтверждённого отказа исходного вопроса и сохраняет черновик.
+- Опт-ин `test_course_voice_answer_lost_response_is_not_resubmitted` с реальной Ollama завершился ошибкой за 495,45 с. Диагностический ход не выдал вопрос. До голосового черновика и обрыва на сдаче тест не дошёл. Результат не подтверждает полный AC-125. Повтор требует штатно выданной карточки и отдельного слота модели.
+
+### Офлайн-сверка T-PILOT · 2026-12-26
+
+Сверены 92 условия по [карте пилота](../../../../scripts/learning_lab/pilot-verification.md#офлайн-сверка-t-pilot--2026-12-26). Полный сквозной живой проход одной сборки по всем условиям не зафиксирован. Карта отдельно перечисляет условия без живого фрагмента и условия с частичными результатами, команды, идентификаторы и ограничения. Новые БД и вызовы модели для этой сверки не запускались.
+
+Живые Ф6 и переход Ф6 → Ф9, Chrome, локальный ASR и восстановление отдельных работ подтверждены в [журнале](../../../../scripts/learning_lab/pilot-live-journal.md) и предыдущих записях. Проверка обрыва реального поставщика прошла до появления вопроса, поэтому полный AC-125 остаётся открытым. Проверки PostgreSQL, Library, управляемого SDK и браузера с тестовым API сохраняют собственный уровень доказательств. Для продолжения использовать существующие синтетические зачисления и штатную сверку, не повторять неизвестные отправки. Новые профили нужны только для свежих независимых проб при отсутствии разрешённого варианта.
+
+### Проверка пакета Library и Courses для T-PILOT
+
+Первый согласованный пакет AC-05, 10–23, 28–29, 41–43 дал 89 passed за 34,41 с. Использован один временный PostgreSQL и HTTP Library. Полные множества Docker ID до и после совпали для контейнеров, образов и томов. Команда, границы каждого результата и оставшиеся проверки приведены в [карте пилота](../../../../scripts/learning_lab/pilot-verification.md#пакет-library-и-courses--ac-05-10–23-28–29-41–43). Управляемые данные и передача тестовой привязки доступа в AC-28/29 отмечены отдельно. Запуски переноса и подписки с другими экземплярами пока не выполнялись.
+
+### Сверка оценки при переходе ревизии пути
+
+Для команды `c953181c` исходный журнал подтверждает оценку по выданным вопросу и точке, ревизия 5 → 7. В Courses добавлена проверка исходной команды, обеих ревизий и неизменной структуры карты. Без подтверждённой цепочки native событий переход отклоняется. [Проверка](../../../../scripts/learning_lab/pilot-verification.md#подтверждение-оценки-после-изменения-ревизии-пути) direct/recover дала 2 passed, ресурсы временной БД очищены. Повторная генерация не выполнялась. Для demo требуется штатная сверка после обновления runtime.
+
+#### Дополнительная проверка прогресса и подписки
+
+Изолированные `test_switch_and_revise` и `test_courses_subscription.py` прошли по одному тесту на реальном PostgreSQL. Во второй проверке используется реальный HTTP Library, задержка события задаётся тестом. В первой Library и поставщик управляемые. Полные Docker ID до и после каждого запуска совпали. Подробности и команды находятся в [карте пилотной проверки](../../../../scripts/learning_lab/pilot-verification.md).
+
+#### AC-125 — граница не достигнута
+
+Повтор с правильным nodeid `test_course_fault_after_accepted_work_and_voice_draft` завершился ошибкой за 111,58 с. После приветствия диагностический ход вернул `native_failed_unchanged` без вопроса. Сдача и обрыв не выполнены. Тестовых контейнеров и томов после выхода нет, временные корни не изменились. Полный AC-125 остаётся открытым.
+
+Последняя попытка ошибочно запустила `test_course_voice_answer_lost_response_is_not_resubmitted` и остановилась до вопроса за 99,53 с. Для `test_course_fault_after_accepted_work_and_voice_draft` проверена только коллекция. Полный AC-125 этим запуском не подтверждён.
+
+Изолированный живой прогон `test_course_fault_after_accepted_work_and_voice_draft` остановился до первого вопроса. Сетевой обрыв не выполнялся. Полный результат и ограничение очистки зафиксированы в [карте пилота](../../../../scripts/learning_lab/pilot-verification.md). Очистка собственного временного каталога с read-only SDK исправлена и проверена без БД. AC остаётся открытым.
+
+#### Проверка мотивированного пересмотра AC-38
+
+На одном временном PostgreSQL и реальном Library прошёл `test_native_verdict_review_pg.py` (1 passed). Проверена новая ревизия после оспаривания ошибки старого парсера и независимый кредит только для перепроверенного критерия. Прочие критерии и исходная работа сохранены. До и после совпали 134 контейнера, 42 образа и 188 томов, собственные временные ресурсы отсутствуют. Детали и ограничения в [карте пилота](../../../../scripts/learning_lab/pilot-verification.md#мотивированный-пересмотр-оценки). Живой результат отдельно не подтверждён.
+
+#### Совместная проверка AC-21–23, 28–29, 41–43
+
+Пакет test_pilot_service_boundaries дал 1 passed за 9,33 с на одном временном PostgreSQL и реальном HTTP Library. Для AC-28 использован штатный Courses gateway без подмены доступа, для AC-29 проверены реальные публикации и запрет старой методики. Историческая когорта и отказ поставщика синтетические. Для AC-23 остаётся проверка зависимых критериев Courses, для AC-21 — двух сохранённых размещений. Инвентаризация и пределы доказательств указаны в [карте пилота](../../../../scripts/learning_lab/pilot-verification.md#совместная-проверка-границ-изоляции-и-учёта). Приёмка пилота остаётся открытой.
+
+#### Комплексная проверка опубликованных размещений и контрактов
+
+Один защищённый пакет `test_pilot_service_boundaries.py::test_pilot_service_boundaries` прошёл за 13,44 с на временном PostgreSQL и реальном HTTP Library. Проверены публикации двух целей общей сцены, перенос только среднего значения KS3 → Ф9 с отзывом, доступ и версии M5, пересмотр графа материалов, учёт генерации и подписка. Временные контейнеры, тома и корни отсутствуют после выхода, новых образов нет. Инвентаризация и ограничения по каждому AC приведены в [карте](../../../../scripts/learning_lab/pilot-verification.md#комплексная-проверка-опубликованных-размещений-и-контрактов).
+
+Когорта, медиа и поставщик синтетические. Новый перевод не опубликован в обоих размещениях, а автоматический пересмотр решения по зависимому размещению не выполнялся. Полная живая приёмка остаётся открытой.

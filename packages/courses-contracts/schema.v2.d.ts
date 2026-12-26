@@ -164,6 +164,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v2/courses/previews/{id}/retry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["retryDraft"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v2/courses/publications": {
         parameters: {
             query?: never;
@@ -222,6 +238,102 @@ export interface paths {
         get: operations["lesson"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/enrollments/{id}/mastery": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["mastery"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/enrollments/{id}/mastery/turn": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["masteryTurn"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/enrollments/{id}/mastery/observe": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["masteryObserve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/enrollments/{id}/mastery/training-consent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["masteryTrainingConsent"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/enrollments/{id}/mastery/draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["masteryDraft"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/enrollments/{id}/mastery/recover": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["masteryRecover"];
         delete?: never;
         options?: never;
         head?: never;
@@ -436,6 +548,598 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v2/courses/school-options/{territory}/{year}/{subject}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["schoolOptions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/intents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["intentCreate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/intents/voice-init": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["intentVoiceInit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/intents/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["intentView"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/intents/{id}/turns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["intentTurn"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/intents/{id}/previews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["intentPreview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/intents/{id}/previews/{previewId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["intentPreviewView"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/intents/{id}/select": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["intentSelect"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/intents/{id}/selection": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["intentSelection"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/enrollments/{id}/changes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["changeList"];
+        put?: never;
+        post: operations["changePropose"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/enrollments/{id}/changes/{changeId}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["changeDecide"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/intents/{id}/voice-call": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["intentVoiceCall"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/intents/{id}/voice-draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["intentVoiceDraft"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/enrollments/{id}/mastery/voice-call": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["masteryVoiceCall"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/enrollments/{id}/mastery/voice-draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["masteryVoiceDraft"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/enrollments/{id}/mastery/transfers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["masteryTransfers"];
+        put?: never;
+        post: operations["masteryTransferPrepare"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/enrollments/{id}/mastery/transfers/{transferId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["masteryTransferView"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/enrollments/{id}/mastery/transfers/{transferId}/move": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["masteryTransferMove"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/enrollments/{id}/meetings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["meetingReviews"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/enrollments/{id}/meetings/{meetingId}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["meetingReview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/enrollments/{id}/meetings/{meetingId}/review/retry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["meetingReviewRetry"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/enrollments/{id}/mastery/meeting": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["lessonMeetingView"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/enrollments/{id}/mastery/meeting/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["lessonMeetingClose"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/enrollments/{id}/mastery/meeting/resume": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["lessonMeetingResume"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/enrollments/{id}/mastery/meeting/change-teacher": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["lessonMeetingChangeTeacher"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/enrollments/{id}/mastery/lesson-spaces": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["lessonSpaceOpen"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/enrollments/{id}/mastery/lesson-spaces/{spaceId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["lessonSpaceView"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/enrollments/{id}/mastery/lesson-spaces/{spaceId}/change": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["lessonSpaceChange"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/enrollments/{id}/mastery/lesson-spaces/{spaceId}/observe": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["lessonSpaceObserve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/enrollments/{id}/mastery/lesson-spaces/{spaceId}/work": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["lessonSpaceWork"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/enrollments/{id}/mastery/lesson-spaces/{spaceId}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["lessonSpaceSubmit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/enrollments/{id}/mastery/presentations/control": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["masteryPresentationControl"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/enrollments/{id}/mastery/presentations/observe": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["masteryPresentationObserve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/enrollments/{id}/mastery/presentations/consent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["masteryPresentationConsent"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/enrollments/{id}/explanation-reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["explanationReports"];
+        put?: never;
+        post: operations["explanationReport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/explanation-reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["explanationReviews"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v2/courses/explanation-reviews/{reportId}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["explanationResolve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -469,12 +1173,37 @@ export interface components {
             reason: string;
             /** Request */
             request: string | null;
+            /**
+             * Clarification
+             * @default null
+             */
+            clarification: string | null;
+            /**
+             * Canclarify
+             * @default false
+             */
+            canClarify: boolean;
             /** Recommendation */
             recommendation: string | null;
             /** Resolution */
             resolution: string | null;
             /** Levelproposed */
             levelProposed: string | null;
+            /** History */
+            history?: components["schemas"]["DecisionHistory"][];
+        };
+        /** DecisionHistory */
+        DecisionHistory: {
+            /** Revision */
+            revision: number;
+            /** Status */
+            status: string;
+            /** Level */
+            level: string;
+            /** Reason */
+            reason: string;
+            /** Created */
+            created: string;
         };
         /** SavedWork */
         SavedWork: {
@@ -496,6 +1225,31 @@ export interface components {
             attachments: components["schemas"]["Attachment"][];
             /** Decisions */
             decisions: components["schemas"]["Conclusion"][];
+            /** Parts */
+            parts?: components["schemas"]["WorkPart"][];
+            /**
+             * Nativeverdict
+             * @default null
+             */
+            nativeVerdict: ("correct" | "incorrect" | "partial") | null;
+        };
+        /** WorkPart */
+        WorkPart: {
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /** Text */
+            text: string;
+            /**
+             * Author
+             * @enum {string}
+             */
+            author: "learner" | "teacher";
+            /** Authorid */
+            authorId: string;
+            /** Editid */
+            editId: string | null;
         };
         /** Records */
         Records: {
@@ -702,6 +1456,24 @@ export interface components {
             /** Requiredcapabilities */
             requiredCapabilities: string[];
         };
+        /** CourseChoice */
+        CourseChoice: {
+            /** Id */
+            id: string;
+            /** Title */
+            title: string;
+            /** Description */
+            description: string;
+            /** Minutes */
+            minutes: number;
+            /** Requiredcapabilities */
+            requiredCapabilities: string[];
+            /**
+             * Canprepare
+             * @default true
+             */
+            canPrepare: boolean;
+        };
         /** Teacher */
         Teacher: {
             /** Id */
@@ -716,7 +1488,7 @@ export interface components {
             /** Version */
             version: number;
             /** Courses */
-            courses: components["schemas"]["Choice"][];
+            courses: components["schemas"]["CourseChoice"][];
             /** Enrollments */
             enrollments: components["schemas"]["Choice"][];
         };
@@ -783,6 +1555,29 @@ export interface components {
             /** Origin */
             origin: components["schemas"]["Template"] | components["schemas"]["Import"] | components["schemas"]["Request"];
         };
+        /** MaterialBlock */
+        MaterialBlock: {
+            /** Id */
+            id: string;
+            /** Title */
+            title: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "ready" | "incomplete" | "failed" | "pending";
+            /** Required */
+            required: boolean;
+            /** Reason */
+            reason: string;
+            /** Retryable */
+            retryable: boolean;
+        };
+        /** MaterialReadiness */
+        MaterialReadiness: {
+            /** Blocks */
+            blocks: components["schemas"]["MaterialBlock"][];
+        };
         /** DraftReport */
         DraftReport: {
             /** Version */
@@ -801,6 +1596,13 @@ export interface components {
             digest: string;
             /** Publishable */
             publishable: boolean;
+            /** @default null */
+            readiness: components["schemas"]["MaterialReadiness"] | null;
+        };
+        /** RetryDraft */
+        RetryDraft: {
+            /** Blockid */
+            blockId: string;
         };
         /** Publish */
         Publish: {
@@ -941,6 +1743,666 @@ export interface components {
             /** Coordinates */
             coordinates?: number[][];
         };
+        /** AssessmentCriterion */
+        AssessmentCriterion: {
+            /** Id */
+            id: string;
+            /** Title */
+            title: string;
+            /**
+             * Unit
+             * @default null
+             */
+            unit: string | null;
+        };
+        /** GraphPoint */
+        GraphPoint: {
+            /** Time */
+            time: number;
+            /** Position */
+            position: number;
+        };
+        /** LessonResourceRef */
+        LessonResourceRef: {
+            /** Id */
+            id: string;
+            /** Version */
+            version: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "text" | "ruler" | "graph";
+        };
+        /** MasteryDelivery */
+        MasteryDelivery: {
+            /** Deliveryid */
+            deliveryId: string;
+            /** Sequence */
+            sequence: number;
+            /** Actionid */
+            actionId: string;
+            /**
+             * Channel
+             * @enum {string}
+             */
+            channel: "web" | "voice";
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "shown" | "played" | "interrupted" | "stopped" | "handoff";
+            /** Fragmentid */
+            fragmentId: string | null;
+            /** From */
+            from: number | null;
+            /** To */
+            to: number | null;
+        };
+        /** MasteryDraftOrigin */
+        MasteryDraftOrigin: {
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "voice_transcript" | "edited_transcript";
+            /** Transcriptid */
+            transcriptId: string;
+        };
+        /** MasteryLastAction */
+        MasteryLastAction: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "turn" | "help";
+            /** Purpose */
+            purpose: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "queued" | "sent" | "unknown" | "confirmed" | "rejected" | "review";
+            /**
+             * Reason
+             * @default null
+             */
+            reason: ("native_failed_unchanged" | "not_started" | "diagnostic_scope_unavailable") | null;
+        };
+        /** MasteryMessage */
+        MasteryMessage: {
+            /** Id */
+            id: string;
+            /** Text */
+            text: string;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "teacher" | "learner";
+            /** Actionid */
+            actionId: string | null;
+        };
+        /** MasteryPart */
+        MasteryPart: {
+            /** Id */
+            id: string;
+            /** Prompt */
+            prompt: string;
+            /** Options */
+            options?: string[];
+            /**
+             * Multiselect
+             * @default false
+             */
+            multiSelect: boolean;
+            /**
+             * Allowfreetext
+             * @default true
+             */
+            allowFreeText: boolean;
+        };
+        /** MasterySaved */
+        MasterySaved: {
+            /** Revision */
+            revision: number;
+            /** Text */
+            text: string;
+            /** Answers */
+            answers: {
+                [key: string]: string;
+            };
+            /** Criterionanswers */
+            criterionAnswers?: {
+                [key: string]: string;
+            };
+            /** Transfers */
+            transfers?: components["schemas"]["SavedPresentationTransfer"][];
+            /** Origins */
+            origins?: {
+                [key: string]: components["schemas"]["MasteryDraftOrigin"];
+            };
+        };
+        /** MasteryTrainingConsentView */
+        MasteryTrainingConsentView: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "available" | "accepted" | "declined";
+            /** Actionid */
+            actionId: string;
+            /** Generation */
+            generation: number;
+            /** Version */
+            version: number;
+        };
+        /** MasteryVisual */
+        MasteryVisual: {
+            /** Id */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "distance-graph" | "coordinate-graph";
+            /** Points */
+            points: components["schemas"]["GraphPoint"][];
+            /**
+             * Timeunit
+             * @constant
+             */
+            timeUnit: "s";
+            /**
+             * Positionunit
+             * @constant
+             */
+            positionUnit: "m";
+        };
+        /** PresentationCaseData */
+        PresentationCaseData: {
+            /**
+             * Kind
+             * @constant
+             */
+            kind: "case.events";
+            /** Timebase */
+            timeBase: string;
+            /** Events */
+            events: components["schemas"]["PresentationEvent"][];
+        };
+        /** PresentationControlState */
+        PresentationControlState: {
+            /** Parts */
+            parts: ("ruler" | "position" | "distance" | "timeline" | "before" | "after")[];
+            /** Address */
+            address: {
+                [key: string]: string | number | number[];
+            };
+            /**
+             * Controller
+             * @enum {string}
+             */
+            controller: "learner" | "teacher";
+            /** Open */
+            open: boolean;
+            /** Offercontrol */
+            offerControl: boolean;
+            /** Teachermarks */
+            teacherMarks: components["schemas"]["TeacherMark"][];
+            /** Selection */
+            selection: {
+                [key: string]: string | number | number[];
+            } | null;
+            /** Comparison */
+            comparison: {
+                [key: string]: string | number | number[];
+            }[];
+            /** Position */
+            position: number;
+            /** Playing */
+            playing: boolean;
+            /**
+             * Rate
+             * @default 1
+             * @enum {unknown}
+             */
+            rate: 0.5 | 1;
+            /** Startedat */
+            startedAt: number | null;
+            /** Motion */
+            motion: boolean;
+            /** Deviceversion */
+            deviceVersion: number;
+            /** Revision */
+            revision: number;
+            /** Servertime */
+            serverTime: number;
+        };
+        /** PresentationEvent */
+        PresentationEvent: {
+            /** Id */
+            id: string;
+            /** Time */
+            time: string;
+            /** Label */
+            label: string;
+        };
+        /** PresentationMotionData */
+        PresentationMotionData: {
+            /**
+             * Kind
+             * @constant
+             */
+            kind: "motion.linear";
+            /** Units */
+            units: string[];
+            /** T */
+            t: number[];
+            /** X */
+            x: number[];
+        };
+        /** PresentationPublic */
+        PresentationPublic: {
+            /** Template */
+            template: string;
+            source: components["schemas"]["PresentationSource"];
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "training" | "assessment";
+            /** Data */
+            data: components["schemas"]["PresentationMotionData"] | components["schemas"]["PresentationCaseData"];
+            /** Tools */
+            tools: {
+                [key: string]: string;
+            }[];
+            /** Links */
+            links: {
+                [key: string]: string;
+            }[];
+            /** Submission */
+            submission: string[];
+            /** Capabilities */
+            capabilities: {
+                [key: string]: string[];
+            };
+            /**
+             * Selection
+             * @default null
+             */
+            selection: {
+                [key: string]: string | number;
+            } | null;
+        };
+        /** PresentationSource */
+        PresentationSource: {
+            /** Id */
+            id: string;
+            /** Revision */
+            revision: number;
+            /** Digest */
+            digest: string;
+        };
+        /** PresentationView */
+        PresentationView: {
+            /**
+             * Canrequestexampletask
+             * @default false
+             */
+            canRequestExampleTask: boolean;
+            /**
+             * Sourcetitle
+             * @default null
+             */
+            sourceTitle: string | null;
+            /** Id */
+            id: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "queued" | "shown" | "interrupted" | "unknown";
+            /** Shownparts */
+            shownParts: ("ruler" | "position" | "distance" | "timeline" | "before" | "after")[];
+            /** Version */
+            version: string;
+            /** Actionid */
+            actionId: string;
+            /** Requiredparts */
+            requiredParts: ("ruler" | "position" | "distance" | "timeline" | "before" | "after")[];
+            /** Address */
+            address: {
+                [key: string]: string | number | number[];
+            };
+            public: components["schemas"]["PresentationPublic"];
+            /** Revision */
+            revision: number;
+            /** Nextsequence */
+            nextSequence: number;
+            control: components["schemas"]["PresentationControlState"];
+            /**
+             * Consent
+             * @default null
+             */
+            consent: ("available" | "accepted" | "declined") | null;
+        };
+        /** SavedPresentationTransfer */
+        SavedPresentationTransfer: {
+            /** Presentationid */
+            presentationId: string;
+            /** Presentationversion */
+            presentationVersion: string;
+            /** Revision */
+            revision: number;
+            /** Partid */
+            partId: string;
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+        };
+        /** Speech */
+        Speech: {
+            /** Deliveryid */
+            deliveryId: string;
+            /** Contentrev */
+            contentRev: string;
+            /** Text */
+            text: string;
+        };
+        /** TeacherMark */
+        TeacherMark: {
+            /** Id */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "focus" | "compare" | "annotate";
+            /** Addresses */
+            addresses: {
+                [key: string]: string | number | number[];
+            }[];
+            /**
+             * Label
+             * @default null
+             */
+            label: string | null;
+        };
+        /** MasteryView */
+        MasteryView: {
+            /**
+             * Questiondeferred
+             * @default false
+             */
+            questionDeferred: boolean;
+            /**
+             * Cantransfer
+             * @default false
+             */
+            canTransfer: boolean;
+            /**
+             * Canaskhelp
+             * @default false
+             */
+            canAskHelp: boolean;
+            /**
+             * Canstartdiagnostic
+             * @default false
+             */
+            canStartDiagnostic: boolean;
+            /**
+             * Cananswertext
+             * @default false
+             */
+            canAnswerText: boolean;
+            /**
+             * Diagnosticnotice
+             * @default null
+             */
+            diagnosticNotice: string | null;
+            /** Assessmentcriteria */
+            assessmentCriteria?: components["schemas"]["AssessmentCriterion"][];
+            /** Generation */
+            generation: number;
+            /** Version */
+            version: number;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pending" | "ready" | "waiting_input" | "unknown" | "rejected" | "requires_review" | "frozen";
+            /** @default null */
+            lastAction: components["schemas"]["MasteryLastAction"] | null;
+            /** Actionid */
+            actionId: string | null;
+            /** Questionid */
+            questionId: string | null;
+            /** Prompt */
+            prompt: string;
+            /** Parts */
+            parts: components["schemas"]["MasteryPart"][];
+            /** Options */
+            options: string[];
+            /** Messages */
+            messages: components["schemas"]["MasteryMessage"][];
+            /** Delivery */
+            delivery: components["schemas"]["MasteryDelivery"][];
+            draft: components["schemas"]["MasterySaved"] | null;
+            /** @default null */
+            recoveryDraft: components["schemas"]["MasterySaved"] | null;
+            /**
+             * Recoverable
+             * @default false
+             */
+            recoverable: boolean;
+            /**
+             * Canreconcilepresentation
+             * @default false
+             */
+            canReconcilePresentation: boolean;
+            /**
+             * Canrestartrejectedanswer
+             * @default false
+             */
+            canRestartRejectedAnswer: boolean;
+            /** Blockedgoals */
+            blockedGoals?: string[];
+            /** Speeches */
+            speeches?: components["schemas"]["Speech"][];
+            /** Visuals */
+            visuals?: components["schemas"]["MasteryVisual"][];
+            /** Lessonresources */
+            lessonResources?: components["schemas"]["LessonResourceRef"][];
+            /** Presentations */
+            presentations?: components["schemas"]["PresentationView"][];
+            /** @default null */
+            trainingConsent: components["schemas"]["MasteryTrainingConsentView"] | null;
+        };
+        /** LessonSpaceAddress */
+        LessonSpaceAddress: {
+            /** Id */
+            id: string;
+            /** Revision */
+            revision: number;
+        };
+        /** MasteryTurn */
+        MasteryTurn: {
+            /** Generation */
+            generation: number;
+            /**
+             * Actionid
+             * @default null
+             */
+            actionId: string | null;
+            /**
+             * Purpose
+             * @enum {string}
+             */
+            purpose: "message" | "text_answer" | "answer" | "reply" | "help" | "diagnostic" | "example_task";
+            /** Text */
+            text: string;
+            /**
+             * Questionid
+             * @default null
+             */
+            questionId: string | null;
+            /**
+             * Baserevision
+             * @default null
+             */
+            baseRevision: number | null;
+            /**
+             * Usedraft
+             * @default false
+             */
+            useDraft: boolean;
+            /** Answers */
+            answers?: {
+                [key: string]: string;
+            };
+            /**
+             * Criterionparts
+             * @default null
+             */
+            criterionParts: {
+                [key: string]: string;
+            } | null;
+            /** Criterionanswers */
+            criterionAnswers?: {
+                [key: string]: string;
+            };
+            /**
+             * Source
+             * @default text
+             * @enum {string}
+             */
+            source: "text" | "voice_transcript" | "edited_transcript";
+            /**
+             * Transcriptid
+             * @default null
+             */
+            transcriptId: string | null;
+            /** @default null */
+            lessonSpace: components["schemas"]["LessonSpaceAddress"] | null;
+            /**
+             * Toolcapabilities
+             * @default null
+             */
+            toolCapabilities: ("manual-frames" | "numeric-position" | "static-plot" | "input.interval" | "input.event" | "text-view" | "input.text" | "case.view" | "motion.time")[] | null;
+        };
+        /** MasteryObserve */
+        MasteryObserve: {
+            /** Generation */
+            generation: number;
+            /** Actionid */
+            actionId: string;
+            /** Deliveryid */
+            deliveryId: string;
+            /** Sequence */
+            sequence: number;
+            /**
+             * Channel
+             * @enum {string}
+             */
+            channel: "web" | "voice";
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "shown" | "played" | "interrupted" | "stopped" | "handoff";
+            /**
+             * Fragmentid
+             * @default null
+             */
+            fragmentId: string | null;
+            /**
+             * From
+             * @default null
+             */
+            from: number | null;
+            /**
+             * To
+             * @default null
+             */
+            to: number | null;
+        };
+        /** MasteryTrainingConsent */
+        MasteryTrainingConsent: {
+            /** Generation */
+            generation: number;
+            /** Actionid */
+            actionId: string;
+            /**
+             * Decision
+             * @enum {string}
+             */
+            decision: "accept" | "decline";
+        };
+        /** PresentationTransfer */
+        PresentationTransfer: {
+            /** Presentationid */
+            presentationId: string;
+            /** Presentationversion */
+            presentationVersion: string;
+            /** Revision */
+            revision: number;
+            /** Partid */
+            partId: string;
+        };
+        /** MasteryDraft */
+        MasteryDraft: {
+            /** Generation */
+            generation: number;
+            /** Actionid */
+            actionId: string;
+            /** Questionid */
+            questionId: string;
+            /** Baserevision */
+            baseRevision: number;
+            /** Text */
+            text: string;
+            /** Answers */
+            answers?: {
+                [key: string]: string;
+            };
+            /** Criterionanswers */
+            criterionAnswers?: {
+                [key: string]: string;
+            };
+            /** @default null */
+            transfer: components["schemas"]["PresentationTransfer"] | null;
+            /** Removetransfers */
+            removeTransfers?: string[];
+            /**
+             * Source
+             * @default text
+             * @enum {string}
+             */
+            source: "text" | "voice_transcript" | "edited_transcript";
+            /**
+             * Transcriptid
+             * @default null
+             */
+            transcriptId: string | null;
+            /**
+             * Sourcepartid
+             * @default null
+             */
+            sourcePartId: string | null;
+        };
+        /** MasteryRecover */
+        MasteryRecover: {
+            /** Generation */
+            generation: number;
+            /**
+             * Restart
+             * @default false
+             */
+            restart: boolean;
+        };
         /** Selection */
         Selection: {
             /** Generation */
@@ -1029,6 +2491,16 @@ export interface components {
             /** Attachmentids */
             attachmentIds: string[];
         };
+        /** Clarification */
+        Clarification: {
+            /** Text */
+            text: string;
+            /**
+             * Confirmed
+             * @constant
+             */
+            confirmed: true;
+        };
         /** Appeal */
         Appeal: {
             /** Submissionid */
@@ -1039,6 +2511,8 @@ export interface components {
             criterionId: string;
             /** Reason */
             reason: string;
+            /** @default null */
+            clarification: components["schemas"]["Clarification"] | null;
         };
         /** Review */
         Review: {
@@ -1247,6 +2721,23 @@ export interface components {
             start: string | null;
             /** Due */
             due: string | null;
+            /**
+             * Decisionexpiresat
+             * @default null
+             */
+            decisionExpiresAt: string | null;
+            /**
+             * Nativereviewat
+             * @default null
+             */
+            nativeReviewAt: string | null;
+            /** Nativereviewids */
+            nativeReviewIds?: string[];
+            /**
+             * Deadlineat
+             * @default null
+             */
+            deadlineAt: string | null;
             /** Source */
             source: string;
             /**
@@ -1300,6 +2791,1315 @@ export interface components {
             dailyLimit: number;
             /** Postponed */
             postponed: string[];
+        };
+        /** Reference */
+        Reference: {
+            /** Id */
+            id: string;
+            /** Revision */
+            revision: number;
+        };
+        /** SchoolOption */
+        SchoolOption: {
+            curriculum: components["schemas"]["Reference"];
+            /** System */
+            system: string;
+            /** Territories */
+            territories: string[];
+            /** Source */
+            source: string;
+            /** Subject */
+            subject: string;
+            /** Coverage */
+            coverage: string;
+            profile: components["schemas"]["Reference"];
+            /** Status */
+            status: string;
+            /** Stage */
+            stage: string | null;
+            /** Years */
+            years: string[];
+            /** Due */
+            due: string | null;
+            /** Recommended */
+            recommended: string | null;
+            /**
+             * Sourceeditionid
+             * @default null
+             */
+            sourceEditionId: string | null;
+        };
+        /** SchoolOptions */
+        SchoolOptions: {
+            /** Options */
+            options: components["schemas"]["SchoolOption"][];
+            /** Needschoice */
+            needsChoice: boolean;
+            general: components["schemas"]["Reference"] | null;
+        };
+        /** Languages */
+        Languages: {
+            /** Explanation */
+            explanation: string;
+            /** Answer */
+            answer: string;
+            /** Reading */
+            reading: string[];
+            /** Audio */
+            audio: string[];
+        };
+        /** School */
+        School: {
+            /** Territory */
+            territory: string;
+            /** Year */
+            year: string;
+            /** Subject */
+            subject: string;
+            /** @default null */
+            curriculum: components["schemas"]["Reference"] | null;
+        };
+        /** IntentInput */
+        IntentInput: {
+            /** Course */
+            course: string;
+            /** Origin */
+            origin: components["schemas"]["Template"] | components["schemas"]["Import"] | components["schemas"]["Request"];
+            /**
+             * Sourceeditionid
+             * @default null
+             */
+            sourceEditionId: string | null;
+            /** @default null */
+            profile: components["schemas"]["Reference"] | null;
+            /** @default null */
+            school: components["schemas"]["School"] | null;
+            /** @default null */
+            languages: components["schemas"]["Languages"] | null;
+            /**
+             * Preparation
+             * @default
+             */
+            preparation: string;
+            /**
+             * Context
+             * @default
+             */
+            context: string;
+            /**
+             * Presentation
+             * @default
+             */
+            presentation: string;
+            /**
+             * Sessionsperweek
+             * @default null
+             */
+            sessionsPerWeek: number | null;
+            /**
+             * Weeklyminutes
+             * @default null
+             */
+            weeklyMinutes: number | null;
+            /** Windows */
+            windows?: components["schemas"]["Window"][];
+            /**
+             * Deadline
+             * @default null
+             */
+            deadline: string | null;
+        };
+        /** IntentMessage */
+        IntentMessage: {
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "learner" | "teacher";
+            /** Text */
+            text: string;
+            /** Version */
+            version: number;
+        };
+        /** PreviewRef */
+        PreviewRef: {
+            /** Id */
+            id: string;
+            /** Version */
+            version: number;
+            /** Digest */
+            digest: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pending" | "ready" | "incomplete";
+        };
+        /** IntentView */
+        IntentView: {
+            /** Id */
+            id: string;
+            /** Version */
+            version: number;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "draft" | "pending" | "ready" | "waiting_input" | "unknown" | "rejected";
+            /** Messages */
+            messages: components["schemas"]["IntentMessage"][];
+            request: components["schemas"]["IntentInput"];
+            /** Previews */
+            previews: components["schemas"]["PreviewRef"][];
+            /**
+             * Weeklyminutes
+             * @default null
+             */
+            weeklyMinutes: number | null;
+            /**
+             * Sessionsperweek
+             * @default null
+             */
+            sessionsPerWeek: number | null;
+            /** Windows */
+            windows?: components["schemas"]["Window"][];
+            /** Speeches */
+            speeches?: components["schemas"]["Speech"][];
+        };
+        /** IntentTurn */
+        IntentTurn: {
+            /** Text */
+            text: string;
+            /** @default null */
+            request: components["schemas"]["IntentInput"] | null;
+            /**
+             * Source
+             * @default text
+             * @enum {string}
+             */
+            source: "text" | "voice_transcript" | "edited_transcript";
+            /**
+             * Transcriptid
+             * @default null
+             */
+            transcriptId: string | null;
+            /**
+             * Confirmunchanged
+             * @default false
+             */
+            confirmUnchanged: boolean;
+        };
+        /** Empty */
+        Empty: Record<string, never>;
+        /** GoalView */
+        GoalView: {
+            /** Id */
+            id: string;
+            /** Title */
+            title: string;
+            /** Reason */
+            reason: string;
+            /** Firstprobe */
+            firstProbe: string;
+            /** Availability */
+            availability: string;
+            /** Prerequisites */
+            prerequisites: string[];
+            /** Criteria */
+            criteria: string[];
+            /** Required */
+            required: boolean;
+            /** Sources */
+            sources?: string[];
+        };
+        /** IntentSchedule */
+        IntentSchedule: {
+            /** Requiredminutes */
+            requiredMinutes: number;
+            /** Availableminutes */
+            availableMinutes: number;
+            /** Missingminutes */
+            missingMinutes: number;
+            /** Options */
+            options: string[];
+        };
+        /** IntentPreview */
+        IntentPreview: {
+            /** Id */
+            id: string;
+            /** Version */
+            version: number;
+            /** Digest */
+            digest: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pending" | "ready" | "incomplete";
+            /** Title */
+            title: string;
+            /** Minutes */
+            minutes: number;
+            /** Windows */
+            windows: components["schemas"]["Window"][];
+            /** Reading */
+            reading: string[];
+            /** Listening */
+            listening: string[];
+            /** Goals */
+            goals: components["schemas"]["GoalView"][];
+            /** Gaps */
+            gaps: string[];
+            /** Comparison */
+            comparison: string[];
+            /** @default null */
+            schedule: components["schemas"]["IntentSchedule"] | null;
+            /** @default null */
+            readiness: components["schemas"]["MaterialReadiness"] | null;
+            /**
+             * Draftversion
+             * @default null
+             */
+            draftVersion: number | null;
+        };
+        /** Select */
+        Select: {
+            /** Previewid */
+            previewId: string;
+            /** Previewversion */
+            previewVersion: number;
+            /** Digest */
+            digest: string;
+            /** Teacherid */
+            teacherId: string;
+            /** Capabilities */
+            capabilities: string[];
+            /**
+             * Acceptcarryover
+             * @default null
+             */
+            acceptCarryover: boolean | null;
+        };
+        /** SelectionView */
+        SelectionView: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "none" | "queued" | "preparing" | "unknown" | "active" | "rejected";
+            /**
+             * Enrollmentid
+             * @default null
+             */
+            enrollmentId: string | null;
+            /**
+             * Selectionid
+             * @default null
+             */
+            selectionId: string | null;
+        };
+        /** ChangeRequest */
+        ChangeRequest: {
+            /**
+             * Targeteditionid
+             * @default null
+             */
+            targetEditionId: string | null;
+            /**
+             * Order
+             * @default null
+             */
+            order: string[] | null;
+            /** Removegoals */
+            removeGoals?: string[];
+            /** Addvisualgoals */
+            addVisualGoals?: string[];
+            /** Replacements */
+            replacements?: {
+                [key: string]: string;
+            };
+            /**
+             * Windows
+             * @default null
+             */
+            windows: components["schemas"]["Window"][] | null;
+            /** @default null */
+            languages: components["schemas"]["Languages"] | null;
+            /** Reason */
+            reason: string;
+        };
+        /** ChangeContext */
+        ChangeContext: {
+            /** Windows */
+            windows?: components["schemas"]["Window"][];
+            /** @default null */
+            languages: components["schemas"]["Languages"] | null;
+        };
+        /** ChangeGoal */
+        ChangeGoal: {
+            /** Id */
+            id: string;
+            /** Title */
+            title: string;
+            /** Prerequisites */
+            prerequisites: string[];
+        };
+        /** ChangeOption */
+        ChangeOption: {
+            /** Id */
+            id: string;
+            /** Title */
+            title: string;
+            /** Digest */
+            digest: string;
+            /** Removedgoals */
+            removedGoals?: components["schemas"]["GoalOption"][];
+            /** Addedgoals */
+            addedGoals?: components["schemas"]["GoalOption"][];
+        };
+        /** ChangeView */
+        ChangeView: {
+            /** Id */
+            id: string;
+            /** Version */
+            version: number;
+            /** Digest */
+            digest: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "preparing" | "proposed" | "accepted" | "kept" | "pending" | "unknown" | "applied" | "rejected";
+            /**
+             * Policy
+             * @enum {string}
+             */
+            policy: "fixed" | "learner_consent";
+            /** Outcomeschanged */
+            outcomesChanged: boolean;
+            /**
+             * Needsreconciliation
+             * @default false
+             */
+            needsReconciliation: boolean;
+            /** Before */
+            before: string[];
+            /** After */
+            after: string[];
+            /** Preserved */
+            preserved: string[];
+            /** Remaining */
+            remaining: string[];
+            /** Reason */
+            reason: string;
+        };
+        /** GoalOption */
+        GoalOption: {
+            /** Id */
+            id: string;
+            /** Title */
+            title: string;
+        };
+        /** Changes */
+        Changes: {
+            /** Changes */
+            changes: components["schemas"]["ChangeView"][];
+            /** Candidates */
+            candidates?: components["schemas"]["ChangeOption"][];
+            /** Goals */
+            goals?: components["schemas"]["ChangeGoal"][];
+            context?: components["schemas"]["ChangeContext"];
+        };
+        /** ChangeDecision */
+        ChangeDecision: {
+            /**
+             * Decision
+             * @enum {string}
+             */
+            decision: "accept" | "keep" | "reconcile";
+            /** Digest */
+            digest: string;
+        };
+        /** VoiceIntentCall */
+        VoiceIntentCall: {
+            /**
+             * Consent
+             * @constant
+             */
+            consent: true;
+        };
+        /** CourseVoiceTranscript */
+        CourseVoiceTranscript: {
+            /** Id */
+            id: string;
+            /** Callid */
+            callId: string;
+            /** Turnid */
+            turnId: string;
+            /** Inputrev */
+            inputRev: number;
+            /** Text */
+            text: string;
+            /** Uncertain */
+            uncertain: boolean;
+            /**
+             * Purpose
+             * @enum {string}
+             */
+            purpose: "answer" | "reply" | "message" | "help" | "intent";
+            /**
+             * Generation
+             * @default null
+             */
+            generation: number | null;
+            /** Version */
+            version: number;
+            /**
+             * Actionid
+             * @default null
+             */
+            actionId: string | null;
+            /**
+             * Questionid
+             * @default null
+             */
+            questionId: string | null;
+            /**
+             * Suggestedtext
+             * @default null
+             */
+            suggestedText: string | null;
+            /**
+             * Suggestedpartid
+             * @default null
+             */
+            suggestedPartId: string | null;
+        };
+        /** CourseVoiceDraft */
+        CourseVoiceDraft: {
+            draft: components["schemas"]["CourseVoiceTranscript"] | null;
+        };
+        /** VoiceMasteryCall */
+        VoiceMasteryCall: {
+            /** Generation */
+            generation: number;
+            /**
+             * Purpose
+             * @enum {string}
+             */
+            purpose: "answer" | "reply" | "message" | "help";
+            /**
+             * Actionid
+             * @default null
+             */
+            actionId: string | null;
+            /**
+             * Questionid
+             * @default null
+             */
+            questionId: string | null;
+            /**
+             * Consent
+             * @constant
+             */
+            consent: true;
+        };
+        /** MasteryTransferReport */
+        MasteryTransferReport: {
+            /** Delta */
+            delta: boolean;
+            /**
+             * Verified
+             * @default false
+             */
+            verified: boolean;
+            /**
+             * Switchactionversion
+             * @default null
+             */
+            switchActionVersion: number | null;
+            /**
+             * Inheritedactionid
+             * @default null
+             */
+            inheritedActionId: string | null;
+            /**
+             * Inheritedactionversion
+             * @default null
+             */
+            inheritedActionVersion: number | null;
+            /** Inheritedpresentations */
+            inheritedPresentations?: string[];
+        };
+        /** MasteryTransferView */
+        MasteryTransferView: {
+            /** Id */
+            id: string;
+            /** Requestkey */
+            requestKey: string;
+            /** Revision */
+            revision: number;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "deeptutor" | "portable";
+            /**
+             * Target
+             * @enum {string}
+             */
+            target: "deeptutor" | "portable";
+            /** Generation */
+            generation: number;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "frozen" | "prepared" | "paused" | "switched" | "cancelled";
+            /** Checksum */
+            checksum: string | null;
+            report: components["schemas"]["MasteryTransferReport"];
+        };
+        /** MasteryTransferIndex */
+        MasteryTransferIndex: {
+            /** Cantransfer */
+            canTransfer: boolean;
+            /** Version */
+            version: number;
+            /** Transfers */
+            transfers: components["schemas"]["MasteryTransferView"][];
+        };
+        /** MasteryTransferRequest */
+        MasteryTransferRequest: {
+            /**
+             * Target
+             * @enum {string}
+             */
+            target: "deeptutor" | "portable";
+            /**
+             * Rollbackof
+             * @default null
+             */
+            rollbackOf: string | null;
+        };
+        /** MasteryTransferMove */
+        MasteryTransferMove: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "commit" | "cancel";
+        };
+        /** MeetingReviewIndex */
+        MeetingReviewIndex: {
+            /** Meetingids */
+            meetingIds: string[];
+        };
+        /** MeetingCriterionReview */
+        MeetingCriterionReview: {
+            /** Criterionid */
+            criterionId: string;
+            /** Title */
+            title: string;
+            /** Criterionrevision */
+            criterionRevision: number;
+            /** Decisionrevision */
+            decisionRevision: number | null;
+            /** Level */
+            level: ("complete" | "incorrect" | "partial" | "unobserved") | null;
+            /**
+             * Numericvalue
+             * @default null
+             */
+            numericValue: string | null;
+            /**
+             * Unitrequired
+             * @default false
+             */
+            unitRequired: boolean;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pending" | "training" | "confirmed" | "needs_fresh" | "uncertain" | "revoked" | "disputed" | "superseded";
+            /** Reason */
+            reason: string | null;
+            /** Nextstep */
+            nextStep: string | null;
+        };
+        /** MeetingSubmissionReview */
+        MeetingSubmissionReview: {
+            /** Submissionid */
+            submissionId: string;
+            /** Attemptid */
+            attemptId: string;
+            /** Workrevision */
+            workRevision: number;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "queued" | "processing" | "unknown" | "review" | "complete";
+            /**
+             * Canretry
+             * @default false
+             */
+            canRetry: boolean;
+            /**
+             * Nativeverdict
+             * @default null
+             */
+            nativeVerdict: ("correct" | "incorrect" | "partial") | null;
+            /** Criteria */
+            criteria: components["schemas"]["MeetingCriterionReview"][];
+        };
+        /** MeetingReviewView */
+        MeetingReviewView: {
+            /** Meetingid */
+            meetingId: string;
+            /** Revision */
+            revision: number;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "queued" | "unknown" | "review" | "complete";
+            /** Pending */
+            pending: ("queued" | "sent" | "unknown" | "review")[];
+            /** Submissions */
+            submissions: components["schemas"]["MeetingSubmissionReview"][];
+        };
+        /** MeetingReviewRetry */
+        MeetingReviewRetry: {
+            /** Submissionid */
+            submissionId: string;
+        };
+        /** LessonMeetingView */
+        LessonMeetingView: {
+            /** Id */
+            id: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "closed";
+            /** Revision */
+            revision: number;
+            /** Generation */
+            generation: number;
+        };
+        /** LessonMeetingAction */
+        LessonMeetingAction: {
+            /** Generation */
+            generation: number;
+            /** Meetingid */
+            meetingId: string;
+        };
+        /** LessonMeetingTeacherChange */
+        LessonMeetingTeacherChange: {
+            /** Generation */
+            generation: number;
+            /** Meetingid */
+            meetingId: string;
+            /** Teacherid */
+            teacherId: string;
+        };
+        /** LessonCapabilities */
+        LessonCapabilities: {
+            /**
+             * Motion
+             * @default false
+             */
+            motion: boolean;
+        };
+        /** LessonSpaceOpen */
+        LessonSpaceOpen: {
+            /** Resourceid */
+            resourceId: string;
+            /** Resourceversion */
+            resourceVersion: string;
+            capabilities: components["schemas"]["LessonCapabilities"];
+        };
+        /** LessonIntervalSelection */
+        LessonIntervalSelection: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "interval";
+            /** Start */
+            start: number;
+            /** End */
+            end: number;
+        };
+        /** LessonPoint */
+        LessonPoint: {
+            /** Time */
+            time: number;
+            /** Position */
+            position: number;
+        };
+        /** LessonResource */
+        LessonResource: {
+            /** Id */
+            id: string;
+            /** Version */
+            version: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "text" | "ruler" | "graph";
+            /**
+             * Rows
+             * @default null
+             */
+            rows: components["schemas"]["LessonRow"][] | null;
+            /**
+             * Points
+             * @default null
+             */
+            points: components["schemas"]["LessonPoint"][] | null;
+            /**
+             * Views
+             * @default null
+             */
+            views: ("coordinate" | "distance")[] | null;
+        };
+        /** LessonRow */
+        LessonRow: {
+            /** Id */
+            id: string;
+            /** Text */
+            text: string;
+        };
+        /** LessonRowSelection */
+        LessonRowSelection: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "row";
+            /** Rowid */
+            rowId: string;
+        };
+        /** LessonTimeSelection */
+        LessonTimeSelection: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "time";
+            /** Time */
+            time: number;
+        };
+        /** LessonWork */
+        LessonWork: {
+            /** Entries */
+            entries?: {
+                [key: string]: string;
+            };
+            /** Selections */
+            selections?: (components["schemas"]["LessonRowSelection"] | components["schemas"]["LessonTimeSelection"] | components["schemas"]["LessonIntervalSelection"])[];
+            /** Provenance */
+            provenance?: {
+                [key: string]: components["schemas"]["LessonWorkOrigin"];
+            };
+        };
+        /** LessonWorkOrigin */
+        LessonWorkOrigin: {
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "voice_transcript" | "edited_transcript";
+            /** Transcriptid */
+            transcriptId: string;
+        };
+        /** LessonSpaceView */
+        LessonSpaceView: {
+            /** Id */
+            id: string;
+            /** Revision */
+            revision: number;
+            /** Resourceid */
+            resourceId: string;
+            /** Resourceversion */
+            resourceVersion: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "text" | "ruler" | "graph";
+            /**
+             * View
+             * @enum {string}
+             */
+            view: "text" | "ruler" | "coordinate" | "distance";
+            /** Position */
+            position: number | null;
+            /** Selection */
+            selection: (components["schemas"]["LessonRowSelection"] | components["schemas"]["LessonTimeSelection"] | components["schemas"]["LessonIntervalSelection"]) | null;
+            /**
+             * Controller
+             * @enum {string}
+             */
+            controller: "learner" | "teacher";
+            /** Workrevision */
+            workRevision: number;
+            work: components["schemas"]["LessonWork"];
+            /** Playing */
+            playing: boolean;
+            /** Rate */
+            rate: number;
+            /** Reducedmotion */
+            reducedMotion: boolean;
+            /** Startedat */
+            startedAt: number | null;
+            /** Servertime */
+            serverTime: number;
+            resource: components["schemas"]["LessonResource"];
+        };
+        /** LessonControlOperation */
+        LessonControlOperation: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "control";
+            /**
+             * Owner
+             * @enum {string}
+             */
+            owner: "learner" | "teacher";
+        };
+        /** LessonMotionOperation */
+        LessonMotionOperation: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "motion";
+            /** Reduced */
+            reduced: boolean;
+        };
+        /** LessonPlayback */
+        LessonPlayback: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "pause" | "play";
+        };
+        /** LessonRateOperation */
+        LessonRateOperation: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "rate";
+            /**
+             * Rate
+             * @enum {unknown}
+             */
+            rate: 0.5 | 1;
+        };
+        /** LessonSeek */
+        LessonSeek: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "seek";
+            /** Time */
+            time: number;
+        };
+        /** LessonSelectOperation */
+        LessonSelectOperation: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "select";
+            /** Selection */
+            selection: (components["schemas"]["LessonRowSelection"] | components["schemas"]["LessonTimeSelection"] | components["schemas"]["LessonIntervalSelection"]) | null;
+        };
+        /** LessonStep */
+        LessonStep: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "step";
+            /**
+             * Direction
+             * @enum {integer}
+             */
+            direction: -1 | 1;
+        };
+        /** LessonViewOperation */
+        LessonViewOperation: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "view";
+            /**
+             * View
+             * @enum {string}
+             */
+            view: "text" | "ruler" | "coordinate" | "distance";
+        };
+        /** LessonSpaceChange */
+        LessonSpaceChange: {
+            /** Operation */
+            operation: components["schemas"]["LessonSeek"] | components["schemas"]["LessonStep"] | components["schemas"]["LessonPlayback"] | components["schemas"]["LessonViewOperation"] | components["schemas"]["LessonSelectOperation"] | components["schemas"]["LessonControlOperation"] | components["schemas"]["LessonRateOperation"] | components["schemas"]["LessonMotionOperation"];
+        };
+        /** LessonObservation */
+        LessonObservation: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "shown" | "played" | "interrupted" | "control";
+            /**
+             * View
+             * @enum {string}
+             */
+            view: "text" | "ruler" | "coordinate" | "distance";
+            /** Position */
+            position: number | null;
+            /** Selection */
+            selection: (components["schemas"]["LessonRowSelection"] | components["schemas"]["LessonTimeSelection"] | components["schemas"]["LessonIntervalSelection"]) | null;
+            /** Rowids */
+            rowIds?: string[];
+            /**
+             * Mediatime
+             * @default null
+             */
+            mediaTime: number | null;
+            /**
+             * Speechoffset
+             * @default null
+             */
+            speechOffset: number | null;
+        };
+        /** LessonSpaceObserve */
+        LessonSpaceObserve: {
+            receipt: components["schemas"]["LessonObservation"];
+        };
+        /** LessonSpaceWork */
+        LessonSpaceWork: {
+            work: components["schemas"]["LessonWork"];
+        };
+        /** LessonSpaceSubmit */
+        LessonSpaceSubmit: {
+            /**
+             * Criterionparts
+             * @default null
+             */
+            criterionParts: {
+                [key: string]: string;
+            } | null;
+            /**
+             * Toolcapabilities
+             * @default null
+             */
+            toolCapabilities: ("manual-frames" | "numeric-position" | "static-plot" | "input.interval" | "input.event" | "text-view" | "input.text" | "case.view" | "motion.time")[] | null;
+            /** Workrevision */
+            workRevision: number;
+            /** Generation */
+            generation: number;
+            /** Actionid */
+            actionId: string;
+            /** Questionid */
+            questionId: string;
+            /** Baserevision */
+            baseRevision: number;
+            /**
+             * Source
+             * @default text
+             * @enum {string}
+             */
+            source: "text" | "voice_transcript" | "edited_transcript";
+            /**
+             * Transcriptid
+             * @default null
+             */
+            transcriptId: string | null;
+        };
+        /** ControlAction */
+        ControlAction: {
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "take_control" | "return_control" | "reset";
+        };
+        /** ControlDevice */
+        ControlDevice: {
+            /**
+             * Type
+             * @constant
+             */
+            type: "device";
+            /** Deviceid */
+            deviceId: string;
+            /** Motion */
+            motion: boolean;
+        };
+        /** ControlPause */
+        ControlPause: {
+            /**
+             * Type
+             * @constant
+             */
+            type: "pause";
+            /**
+             * Time
+             * @default null
+             */
+            time: number | null;
+        };
+        /** ControlPlay */
+        ControlPlay: {
+            /**
+             * Type
+             * @constant
+             */
+            type: "play";
+            /** Deviceversion */
+            deviceVersion: number;
+        };
+        /** ControlRate */
+        ControlRate: {
+            /**
+             * Type
+             * @constant
+             */
+            type: "rate";
+            /**
+             * Rate
+             * @enum {unknown}
+             */
+            rate: 0.5 | 1;
+        };
+        /** ControlSeek */
+        ControlSeek: {
+            /**
+             * Type
+             * @constant
+             */
+            type: "seek";
+            /** Time */
+            time: number;
+        };
+        /** ControlSelect */
+        ControlSelect: {
+            /**
+             * Type
+             * @constant
+             */
+            type: "select";
+            /** Address */
+            address: {
+                [key: string]: string | number | number[];
+            } | null;
+        };
+        /** ControlStep */
+        ControlStep: {
+            /**
+             * Type
+             * @constant
+             */
+            type: "step";
+            /**
+             * Direction
+             * @enum {integer}
+             */
+            direction: -1 | 1;
+        };
+        /** PresentationControl */
+        PresentationControl: {
+            /** Generation */
+            generation: number;
+            /** Actionid */
+            actionId: string;
+            /** Presentationid */
+            presentationId: string;
+            /** Presentationversion */
+            presentationVersion: string;
+            /** Revision */
+            revision: number;
+            /**
+             * Toolcapabilities
+             * @default null
+             */
+            toolCapabilities: ("manual-frames" | "numeric-position" | "static-plot" | "input.interval" | "input.event" | "text-view" | "input.text" | "case.view" | "motion.time")[] | null;
+            /** Control */
+            control: components["schemas"]["ControlAction"] | components["schemas"]["ControlPause"] | components["schemas"]["ControlSeek"] | components["schemas"]["ControlStep"] | components["schemas"]["ControlSelect"] | components["schemas"]["ControlPlay"] | components["schemas"]["ControlDevice"] | components["schemas"]["ControlRate"];
+        };
+        /** PresentationReceipt */
+        PresentationReceipt: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "shown" | "played" | "interrupted" | "unknown";
+            /** Parts */
+            parts: ("ruler" | "position" | "distance" | "timeline" | "before" | "after")[];
+            /** Address */
+            address: {
+                [key: string]: string | number | number[];
+            };
+            /** Markids */
+            markIds?: string[];
+            /**
+             * Selection
+             * @default null
+             */
+            selection: {
+                [key: string]: string | number | number[];
+            } | null;
+        };
+        /** PresentationObserve */
+        PresentationObserve: {
+            /** Generation */
+            generation: number;
+            /** Actionid */
+            actionId: string;
+            /** Presentationid */
+            presentationId: string;
+            /** Presentationversion */
+            presentationVersion: string;
+            /** Revision */
+            revision: number;
+            /** Sequence */
+            sequence: number;
+            receipt: components["schemas"]["PresentationReceipt"];
+            /**
+             * Toolcapabilities
+             * @default null
+             */
+            toolCapabilities: ("manual-frames" | "numeric-position" | "static-plot" | "input.interval" | "input.event" | "text-view" | "input.text" | "case.view" | "motion.time")[] | null;
+        };
+        /** PresentationConsent */
+        PresentationConsent: {
+            /** Generation */
+            generation: number;
+            /** Actionid */
+            actionId: string;
+            /** Presentationid */
+            presentationId: string;
+            /** Presentationversion */
+            presentationVersion: string;
+            /** Revision */
+            revision: number;
+            /**
+             * Decision
+             * @enum {string}
+             */
+            decision: "accept" | "decline";
+        };
+        /** ExplanationReport */
+        ExplanationReport: {
+            /** Id */
+            id: string;
+            /** Messageid */
+            messageId: string;
+            /**
+             * Category
+             * @enum {string}
+             */
+            category: "fact" | "delivery" | "recognition" | "insufficient" | "other";
+            /** Reason */
+            reason: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pending" | "correct" | "dismiss";
+            /** Revision */
+            revision: number;
+            /** Correction */
+            correction: string | null;
+            /** Resolutionreason */
+            resolutionReason: string | null;
+        };
+        /** ExplanationTarget */
+        ExplanationTarget: {
+            /** Id */
+            id: string;
+            /** Text */
+            text: string;
+        };
+        /** ExplanationReports */
+        ExplanationReports: {
+            /** Version */
+            version: number;
+            /** Targets */
+            targets: components["schemas"]["ExplanationTarget"][];
+            /** Reports */
+            reports: components["schemas"]["ExplanationReport"][];
+        };
+        /** ExplanationReportInput */
+        ExplanationReportInput: {
+            /** Messageid */
+            messageId: string;
+            /**
+             * Category
+             * @enum {string}
+             */
+            category: "fact" | "delivery" | "recognition" | "insufficient" | "other";
+            /** Reason */
+            reason: string;
+        };
+        /** AssignedExplanationReport */
+        AssignedExplanationReport: {
+            /** Id */
+            id: string;
+            /** Messageid */
+            messageId: string;
+            /**
+             * Category
+             * @enum {string}
+             */
+            category: "fact" | "delivery" | "recognition" | "insufficient" | "other";
+            /** Reason */
+            reason: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pending" | "correct" | "dismiss";
+            /** Revision */
+            revision: number;
+            /** Correction */
+            correction: string | null;
+            /** Resolutionreason */
+            resolutionReason: string | null;
+            /** Enrollmentid */
+            enrollmentId: string;
+        };
+        /** ExplanationReviews */
+        ExplanationReviews: {
+            /** Reports */
+            reports: components["schemas"]["AssignedExplanationReport"][];
+        };
+        /** ExplanationResolveInput */
+        ExplanationResolveInput: {
+            /**
+             * Resolution
+             * @enum {string}
+             */
+            resolution: "correct" | "dismiss";
+            /**
+             * Correction
+             * @default
+             */
+            correction: string;
+            /** Reason */
+            reason: string;
         };
     };
     responses: never;
@@ -2242,6 +5042,90 @@ export interface operations {
             };
         };
     };
+    retryDraft: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+                "Idempotency-Key": string;
+                "If-Match": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RetryDraft"];
+            };
+        };
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
     publish: {
         parameters: {
             query?: never;
@@ -2500,6 +5384,502 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Lesson"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    mastery: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MasteryView"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    masteryTurn: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+                "Idempotency-Key": string;
+                "If-Match": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MasteryTurn"];
+            };
+        };
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    masteryObserve: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+                "Idempotency-Key": string;
+                "If-Match": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MasteryObserve"];
+            };
+        };
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    masteryTrainingConsent: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+                "Idempotency-Key": string;
+                "If-Match": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MasteryTrainingConsent"];
+            };
+        };
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    masteryDraft: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+                "Idempotency-Key": string;
+                "If-Match": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MasteryDraft"];
+            };
+        };
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    masteryRecover: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+                "Idempotency-Key": string;
+                "If-Match": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MasteryRecover"];
+            };
+        };
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
                 };
             };
             /** @description Session expired */
@@ -3632,6 +7012,3253 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["PlanChange"];
+            };
+        };
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    schoolOptions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                territory: string;
+                year: string;
+                subject: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchoolOptions"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    intentCreate: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+                "Idempotency-Key": string;
+                "If-Match": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IntentInput"];
+            };
+        };
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    intentVoiceInit: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+                "Idempotency-Key": string;
+                "If-Match": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IntentInput"];
+            };
+        };
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    intentView: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntentView"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    intentTurn: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+                "Idempotency-Key": string;
+                "If-Match": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IntentTurn"];
+            };
+        };
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    intentPreview: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+                "Idempotency-Key": string;
+                "If-Match": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Empty"];
+            };
+        };
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    intentPreviewView: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                previewId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntentPreview"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    intentSelect: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+                "Idempotency-Key": string;
+                "If-Match": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Select"];
+            };
+        };
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    intentSelection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SelectionView"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    changeList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Changes"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    changePropose: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+                "Idempotency-Key": string;
+                "If-Match": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChangeRequest"];
+            };
+        };
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    changeDecide: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+                "Idempotency-Key": string;
+                "If-Match": string;
+            };
+            path: {
+                id: string;
+                changeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChangeDecision"];
+            };
+        };
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    intentVoiceCall: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+                "Idempotency-Key": string;
+                "If-Match": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VoiceIntentCall"];
+            };
+        };
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VoiceGrant"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    intentVoiceDraft: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseVoiceDraft"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    masteryVoiceCall: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+                "Idempotency-Key": string;
+                "If-Match": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VoiceMasteryCall"];
+            };
+        };
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VoiceGrant"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    masteryVoiceDraft: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseVoiceDraft"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    masteryTransfers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MasteryTransferIndex"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    masteryTransferPrepare: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+                "Idempotency-Key": string;
+                "If-Match": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MasteryTransferRequest"];
+            };
+        };
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MasteryTransferView"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    masteryTransferView: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                transferId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MasteryTransferView"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    masteryTransferMove: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+                "Idempotency-Key": string;
+                "If-Match": string;
+            };
+            path: {
+                id: string;
+                transferId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MasteryTransferMove"];
+            };
+        };
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MasteryTransferView"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    meetingReviews: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeetingReviewIndex"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    meetingReview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                meetingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeetingReviewView"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    meetingReviewRetry: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+                "Idempotency-Key": string;
+                "If-Match": string;
+            };
+            path: {
+                id: string;
+                meetingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MeetingReviewRetry"];
+            };
+        };
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    lessonMeetingView: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonMeetingView"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    lessonMeetingClose: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+                "Idempotency-Key": string;
+                "If-Match": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LessonMeetingAction"];
+            };
+        };
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    lessonMeetingResume: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+                "Idempotency-Key": string;
+                "If-Match": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LessonMeetingAction"];
+            };
+        };
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    lessonMeetingChangeTeacher: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+                "Idempotency-Key": string;
+                "If-Match": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LessonMeetingTeacherChange"];
+            };
+        };
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    lessonSpaceOpen: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+                "Idempotency-Key": string;
+                "If-Match": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LessonSpaceOpen"];
+            };
+        };
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    lessonSpaceView: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                spaceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonSpaceView"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    lessonSpaceChange: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+                "Idempotency-Key": string;
+                "If-Match": string;
+            };
+            path: {
+                id: string;
+                spaceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LessonSpaceChange"];
+            };
+        };
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    lessonSpaceObserve: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+                "Idempotency-Key": string;
+                "If-Match": string;
+            };
+            path: {
+                id: string;
+                spaceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LessonSpaceObserve"];
+            };
+        };
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    lessonSpaceWork: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+                "Idempotency-Key": string;
+                "If-Match": string;
+            };
+            path: {
+                id: string;
+                spaceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LessonSpaceWork"];
+            };
+        };
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    lessonSpaceSubmit: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+                "Idempotency-Key": string;
+                "If-Match": string;
+            };
+            path: {
+                id: string;
+                spaceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LessonSpaceSubmit"];
+            };
+        };
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    masteryPresentationControl: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+                "Idempotency-Key": string;
+                "If-Match": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PresentationControl"];
+            };
+        };
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    masteryPresentationObserve: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+                "Idempotency-Key": string;
+                "If-Match": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PresentationObserve"];
+            };
+        };
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    masteryPresentationConsent: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+                "Idempotency-Key": string;
+                "If-Match": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PresentationConsent"];
+            };
+        };
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    explanationReports: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExplanationReports"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    explanationReport: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+                "Idempotency-Key": string;
+                "If-Match": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExplanationReportInput"];
+            };
+        };
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    explanationReviews: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Authorized projection */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExplanationReviews"];
+                };
+            };
+            /** @description Session expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read current state. Do not retry conflicts with a different payload. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Read operation by original key after a timeout. Protected content stays unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    explanationResolve: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+                "Idempotency-Key": string;
+                "If-Match": string;
+            };
+            path: {
+                reportId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExplanationResolveInput"];
             };
         };
         responses: {

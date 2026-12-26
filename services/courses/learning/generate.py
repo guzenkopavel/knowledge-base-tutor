@@ -10,6 +10,12 @@ from .port import Command, Result, Snapshot
 
 
 def generate():
+    from .explanation_contracts import ROUTES as explanation_routes
+    from .intent_contracts import ROUTES as intent_routes
+    from .lesson_contracts import ROUTES as lesson_routes
+    from .presentation_contracts import ROUTES as presentation_routes
+    from .voice_routes import ROUTES as voice_routes
+
     schemas = {}
     paths = {}
 
@@ -30,7 +36,7 @@ def generate():
         "422": "Invalid request",
         "503": "Read operation by original key after a timeout. Protected content stays unavailable.",
     }
-    for name, (path, body, result) in ROUTES.items():
+    for name, (path, body, result) in (ROUTES | intent_routes | voice_routes | lesson_routes | presentation_routes | explanation_routes).items():
         params = [
             {
                 "in": "path",

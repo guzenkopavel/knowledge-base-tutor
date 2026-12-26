@@ -7,7 +7,7 @@ import socket
 import subprocess
 import threading
 import time
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -218,14 +218,17 @@ def gateway():
 
 
 @contextmanager
-def runtime(home: Path, lock_fd=-1, operation=""):
+def runtime(home: Path, lock_fd=-1, operation="", *, gateway_factory=None, suppress_setup_intro=False,
+            sandboxed=False, source_root=None, lesson_mcp=False):
     started = time.monotonic()
     root = Path(
         os.environ.get(
             "COURSES_DEEPTUTOR_ROOT", Path.home() / ".local/share/persea-deeptutor"
         )
     )
-    with gateway() as (profile, server, audit):
+    from .tool_gate import tool_gate
+    with (gateway_factory or gateway)() as (profile, server, audit), \
+            (tool_gate(server) if sandboxed else nullcontext(None)) as gate:
         timing("gateway", started, operation)
         home = home.resolve()
         home.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -248,18 +251,54 @@ def runtime(home: Path, lock_fd=-1, operation=""):
             target = data / rel
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(json.dumps(value))
+        if suppress_setup_intro:
+            # A private teaching workspace never exposes provider configuration to learners.
+            interface = data / "user/settings/interface.json"
+            settings = json.loads(interface.read_text()) if interface.exists() else {}
+            settings["setup_intro_shown"] = True
+            interface.parent.mkdir(parents=True, exist_ok=True)
+            interface.write_text(json.dumps(settings))
         with socket.socket() as sock:
             sock.bind(("127.0.0.1", 0))
             port = sock.getsockname()[1]
         env = {
             "HOME": str(home),
             "DEEPTUTOR_HOME": str(home),
-            "PYTHONPATH": str(root / "src"),
+            "PYTHONPATH": str(source_root or root / "src"),
             "PYTHONDONTWRITEBYTECODE": "1",
             "PATH": "/opt/homebrew/bin:/usr/bin:/bin",
         }
-        proc = subprocess.Popen(
-            [
+        if gateway_factory is not None:
+            # The private gateway buffers structured responses and enforces its
+            # own deadline. Native's default 90s stream-idle timeout would retry
+            # while that request is still running, leaving its reservation open.
+            from .mastery_gateway import _LOCAL_MODEL_SECONDS
+            env["DEEPTUTOR_STREAM_IDLE_TIMEOUT_SECONDS"] = str(_LOCAL_MODEL_SECONDS + 30)
+        if gate:
+            env["PERSEA_TOOL_GATE_URL"] = f"http://127.0.0.1:{gate[0]}/authorize"
+            env["PERSEA_TOOL_GATE_TOKEN"] = gate[1]
+        if lesson_mcp:
+            if not gate or not sandboxed:
+                raise RuntimeError("lesson_mcp_requires_sandbox")
+            from .tool_gate import LESSON_MCP
+            private = home / "lesson-mcp"
+            private.mkdir(exist_ok=True, mode=0o700)
+            script = private / "server.py"
+            script.write_text(Path(__file__).with_name("lesson_mcp_server.py").read_text())
+            script.chmod(0o600)
+            ticket = private / "ticket.json"
+            ticket.write_text(json.dumps({"url": f"http://127.0.0.1:{gate[0]}/lesson",
+                                          "token": server.lesson_mcp_token}))
+            ticket.chmod(0o600)
+            config = data / "user/settings/mcp.json"
+            config.parent.mkdir(parents=True, exist_ok=True)
+            config.write_text(json.dumps({"servers": {"persea": {
+                "command": str(root / "venv/bin/python"), "args": ["-B", str(script)],
+                "enabled_tools": [name.removeprefix("mcp_persea_") for name in LESSON_MCP],
+            }}}))
+            config.chmod(0o600)
+            env["PERSEA_LESSON_MCP"] = "1"
+        argv = [
                 str(root / "venv/bin/python"),
                 str(Path(__file__).with_name("supervise.py").resolve()),
                 str(lock_fd),
@@ -268,7 +307,16 @@ def runtime(home: Path, lock_fd=-1, operation=""):
                 "127.0.0.1",
                 "--port",
                 str(port),
-            ],
+            ]
+        if sandboxed:
+            from .sandbox import command
+            (home / "tmp").mkdir(exist_ok=True)
+            env["TMPDIR"] = str(home / "tmp")
+            argv = command(argv, home=home, root=root, source=source_root, server_port=port,
+                           gateway_port=server.server_port, tool_port=gate[0] if gate else None,
+                           script=Path(__file__).with_name("supervise.py").resolve())
+        proc = subprocess.Popen(
+            argv,
             pass_fds=(lock_fd,) if lock_fd >= 0 else (),
             stdin=subprocess.PIPE,
             cwd=home,

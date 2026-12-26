@@ -265,7 +265,8 @@ def serve():
             probe.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
             probe.bind(("127.0.0.1", port))
     env = start("demo")
-    provision(env)
+    if os.environ.get("LEARNING_LAB_REQUIRE_EXISTING") != "1":
+        provision(env)
     cfg = {"tenant": TENANT, "agents": TEACHERS}
     for name in PORTS:
         cfg[name] = url(name)

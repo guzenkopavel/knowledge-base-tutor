@@ -6,7 +6,6 @@ import socket
 import subprocess
 import sys
 import tarfile
-import tempfile
 import time
 from contextlib import contextmanager
 from pathlib import Path
@@ -17,7 +16,7 @@ from psycopg import sql
 
 from services.common.migrate import migrate, verify_migrations
 
-from .database import docker
+from .mixed_resources import owned_mixed_lab
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = "a685864229352db1df6fa3dd149e9c43d930ce90"
@@ -39,7 +38,7 @@ uvicorn.run(app,host='127.0.0.1',port=19675,access_log=False,log_level="warning"
 FALLBACK = """
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright'
-const browser = await chromium.launch()
+const browser = await chromium.launch({channel:process.env.CHROME_CHANNEL})
 try {
  const page = await browser.newPage()
  const writes=[]
@@ -64,6 +63,7 @@ def baseline(dest, env):
             BASE,
             "services/courses",
             "services/common",
+            "services/user_profile",
             str(WEB),
             "apps/voice-web/public/capture-worklet.js",
             "packages/courses-contracts",
@@ -218,9 +218,10 @@ def main():
         "COURSES_DB_TIMEOUT": "30",
         "COURSES_TIMEOUT": "360000",
     }
-    with tempfile.TemporaryDirectory(prefix="persea-mixed-") as scratch:
-        old = Path(scratch)
-        env["COURSES_HOME"] = scratch
+    if os.environ.get("CHROME_CHANNEL"):
+        env["CHROME_CHANNEL"] = os.environ["CHROME_CHANNEL"]
+    with owned_mixed_lab() as (old, start_container):
+        env["COURSES_HOME"] = str(old)
         with socket.socket() as probe:
             probe.bind(("127.0.0.1", 19675))
         baseline(old, env)
@@ -238,22 +239,10 @@ def main():
             check=True,
         )
         password = secrets.token_hex(32)
-        container = docker(
-            "run",
-            "--rm",
-            "-d",
-            "-p",
-            "127.0.0.1::5432",
-            "-e",
-            "POSTGRES_PASSWORD",
-            "pgvector/pgvector:pg17",
-            password=password,
-        )
-        try:
-            port = int(docker("port", container, "5432/tcp").removeprefix("127.0.0.1:"))
-            exercise(old, env, password, port)
-        finally:
-            docker("stop", container)
+        container = start_container(password)
+        from .database import docker
+        port = int(docker("port", container, "5432/tcp").removeprefix("127.0.0.1:"))
+        exercise(old, env, password, port)
 
 
 if __name__ == "__main__":

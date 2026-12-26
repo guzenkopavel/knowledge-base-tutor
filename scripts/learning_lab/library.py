@@ -24,10 +24,13 @@ PRINCIPALS = {
 }
 
 
-def provision(env):
+def provision(env, *, profiles=None):
     actors = lab_actors()
+    if profiles is not None and not set(profiles) <= actors.keys():
+        raise ValueError("Unknown synthetic profile")
     home = Path(env["COURSES_HOME"])
     with psycopg.connect(env["KNOWLEDGE_LIBRARY_DSN"]) as db:
+        existing_apps = {row[0] for row in db.execute("SELECT app_id FROM applications")}
         for app in ("a", "b"):
             tenants = sorted(
                 {
@@ -60,7 +63,11 @@ def provision(env):
                         },
                     },
                 )
-                for a in actors.values():
+                for key, a in actors.items():
+                    if profiles is not None and key not in profiles:
+                        continue
+                    if profiles is None and app in existing_apps:
+                        continue
                     if a["app_id"] != app or (
                         a["role"] == "author" and principal != "courses"
                     ):
@@ -78,16 +85,16 @@ def provision(env):
                         )
 
 
-def client(env, principal, who=None):
+def client(env, principal, who=None, *, timeout=180):
     actor = lab_actors()[who or "learner"]
     app = actor["app_id"]
     token = (Path(env["COURSES_HOME"]) / f"library-{app}-{principal}").read_text()
     return Client(
-        env.get("LIBRARY_URL", "http://127.0.0.1:19551"),
+        env.get("LIBRARY_URL", os.environ.get("LIBRARY_URL", "http://127.0.0.1:19551")),
         token,
         actor["tenant_id"],
         actor["subject_id"] if who else "",
-        timeout=180,
+        timeout=timeout,
     )
 
 
@@ -193,9 +200,17 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--instance", default="demo")
     parser.add_argument("--serve", action="store_true")
+    parser.add_argument("--provision-profile", action="append", choices=sorted(lab_actors()))
+    parser.add_argument("--port", type=int, default=19551)
     args = parser.parse_args()
     env = bootstrap(args.instance)
-    provision(env)
+    if args.serve and args.provision_profile:
+        parser.error("Choose service startup or targeted profile provisioning")
+    if args.provision_profile or os.environ.get("LEARNING_LAB_REQUIRE_EXISTING") != "1":
+        provision(env, profiles=args.provision_profile)
+    if args.provision_profile:
+        print(len(args.provision_profile), "synthetic Library profiles provisioned")
+        raise SystemExit(0)
     if args.serve:
         import uvicorn
         os.environ["LEARNING_LAB_POOL"]="1"
@@ -204,7 +219,7 @@ if __name__ == "__main__":
             "services.knowledge_library.http:create_app",
             factory=True,
             host="127.0.0.1",
-            port=19551,
+            port=args.port,
             access_log=False,
         )
     else:

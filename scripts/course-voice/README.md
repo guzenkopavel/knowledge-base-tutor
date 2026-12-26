@@ -95,3 +95,26 @@ node --import tsx --test services/voice-api/tests/course-warm.test.ts
 Для новой фразы каждый фрагмент до 100 мс проходит повторный допуск после ожидания окна выдачи. Максимальный неподтверждённый объём 200 мс. При открытом микрофоне первый допуск фрагмента ждёт до границы 225 мс от начала запроса, чтобы локальное обнаружение встречной речи успело закрыть вывод. Курсор браузера подтверждает пройденные отсчёты. Закрытие сокета, отмена или недействительный допуск требуют нового запроса без автоматического продолжения.
 
 [Запуск и откат всего пилота](../course-pilot/README.md)
+
+## Проверка DeepTutor course.v2
+
+При наличии локальных весов `.venv/cv-base`, модели говорящего
+`.venv/cv-speaker/voice.onnx` и голосов Milena и Samantha запустите
+изолированный sidecar на свободном порту. Из корня репозитория
+
+```bash
+export VOICE_INPUT_TOKEN=local-course-voice-probe-token-123456
+export VOICE_INPUT_PORT=14371
+export WHISPER_MLX_MODEL="$PWD/.venv/cv-base"
+(cd services/voice-input && STT_PROVIDER=whisper-mlx HF_HUB_OFFLINE=1 \
+  .venv/bin/python -m voice_input)
+```
+
+В другом терминале с теми же `VOICE_INPUT_TOKEN` и `VOICE_INPUT_PORT`
+выполните `node_modules/.bin/tsx scripts/course-voice/mastery-live-probe.ts`.
+Проба синтезирует входную речь, прерывает вывод и проверяет финал и курсор.
+Её допуск Courses синтетический. Для связки с настоящими HTTP и PostgreSQL
+используйте `LEARNING_LAB_TEST=1 COURSES_VOICE_LIVE=1` и
+`pytest -q -s services/courses/tests/test_voice_mastery.py -k real_voice`
+в окружении с `.venv/bin/python`. Проверка создаёт отдельную лабораторную БД.
+Остановите sidecar после пробы.

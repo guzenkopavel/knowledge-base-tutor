@@ -32,7 +32,7 @@ def seen(db, actor):
         for row in db.execute(
             """SELECT DISTINCT p.family FROM learning_presentations p
         JOIN learning_attempts a ON a.id=p.attempt JOIN learning_enrollments e ON e.id=a.enrollment
-        WHERE e.app_id=%s AND e.tenant_id=%s AND e.subject_id=%s""",
+        WHERE e.app_id=%s AND e.tenant_id=%s AND e.subject_id=%s AND e.activated""",
             actor.owner,
         )
     }
@@ -85,13 +85,22 @@ def enter(db, actor, enrollment, edition, step_id, reason, *, remaining=None):
     }
 
 
-def enrollment(db, actor, edition_id, teacher, capabilities):
-    from . import previews, release
+def enrollment(db, actor, edition_id, teacher, capabilities, *, allow_intent=False):
+    from . import mastery, previews, release
 
     release.require("enroll")
     require(actor, "learn")
-    previews.check(db, actor, edition_id)
+    previews.check(db, actor, edition_id, allow_intent=allow_intent)
     ed = publication.edition(db, actor, edition_id)
+    from . import pilot_access
+
+    if not pilot_access.allowed(actor, ed["manifest"]["course"]):
+        raise Failure(404, "not_found")
+    if mastery.selected(edition_id, db, actor):
+        import os
+
+        if not os.getenv("COURSES_MASTERY_HOME") or "mastery.v1" not in capabilities:
+            raise Failure(409, "capability_missing")
     if not set(ed["manifest"]["requiredCapabilities"]) <= set(capabilities):
         raise Failure(409, "capability_missing")
     profiles.teacher_revision(db, actor, teacher)
@@ -102,6 +111,9 @@ def enrollment(db, actor, edition_id, teacher, capabilities):
         (eid, *actor.owner, teacher, edition_id),
     )
     row = work.owner(db, actor, eid)
+    if mastery.selected(edition_id, db, actor):
+        mastery.bind(db, actor, row, ed["manifest"])
+        return row
     enter(db, actor, row, ed, ed["manifest"]["entry"], "Начнём с короткой пробы.")
     work.event(db, row, "enrolled", row["state"])
     return row
@@ -109,6 +121,8 @@ def enrollment(db, actor, edition_id, teacher, capabilities):
 
 def context(db, actor, eid):
     e = work.owner(db, actor, eid, write=False)
+    if e["executor"] == "deeptutor":
+        raise Failure(409, "capability_missing")
     ed = publication.edition(db, actor, e["edition_id"])
     state = e["state"]
     a = one(
@@ -186,6 +200,44 @@ def show(db, actor, e, ed, a, pid):
         raise Failure(409, "paused")
     if a["mode"] != "training" and (p["assists"] or p["role"] != "assess"):
         raise Failure(403, "action_denied")
+    from .tool_sources import family_semantic
+
+    semantic = family_semantic(a["family"])
+    if semantic:
+        owner = digest(list(actor.owner))
+        db.execute(
+            "SELECT pg_advisory_xact_lock(hashtextextended(%s,43))",
+            (digest([owner, semantic]),),
+        )
+        already = db.execute(
+            "SELECT 1 FROM learning_presentations WHERE attempt=%s AND placement=%s",
+            (a["id"], pid),
+        ).fetchone()
+        origin = a["context"].get("exposure")
+        if not already and origin:
+            already = db.execute(
+                """SELECT 1 FROM learning_attempts original
+                JOIN learning_presentations shown ON shown.attempt=original.id
+                WHERE original.id=%s AND original.enrollment=%s AND original.closed
+                AND original.family=%s AND original.variant=%s AND original.variant_revision=%s
+                AND original.mode=%s
+                AND original.evaluation_ref=%s AND shown.placement=%s""",
+                (origin, e["id"], a["family"], a["variant"], a["variant_revision"],
+                 a["mode"], a["evaluation_ref"], pid),
+            ).fetchone()
+        if (
+            a["mode"] != "training"
+            and not already
+            and (
+                a["family"] in seen(db, actor)
+                or db.execute(
+                    """SELECT 1 FROM learning_tool_instances i JOIN learning_tool_deliveries d
+                ON d.instance=i.id WHERE i.owner=%s AND i.semantic=%s LIMIT 1""",
+                    (owner, semantic),
+                ).fetchone()
+            )
+        ):
+            raise Failure(409, "fresh_task_required")
     shown = db.execute(
         """INSERT INTO learning_presentations(attempt,placement,teacher,method,resource,family,assistance)
         VALUES(%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING""",
@@ -277,6 +329,8 @@ def clarify_submission(db, e, a):
 
 def act(db, actor, eid, version, data):
     e = work.owner(db, actor, eid)
+    if e["executor"] == "deeptutor":
+        raise Failure(409, "capability_missing")
     check(e["version"] == version and e["generation"] == data["generation"])
     a = work.active(db, e, data["attemptId"])
     ed = publication.edition(db, actor, e["edition_id"])

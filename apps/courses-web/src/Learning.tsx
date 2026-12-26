@@ -1,18 +1,49 @@
 import LearningRecords from './LearningRecords'
 import LearningPlan from './LearningPlan'
 import LearningPreview from "./LearningPreview"
-import {useEffect,useState} from 'react'
+import {useEffect,useRef,useState} from 'react'
 import {ArrowRight,BookOpen,ChartNoAxesCombined,ChevronLeft,GraduationCap,Orbit,ShieldCheck,Timer,NotebookPen} from 'lucide-react'
 import {learning,LearningFailure,type LearningDTO as D} from '@persea/courses-contracts'
 import LearningProgress from './LearningProgress'
 import LearningVoice from './LearningVoice'
+import MasterySession from './MasterySession'
+import IntentWorkspace from './IntentWorkspace'
+import { ExplanationQueue } from './ExplanationFeedback'
 import './learning.css'
 
 type Lesson=D['Lesson']
 type Run=(fn:()=>Promise<void>)=>void
 const phases:Record<string,string>={paused:'На паузе',complete:'Маршрут завершён',answer:'В работе',checking:'Проверяется',review:'Уточнение',observe:'Наблюдение',feedback:'Разбор',consent:'Выбор режима'}
 const modes={training:'Практика',diagnostic:'Входная проба',assessment:'Самостоятельная работа',transfer:'Перенос навыка',review:'Повторение'}
+const pilotNames:Record<string,string>={'pilot-f6':'Алина','pilot-f6-recheck':'Даниил','pilot-f9':'Никита','pilot-appsec':'Ева'}
+const intentNames:Record<string,string>={'pilot-intent-request':'Проверка цели','pilot-intent-template':'Проверка программы',
+ 'pilot-intent-import':'Проверка источника','pilot-intent-change':'Проверка школьной программы',
+ 'pilot-intent-flex-request':'Проверка гибкой физики','pilot-intent-flex-template':'Проверка гибкого AppSec',
+ 'pilot-intent-f6-manual':'Проверка Ф6 вручную',
+ 'pilot-intent-voice':'Проверка голосового замысла','pilot-channel':'Проверка смены канала',
+ 'pilot-intent-voice-t022':'Проверка голосового маршрута А-17',
+ 'pilot-tools-f6':'Проверка инструментов Ф6','pilot-tools-f9':'Проверка инструментов Ф9',
+ 'pilot-tools-f6-web':'Проверка показа Ф6','pilot-tools-f6-assess':'Проверка самостоятельной Ф6',
+ 'pilot-f9-import-check':'Проверка импорта Ф9',
+ 'pilot-tools-f6-compose':'Проверка композиции Ф6',
+ 'pilot-dt5-f6':'Проверка разбора Ф6',
+ 'pilot-dt5-f6-next':'Повторная проверка разбора Ф6',
+ 'pilot-dt5-f6-assessment':'Самостоятельная проверка разбора Ф6',
+ 'pilot-dt5-f6-diagnostic':'Проверка диагностики Ф6',
+ 'pilot-dt5-f6-diagnostic-next':'Повторная диагностика Ф6',
+ 'pilot-dt5-f6-card':'Проверка карточки Ф6',
+ 'pilot-transfer-f6':'Проверка переноса Ф6',
+ 'pilot-f6-f1':'Проверка самостоятельной F1',
+ 'pilot-f6-f1-recheck':'Повторная проверка самостоятельной F1',
+ 'pilot-f6-f1-ac02':'Проверка ответа и диктовки F1',
+ 'pilot-f9-ac03':'Проверка самостоятельной работы Ф9',
+ 'pilot-manual-f6':'Ручной урок Ф6', 'pilot-manual-f9':'Ручной урок Ф9',
+ 'pilot-manual-f6-transfer':'Ручной перенос Ф6',
+ 'pilot-a17-privacy-check':'Проверка защиты превью А-17',
+ 'pilot-manual-appsec':'Ручной урок А-17',
+ 'pilot-tools-appsec':'Проверка инструментов AppSec'}
 const levels:Record<string,string>={complete:'Выполнено',incorrect:'Есть ошибка',partial:'Частично',unobserved:'Нет данных',disputed:'Оспорено',revoked:'Отозвано',pending:'На проверке'}
+const pilotSubject=(key:string)=>key.includes('f6')?'Ф6':key.includes('f9')?'Ф9':'AppSec'
 const write=(csrf:string,version:number)=>({csrf,version,key:crypto.randomUUID()})
 const wait=(ms:number)=>new Promise(resolve=>setTimeout(resolve,ms))
 export default function Learning(){
@@ -29,9 +60,17 @@ export default function Learning(){
 }
 
 function LearningSession(){
+ const incoming=useRef((()=>{
+  const url=new URL(location.href), q=url.searchParams
+  return q.get('course') && q.get('intent') ? {course:q.get('course')!,intent:q.get('intent')!,preview:q.get('intentPreview')} : null
+ })())
  const [readOnly,freeze]=useState(false)
- const [preview,prepare]=useState("")
+ const [preview,prepare]=useState(()=>new URLSearchParams(location.search).get('course')||"")
  const [catalog,setCatalog]=useState<D['Catalog']>(),[lesson,setLesson]=useState<Lesson>(),[csrf,auth]=useState(''),[teacher,select]=useState(''),[page,go]=useState('home'),[busy,block]=useState(false),[error,warn]=useState(''),[who,user]=useState(sessionStorage.labWho||'')
+ const [masteryId,setMasteryId]=useState('')
+ const [masteryTitle,setMasteryTitle]=useState('')
+ const [masterySupported,setMasterySupported]=useState(false)
+ const [intentSupported,setIntentSupported]=useState(false)
  const run:Run=async fn=>{
   if(busy)return
   block(true);warn('')
@@ -53,6 +92,8 @@ function LearningSession(){
   const caps=await learning('capabilities',{})
   if(caps.schemaVersion!=='2')throw new LearningFailure('capability_missing',409)
   freeze(!caps.writable)
+  setMasterySupported(caps.features.includes('mastery.v1'))
+  setIntentSupported(caps.features.includes('intent.v1'))
   const c=await learning('catalog',{})
   const supported=new Set<string>([...caps.features,...caps.subjects])
   setCatalog({...c,courses:c.courses.filter(course=>course.requiredCapabilities.every(k=>supported.has(k)))});select(t=>t||c.teachers.at(-1)?.id||'')}
@@ -61,35 +102,80 @@ function LearningSession(){
   if(!r.ok){auth('');return}
   if(actor){sessionStorage.labWho=actor;user(actor)}
   auth((await r.json()).csrf)
+  const link=incoming.current
+  incoming.current=null
+  if(link){
+   try{
+    const intent=await learning('intentView',{id:link.intent})
+    if(intent.request.course!==link.course)throw new Error('course')
+    if(link.preview)await learning('intentPreviewView',{id:link.intent,previewId:link.preview})
+    const url=new URL(location.href)
+    url.searchParams.set('course',link.course);url.searchParams.set('intent',link.intent)
+    if(link.preview)url.searchParams.set('intentPreview',link.preview)
+    history.replaceState(null,'',url);prepare(link.course)
+   }catch{
+    const url=new URL(location.href)
+    for(const k of ['course','intent','intentPreview'])url.searchParams.delete(k)
+    history.replaceState(null,'',url);prepare('');warn('Ссылка недоступна для выбранного профиля.')
+   }
+  }else if(actor){
+   const url=new URL(location.href)
+   for(const k of ['enrollment','preview','course','intent','intentPreview'])url.searchParams.delete(k)
+   history.replaceState(null,'',url);prepare('')
+  }
   if(['teacher','alternate'].includes(actor||who)){go('records');return}
   await refresh()
+  const requested=new URLSearchParams(location.search).get('enrollment')
+  if(requested)await open(requested)
  }
  useEffect(()=>{if(who)run(()=>login())},[])
- async function open(id:string){const l=await learning('lesson',{id}).catch(e=>{
+ async function open(id:string){
+ {
+  const fresh=await learning('catalog',{})
+  const enrollment=fresh.enrollments.find(e=>e.id===id)
+  if(!enrollment)throw new LearningFailure('unavailable',404)
+  if(enrollment.requiredCapabilities.includes('mastery.v1') || new URLSearchParams(location.search).get('enrollment')===id){
+   const url=new URL(location.href);url.searchParams.delete('preview');url.searchParams.delete('course');url.searchParams.delete('intent');url.searchParams.delete('intentPreview');url.searchParams.set('enrollment',id);history.replaceState(null,'',url)
+   setMasteryId(id);setMasteryTitle(enrollment.title);setLesson(undefined);go('mastery');return
+  }
+ }
+ const l=await learning('lesson',{id}).catch(e=>{
  if(e instanceof LearningFailure&&e.code==='version_conflict')return learning('lesson',{id})
  throw e
  });setLesson(l);go('lesson')}
  const reviewer=who==='teacher'||who==='alternate'
- const home=()=>reviewer?go('records'):run(async()=>{prepare("");go('home');setLesson(undefined);await refresh()})
+ const home=()=>reviewer?go('records'):run(async()=>{prepare("");go('home');setLesson(undefined);setMasteryId('');const url=new URL(location.href);url.searchParams.delete('enrollment');history.replaceState(null,'',url);await refresh()})
  const onOpen=(id:string)=>run(()=>open(id))
  const teachers=catalog?.teachers||[]
  return <div className="lc">
  <header><button className="lc-brand" onClick={home}><GraduationCap/>Persea</button>
  {csrf&&<div className="lc-row">{!reviewer&&<button onClick={home}><BookOpen/>Курсы</button>}{who!=='author'&&!reviewer&&<><button onClick={()=>go("records")}>Работы</button><button onClick={()=>go('shelf')}>Материалы</button><button onClick={()=>go('plan')}>План</button><button onClick={()=>go('settings')}>Настройки</button><button onClick={()=>go('progress')}><ChartNoAxesCombined/>Прогресс</button></>}
- <button onClick={()=>run(async()=>{await fetch("/v1/courses/session",{method:"DELETE",headers:{"X-CSRF-Token":csrf,"Idempotency-Key":crypto.randomUUID()}});prepare("");sessionStorage.removeItem('labWho');user('');auth('');setCatalog(undefined);setLesson(undefined);go('home')})}>{reviewer?'Проверяющий':who==='author'?'Автор':who==='peer'?'Саша':'Мира'} · сменить</button></div>}</header>
+ <button onClick={()=>run(async()=>{
+  await fetch('/v1/courses/session',{method:'DELETE',headers:{'X-CSRF-Token':csrf,'Idempotency-Key':crypto.randomUUID()}})
+  const url=new URL(location.href);url.searchParams.delete('enrollment');url.searchParams.delete('preview');url.searchParams.delete('course');url.searchParams.delete('intent');url.searchParams.delete('intentPreview');history.replaceState(null,'',url)
+  incoming.current=null
+  prepare('');sessionStorage.removeItem('labWho');user('');auth('');setCatalog(undefined);setLesson(undefined)
+  setMasteryId('');setMasteryTitle('');setMasterySupported(false);setIntentSupported(false);select('');freeze(false);go('home')
+ })}>{reviewer?'Проверяющий':who==='author'?'Автор':who==='peer'?'Саша':pilotNames[who]||intentNames[who]||'Мира'} · сменить</button></div>}</header>
  <main aria-busy={busy}>
  {busy&&<div role="status" className="lc-busy">Синхронизация…</div>}
  {error&&<div role="alert" className="lc-alert">{error}<button onClick={()=>lesson?onOpen(lesson.enrollmentId):home()}>Обновить</button></div>}
  {readOnly&&csrf&&<p role="status">Работы сохранены. Можно читать начатые занятия. Отправка временно приостановлена.</p>}
  <fieldset disabled={busy || Boolean(csrf&&readOnly&&page!=='home'&&page!=='shelf')}>
  {!csrf?<div className="lc-welcome"><small>Локальный стенд</small><h1>Учебная мастерская</h1><p>Выберите учебный профиль. У каждого свой прогресс, черновики и материалы.</p>
- <div className="lc-row"><button className="primary" onClick={()=>run(()=>login('learner'))}>Войти как Мира <ArrowRight/></button><button onClick={()=>run(()=>login('peer'))}>Войти как Саша</button><button onClick={()=>run(()=>login("author"))}>Автор программы</button><details><summary>Проверяющий</summary><button onClick={()=>run(()=>login("teacher"))}>Вера</button><button onClick={()=>run(()=>login("alternate"))}>Илья</button></details></div></div>
- :page==='records'?<LearningRecords {...{csrf,run}}/>
+ <div className="lc-row"><button className="primary" onClick={()=>run(()=>login('learner'))}>Войти как Мира <ArrowRight/></button><button onClick={()=>run(()=>login('peer'))}>Войти как Саша</button><button onClick={()=>run(()=>login("author"))}>Автор программы</button><details><summary>Профили пилота</summary>{Object.entries(pilotNames).map(([key,name])=><button key={key} onClick={()=>run(()=>login(key))}>{name} · {pilotSubject(key)}</button>)}</details><details><summary>Проверка замысла</summary>{Object.entries(intentNames).map(([key,name])=><button key={key} onClick={()=>run(()=>login(key))}>{name}</button>)}</details><details><summary>Проверяющий</summary><button onClick={()=>run(()=>login("teacher"))}>Вера</button><button onClick={()=>run(()=>login("alternate"))}>Илья</button></details></div></div>
+ :page==='records'?<><LearningRecords {...{csrf,run}}/>{reviewer&&<ExplanationQueue key={who} account={who} csrf={csrf}/>}</>
  :page==='shelf'||page==='settings'?<Personal key={page} {...{run,csrf,page}}/>
  :page==='plan'?<LearningPlan csrf={csrf} onRefresh={home} onOpen={onOpen}/>
- :page==='progress'?<LearningProgress csrf={csrf} onRefresh={home} onOpen={onOpen}/>
+ :page==='progress'?<LearningProgress csrf={csrf} masterySupported={masterySupported} onRefresh={home} onOpen={onOpen}/>
+ :page==='mastery'&&masteryId?<MasterySession key={who+':'+masteryId} id={masteryId} title={masteryTitle} csrf={csrf}
+    account={who} teachers={teachers} changesSupported={intentSupported} home={home} openRecords={() => go('records')}/>
  :page==='lesson'&&lesson?<Workspace key={lesson.attemptId} {...{csrf,lesson,teachers,run,home}} refresh={()=>open(lesson.enrollmentId)}/>
- :preview?<LearningPreview author={who==="author"} course={preview} teacher={teacher} csrf={csrf} onOpen={id=>{prepare("");onOpen(id)}} onClose={()=>prepare("")}/>:catalog&&<>
+ :preview && intentSupported && who!=='author' && !new URLSearchParams(location.search).has('preview')
+ ? <IntentWorkspace key={preview} course={preview} edition={catalog?.courses.find(c=>c.description===preview)?.id||''} teacher={teacher} csrf={csrf} account={who}
+    onGeneral={()=>{const url=new URL(location.href);url.searchParams.delete('intent');url.searchParams.delete('intentPreview');url.searchParams.set('course','physics-intro');history.replaceState(null,'',url);prepare('physics-intro')}}
+    onOpen={id=>{prepare('');onOpen(id)}} onClose={()=>{prepare('');const url=new URL(location.href);for(const k of ['course','intent','intentPreview'])url.searchParams.delete(k);history.replaceState(null,'',url)}}/>
+ :preview?<LearningPreview author={who==="author"} course={preview} teacher={teacher} csrf={csrf} masterySupported={masterySupported} onOpen={id=>{prepare("");onOpen(id)}} onClose={()=>{prepare("");const url=new URL(location.href);url.searchParams.delete('preview');url.searchParams.delete('course');history.replaceState(null,'',url)}}/>:catalog&&<>
  <small>Персональная библиотека</small><div className="lc-row"><h1>Мои курсы</h1><label>Преподаватель <select value={teacher} onChange={e=>select(e.target.value)}>{teachers.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</select></label></div>
  {catalog.enrollments.map(c=><button className="lc-enroll" key={c.id} onClick={()=>onOpen(c.id)}><span>{c.title}</span>{phases[c.description]} <ArrowRight/></button>)}
  <h2>Доступные программы</h2>
@@ -98,9 +184,9 @@ function LearningSession(){
  return <article key={c.id}><div className={'lc-art '+(physics?'sci':'')}>{physics?<Orbit/>:<ShieldCheck/>}<small>{physics?'Физика':'Профессиональная практика'}</small></div>
  <h3>{c.title}</h3><p className="lc-row"><Timer/>{c.minutes} мин · с перерывами</p>
  {who!=="author"&&<button className="primary" onClick={()=>run(async()=>{
- const receipt=await learning('enroll',{}, {previousEnrollmentId:null,editionId:c.id,teacherId:teacher,capabilities:c.requiredCapabilities},write(csrf,0))
+ const receipt=await learning('enroll',{}, {previousEnrollmentId:null,editionId:c.id,teacherId:teacher,capabilities:[...c.requiredCapabilities,...(masterySupported?['mastery.v1']:[])]},write(csrf,0))
  await open(receipt.resourceId!)
- })}>Начать курс <ArrowRight/></button>}<button onClick={()=>prepare(c.description)}>{who==='author'?'Редактировать программу':'Подобрать программу'}</button></article>
+ })}>Начать курс <ArrowRight/></button>}{c.canPrepare!==false&&<button onClick={()=>prepare(c.description)}>{who==='author'?'Редактировать программу':'Подобрать программу'}</button>}</article>
  })}</div><p><a href="/">Английский A1</a></p>
  </>}
  </fieldset></main></div>

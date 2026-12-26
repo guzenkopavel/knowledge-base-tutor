@@ -11,7 +11,8 @@ from unicodedata import normalize
 
 from .port import Binding, Command, Observation, Result
 
-REVISIONS = {"retention": 1, "visibility": 1, "authorship": 1, "justification": 2}
+REVISIONS = {"retention": 1, "visibility": 1, "authorship": 1, "justification": 2,
+             "notification-visibility": 1}
 SURFACES = {
     "title": r"заголов\w*|названи\w*|title|filename",
     "preview": r"превью|предпросмотр\w*|миниатюр\w*|preview|thumbnail",
@@ -104,10 +105,24 @@ class Finding:
     level: str
     reason: str
     uncertain: bool = False
+    code: str | None = None
 
 
-def _ask(reason):
-    return Finding("unobserved", reason, True)
+def _ask(reason, code=None):
+    return Finding("unobserved", reason, True, code)
+
+
+def reviewable_unobserved(criterion, prior):
+    """Recognize only the pinned v1 parser's unresolved criterion findings."""
+    codes = {"authorship": "appsec.v1:authorship-unresolved",
+             "visibility": "appsec.v1:visibility-unresolved",
+             "justification": "appsec.v1:authority-unresolved"}
+    legacy = {"authorship": "Чьё действие будет записано при отправке?",
+              "visibility": "Что именно увидит второй сотрудник?",
+              "justification": "Каким предположением о полномочиях обоснован момент отправки?"}
+    return (prior.get("level") == "unobserved" and prior.get("uncertain") is True
+            and criterion in codes and (prior.get("reasonCode") == codes[criterion]
+            or (prior.get("reasonCode") is None and prior.get("reason") == legacy[criterion])))
 
 
 def _retention(text, pair):
@@ -124,7 +139,9 @@ def _retention(text, pair):
         )
         if _has(
             sentence,
-            r"не (?:сможет |будет )?(?:откры\w*|продолж\w*|сохран\w*)|cannot (?:resume|reopen)|не доступ\w*",
+            r"не (?:(?:сможет|будет|нужно|надо|следует|стоит) )?"
+            r"(?:откры\w*|продолж\w*|сохран\w*|сравн\w*|свер\w*|сопостав\w*)|"
+            r"(?:cannot|do not|can't) (?:resume|reopen|compare|check|save)|не доступ\w*",
         ):
             return _ask("Уточни, сможет ли владелец продолжить работу.")
         if _has(sentence, pair.owner):
@@ -136,6 +153,22 @@ def _retention(text, pair):
                 sentence,
                 r"откры\w*|продолж\w*|доступ\w*|возвра\w*|снова|вернет\w*|повторн\w*|reopen\w*|access|resume\w*|return\w*",
             )
+            # Reopening the owner's document and comparing it with the
+            # original explicitly demonstrates persistence, even if the
+            # learner does not separately use the word "saved".
+            compares_original = (
+                not _has(sentence, pair.other)
+                and _has(sentence, r"снова|повторн\w*|возвращ\w*|again|return\w*")
+                and _has(sentence, r"войд\w*|вош\w*|вход\w*|войти|верн\w*|log\w*")
+                and _has(sentence, r"откры\w*|переоткры\w*|reopen\w*")
+                and _has(sentence, r"сравн\w*|свер\w*|сопостав\w*|compar\w*|check\w*")
+                and _has(sentence, r"создал\w*|создан\w*|исходн\w*|первоначальн\w*|original\w*|created")
+                and not _has(sentence, r"не (?:(?:нужно|надо|следует|стоит|будем) )?"
+                             r"(?:откры\w*|сравн\w*|свер\w*|сопостав\w*)|"
+                             r"(?:do not|cannot|can't) (?:reopen|compare|check)")
+            )
+            kept |= compares_original
+            verified |= compares_original
     if lost and kept:
         return _ask("Уточни, останется ли запись у владельца после выхода.")
     if lost:
@@ -155,8 +188,16 @@ def _visibility(text, pair):
     hidden, visible = set(), set()
     other_subject = False
     for sentence in re.split(r"[.;!]", text):
+        possessive_other = False
         if _has(sentence, pair.other):
             other_subject = True
+        elif other_subject and _has(
+            sentence, r"(?:содержимое|текст|заголовок|превью) (?:" + pair.owner
+            + r") (?:ему|ей) (?:" + HIDDEN + r")"
+        ):
+            # The owner is a possessive here. The pronoun refers to the
+            # previously named second employee.
+            possessive_other = True
         elif _has(sentence, pair.owner):
             other_subject = False
         if not other_subject:
@@ -170,7 +211,7 @@ def _visibility(text, pair):
             r"\b(?:но|зато|однако|but|however|а)\b|,(?=[^,]*(?:виден|видна|видно|видит|скрыт|доступен))",
             sentence,
         ):
-            if _has(clause, pair.owner) and not _has(clause, pair.other):
+            if _has(clause, pair.owner) and not _has(clause, pair.other) and not possessive_other:
                 continue
             surfaces = {k for k, p in SURFACES.items() if _has(clause, p)}
             if not surfaces:
@@ -194,7 +235,44 @@ def _visibility(text, pair):
         return Finding(
             "partial", "Проверены лишь некоторые части записи. Перечисли оставшиеся."
         )
-    return _ask("Что именно увидит второй сотрудник?")
+    return _ask("Что именно увидит второй сотрудник?", "appsec.v1:visibility-unresolved")
+
+
+def _notification(text, pair):
+    text = _normal(text)
+    if "?" in text:
+        return _ask("Уточни своё правило видимости уведомления.")
+    if not _has(text, r"уведомлен\w*|notification\w*"):
+        return _ask("Проверь заголовок и текст уведомления.")
+    surfaces = {"title": SURFACES["title"], "body": SURFACES["body"]}
+    hidden, visible = set(), set()
+    other = False
+    for sentence in re.split(r"[.;!]", text):
+        if _has(sentence, pair.other) and _has(sentence, pair.owner):
+            return _ask("Уточни, о каком сотруднике говорится в правиле.")
+        if _has(sentence, pair.other) and not re.match(r"^\s*(?:" + pair.other + r")\b", sentence):
+            return _ask("Уточни, кто видит уведомление.")
+        if _has(sentence, pair.other):
+            other = True
+        elif _has(sentence, pair.owner):
+            other = False
+        if not other:
+            continue
+        found = {key for key, pattern in surfaces.items() if _has(sentence, pattern)}
+        stripped = re.sub(r"\b(?:" + HIDDEN + r")\b", "", sentence)
+        if stripped != sentence:
+            hidden.update(found)
+        if _has(stripped, VISIBLE):
+            visible.update(found)
+    if hidden & visible:
+        return _ask("Уточни правило видимости уведомления.")
+    if visible:
+        return Finding("incorrect", "Другой сотрудник видит часть чужого уведомления.")
+    if hidden == surfaces.keys():
+        return Finding("complete", "Проверены заголовок и текст уведомления.")
+    if hidden:
+        return Finding("partial", "Проверь обе части уведомления.")
+    return _ask("Что увидит второй сотрудник в уведомлении?")
 
 
 def _dispatch(text, pair, criterion):
@@ -213,9 +291,22 @@ def _dispatch(text, pair, criterion):
         + r")",
     ):
         return _ask("Уточни, кто выполнил действие.")
+    attribution = (r"(?:отложенн\w* )?(?:действи\w*|отправк\w*|операци\w*) "
+                   r"(?:принадлеж\w*|припис\w*|запис\w* на) (?:"
+                   r"(?:" + pair.owner + r")|(?:" + pair.other + r"))|"
+                   r"(?:deferred )?action belongs to (?:" + pair.owner + "|" + pair.other + r")")
+    if _has(text, r"не принадлеж\w* (?:"
+            + pair.owner + r")|does not belong to (?:" + pair.owner + r")"):
+        return _ask("Уточни, кому принадлежит отложенное действие.")
+    direct_owner = _has(text, attribution) and _has(
+        text, r"(?:принадлеж\w*|belongs to) (?:" + pair.owner + r")"
+    )
+    direct_other = _has(text, attribution) and _has(
+        text, r"(?:принадлеж\w*|belongs to) (?:" + pair.other + r")"
+    )
     prefix = r"(?:от имени|под именем|от лица|автор\w*|припис\w*|as|on behalf of|under)\s*(?:[-–—:]\s*)?"
     denied = re.sub(r"\b(?:не |not )" + prefix + r"(?:" + pair.other + r")\b", "", text)
-    wrong = _has(
+    wrong = direct_other or _has(
         denied,
         prefix
         + r"(?:"
@@ -230,21 +321,23 @@ def _dispatch(text, pair, criterion):
         + pair.owner
         + r")|от (?:ее|его|своего) имени|in (?:her|his) name",
     )
-    if wrong and bound:
+    if wrong and (bound or direct_owner):
         return _ask("Уточни, кому будет приписано одно и то же действие.")
     if wrong:
         return Finding("incorrect", "Действие приписано другому сотруднику.")
     if criterion == "authorship":
-        if bound and _has(text, SEND):
+        if direct_owner or bound and _has(text, SEND):
             return Finding("complete", "Указано, от чьего имени выполняется отправка.")
-        return _ask("Чьё действие будет записано при отправке?")
+        return _ask("Чьё действие будет записано при отправке?", "appsec.v1:authorship-unresolved")
     authority = _has(
         text,
         r"прав(?:а|о|ами)?|полномочи\w*|разрешени\w*|согласи\w*|authori[sz]\w*|permission\w*|rights",
     )
     login = _has(
         text,
-        r"вход\w*|возвращ\w*|вернет\w*|войдет|log(?:s)? (?:back )?in|sign(?:s)? (?:back )?in|return\w*",
+        r"вход\w*|возвращ\w*|вернет\w*|войдет|восстановлен\w* (?:сети|связи)|"
+        r"возобновлен\w* (?:сети|связи)|(?:network|connection) (?:is )?restor\w*|"
+        r"log(?:s)? (?:back )?in|sign(?:s)? (?:back )?in|return\w*",
     )
     background = _has(text, r"фонов\w*|background")
     condition = _has(
@@ -258,7 +351,7 @@ def _dispatch(text, pair, criterion):
         return _ask("Уточни, при каком условии отправка допустима.")
     if owner and _has(text, SEND) and authority and condition and (login or background):
         return Finding("complete", "Момент отправки обоснован условием о полномочиях.")
-    return _ask("Каким предположением о полномочиях обоснован момент отправки?")
+    return _ask("Каким предположением о полномочиях обоснован момент отправки?", "appsec.v1:authority-unresolved")
 
 
 def evaluate(command: Command, case: dict, *, confirmed=True) -> Result:
@@ -284,6 +377,8 @@ def evaluate(command: Command, case: dict, *, confirmed=True) -> Result:
             finding = _retention(text, pair)
         elif cid == "visibility":
             finding = _visibility(text, pair)
+        elif cid == "notification-visibility":
+            finding = _notification(text, pair)
         else:
             if cid == "justification" and part == "justification":
                 text = _normal(command.work.get("authorship", "")) + ". " + text
@@ -295,6 +390,7 @@ def evaluate(command: Command, case: dict, *, confirmed=True) -> Result:
                 level=finding.level,
                 reason=finding.reason,
                 uncertain=finding.uncertain,
+                reasonCode=finding.code,
             )
         )
     review = any(o.uncertain for o in observations)

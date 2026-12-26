@@ -4,7 +4,7 @@ from psycopg.types.json import Jsonb
 
 from ..contracts import Failure
 from ..storage import connect, uid
-from . import profiles, session, subscription, work
+from . import mastery, profiles, session, subscription, work
 from .executor import gateway
 from .methods import _graph
 
@@ -19,23 +19,28 @@ def choice(key, manifest, detail):
     }
 
 
-def catalog(db, actor, teacher_names):
+def catalog(db, actor, teacher_names, templates=None):
+    from . import pilot_access
+
     courses = [
-        choice(eid, m, m["course"])
+        {**choice(eid, m, m["course"]), "canPrepare": templates is None or m["course"] in templates, "requiredCapabilities":
+            list(dict.fromkeys([*m["requiredCapabilities"], *(["mastery.v1"] if mastery.selected(eid, db, actor) else [])]))}
         for eid, m in db.execute(
             """SELECT d.id,d.manifest FROM learning_courses c
         JOIN learning_editions d ON d.app_id=c.app_id AND d.tenant_id=c.tenant_id AND d.id=c.edition_id
         WHERE c.app_id=%s AND c.tenant_id=%s ORDER BY c.course""",
             actor.scope,
         )
+        if pilot_access.allowed(actor, m["course"])
     ]
     enrollments = [
-        choice(eid, manifest, stage)
-        for eid, manifest, stage in db.execute(
-            """SELECT e.id,coalesce(d.manifest,p.manifest),e.stage
+        {**choice(eid, manifest, stage), "requiredCapabilities":
+            list(dict.fromkeys([*manifest["requiredCapabilities"], *(["mastery.v1"] if executor == "deeptutor" else [])]))}
+        for eid, manifest, stage, executor in db.execute(
+            """SELECT e.id,coalesce(d.manifest,p.manifest),e.stage,e.executor
         FROM learning_enrollments e LEFT JOIN learning_editions d ON (e.app_id,e.tenant_id,e.edition_id)=(d.app_id,d.tenant_id,d.id)
         LEFT JOIN learning_previews p ON (e.app_id,e.tenant_id,e.subject_id,e.edition_id)=(p.app_id,p.tenant_id,p.subject_id,p.id)
-        WHERE e.app_id=%s AND e.tenant_id=%s AND e.subject_id=%s AND coalesce(d.manifest,p.manifest) IS NOT NULL
+        WHERE e.app_id=%s AND e.tenant_id=%s AND e.subject_id=%s AND e.activated AND coalesce(d.manifest,p.manifest) IS NOT NULL
         ORDER BY (SELECT max(seq) FROM learning_events WHERE enrollment=e.id) DESC""",
             actor.owner,
         )
@@ -306,7 +311,7 @@ def shelf(db, actor):
         """SELECT DISTINCT ON (a.enrollment,p.placement)
        p.attempt,a.enrollment,p.placement,p.resource FROM learning_presentations p
        JOIN learning_attempts a ON a.id=p.attempt JOIN learning_enrollments e ON e.id=a.enrollment
-       WHERE e.app_id=%s AND e.tenant_id=%s AND e.subject_id=%s AND a.mode='training'
+       WHERE e.app_id=%s AND e.tenant_id=%s AND e.subject_id=%s AND e.activated AND a.mode='training'
        AND p.placement<>a.evaluation_ref ORDER BY a.enrollment,p.placement,p.shown DESC""",
         actor.owner,
     ):
@@ -318,29 +323,32 @@ def shelf(db, actor):
             )
         ]
         items.append(
-            dict(
-                id=aid,
-                enrollmentId=eid,
-                title=ref["objectId"],
-                placement=pid,
-                version=ref["revision"],
-                notes=notes,
-            )
+            {
+                "id": aid,
+                "enrollmentId": eid,
+                "title": ref["objectId"],
+                "placement": pid,
+                "version": ref["revision"],
+                "notes": notes,
+            }
         )
-    return dict(items=items)
+    return {"items": items}
 
 
 def again(actor, aid, pid, offset):
     with connect() as db:
         row = work.one(
             db,
-            """SELECT e.id,p.resource,a.step FROM learning_presentations p
+            """SELECT e.id,p.resource,a.step,a.context,e.edition_id FROM learning_presentations p
         JOIN learning_attempts a ON a.id=p.attempt JOIN learning_enrollments e ON e.id=a.enrollment
         WHERE e.app_id=%s AND e.tenant_id=%s AND e.subject_id=%s AND p.attempt=%s
         AND p.placement=%s AND p.placement<>a.evaluation_ref AND a.mode='training'""",
             (*actor.owner, aid, pid),
         )
-        _, ed, _, _ = session.context(db, actor, row["id"])
+        from . import publication
+
+        edition = row["context"].get("editionId", row["edition_id"])
+        ed = publication.edition(db, actor, edition)
         session.policy(db, actor, ed["manifest"]["steps"][row["step"]])
         p = ed["manifest"]["placements"][pid]
         work.check(row["resource"] == p["resource"])

@@ -2,7 +2,14 @@
 
 from typing import Annotated, Literal, Protocol, Self
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    JsonValue,
+    model_serializer,
+    model_validator,
+)
 
 Id = Annotated[str, Field(min_length=1, max_length=128, pattern=r"^[A-Za-z0-9_.:-]+$")]
 Version = Annotated[int, Field(ge=1)]
@@ -72,6 +79,14 @@ class Observation(Record):
     reason: str = Field(min_length=1)
     uncertain: bool
     assistance: list[Id]
+    reasonCode: Id | None = None
+
+    @model_serializer(mode="wrap")
+    def serialize_reason_code(self, handler):
+        data = handler(self)
+        if data.get("reasonCode") is None:
+            data.pop("reasonCode", None)
+        return data
 
 
 class Result(Binding):
@@ -197,3 +212,18 @@ class Snapshot(Binding):
         ):
             raise ValueError("unmapped history")
         return self
+
+
+class MasterySnapshot(Record):
+    """Private transfer envelope. Courses retains the authoritative work records."""
+
+    schemaVersion: Literal["3"]
+    scope: Scope
+    generation: Version
+    stateVersion: Count
+    editionId: Id
+    manifestDigest: Annotated[str, Field(pattern="^[a-f0-9]{64}$")]
+    lastSeq: Count
+    course: dict[str, JsonValue]
+    action: dict[str, JsonValue]
+    providerState: dict[str, JsonValue]
