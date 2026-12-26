@@ -27,8 +27,16 @@ def card(e):
     return e.get("current") or {}
 
 
-def revoke(s, e):
-    s.q(f"UPDATE call_grants SET revoked=true WHERE {E} AND NOT revoked", key(s, e))
+def revoke(s, e, call_id=None):
+    # Under the enrollment lock a final was either committed or can no
+    # longer arrive. Preserve review drafts and accepted operation receipts.
+    scope = E if call_id is None else f"{E} AND call_id=%s"
+    args = key(s, e) if call_id is None else (*key(s, e), call_id)
+    s.q(f"UPDATE call_grants SET revoked=true WHERE {scope} AND NOT revoked", args)
+    s.q(
+        f"UPDATE input_turns SET status='discarded' WHERE {scope} AND status='recording'",
+        args,
+    )
 
 
 def scene(s, e, role, agent, resume=False):
@@ -178,7 +186,7 @@ def ticket(call_id):
     ).hexdigest()
 
 
-def open_call(s, e, l, body, sh):
+def open_call(s, e, l, body, sh, *, prepare=False):
     if not os.getenv("COURSES_VOICE_SECRET"):
         raise Failure(503, "unavailable")
     if (
@@ -189,7 +197,21 @@ def open_call(s, e, l, body, sh):
     ):
         raise Failure(412, "stale_version")
     protocol = body.get("protocol", "course.v1")
-    revoke(s, e)
+    if prepare:
+        # handle holds the enrollment lock, also used by open and admission.
+        # one_course_call includes expired rows. Retire only a dead grant,
+        # never cancel a recording or replace an unconsumed valid ticket.
+        if s.q(
+            f"SELECT 1 FROM call_grants WHERE {E} AND NOT revoked AND expires_at>clock_timestamp()",
+            key(s, e),
+        ).fetchone():
+            raise Failure(409, "call_busy")
+        s.q(
+            f"UPDATE call_grants SET revoked=true WHERE {E} AND NOT revoked AND expires_at<=clock_timestamp()",
+            key(s, e),
+        )
+    else:
+        revoke(s, e)
     call_id = uid()
     expires = datetime.now(UTC) + timedelta(seconds=45)
     s.q(
@@ -227,7 +249,10 @@ def handle(s, name, params, body, expected, request_key, sh, path):
             "wait": live and os.getenv("COURSES_WAIT_DISABLED") != "1",
             "autoSpeak": voice,
         }
-    if name in ("feedbackDelivery", "openLiveCall") and not live_enabled():
+    prepare = name == "prepareLiveCall"
+    if prepare and os.getenv("COURSES_LIVE_PREPARE") != "1":
+        raise Failure()
+    if (prepare or name in ("feedbackDelivery", "openLiveCall")) and not live_enabled():
         raise Failure()
     l = session(s, e)
     if name == "readLesson":
@@ -262,14 +287,16 @@ def handle(s, name, params, body, expected, request_key, sh, path):
         return issue(s, e, l, body, expected, sh, request_key, fp, old)
     if old:
         result = old["result"]
-        if name == "openLiveCall":
+        if prepare or name == "openLiveCall":
             version(e["version"], expected)
+            if prepare and (e["paused"] or e.get("transferId") or body["lessonId"] != l["lesson_id"]):
+                raise Failure(412, "stale_version")
             if (
                 body["generation"] != e["generation"]
                 or body["modeRev"] != l["mode_rev"]
                 or not s.q(
-                    f"SELECT 1 FROM call_grants WHERE {E} AND call_id=%s AND NOT revoked AND expires_at>clock_timestamp() AND protocol='course.v2'",
-                    (*key(s, e), result["callId"]),
+                    f"SELECT 1 FROM call_grants WHERE {E} AND call_id=%s AND NOT revoked AND expires_at>clock_timestamp() AND protocol='course.v2' AND (NOT %s OR NOT opened)",
+                    (*key(s, e), result["callId"], prepare),
                 ).fetchone()
             ):
                 raise Failure(412, "stale_version")
@@ -298,8 +325,8 @@ def handle(s, name, params, body, expected, request_key, sh, path):
                 s, e, l, sh, params["turn"], body, expected, request_key, path
             )
             l = session(s, e)
-        elif name in ("openLessonCall", "openLiveCall"):
-            result = open_call(s, e, l, body, sh)
+        elif prepare or name in ("openLessonCall", "openLiveCall"):
+            result = open_call(s, e, l, body, sh, prepare=prepare)
         elif name == "showLessonMessage":
             from .delivery import shown
 
@@ -315,7 +342,7 @@ def handle(s, name, params, body, expected, request_key, sh, path):
         )
     if name == "setLessonSettings":
         return view(s, e, l)
-    if name in ("openLessonCall", "openLiveCall"):
+    if prepare or name in ("openLessonCall", "openLiveCall"):
         return {**result, "ticket": ticket(result["callId"])}
     return result
 

@@ -187,20 +187,23 @@ function deferred(){
   const promise=new Promise<void>(r=>{resolve=r})
   return {resolve,promise}
 }
-async function liveFixture(t:TestContext,block?:Promise<void>,receipt?:Promise<void>){
+import {PilotCalls} from '../src/providers/course-pilot.ts'
+async function liveFixture(t:TestContext,block?:Promise<void>,receipt?:Promise<void>,pilot?:PilotCalls,
+  callId=open.callId, line?:string){
   const events:v2.CourseEvent[]=[], messages:v2.CourseOutput[]=[], languages:string[]=[]
   let emit:(e:VoiceEvent)=>void=()=>assert.fail()
   let revoked=false
   const server=courseServer({
     origin,port:0,inputUrl:'',inputToken:'',ingress:async()=>assert.fail(),
-    liveIngress:async event=>{
+    pilot,liveIngress:async (event,_signal,external)=>{
       events.push(event)
       if(event.type==='course.v2.open'||event.type==='course.v2.lease')
         return {status:'accepted',scopeRev:'r',generation:1,deliveryId:'d'}
       if(event.type==='course.v2.speak'){
         if(revoked)return {status:'stale'}
-        return {status:'accepted',contentRev:'h',text:'Верно. Tea.',protected:true,
-          parts:[{text:'Верно.',lang:'ru',start:0,end:6},{text:'Tea.',lang:'en',start:7,end:11}]}
+        return {status:'accepted',contentRev:'h',text:line??'Верно. Tea.',protected:true,
+          ...(external?{externalTts:{version:1,allowed:true,purpose:'personal'}}:{}),
+          parts:line?[{text:line,lang:'en',start:0,end:line.length}]:[{text:'Верно.',lang:'ru',start:0,end:6},{text:'Tea.',lang:'en',start:7,end:11}]}
       }
       if(event.type==='course.v2.playback')await receipt
       return {status:'accepted'}
@@ -230,7 +233,7 @@ async function liveFixture(t:TestContext,block?:Promise<void>,receipt?:Promise<v
     assert.fail('Timed out waiting for live event')
   }
   await once(ws,'open')
-  send({...open,type:'course.v2.open'})
+  send({...open,callId,type:'course.v2.open'})
   await until(()=>messages.some(e=>e.type==='course.v2.ready'))
   const speak=(requestId:string)=>send({type:'course.v2.speak',requestId,deliveryId:'d',contentRev:'h'})
   const stop=(requestId:string)=>send({type:'course.v2.stop',requestId})
@@ -403,4 +406,406 @@ test('v2 next phrase is prepared locally, not issued before progress or a fresh 
   blocked.resolve()
   f.play(2);f.play(3)
   await f.until(()=>f.events.some(e=>e.type==='course.v2.playback'&&e.complete))
+})
+
+test('v2 cloud starts before EOF, waits for personal receipt and stops on profile change',async t=>{
+  const eof=deferred(),receipt=deferred()
+  let requests=0
+  const pilot=new PilotCalls(()=>async p=>{
+    await p.authorize()
+    requests++
+    await p.onAudio({pcm:Buffer.alloc(9600).toString('base64'),sampleRate:24000,segmentId:0,text:p.text})
+    await eof.promise
+  })
+  const f=await liveFixture(t,undefined,receipt.promise,pilot)
+  const select={callId:open.callId,profile:'G',slot:crypto.randomUUID(),revision:0}
+  pilot.select(select)
+  f.speak('r')
+  await f.until(()=>f.audio().length===1)
+  assert.equal(f.audio()[0].spanEnd,0)
+  eof.resolve()
+  await f.until(()=>f.audio().length===2)
+  assert.equal(f.audio()[1].spanEnd,7)
+  f.play(0);f.play(1)
+  await delay(35)
+  assert.equal(requests,1)
+  receipt.resolve()
+  await f.until(()=>f.audio().length===4)
+  pilot.select({...select,profile:'L',revision:1})
+  await f.until(()=>f.messages.some(e=>e.type==='course.v2.interrupted'))
+  assert.equal(requests,2)
+  assert.equal(f.languages.length,0)
+  assert.ok(!f.events.some(e=>e.type==='course.v2.playback'&&e.complete))
+})
+
+test('v2 stalled network loses authority before first sample',async t=>{
+  const pilot=new PilotCalls(()=>async p=>{
+    await p.authorize()
+    await delay(5000,undefined,{signal:p.signal})
+  })
+  const f=await liveFixture(t,undefined,undefined,pilot)
+  pilot.select({callId:open.callId,profile:'X',slot:crypto.randomUUID(),revision:0})
+  f.speak('r')
+  await f.until(()=>f.events.filter(e=>e.type==='course.v2.speak').length>=2)
+  f.revoke()
+  await f.until(()=>f.messages.some(e=>e.type==='course.v2.interrupted'))
+  assert.equal(f.audio().length,0)
+})
+
+import {courseSpeech} from '../src/providers/course-speech.ts'
+import {PilotLedger} from '../src/providers/pilot-ledger.ts'
+import {sharedTtsBudget,quotaGroup} from '../src/providers/tts-budget.ts'
+
+function controlledSpeech(t:TestContext, network:typeof fetch){
+  const ledger=new PilotLedger(':memory:',100,10)
+  t.after(()=>ledger.close())
+  const policy={requests:10,microUsd:100,perRequest:10,maxBytes:2048,tariff:'test'}
+  const create=courseSpeech({profiles:{G:policy,X:policy,F:policy},openrouter:'fixture',xai:'fixture',
+    fishVoice:'catalog',googleRoute:'google-vertex/global'},ledger,network)
+  return new PilotCalls((profile,slot)=>{
+    let ordinal=0
+    return create(profile,slot,()=>({run:'run',slot,ordinal:ordinal++}))
+  })
+}
+
+for(const profile of ['G','X','F'] as const)for(const broken of [false,true]){
+  test(`v2 ${profile} slow protected cursor with ${broken?'truncated':'delayed'} EOF`,async t=>{
+    const rate=profile==='F'?44100:24000
+    let tail!:ReadableStreamDefaultController<Uint8Array>
+    let requests=0
+    const pilot=controlledSpeech(t,async()=>{
+      requests++
+      return new Response(new ReadableStream<Uint8Array>({start(c){
+        tail=c
+        const data=Buffer.alloc(rate*12/5,7)
+        c.enqueue(data.subarray(0,4999))
+        c.enqueue(data.subarray(4999))
+      }}),{headers:{'content-type':'audio/pcm;rate='+rate}})
+    })
+    const line='A room for two.'
+    const f=await liveFixture(t,undefined,undefined,pilot,open.callId,line)
+    pilot.select({callId:open.callId,profile,revision:0,slot:crypto.randomUUID()})
+    const receipts=()=>f.events.filter(e=>e.type==='course.v2.playback')
+    f.speak('r')
+    await f.until(()=>f.audio().length>=2)
+    f.play(1)
+    const partial={type:'course.v2.played',requestId:'r',playbackId:f.audio()[0].playbackId,segment:0,playedSamples:1200}
+    f.send(partial);f.send(partial)
+    await f.until(()=>receipts().length>=1)
+    await delay(80)
+    assert.equal(receipts().length,1)
+    assert.equal(f.audio().length,2)
+    for(let i=0;i<11;i++){
+      await f.until(()=>f.audio().length>=Math.min(i+2,11))
+      assert.ok(f.audio().length<=i+2)
+      assert.equal(Buffer.byteLength(f.audio()[i].pcm,'base64'),4800)
+      f.play(i);f.play(i)
+    }
+    await f.until(()=>receipts().length>=12)
+    assert.equal(f.audio().length,11)
+    assert.ok(receipts().every(r=>!r.complete&&r.spanEnd===0))
+    if(broken){
+      tail.enqueue(new Uint8Array(1))
+      tail.close()
+      await f.until(()=>f.messages.some(m=>m.type==='course.v2.error'&&m.code==='tts'))
+      assert.equal(f.audio().length,11)
+      assert.ok(!f.messages.some(m=>m.type==='course.v2.audioEnd'))
+      assert.equal(receipts().length,12)
+    }else{
+      tail.close()
+      await f.until(()=>f.messages.some(m=>m.type==='course.v2.audioEnd'))
+      assert.equal(f.audio().length,12)
+      assert.equal(f.audio()[11].spanEnd,line.length)
+      f.play(11);f.play(11)
+      await f.until(()=>receipts().some(r=>r.complete))
+      assert.equal(receipts().length,13)
+      assert.equal(receipts().at(-1)?.spanEnd,line.length)
+    }
+    assert.equal(requests,1)
+    assert.deepEqual(f.languages,[])
+  })
+}
+
+for (const [first,second] of [['G','G'],['G','F'],['X','X']] as const)
+test('T010 v2 two calls '+first+'/'+second+' release on stop without mixing audio or receipts',async t=>{
+  const counters={admitted:0,denied:0,waiting:0,released:0,next:0}
+  const waits:number[]=[]
+  const acquire=sharedTtsBudget.acquire.bind(sharedTtsBudget)
+  const original=sharedTtsBudget.acquire
+  sharedTtsBudget.acquire=async request=>{
+    const started=performance.now()
+    try {
+      const lease=await acquire(request)
+      waits.push(performance.now()-started)
+      counters.admitted++
+      const release=lease.release
+      return {...lease,release(){counters.released++;release()}}
+    }catch(e){counters.denied++;throw e}
+  }
+  t.after(()=>{sharedTtsBudget.acquire=original})
+  const sent:string[]=[]
+  const pilot=controlledSpeech(t,async(_,init)=>{
+    const body=JSON.parse(String(init?.body))
+    const line=body.input??body.text
+    const rate=body.model==='fish-audio/s3-pro:free'?44100:24000
+    sent.push(line)
+    return new Response(new ReadableStream({start(c){
+      c.enqueue(Buffer.alloc(rate*2*0.3,line==='Tea.'?1:2))
+      if(line==='Tea.')init?.signal?.addEventListener('abort',()=>c.error(Error('cancelled')),{once:true})
+      else c.close()
+    }}),{headers:{'content-type':'audio/pcm;rate='+rate}})
+  })
+  const a=await liveFixture(t,undefined,undefined,pilot,'a','Tea.')
+  const b=await liveFixture(t,undefined,undefined,pilot,'b','Room.')
+  for(const [callId,profile] of [['a',first],['b',second]])
+    pilot.select({callId,profile,revision:0,slot:crypto.randomUUID()})
+  const state=()=>sharedTtsBudget.state(quotaGroup(first==='X'?'https://api.x.ai':'https://openrouter.ai'))
+  a.speak('r')
+  await a.until(()=>a.audio().length===2)
+  b.speak('r')
+  await b.until(()=>state().queued===1)
+  counters.waiting++
+  assert.deepEqual(sent,['Tea.'])
+  a.stop('r')
+  await b.until(()=>b.audio().length===2)
+  b.send({type:'course.v2.played',requestId:'r',playbackId:a.audio()[0].playbackId,segment:0,playedSamples:2400})
+  await delay(60)
+  assert.equal(b.audio().length,2)
+  assert.ok(!b.events.some(e=>e.type==='course.v2.playback'))
+  b.play(0);b.play(1)
+  await b.until(()=>b.audio().length===3)
+  b.play(2)
+  await b.until(()=>b.events.some(e=>e.type==='course.v2.playback'&&e.complete))
+  assert.deepEqual(sent,['Tea.','Room.'])
+  assert.equal(a.audio().length,2)
+  assert.ok(a.audio().every(p=>Buffer.from(p.pcm,'base64').every(x=>x===1)))
+  // Fish is resampled from 44.1 kHz, so PCM bytes need not remain identical.
+  assert.ok(b.audio().every(p=>{
+    const pcm=Buffer.from(p.pcm,'base64')
+    let matching=0
+    for(let i=0;i<pcm.length;i+=2)if(pcm.readInt16LE(i)>=400&&pcm.readInt16LE(i)<=600)matching++
+    return matching>pcm.length/2*.95
+  }))
+  assert.deepEqual(state(),{running:0,queued:0})
+  const before=b.audio().length
+  b.speak('next')
+  await b.until(()=>b.audio().length>before)
+  counters.next++
+  b.stop('next')
+  await b.until(()=>state().running===0&&state().queued===0)
+  assert.deepEqual(counters,{admitted:3,denied:0,waiting:1,released:3,next:1})
+  assert.equal(waits.length,3)
+  assert.ok(waits.every(n=>Number.isFinite(n)&&n>=0))
+  t.diagnostic(JSON.stringify({...counters,waitMs:waits.map(n=>Math.round(n*100)/100)}))
+})
+
+for (const phase of ['admission', 'input', 'failed-input'] as const) {
+  test('v2 releases only its lease without ready or TTS on cancellation at ' + phase, {timeout:15000}, async t => {
+    const waiting=deferred(), resume=deferred(), closed=deferred(), inputClosed=deferred(), serverClosed=deferred()
+    const events:string[]=[], messages:string[]=[]
+    const server=courseServer({
+      origin,port:0,inputUrl:'',inputToken:'',ingress:async()=>assert.fail(),
+      liveIngress:async event=>{
+        assert.equal(event.callId,open.callId)
+        events.push(event.type)
+        if(event.type==='course.v2.closed')closed.resolve()
+        if(event.type==='course.v2.open'&&phase==='admission'){
+          waiting.resolve()
+          await resume.promise
+        }
+        return {status:'accepted',scopeRev:'r',generation:1,deliveryId:'d'}
+      },
+      connect:async()=>{
+        assert.notEqual(phase,'admission')
+        waiting.resolve()
+        if(phase==='failed-input')throw Error('no input')
+        await resume.promise
+        return {version:2,sendAudio(){assert.fail()},mute(){},close(){inputClosed.resolve()}}
+      },
+      synthesize:async()=>assert.fail()
+    })
+    server.on('connection',ws=>ws.once('close',()=>serverClosed.resolve()))
+    await once(server,'listening')
+    const address=server.address()
+    assert.ok(address&&typeof address!=='string')
+    const socket=new WebSocket('ws://127.0.0.1:'+address.port+'/course.v2',{origin})
+    t.after(()=>{resume.resolve();socket.terminate();server.close()})
+    socket.on('message',raw=>messages.push(JSON.parse(raw.toString()).type))
+    await once(socket,'open')
+    const disconnected=once(socket,'close')
+    socket.send(JSON.stringify({...open,type:'course.v2.open'}))
+    await waiting.promise
+    if(phase!=='failed-input') socket.close()
+    await disconnected
+    await serverClosed.promise
+    resume.resolve()
+    await closed.promise
+    if(phase==='input')await inputClosed.promise
+    assert.equal(events.filter(e=>e==='course.v2.closed').length,1)
+    assert.ok(!events.includes('course.v2.speak'))
+    assert.ok(!messages.includes('course.v2.ready'))
+  })
+}
+
+for (const mode of ['v1-early-error', 'v1-early-control', 'v2-early-error'] as const) {
+  test('no ready or late input after ' + mode, {timeout: 10000}, async t => {
+    const waiting=deferred(), resume=deferred(), closed=deferred(), inputClosed=deferred()
+    const events:string[]=[], messages:string[]=[]
+    const version=mode.startsWith('v2')?'v2':'v1'
+    const ingress=async(event:{type:string})=>{
+      events.push(event.type)
+      if(event.type.endsWith('.closed'))closed.resolve()
+      return {status:'accepted',scopeRev:'r',generation:1,deliveryId:'d'}
+    }
+    const server=courseServer({origin,port:0,inputUrl:'',inputToken:'',
+      ingress,liveIngress:ingress,
+      connect:async options=>{
+        waiting.resolve()
+        if(mode.endsWith('error'))options.onEvent({
+          v:1,callId:open.callId,seq:1,audioMs:0,type:'error',code:'stt',message:'fixture'
+        })
+        await resume.promise
+        return {version:2,sendAudio(){assert.fail()},mute(){assert.fail()},close(){inputClosed.resolve()}}
+      },
+      synthesize:async()=>assert.fail()
+    })
+    await once(server,'listening')
+    const address=server.address()
+    assert.ok(address&&typeof address!=='string')
+    const socket=new WebSocket('ws://127.0.0.1:'+address.port+'/course.'+version,{origin})
+    t.after(()=>{resume.resolve();socket.terminate();server.close()})
+    socket.on('message',raw=>messages.push(JSON.parse(raw.toString()).type))
+    await once(socket,'open')
+    const disconnected=once(socket,'close')
+    socket.send(JSON.stringify({...open,type:'course.'+version+'.open'}))
+    await waiting.promise
+    if(mode.endsWith('control'))socket.send(JSON.stringify({type:'course.v1.mute',muted:false}))
+    await disconnected
+    resume.resolve()
+    await inputClosed.promise
+    await closed.promise
+    assert.equal(events.filter(e=>e.endsWith('.closed')).length,1)
+    assert.ok(!events.some(e=>e.endsWith('.speak')))
+    assert.ok(!messages.some(e=>e.endsWith('.ready')))
+  })
+}
+
+test('T010 queued G/F rechecks authority after the first window and never dispatches revoked speech',async t=>{
+  const sent:string[]=[]
+  const pilot=controlledSpeech(t,async(_,init)=>{
+    const body=JSON.parse(String(init?.body))
+    sent.push(body.input??body.text)
+    return new Response(new ReadableStream({start(c){
+      c.enqueue(Buffer.alloc(14400,1))
+      init?.signal?.addEventListener('abort',()=>c.error(Error('cancelled')),{once:true})
+    }}),{headers:{'content-type':'audio/pcm;rate=24000'}})
+  })
+  const a=await liveFixture(t,undefined,undefined,pilot,'a','Tea.')
+  const b=await liveFixture(t,undefined,undefined,pilot,'b','Room.')
+  for(const [callId,profile] of [['a','G'],['b','F']])
+    pilot.select({callId,profile,revision:0,slot:crypto.randomUUID()})
+  const state=()=>sharedTtsBudget.state(quotaGroup('https://openrouter.ai'))
+  a.speak('r')
+  await a.until(()=>a.audio().length===2)
+  b.speak('r')
+  await b.until(()=>state().queued===1)
+  b.revoke()
+  a.stop('r')
+  await b.until(()=>b.messages.some(e=>e.type==='course.v2.error'||e.type==='course.v2.interrupted'))
+  await a.until(()=>state().running===0&&state().queued===0)
+  assert.deepEqual(sent,['Tea.'])
+  assert.equal(b.audio().length,0)
+  assert.ok(!b.events.some(e=>e.type==='course.v2.playback'))
+})
+
+for(const profile of ['G','F','X'] as const)
+test('T010 '+profile+' revocation after first window stops further audio',async t=>{
+  let requests=0
+  const rate=profile==='F'?44100:24000
+  const pilot=controlledSpeech(t,async(_,init)=>{
+    requests++
+    return new Response(new ReadableStream({start(c){
+      c.enqueue(Buffer.alloc(rate*2*.5,1))
+      init?.signal?.addEventListener('abort',()=>c.error(Error('cancelled')),{once:true})
+    }}),{headers:{'content-type':'audio/pcm;rate='+rate}})
+  })
+  const f=await liveFixture(t,undefined,undefined,pilot,open.callId,'A room for two.')
+  pilot.select({callId:open.callId,profile,revision:0,slot:crypto.randomUUID()})
+  f.speak('r')
+  await f.until(()=>f.audio().length===2)
+  f.revoke()
+  f.play(0)
+  await f.until(()=>f.messages.some(e=>e.type==='course.v2.error'||e.type==='course.v2.interrupted'))
+  await delay(50)
+  assert.equal(f.audio().length,2)
+  assert.equal(requests,1)
+  assert.ok(!f.messages.some(e=>e.type==='course.v2.audioEnd'))
+  assert.ok(!f.events.some(e=>e.type==='course.v2.playback'&&e.complete))
+})
+
+for(const [first,second] of [['G','G'],['G','F'],['X','X']] as const)
+test('AT06 cancel waiting '+first+'/'+second,{timeout:10000},async t=>{
+  const counts={admitted:0,denied:0,waiting:0,released:0,next:0}
+  const waits:number[]=[]
+  const original=sharedTtsBudget.acquire
+  const acquire=original.bind(sharedTtsBudget)
+  sharedTtsBudget.acquire=async request=>{
+    const now=performance.now()
+    try{
+      const lease=await acquire(request)
+      counts.admitted++;waits.push(performance.now()-now)
+      const release=lease.release
+      return {...lease,release(){counts.released++;release()}}
+    }catch(e){counts.denied++;waits.push(performance.now()-now);throw e}
+  }
+  t.after(()=>{sharedTtsBudget.acquire=original})
+  const sent:string[]=[]
+  const pilot=controlledSpeech(t,async(_,init)=>{
+    const body=JSON.parse(String(init?.body)),line=body.input??body.text
+    sent.push(line)
+    const rate=body.model==='fish-audio/s3-pro:free'?44100:24000
+    return new Response(new ReadableStream({start(c){
+      c.enqueue(Buffer.alloc(rate*2*0.3,7))
+      if(line==='Tea.')init?.signal?.addEventListener('abort',()=>c.error(Error('cancelled')),{once:true})
+      else c.close()
+    }}),{headers:{'content-type':'audio/pcm;rate='+rate}})
+  })
+  const a=await liveFixture(t,undefined,undefined,pilot,'a','Tea.')
+  const b=await liveFixture(t,undefined,undefined,pilot,'b','Room.')
+  for(const [callId,profile] of [['a',first],['b',second]])
+    pilot.select({callId,profile,revision:0,slot:crypto.randomUUID()})
+  const state=()=>sharedTtsBudget.state(quotaGroup(first==='X'?'https://api.x.ai':'https://openrouter.ai'))
+  a.speak('r');await a.until(()=>a.audio().length===2)
+  b.speak('r');await b.until(()=>state().queued===1);counts.waiting++
+  b.stop('r');await b.until(()=>state().queued===0&&counts.denied===1)
+  assert.equal(state().running,1);assert.deepEqual(sent,['Tea.']);assert.equal(b.audio().length,0)
+  a.stop('r');await a.until(()=>state().running===0)
+  b.speak('next');await b.until(()=>b.audio().length>=2);counts.next++
+  b.stop('next');await b.until(()=>state().running===0&&state().queued===0)
+  assert.deepEqual(sent,['Tea.','Room.'])
+  assert.deepEqual(counts,{admitted:2,denied:1,waiting:1,released:2,next:1})
+  assert.ok(waits.every(n=>Number.isFinite(n)&&n>=0))
+  t.diagnostic(JSON.stringify({...counts,waitMs:waits.map(n=>Math.round(n*100)/100)}))
+})
+test('AT06 independent X and G resources',{timeout:10000},async t=>{
+  const sent:string[]=[]
+  const pilot=controlledSpeech(t,async(_,init)=>{
+    const b=JSON.parse(String(init?.body)),line=b.input??b.text
+    sent.push(line)
+    return new Response(new ReadableStream({start(c){
+      c.enqueue(Buffer.alloc(14400,1))
+      init?.signal?.addEventListener('abort',()=>c.error(Error('cancelled')),{once:true})
+    }}),{headers:{'content-type':'audio/pcm;rate=24000'}})
+  })
+  const a=await liveFixture(t,undefined,undefined,pilot,'a','Tea.')
+  const b=await liveFixture(t,undefined,undefined,pilot,'b','Room.')
+  for(const [callId,profile] of [['a','G'],['b','X']])
+    pilot.select({callId,profile,revision:0,slot:crypto.randomUUID()})
+  const state=()=>['https://openrouter.ai','https://api.x.ai'].map(g=>sharedTtsBudget.state(quotaGroup(g)))
+  a.speak('r');b.speak('r')
+  await a.until(()=>a.audio().length===2&&b.audio().length===2)
+  assert.ok(state().every(s=>s.running===1&&s.queued===0))
+  assert.deepEqual([...sent].sort(),['Room.','Tea.'])
+  a.stop('r');b.stop('r')
+  await a.until(()=>state().every(s=>s.running===0&&s.queued===0))
 })

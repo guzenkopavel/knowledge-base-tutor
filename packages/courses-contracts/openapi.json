@@ -1804,6 +1804,79 @@
         }
       }
     },
+    "/enrollments/{e}/lesson/live-call-preparations": {
+      "post": {
+        "operationId": "prepareLiveCall",
+        "description": "Reserve a free course.v2 call without replacing any valid grant. Returns 409 call_busy if occupied. Never retry by opening a replacing call.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "e",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "If-Match",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\"[0-9]+\"$"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Courses error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CallTicket"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LiveCall"
+              }
+            }
+          }
+        }
+      }
+    },
     "/enrollments/{e}/lesson/feedback-deliveries": {
       "post": {
         "operationId": "feedbackDelivery",

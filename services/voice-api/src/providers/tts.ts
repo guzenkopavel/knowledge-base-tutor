@@ -11,12 +11,13 @@ import type { SpeechOptions } from './types.ts';
 import { getVoiceCapabilities,resolveDelivery,renderNativeRecipe,normalizeSpeechError,type RecipeRef,type AppliedDelivery } from '../voice-capabilities.ts';
 import { deliveryInstruction } from '../voice-delivery.ts';
 import { quotaGroup,ttsBudgetLimits } from './tts-budget.ts';
-function providerSettings(config:Config) {
+type Transport = {fetcher:typeof fetch; googleRoute?:'google-vertex/global'|'google-ai-studio'};
+function providerSettings(config:Config,transport?:Transport) {
   if(config.TTS_PROVIDER==='grok') {
     const settings = grokSpeechSettings(config);
     return { name:'Grok',configured:Boolean(config.XAI_API_KEY),instruction:undefined,key:config.XAI_API_KEY,
       model:'grok-voice-tts',voice:config.GROK_TTS_VOICE,url:'https://api.x.ai/v1/tts',cacheKey:JSON.stringify(settings),
-      openSpeech:(options:SpeechOptions)=>grokSpeech(options,settings) };
+      openSpeech:(options:SpeechOptions)=>grokSpeech(options,settings,transport?.fetcher) };
   }
   if(config.TTS_PROVIDER==='mistral') return {name:'Mistral Voxtral Realtime', configured:Boolean(config.MISTRAL_API_KEY),
     instruction:undefined, key:config.MISTRAL_API_KEY, model:mistralTtsModel, voice:config.MISTRAL_TTS_VOICE,
@@ -28,12 +29,12 @@ function providerSettings(config:Config) {
   if(config.TTS_PROVIDER==='zonos') return {name:'Zonos', configured:true, instruction:undefined, key:'', model:'ZONOS3-Mini', voice:config.ZONOS_VOICE, url:zonosOrigin+'/v2/generate', openSpeech:zonosSpeech};
   if(config.TTS_PROVIDER==='yandex')return {name:'Yandex SpeechKit',instruction:config.YANDEX_TTS_ROLE,configured:Boolean(config.YANDEX_API_KEY),key:config.YANDEX_API_KEY,model:config.YANDEX_TTS_MODEL,voice:config.YANDEX_TTS_VOICE,url:'https://tts.api.cloud.yandex.net/tts/v3/utteranceSynthesis',openSpeech:yandexSpeech};
   return config.TTS_PROVIDER==='openrouter'
-    ? {name:'OpenRouter',instruction:speechInstruction(config.OPENROUTER_TTS_MODEL, config.OPENROUTER_TTS_INSTRUCTION),configured:Boolean(config.OPENROUTER_API_KEY),key:config.OPENROUTER_API_KEY,model:config.OPENROUTER_TTS_MODEL,voice:config.OPENROUTER_TTS_VOICE,url:'https://openrouter.ai/api/v1/audio/speech',openSpeech:openrouterSpeech}
+    ? {name:'OpenRouter',instruction:speechInstruction(config.OPENROUTER_TTS_MODEL, config.OPENROUTER_TTS_INSTRUCTION),configured:Boolean(config.OPENROUTER_API_KEY),key:config.OPENROUTER_API_KEY,model:config.OPENROUTER_TTS_MODEL,voice:config.OPENROUTER_TTS_VOICE,url:'https://openrouter.ai/api/v1/audio/speech',openSpeech:(options:SpeechOptions)=>openrouterSpeech(options,transport?.fetcher,transport?.googleRoute)}
     : {name:'Alibaba',instruction:undefined,configured:Boolean(config.DASHSCOPE_API_KEY),key:config.DASHSCOPE_API_KEY,model:config.QWEN_TTS_MODEL,voice:config.QWEN_TTS_VOICE,url:config.QWEN_TTS_URL,openSpeech:alibabaSpeech};
 }
 
-export function ttsProvider(config:Config) {
-  const provider=providerSettings(config);
+export function ttsProvider(config:Config,transport?:Transport) {
+  const provider=providerSettings(config,transport);
   const budget=ttsBudgetLimits(config);
   const identity={provider:config.TTS_PROVIDER,model:provider.model,voice:provider.voice,language:config.TTS_PROVIDER==='grok'?config.GROK_TTS_LANGUAGE:'auto'};
   const capabilities=getVoiceCapabilities(identity);

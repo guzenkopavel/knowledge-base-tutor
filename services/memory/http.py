@@ -564,9 +564,13 @@ def append_event_http(session_id: ID, body: Append, request: Request,
         with request.app.state.memory_connect() as connection:
             baseline = before_event(connection, identity, session_id, payload['event'])
         with request.app.state.memory_connect() as connection:
-            receipt = append_event(connection, identity, session_id, payload, key, profile_baseline=baseline)
+            receipt, changed = append_event(connection, identity, session_id, payload, key,
+                                            profile_baseline=baseline, with_change=True)
         with request.app.state.memory_connect() as connection:
             persist_source_commit_time(connection, receipt['source']['id'], receipt['source']['rev'])
+        from services.memory.engine_wakeup import after_append
+        if changed:
+            after_append(getattr(request.app.state, 'memory_wakeup', None), receipt)
         return receipt
     except ContactNotAuthorized:
         raise _error(403, 'forbidden', 'Session or speaker is not authorized') from None
@@ -1262,12 +1266,13 @@ class CourseContext(BaseModel):
 @router.post('/sessions/{session_id}/course-context')
 def course_context_http(session_id: ID, body: CourseContext, request: Request,
                         identity=Depends(require_permission('memory.context'))):
+    from services.common.course_timing import HEADER, trace
     from services.memory.course_context import course_context
     from services.memory.events import MemoryDisabled, StaleContext
     from services.memory.profile_projection_client import ProfileUnavailable
     from services.memory.working_state import WorkingStateUnavailable
     try:
-        with request.app.state.memory_connect() as db:
+        with trace("memory", request.headers.get(HEADER)), request.app.state.memory_connect() as db:
             return course_context(db, identity, session_id, body.query, body.tokens,
                                   body.recheck.model_dump() if body.recheck else None)
     except (MemoryDisabled, ContactNotAuthorized):

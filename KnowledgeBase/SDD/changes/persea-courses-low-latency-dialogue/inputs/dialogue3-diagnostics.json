@@ -1,0 +1,335 @@
+{
+  "feature": "Persea Courses Low Latency Dialogue",
+  "scope": "T012 diagnostic only",
+  "arm": "D",
+  "valid": false,
+  "failurePhase": "dialogue",
+  "failureClass": "ValueError",
+  "exitCode": 1,
+  "steps": [
+    {
+      "memoryState": "ready",
+      "scope": "personal",
+      "semanticState": "empty",
+      "status": "completed",
+      "step": 1
+    },
+    {
+      "memoryState": "ready",
+      "scope": "personal",
+      "semanticState": "ready",
+      "status": "completed",
+      "step": 2
+    },
+    {
+      "memoryState": "ready",
+      "scope": "personal",
+      "semanticState": "ready",
+      "status": "completed",
+      "step": 3
+    },
+    {
+      "memoryState": "ready",
+      "scope": "personal",
+      "semanticState": "ready",
+      "status": "completed",
+      "step": 4
+    },
+    {
+      "memoryState": "ready",
+      "scope": "role",
+      "semanticState": "empty",
+      "status": "completed",
+      "step": 5
+    },
+    {
+      "memoryState": "ready",
+      "scope": "role",
+      "semanticState": "empty",
+      "status": "completed",
+      "step": 6
+    },
+    {
+      "errorType": "DialogueViolation",
+      "memoryState": null,
+      "scope": "mentor",
+      "status": "unproven",
+      "step": 7
+    },
+    {
+      "memoryState": null,
+      "scope": "personal",
+      "status": "not_started",
+      "step": 8
+    },
+    {
+      "memoryState": null,
+      "scope": "lesson",
+      "status": "not_started",
+      "step": 9
+    },
+    {
+      "memoryState": null,
+      "scope": "personal",
+      "status": "not_started",
+      "step": 10
+    },
+    {
+      "memoryState": null,
+      "scope": "partial",
+      "status": "not_started",
+      "step": 11
+    },
+    {
+      "memoryState": null,
+      "scope": "personal",
+      "status": "not_started",
+      "step": 12
+    },
+    {
+      "memoryState": null,
+      "scope": "personal",
+      "status": "not_started",
+      "step": 13
+    },
+    {
+      "memoryState": null,
+      "scope": "next",
+      "status": "not_started",
+      "step": 14
+    },
+    {
+      "memoryState": null,
+      "scope": "fresh",
+      "status": "not_started",
+      "step": 15
+    },
+    {
+      "memoryState": null,
+      "scope": "role",
+      "status": "not_started",
+      "step": 16
+    },
+    {
+      "memoryState": null,
+      "scope": "role",
+      "status": "not_started",
+      "step": 17
+    },
+    {
+      "memoryState": null,
+      "scope": "window",
+      "status": "not_started",
+      "step": 18,
+      "window": "correction"
+    },
+    {
+      "memoryState": null,
+      "scope": "personal",
+      "status": "not_started",
+      "step": 19
+    },
+    {
+      "memoryState": null,
+      "scope": "personal",
+      "status": "not_started",
+      "step": 20
+    },
+    {
+      "memoryState": null,
+      "scope": "fresh",
+      "status": "not_started",
+      "step": 21
+    },
+    {
+      "memoryState": null,
+      "scope": "window",
+      "status": "not_started",
+      "step": 22,
+      "window": "withdrawal"
+    },
+    {
+      "memoryState": null,
+      "scope": "fresh",
+      "status": "not_started",
+      "step": 23
+    },
+    {
+      "memoryState": null,
+      "scope": "resume",
+      "status": "not_started",
+      "step": 24
+    },
+    {
+      "memoryState": null,
+      "scope": "personal",
+      "status": "not_started",
+      "step": 25
+    }
+  ],
+  "statusCounts": {
+    "completed": 6,
+    "unproven": 1,
+    "not_started": 18
+  },
+  "snapshot": {
+    "mentorPackets": [
+      {
+        "sourceCount": 1,
+        "commitments": 0,
+        "promised": [],
+        "evidenceCount": 0,
+        "verifiedReferences": 1,
+        "foreignMarker": false,
+        "profileVersionPresent": true
+      },
+      {
+        "sourceCount": 3,
+        "commitments": 1,
+        "promised": [
+          1
+        ],
+        "evidenceCount": 0,
+        "verifiedReferences": 3,
+        "foreignMarker": false,
+        "profileVersionPresent": true
+      }
+    ],
+    "eventScopes": [
+      {
+        "persona": "mentor",
+        "scope": "personal",
+        "role": "agent",
+        "kind": "delivery",
+        "count": 1,
+        "foreignMarker": false
+      },
+      {
+        "persona": "mentor",
+        "scope": "personal",
+        "role": "agent",
+        "kind": "message",
+        "count": 1,
+        "foreignMarker": false
+      },
+      {
+        "persona": "mentor",
+        "scope": "personal",
+        "role": "agent",
+        "kind": "turn_end",
+        "count": 1,
+        "foreignMarker": false
+      },
+      {
+        "persona": "mentor",
+        "scope": "personal",
+        "role": "user",
+        "kind": "message",
+        "count": 1,
+        "foreignMarker": false
+      },
+      {
+        "persona": "tutor",
+        "scope": "role",
+        "role": "agent",
+        "kind": "delivery",
+        "count": 2,
+        "foreignMarker": false
+      },
+      {
+        "persona": "tutor",
+        "scope": "role",
+        "role": "agent",
+        "kind": "message",
+        "count": 2,
+        "foreignMarker": true
+      },
+      {
+        "persona": "tutor",
+        "scope": "role",
+        "role": "agent",
+        "kind": "turn_end",
+        "count": 2,
+        "foreignMarker": false
+      },
+      {
+        "persona": "tutor",
+        "scope": "role",
+        "role": "user",
+        "kind": "message",
+        "count": 2,
+        "foreignMarker": true
+      },
+      {
+        "persona": "tutor",
+        "scope": "personal",
+        "role": "agent",
+        "kind": "delivery",
+        "count": 4,
+        "foreignMarker": false
+      },
+      {
+        "persona": "tutor",
+        "scope": "personal",
+        "role": "agent",
+        "kind": "message",
+        "count": 4,
+        "foreignMarker": false
+      },
+      {
+        "persona": "tutor",
+        "scope": "personal",
+        "role": "agent",
+        "kind": "turn_end",
+        "count": 4,
+        "foreignMarker": false
+      },
+      {
+        "persona": "tutor",
+        "scope": "personal",
+        "role": "user",
+        "kind": "message",
+        "count": 4,
+        "foreignMarker": false
+      }
+    ],
+    "memoryJobs": {
+      "polling": 1,
+      "published": 6,
+      "skipped": 21
+    },
+    "windows": {
+      "consolidation_polling": 1
+    },
+    "profileExtraction": {},
+    "embeddings": {},
+    "coursesDispatch": {
+      "committed": 14
+    },
+    "messages": 7,
+    "shown": 7,
+    "packetsPresent": 7
+  },
+  "billing": {
+    "openingMicroUsd": 2330584,
+    "closingReconciledMicroUsd": 2331116,
+    "deltaMicroUsd": 532,
+    "dispatches": {
+      "F": 0,
+      "G": 0,
+      "X": 0,
+      "grader": 0,
+      "memory": 25,
+      "tutor": 7
+    },
+    "openingThrough": 7688,
+    "closingThrough": 7720
+  },
+  "limitations": [
+    "No acceptance claim. D stopped at the mentor checkpoint.",
+    "Mentor packets are reconstructed from their stored source manifests without profile values.",
+    "A fresh own-persona promise is not evidence of cross-persona leakage.",
+    "Post-run database states do not establish availability at response time.",
+    "Later steps and correction windows were not executed."
+  ]
+}

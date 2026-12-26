@@ -1,0 +1,7001 @@
+{
+  "acoustic": {
+    "unknown": 7,
+    "verified": 5
+  },
+  "billing": {
+    "closingUpperMicroUsd": 2327466,
+    "openingUpperMicroUsd": 2312984,
+    "routerMicroUsd": 607206,
+    "slotWindows": "dispatch counts and reserves, not final per-slot charges",
+    "windowDifferenceMicroUsd": 14482,
+    "xaiBoundMicroUsd": 1720260
+  },
+  "configuration": {
+    "arms": {
+      "A": {
+        "COURSES_ASSESSMENT_EARLY_DISPATCH": "0",
+        "MEMORY_COURSE_COLD_BANK_WAIT": "0",
+        "MEMORY_ENGINE_WAKEUP": "0"
+      },
+      "D": {
+        "COURSES_ASSESSMENT_EARLY_DISPATCH": "1",
+        "MEMORY_COURSE_COLD_BANK_WAIT": "1",
+        "MEMORY_ENGINE_WAKEUP": "1"
+      }
+    },
+    "asr": "mlx-whisper-large-v3-turbo",
+    "asrRevision": "a4aaeec0636e6fef84abdcbe3544cb2bf7e9f6fb",
+    "assessmentEarlyDispatch": "not_directly_measured",
+    "comparisonScope": "configuration_bundle",
+    "singleFlagAttribution": false
+  },
+  "denominators": {
+    "c4Eligible": 3,
+    "passed": 3,
+    "registered": 12,
+    "started": 12,
+    "usefulWordVerified": 5,
+    "voiceDispatched": 12
+  },
+  "experiment": "Persea Courses diagnostic configuration bundle",
+  "groups": {
+    "personal/F/A": {
+      "c4WordMs": {
+        "n": 1,
+        "p50": 5256.7,
+        "p95": 5256.7
+      },
+      "firstSoundMs": {
+        "n": 1,
+        "p50": 5246.7,
+        "p95": 5246.7
+      },
+      "n": 1,
+      "passed": 1,
+      "replyToSpeakMs": {
+        "n": 1,
+        "p50": 604.4,
+        "p95": 604.4
+      },
+      "usefulWordMs": {
+        "n": 1,
+        "p50": 5256.7,
+        "p95": 5256.7
+      }
+    },
+    "personal/F/D": {
+      "c4WordMs": {
+        "n": 1,
+        "p50": 7549.4,
+        "p95": 7549.4
+      },
+      "firstSoundMs": {
+        "n": 1,
+        "p50": 7549.4,
+        "p95": 7549.4
+      },
+      "n": 1,
+      "passed": 1,
+      "replyToSpeakMs": {
+        "n": 1,
+        "p50": 578.0,
+        "p95": 578.0
+      },
+      "usefulWordMs": {
+        "n": 1,
+        "p50": 7549.4,
+        "p95": 7549.4
+      }
+    },
+    "personal/G/A": {
+      "c4WordMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "firstSoundMs": {
+        "n": 1,
+        "p50": 7169.9,
+        "p95": 7169.9
+      },
+      "n": 1,
+      "passed": 0,
+      "replyToSpeakMs": {
+        "n": 1,
+        "p50": 1953.8,
+        "p95": 1953.8
+      },
+      "usefulWordMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      }
+    },
+    "personal/G/D": {
+      "c4WordMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "firstSoundMs": {
+        "n": 1,
+        "p50": 3796.1,
+        "p95": 3796.1
+      },
+      "n": 1,
+      "passed": 0,
+      "replyToSpeakMs": {
+        "n": 1,
+        "p50": 97.3,
+        "p95": 97.3
+      },
+      "usefulWordMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      }
+    },
+    "personal/X/A": {
+      "c4WordMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "firstSoundMs": {
+        "n": 1,
+        "p50": 4937.1,
+        "p95": 4937.1
+      },
+      "n": 1,
+      "passed": 0,
+      "replyToSpeakMs": {
+        "n": 1,
+        "p50": 518.6,
+        "p95": 518.6
+      },
+      "usefulWordMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      }
+    },
+    "personal/X/D": {
+      "c4WordMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "firstSoundMs": {
+        "n": 1,
+        "p50": 3080.8,
+        "p95": 3080.8
+      },
+      "n": 1,
+      "passed": 0,
+      "replyToSpeakMs": {
+        "n": 1,
+        "p50": 79.7,
+        "p95": 79.7
+      },
+      "usefulWordMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      }
+    },
+    "role/F/A": {
+      "c4WordMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "firstSoundMs": {
+        "n": 1,
+        "p50": 3203.5,
+        "p95": 3203.5
+      },
+      "n": 1,
+      "passed": 0,
+      "replyToSpeakMs": {
+        "n": 1,
+        "p50": 395.1,
+        "p95": 395.1
+      },
+      "usefulWordMs": {
+        "n": 1,
+        "p50": 3208.8,
+        "p95": 3208.8
+      }
+    },
+    "role/F/D": {
+      "c4WordMs": {
+        "n": 1,
+        "p50": 3254.0,
+        "p95": 3254.0
+      },
+      "firstSoundMs": {
+        "n": 1,
+        "p50": 3254.0,
+        "p95": 3254.0
+      },
+      "n": 1,
+      "passed": 1,
+      "replyToSpeakMs": {
+        "n": 1,
+        "p50": 59.3,
+        "p95": 59.3
+      },
+      "usefulWordMs": {
+        "n": 1,
+        "p50": 3254.0,
+        "p95": 3254.0
+      }
+    },
+    "role/G/A": {
+      "c4WordMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "firstSoundMs": {
+        "n": 1,
+        "p50": 4259.4,
+        "p95": 4259.4
+      },
+      "n": 1,
+      "passed": 0,
+      "replyToSpeakMs": {
+        "n": 1,
+        "p50": 948.9,
+        "p95": 948.9
+      },
+      "usefulWordMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      }
+    },
+    "role/G/D": {
+      "c4WordMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "firstSoundMs": {
+        "n": 1,
+        "p50": 5637.4,
+        "p95": 5637.4
+      },
+      "n": 1,
+      "passed": 0,
+      "replyToSpeakMs": {
+        "n": 1,
+        "p50": 129.5,
+        "p95": 129.5
+      },
+      "usefulWordMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      }
+    },
+    "role/X/A": {
+      "c4WordMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "firstSoundMs": {
+        "n": 1,
+        "p50": 3524.2,
+        "p95": 3524.2
+      },
+      "n": 1,
+      "passed": 0,
+      "replyToSpeakMs": {
+        "n": 1,
+        "p50": 432.5,
+        "p95": 432.5
+      },
+      "usefulWordMs": {
+        "n": 1,
+        "p50": 3564.2,
+        "p95": 3564.2
+      }
+    },
+    "role/X/D": {
+      "c4WordMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "firstSoundMs": {
+        "n": 1,
+        "p50": 3757.5,
+        "p95": 3757.5
+      },
+      "n": 1,
+      "passed": 0,
+      "replyToSpeakMs": {
+        "n": 1,
+        "p50": 96.2,
+        "p95": 96.2
+      },
+      "usefulWordMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      }
+    }
+  },
+  "limitations": [
+    "Descriptive only. Flags change together; individual effects cannot be isolated.",
+    "Turbo ASR measures synthetic useful-word evidence. It does not prove semantic correctness.",
+    "Early assessment dispatch was configured; execution was not directly measured.",
+    "Hindsight counters are time windows and may include background activity.",
+    "No human listening or acceptance claim."
+  ],
+  "outcomes": {
+    "lost": 7,
+    "ok": 5
+  },
+  "scope": "12 registered cold slots; one observation per scope/provider/arm",
+  "semantic": {
+    "empty": 3,
+    "ready": 6,
+    "unavailable": 3
+  },
+  "slots": [
+    {
+      "acoustic": "unknown",
+      "arm": "A",
+      "bindingVerified": true,
+      "c4Eligible": false,
+      "c4WordMs": null,
+      "dispatchViolation": false,
+      "dispatchWindow": {
+        "G": {
+          "requests": 1,
+          "reservedMicroUsd": 120000
+        },
+        "memory": {
+          "requests": 7,
+          "reservedMicroUsd": 154000
+        },
+        "tutor": {
+          "requests": 3,
+          "reservedMicroUsd": 66000
+        }
+      },
+      "embeddingMainMs": [
+        567
+      ],
+      "embeddingSetupMs": [
+        647,
+        1074,
+        444
+      ],
+      "fullCursor": true,
+      "gapsMs": [
+        6.6666666666663765,
+        156.00000000000014,
+        50.666666666666416,
+        13.333333333333197,
+        86.66666666666778,
+        18.666666666667275,
+        6.666666666666821,
+        28.00000000000047,
+        28.00000000000047,
+        22.666666666666835
+      ],
+      "hindsightMain": {
+        "200": 1
+      },
+      "hindsightSetup": {
+        "200": 1,
+        "404": 1
+      },
+      "kind": "personal",
+      "marksRelativeToSubmitMs": {
+        "browserPCM": 7118.1,
+        "channelReady": 5138.3,
+        "end": 8936.6,
+        "firstPCM": 7120.7,
+        "firstScheduled": 7120.4,
+        "inputReady": -208.0,
+        "openChat": -230.3,
+        "reply": 3184.9,
+        "screen": 3190.2,
+        "socketOpen": 3949.4,
+        "socketStart": 3772.2,
+        "sound": 7169.9,
+        "speak": 5138.7,
+        "submit": 0.0,
+        "ticket": 3768.0
+      },
+      "memory": "ready",
+      "outcome": "lost",
+      "passed": false,
+      "profile": "G",
+      "reason": "unproven",
+      "replyToSpeakMs": 1953.8,
+      "semantic": "ready",
+      "semanticMatch": true,
+      "sessionMs": {
+        "initMs": 8077.9,
+        "setupMs": 8067.8
+      },
+      "spans": [
+        {
+          "duration_us": 2272,
+          "offset_us": 13,
+          "ok": true,
+          "service": "courses",
+          "stage": "authorize"
+        },
+        {
+          "duration_us": 5460,
+          "offset_us": 7705,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 88933,
+          "offset_us": 13431,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_agent"
+        },
+        {
+          "duration_us": 338057,
+          "offset_us": 7140,
+          "ok": true,
+          "service": "courses",
+          "stage": "previous_receipts"
+        },
+        {
+          "duration_us": 1756,
+          "offset_us": 354972,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 42742,
+          "offset_us": 356831,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 128634,
+          "offset_us": 399904,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 191390,
+          "offset_us": 345244,
+          "ok": true,
+          "service": "courses",
+          "stage": "journal"
+        },
+        {
+          "duration_us": 3583,
+          "offset_us": 543007,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 41584,
+          "offset_us": 546791,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 4382,
+          "offset_us": 29173,
+          "ok": true,
+          "service": "memory",
+          "stage": "authorize"
+        },
+        {
+          "duration_us": 90219,
+          "offset_us": 33620,
+          "ok": true,
+          "service": "memory",
+          "stage": "capture"
+        },
+        {
+          "duration_us": 1092563,
+          "offset_us": 124144,
+          "ok": true,
+          "service": "memory",
+          "stage": "recall"
+        },
+        {
+          "duration_us": 1092612,
+          "offset_us": 124138,
+          "ok": true,
+          "service": "memory",
+          "stage": "serial_search"
+        },
+        {
+          "duration_us": 22737,
+          "offset_us": 1225219,
+          "ok": true,
+          "service": "memory",
+          "stage": "history"
+        },
+        {
+          "duration_us": 3325,
+          "offset_us": 1248008,
+          "ok": true,
+          "service": "memory",
+          "stage": "facts_and_commitments"
+        },
+        {
+          "duration_us": 36991,
+          "offset_us": 1216765,
+          "ok": true,
+          "service": "memory",
+          "stage": "assemble"
+        },
+        {
+          "duration_us": 1259485,
+          "offset_us": 588683,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 1305406,
+          "offset_us": 542828,
+          "ok": true,
+          "service": "courses",
+          "stage": "context"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 1848246,
+          "ok": true,
+          "service": "courses",
+          "stage": "semantic_ready"
+        },
+        {
+          "duration_us": 152289,
+          "offset_us": 1848379,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 152477,
+          "offset_us": 1848255,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_before"
+        },
+        {
+          "duration_us": 10,
+          "offset_us": 2000771,
+          "ok": true,
+          "service": "courses",
+          "stage": "style_wait"
+        },
+        {
+          "duration_us": 3749,
+          "offset_us": 2000809,
+          "ok": true,
+          "service": "courses",
+          "stage": "prompt"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 2004601,
+          "ok": true,
+          "service": "courses",
+          "size": 1069,
+          "stage": "policy_bytes"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 2004615,
+          "ok": true,
+          "service": "courses",
+          "size": 37,
+          "stage": "bytes_style"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 2004623,
+          "ok": true,
+          "service": "courses",
+          "size": 4,
+          "stage": "bytes_activeExercise"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 2004632,
+          "ok": true,
+          "service": "courses",
+          "size": 53,
+          "stage": "bytes_facts"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 2004647,
+          "ok": true,
+          "service": "courses",
+          "size": 411,
+          "stage": "bytes_history"
+        },
+        {
+          "duration_us": 945664,
+          "offset_us": 2004653,
+          "ok": true,
+          "service": "courses",
+          "size": 868,
+          "stage": "completion_http"
+        },
+        {
+          "duration_us": 71,
+          "offset_us": 2950357,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_completion"
+        },
+        {
+          "duration_us": 949630,
+          "offset_us": 2000808,
+          "ok": true,
+          "service": "courses",
+          "stage": "model"
+        },
+        {
+          "duration_us": 174914,
+          "offset_us": 2950588,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 175090,
+          "offset_us": 2950466,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_after"
+        },
+        {
+          "duration_us": 2293,
+          "offset_us": 3129611,
+          "ok": true,
+          "service": "courses",
+          "stage": "save"
+        },
+        {
+          "duration": 251.04733399999895,
+          "offset": 0.0006659999999101274,
+          "stage": "admission"
+        },
+        {
+          "duration": 851.2087080000019,
+          "offset": 263.1906249999993,
+          "stage": "connectPipecat"
+        },
+        {
+          "duration": 669.101999999999,
+          "offset": 0.8051669999986188,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0033750000002328306,
+          "offset": 676.4652079999978,
+          "stage": "slot"
+        },
+        {
+          "duration": 107.30266599999959,
+          "offset": 679.4349169999987,
+          "stage": "permission"
+        },
+        {
+          "duration": 107.67483300000094,
+          "offset": 679.3371669999979,
+          "stage": "dispatch_permission"
+        },
+        {
+          "duration": 0,
+          "offset": 788.0772079999988,
+          "stage": "dispatch"
+        },
+        {
+          "duration": 263.7312920000004,
+          "offset": 1179.5349579999965,
+          "stage": "permission"
+        },
+        {
+          "duration": 1113.838749999999,
+          "offset": 788.0733749999999,
+          "stage": "headers"
+        },
+        {
+          "duration": 0,
+          "offset": 1903.8849579999987,
+          "stage": "provider_pcm"
+        },
+        {
+          "duration": 0.034415999998600455,
+          "offset": 1904.168916999999,
+          "samples": 589,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.0075000000033469405,
+          "offset": 1904.3997919999965,
+          "samples": 684,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.0009580000005371403,
+          "offset": 1904.4839999999967,
+          "samples": 647,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.002541999998356914,
+          "offset": 1904.5703749999993,
+          "samples": 682,
+          "stage": "normalize"
+        },
+        {
+          "duration": 64.54733399999895,
+          "offset": 1904.857082999999,
+          "stage": "permission"
+        },
+        {
+          "duration": 0,
+          "offset": 1969.6562079999967,
+          "samples": 2400,
+          "stage": "first_send"
+        },
+        {
+          "duration": 0.002833999998983927,
+          "offset": 1970.5930829999998,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 107.15687499999694,
+          "offset": 1970.6498329999995,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.007458000000042375,
+          "offset": 2078.0891669999983,
+          "samples": 1942,
+          "stage": "normalize"
+        },
+        {
+          "duration": 200.90512500000114,
+          "offset": 2136.403707999998,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0020409999997355044,
+          "offset": 2337.618166999997,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 96.57891599999857,
+          "offset": 2337.6515419999996,
+          "stage": "permission"
+        },
+        {
+          "duration": 101.21491699999751,
+          "offset": 2485.861499999999,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.003958000001148321,
+          "offset": 2587.4095419999976,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 80.4116670000003,
+          "offset": 2587.5113329999986,
+          "stage": "permission"
+        },
+        {
+          "duration": 66.85120800000004,
+          "offset": 2733.7838749999974,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.003749999999854481,
+          "offset": 2800.9007919999967,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 119.70812499999738,
+          "offset": 2859.5292919999993,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.00166700000045239,
+          "offset": 2979.4533749999973,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 97.02858299999934,
+          "offset": 2979.4916669999984,
+          "stage": "permission"
+        },
+        {
+          "duration": 72.39020800000071,
+          "offset": 3133.563791999997,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.001874999998108251,
+          "offset": 3206.1302499999983,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 47.8393329999999,
+          "offset": 3265.0009169999976,
+          "stage": "permission"
+        },
+        {
+          "duration": 83.61879200000112,
+          "offset": 3358.1169999999984,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.002082999999402091,
+          "offset": 3441.852666999999,
+          "samples": 3520,
+          "stage": "normalize"
+        },
+        {
+          "duration": 70.57858300000225,
+          "offset": 3496.235999999997,
+          "stage": "permission"
+        },
+        {
+          "duration": 75.0101250000007,
+          "offset": 3615.787207999998,
+          "stage": "permission"
+        },
+        {
+          "duration": 3690.596749999997,
+          "offset": 0.31629199999952107,
+          "stage": "audio_end"
+        }
+      ],
+      "timingOrdered": false,
+      "usefulWordMs": null,
+      "usefulWordVerified": false
+    },
+    {
+      "acoustic": "unknown",
+      "arm": "D",
+      "bindingVerified": true,
+      "c4Eligible": false,
+      "c4WordMs": null,
+      "dispatchViolation": false,
+      "dispatchWindow": {
+        "G": {
+          "requests": 1,
+          "reservedMicroUsd": 120000
+        },
+        "memory": {
+          "requests": 8,
+          "reservedMicroUsd": 176000
+        },
+        "tutor": {
+          "requests": 3,
+          "reservedMicroUsd": 66000
+        }
+      },
+      "embeddingMainMs": [
+        572
+      ],
+      "embeddingSetupMs": [
+        643,
+        493,
+        619,
+        625
+      ],
+      "fullCursor": true,
+      "gapsMs": [
+        17.3333333333332,
+        6.666666666666821,
+        6.6666666666663765,
+        1.3333333333331865,
+        22.666666666666835,
+        5.3333333333354105,
+        28.00000000000047,
+        6.666666666666821,
+        44.00000000000048
+      ],
+      "hindsightMain": {
+        "200": 1
+      },
+      "hindsightSetup": {
+        "200": 2
+      },
+      "kind": "personal",
+      "marksRelativeToSubmitMs": {
+        "browserPCM": 3744.8,
+        "channelReady": 832.4,
+        "end": 5204.6,
+        "firstPCM": 3745.8,
+        "firstScheduled": 3745.8,
+        "inputReady": -86.3,
+        "openChat": -102.0,
+        "reply": 2099.5,
+        "screen": 2101.1,
+        "socketOpen": 286.2,
+        "socketStart": 229.0,
+        "sound": 3796.1,
+        "speak": 2196.8,
+        "submit": 0.0,
+        "ticket": 13.9
+      },
+      "memory": "ready",
+      "outcome": "lost",
+      "passed": false,
+      "profile": "G",
+      "reason": "unproven",
+      "replyToSpeakMs": 97.3,
+      "semantic": "ready",
+      "semanticMatch": true,
+      "sessionMs": {
+        "initMs": 10148.3,
+        "setupMs": 10962.4
+      },
+      "spans": [
+        {
+          "duration_us": 5143,
+          "offset_us": 426,
+          "ok": true,
+          "service": "courses",
+          "stage": "authorize"
+        },
+        {
+          "duration_us": 660,
+          "offset_us": 7874,
+          "ok": true,
+          "service": "courses",
+          "stage": "previous_receipts"
+        },
+        {
+          "duration_us": 1666,
+          "offset_us": 8023,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 1357,
+          "offset_us": 18338,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 19619,
+          "offset_us": 9799,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_agent"
+        },
+        {
+          "duration_us": 16282,
+          "offset_us": 19849,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 71364,
+          "offset_us": 36279,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 104813,
+          "offset_us": 8565,
+          "ok": true,
+          "service": "courses",
+          "stage": "journal"
+        },
+        {
+          "duration_us": 1854,
+          "offset_us": 114480,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 15115,
+          "offset_us": 116766,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 11348,
+          "offset_us": 7990,
+          "ok": true,
+          "service": "memory",
+          "stage": "authorize"
+        },
+        {
+          "duration_us": 1766,
+          "offset_us": 19433,
+          "ok": true,
+          "service": "memory",
+          "stage": "cold_bank_wait"
+        },
+        {
+          "duration_us": 149726,
+          "offset_us": 21350,
+          "ok": true,
+          "service": "memory",
+          "stage": "capture"
+        },
+        {
+          "duration": 149.76616600000125,
+          "offset": 0.00204200000007404,
+          "stage": "admission"
+        },
+        {
+          "duration": 359.7067919999972,
+          "offset": 156.0413750000007,
+          "stage": "connectPipecat"
+        },
+        {
+          "duration_us": 669491,
+          "offset_us": 21509,
+          "ok": true,
+          "service": "memory",
+          "stage": "recall"
+        },
+        {
+          "duration_us": 521111,
+          "offset_us": 171127,
+          "ok": true,
+          "service": "memory",
+          "stage": "join_search"
+        },
+        {
+          "duration_us": 24108,
+          "offset_us": 695559,
+          "ok": true,
+          "service": "memory",
+          "stage": "history"
+        },
+        {
+          "duration_us": 1749,
+          "offset_us": 719704,
+          "ok": true,
+          "service": "memory",
+          "stage": "facts_and_commitments"
+        },
+        {
+          "duration_us": 42629,
+          "offset_us": 692497,
+          "ok": true,
+          "service": "memory",
+          "stage": "assemble"
+        },
+        {
+          "duration_us": 738772,
+          "offset_us": 132052,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 756573,
+          "offset_us": 114301,
+          "ok": true,
+          "service": "courses",
+          "stage": "context"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 870884,
+          "ok": true,
+          "service": "courses",
+          "stage": "semantic_ready"
+        },
+        {
+          "duration_us": 85931,
+          "offset_us": 870994,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 86078,
+          "offset_us": 870891,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_before"
+        },
+        {
+          "duration_us": 5,
+          "offset_us": 956979,
+          "ok": true,
+          "service": "courses",
+          "stage": "style_wait"
+        },
+        {
+          "duration_us": 1265,
+          "offset_us": 957020,
+          "ok": true,
+          "service": "courses",
+          "stage": "prompt"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 958305,
+          "ok": true,
+          "service": "courses",
+          "size": 1069,
+          "stage": "policy_bytes"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 958314,
+          "ok": true,
+          "service": "courses",
+          "size": 37,
+          "stage": "bytes_style"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 958319,
+          "ok": true,
+          "service": "courses",
+          "size": 4,
+          "stage": "bytes_activeExercise"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 958326,
+          "ok": true,
+          "service": "courses",
+          "size": 53,
+          "stage": "bytes_facts"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 958334,
+          "ok": true,
+          "service": "courses",
+          "size": 476,
+          "stage": "bytes_history"
+        },
+        {
+          "duration_us": 363400,
+          "offset_us": 958692,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 368223,
+          "offset_us": 958341,
+          "ok": true,
+          "service": "courses",
+          "stage": "authorize_generation"
+        },
+        {
+          "duration_us": 710902,
+          "offset_us": 1326597,
+          "ok": true,
+          "service": "courses",
+          "size": 868,
+          "stage": "completion_http"
+        },
+        {
+          "duration_us": 105,
+          "offset_us": 2037536,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_completion"
+        },
+        {
+          "duration_us": 49398,
+          "offset_us": 2038095,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 49775,
+          "offset_us": 2037793,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_after"
+        },
+        {
+          "duration_us": 2018,
+          "offset_us": 2087600,
+          "ok": true,
+          "service": "courses",
+          "stage": "save"
+        },
+        {
+          "duration": 367.27300000000105,
+          "offset": 0.7865830000009737,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.004417000000103144,
+          "offset": 372.14208300000246,
+          "stage": "slot"
+        },
+        {
+          "duration": 46.11570899999788,
+          "offset": 373.8669160000027,
+          "stage": "permission"
+        },
+        {
+          "duration": 46.30658300000141,
+          "offset": 373.7622080000001,
+          "stage": "dispatch_permission"
+        },
+        {
+          "duration": 0,
+          "offset": 420.83229100000244,
+          "stage": "dispatch"
+        },
+        {
+          "duration": 35.69412499999817,
+          "offset": 870.9668330000022,
+          "stage": "permission"
+        },
+        {
+          "duration": 1019.5915420000019,
+          "offset": 420.8297910000001,
+          "stage": "headers"
+        },
+        {
+          "duration": 0,
+          "offset": 1443.0040829999998,
+          "stage": "provider_pcm"
+        },
+        {
+          "duration": 0.0819999999985157,
+          "offset": 1443.403916000003,
+          "samples": 588,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.011290999998891493,
+          "offset": 1443.7952500000029,
+          "samples": 685,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.004415999999764608,
+          "offset": 1444.0915000000023,
+          "samples": 684,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.0014170000031299423,
+          "offset": 1444.284291,
+          "samples": 685,
+          "stage": "normalize"
+        },
+        {
+          "duration": 44.35437499999898,
+          "offset": 1407.5211660000023,
+          "stage": "permission"
+        },
+        {
+          "duration": 78.55995800000164,
+          "offset": 1451.9445830000004,
+          "stage": "permission"
+        },
+        {
+          "duration": 0,
+          "offset": 1530.701250000002,
+          "samples": 2400,
+          "stage": "first_send"
+        },
+        {
+          "duration": 0.0030000000006111804,
+          "offset": 1531.3032080000012,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 127.81341699999757,
+          "offset": 1531.3407910000024,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0025830000013229437,
+          "offset": 1659.3867080000018,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 61.3302079999994,
+          "offset": 1704.9452500000007,
+          "stage": "permission"
+        },
+        {
+          "duration": 48.02300000000105,
+          "offset": 1826.4846660000003,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.002457999999023741,
+          "offset": 1874.7354580000028,
+          "samples": 3566,
+          "stage": "normalize"
+        },
+        {
+          "duration": 49.649459000000206,
+          "offset": 1925.4901659999996,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0040829999998095445,
+          "offset": 1975.5563330000004,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 73.70175000000017,
+          "offset": 2027.0219160000015,
+          "stage": "permission"
+        },
+        {
+          "duration": 64.41037499999948,
+          "offset": 2127.859166000002,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0021249999990686774,
+          "offset": 2192.5239580000016,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 40.421417000001384,
+          "offset": 2249.5774579999998,
+          "stage": "permission"
+        },
+        {
+          "duration": 50.06600000000253,
+          "offset": 2349.9636659999996,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0016250000007858034,
+          "offset": 2400.1817499999997,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 53.89862500000163,
+          "offset": 2450.1871250000004,
+          "stage": "permission"
+        },
+        {
+          "duration": 78.65674999999828,
+          "offset": 2553.949416000003,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0020830000030400697,
+          "offset": 2632.7350829999996,
+          "samples": 4032,
+          "stage": "normalize"
+        },
+        {
+          "duration": 86.45433400000184,
+          "offset": 2653.6294159999998,
+          "stage": "permission"
+        },
+        {
+          "duration": 0,
+          "offset": 2741.6933750000026,
+          "stage": "release"
+        },
+        {
+          "duration": 76.41104199999972,
+          "offset": 2807.220083,
+          "stage": "permission"
+        },
+        {
+          "duration": 2883.9635420000013,
+          "offset": 0.20508300000074087,
+          "stage": "audio_end"
+        }
+      ],
+      "timingOrdered": false,
+      "usefulWordMs": null,
+      "usefulWordVerified": false
+    },
+    {
+      "acoustic": "verified",
+      "arm": "D",
+      "bindingVerified": true,
+      "c4Eligible": true,
+      "c4WordMs": 7549.4,
+      "dispatchViolation": false,
+      "dispatchWindow": {
+        "F": {
+          "requests": 1,
+          "reservedMicroUsd": 0
+        },
+        "memory": {
+          "requests": 9,
+          "reservedMicroUsd": 198000
+        },
+        "tutor": {
+          "requests": 3,
+          "reservedMicroUsd": 66000
+        }
+      },
+      "embeddingMainMs": [
+        497,
+        621
+      ],
+      "embeddingSetupMs": [
+        689,
+        635,
+        475,
+        519
+      ],
+      "fullCursor": true,
+      "gapsMs": [
+        620.0000000000001,
+        252.00000000000068,
+        177.33333333333334,
+        76.00000000000051,
+        166.66666666666785,
+        38.66666666666596,
+        38.66666666666774,
+        124.00000000000055,
+        54.666666666665975
+      ],
+      "hindsightMain": {
+        "200": 1
+      },
+      "hindsightSetup": {
+        "200": 2
+      },
+      "kind": "personal",
+      "marksRelativeToSubmitMs": {
+        "browserPCM": 7506.7,
+        "channelReady": 1676.3,
+        "content": 7549.4,
+        "end": 10026.0,
+        "firstPCM": 7511.3,
+        "firstScheduled": 7510.9,
+        "inputReady": -238.4,
+        "openChat": -290.0,
+        "reply": 3351.7,
+        "screen": 3354.0,
+        "socketOpen": 431.2,
+        "socketStart": 398.5,
+        "sound": 7549.4,
+        "speak": 3929.7,
+        "submit": 0.0,
+        "ticket": 58.3
+      },
+      "memory": "ready",
+      "outcome": "ok",
+      "passed": true,
+      "profile": "F",
+      "reason": "complete",
+      "replyToSpeakMs": 578.0,
+      "semantic": "ready",
+      "semanticMatch": true,
+      "sessionMs": {
+        "initMs": 8116.4,
+        "setupMs": 8326.8
+      },
+      "spans": [
+        {
+          "duration_us": 21781,
+          "offset_us": 768,
+          "ok": true,
+          "service": "courses",
+          "stage": "authorize"
+        },
+        {
+          "duration_us": 2423,
+          "offset_us": 32505,
+          "ok": true,
+          "service": "courses",
+          "stage": "previous_receipts"
+        },
+        {
+          "duration_us": 5044,
+          "offset_us": 32777,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 2660,
+          "offset_us": 56205,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 30754,
+          "offset_us": 59381,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 305186,
+          "offset_us": 90377,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 378136,
+          "offset_us": 34970,
+          "ok": true,
+          "service": "courses",
+          "stage": "journal"
+        },
+        {
+          "duration_us": 7333,
+          "offset_us": 415293,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 95004,
+          "offset_us": 422755,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 6569,
+          "offset_us": 22836,
+          "ok": true,
+          "service": "memory",
+          "stage": "authorize"
+        },
+        {
+          "duration_us": 4968,
+          "offset_us": 29542,
+          "ok": true,
+          "service": "memory",
+          "stage": "cold_bank_wait"
+        },
+        {
+          "duration_us": 537804,
+          "offset_us": 38022,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_agent"
+        },
+        {
+          "duration_us": 107622,
+          "offset_us": 35128,
+          "ok": true,
+          "service": "memory",
+          "stage": "capture"
+        },
+        {
+          "duration": 265.62687500000175,
+          "offset": 0.0003329999999550637,
+          "stage": "admission"
+        },
+        {
+          "duration_us": 969964,
+          "offset_us": 37638,
+          "ok": true,
+          "service": "memory",
+          "stage": "recall"
+        },
+        {
+          "duration_us": 865460,
+          "offset_us": 142788,
+          "ok": true,
+          "service": "memory",
+          "stage": "join_search"
+        },
+        {
+          "duration_us": 22368,
+          "offset_us": 1011883,
+          "ok": true,
+          "service": "memory",
+          "stage": "history"
+        },
+        {
+          "duration_us": 2712,
+          "offset_us": 1034298,
+          "ok": true,
+          "service": "memory",
+          "stage": "facts_and_commitments"
+        },
+        {
+          "duration_us": 32475,
+          "offset_us": 1008304,
+          "ok": true,
+          "service": "memory",
+          "stage": "assemble"
+        },
+        {
+          "duration_us": 1048179,
+          "offset_us": 518060,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 1151173,
+          "offset_us": 415124,
+          "ok": true,
+          "service": "courses",
+          "stage": "context"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 1566310,
+          "ok": true,
+          "service": "courses",
+          "stage": "semantic_ready"
+        },
+        {
+          "duration": 899.5984580000004,
+          "offset": 324.7182500000017,
+          "stage": "connectPipecat"
+        },
+        {
+          "duration_us": 81214,
+          "offset_us": 1566440,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 81387,
+          "offset_us": 1566317,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_before"
+        },
+        {
+          "duration_us": 4,
+          "offset_us": 1647717,
+          "ok": true,
+          "service": "courses",
+          "stage": "style_wait"
+        },
+        {
+          "duration_us": 1362,
+          "offset_us": 1647745,
+          "ok": true,
+          "service": "courses",
+          "stage": "prompt"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 1649127,
+          "ok": true,
+          "service": "courses",
+          "size": 1069,
+          "stage": "policy_bytes"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 1649135,
+          "ok": true,
+          "service": "courses",
+          "size": 37,
+          "stage": "bytes_style"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 1649140,
+          "ok": true,
+          "service": "courses",
+          "size": 4,
+          "stage": "bytes_activeExercise"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 1649145,
+          "ok": true,
+          "service": "courses",
+          "size": 53,
+          "stage": "bytes_facts"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 1649152,
+          "ok": true,
+          "service": "courses",
+          "size": 403,
+          "stage": "bytes_history"
+        },
+        {
+          "duration_us": 103897,
+          "offset_us": 1649235,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 108920,
+          "offset_us": 1649158,
+          "ok": true,
+          "service": "courses",
+          "stage": "authorize_generation"
+        },
+        {
+          "duration_us": 1288890,
+          "offset_us": 1758124,
+          "ok": true,
+          "service": "courses",
+          "size": 869,
+          "stage": "completion_http"
+        },
+        {
+          "duration_us": 59,
+          "offset_us": 3047050,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_completion"
+        },
+        {
+          "duration_us": 256540,
+          "offset_us": 3047602,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 256765,
+          "offset_us": 3047424,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_after"
+        },
+        {
+          "duration_us": 4073,
+          "offset_us": 3304211,
+          "ok": true,
+          "service": "courses",
+          "stage": "save"
+        },
+        {
+          "duration": 1841.6897500000014,
+          "offset": 1.477999999999156,
+          "stage": "permission"
+        },
+        {
+          "duration": 1.0092920000024606,
+          "offset": 1889.2360829999998,
+          "stage": "slot"
+        },
+        {
+          "duration": 473.86433300000135,
+          "offset": 1939.125583000001,
+          "stage": "permission"
+        },
+        {
+          "duration": 474.1101250000029,
+          "offset": 1938.976999999999,
+          "stage": "dispatch_permission"
+        },
+        {
+          "duration": 0,
+          "offset": 2414.3514160000013,
+          "stage": "dispatch"
+        },
+        {
+          "duration": 330.45224999999846,
+          "offset": 2416.6907500000016,
+          "stage": "permission"
+        },
+        {
+          "duration": 835.4789170000004,
+          "offset": 2414.3457080000007,
+          "stage": "headers"
+        },
+        {
+          "duration": 0,
+          "offset": 3253.9580000000024,
+          "stage": "provider_pcm"
+        },
+        {
+          "duration": 12.697500000002037,
+          "offset": 3254.498374999999,
+          "samples": 291,
+          "stage": "normalize"
+        },
+        {
+          "duration": 2.915707999996812,
+          "offset": 3267.868000000002,
+          "samples": 372,
+          "stage": "normalize"
+        },
+        {
+          "duration": 6.99608299999818,
+          "offset": 3271.068833000001,
+          "samples": 207,
+          "stage": "normalize"
+        },
+        {
+          "duration": 4.460417000002053,
+          "offset": 3278.4327909999993,
+          "samples": 371,
+          "stage": "normalize"
+        },
+        {
+          "duration": 10.984458999999333,
+          "offset": 3283.9267910000017,
+          "samples": 373,
+          "stage": "normalize"
+        },
+        {
+          "duration": 2.1205840000002354,
+          "offset": 3295.309916000002,
+          "samples": 372,
+          "stage": "normalize"
+        },
+        {
+          "duration": 2.404291999999259,
+          "offset": 3298.064208,
+          "samples": 225,
+          "stage": "normalize"
+        },
+        {
+          "duration": 2.4508330000026035,
+          "offset": 3300.8886249999996,
+          "samples": 371,
+          "stage": "normalize"
+        },
+        {
+          "duration": 231.354292,
+          "offset": 3303.779458000001,
+          "stage": "permission"
+        },
+        {
+          "duration": 0,
+          "offset": 3535.4712500000023,
+          "samples": 2400,
+          "stage": "first_send"
+        },
+        {
+          "duration": 1.1181660000002012,
+          "offset": 3536.831624999999,
+          "samples": 2229,
+          "stage": "normalize"
+        },
+        {
+          "duration": 714.2242909999986,
+          "offset": 3538.0943750000006,
+          "stage": "permission"
+        },
+        {
+          "duration": 12.964665999999852,
+          "offset": 4252.678250000001,
+          "samples": 2229,
+          "stage": "normalize"
+        },
+        {
+          "duration": 11.430875000001834,
+          "offset": 4271.149083,
+          "samples": 2230,
+          "stage": "normalize"
+        },
+        {
+          "duration": 342.8194999999978,
+          "offset": 4282.743375000002,
+          "stage": "permission"
+        },
+        {
+          "duration": 7.515999999999622,
+          "offset": 4625.78025,
+          "samples": 2229,
+          "stage": "normalize"
+        },
+        {
+          "duration": 282.80774999999994,
+          "offset": 4633.428250000001,
+          "stage": "permission"
+        },
+        {
+          "duration": 1.1124170000002778,
+          "offset": 4916.7332080000015,
+          "samples": 2229,
+          "stage": "normalize"
+        },
+        {
+          "duration": 174.5366670000003,
+          "offset": 4917.949291000001,
+          "stage": "permission"
+        },
+        {
+          "duration": 3.8047499999993306,
+          "offset": 5092.644583000001,
+          "samples": 2229,
+          "stage": "normalize"
+        },
+        {
+          "duration": 259.5149160000001,
+          "offset": 5096.602750000002,
+          "stage": "permission"
+        },
+        {
+          "duration": 6.194500000001426,
+          "offset": 5356.551665999999,
+          "samples": 2229,
+          "stage": "normalize"
+        },
+        {
+          "duration": 132.22841699999844,
+          "offset": 5362.941458000001,
+          "stage": "permission"
+        },
+        {
+          "duration": 1.0315000000009604,
+          "offset": 5495.5299159999995,
+          "samples": 2229,
+          "stage": "normalize"
+        },
+        {
+          "duration": 108.0257500000007,
+          "offset": 5529.249166000001,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.5897909999985131,
+          "offset": 5637.492375000002,
+          "samples": 1846,
+          "stage": "normalize"
+        },
+        {
+          "duration": 190.99704199999906,
+          "offset": 5666.676833000001,
+          "stage": "permission"
+        },
+        {
+          "duration": 0,
+          "offset": 5861.467166000002,
+          "stage": "release"
+        },
+        {
+          "duration": 154.06024999999863,
+          "offset": 5864.095583000002,
+          "stage": "permission"
+        },
+        {
+          "duration": 6017.611916999998,
+          "offset": 0.7225830000024871,
+          "stage": "audio_end"
+        }
+      ],
+      "timingOrdered": true,
+      "usefulWordMs": 7549.4,
+      "usefulWordVerified": true
+    },
+    {
+      "acoustic": "verified",
+      "arm": "A",
+      "bindingVerified": true,
+      "c4Eligible": true,
+      "c4WordMs": 5256.7,
+      "dispatchViolation": false,
+      "dispatchWindow": {
+        "F": {
+          "requests": 1,
+          "reservedMicroUsd": 0
+        },
+        "memory": {
+          "requests": 7,
+          "reservedMicroUsd": 154000
+        },
+        "tutor": {
+          "requests": 3,
+          "reservedMicroUsd": 66000
+        }
+      },
+      "embeddingMainMs": [
+        801
+      ],
+      "embeddingSetupMs": [
+        730,
+        510,
+        602
+      ],
+      "fullCursor": true,
+      "gapsMs": [
+        166.66666666666652,
+        49.33333333333323,
+        210.66666666666657,
+        24.00000000000002,
+        97.33333333333327
+      ],
+      "hindsightMain": {
+        "200": 1
+      },
+      "hindsightSetup": {
+        "200": 1,
+        "404": 1
+      },
+      "kind": "personal",
+      "marksRelativeToSubmitMs": {
+        "browserPCM": 5204.3,
+        "channelReady": 3409.9,
+        "content": 5256.7,
+        "end": 6630.6,
+        "firstPCM": 5205.8,
+        "firstScheduled": 5205.7,
+        "inputReady": -294.7,
+        "openChat": -337.9,
+        "reply": 2805.8,
+        "screen": 2809.1,
+        "socketOpen": 3077.3,
+        "socketStart": 3068.9,
+        "sound": 5246.7,
+        "speak": 3410.2,
+        "submit": 0.0,
+        "ticket": 3067.6
+      },
+      "memory": "ready",
+      "outcome": "ok",
+      "passed": true,
+      "profile": "F",
+      "reason": "complete",
+      "replyToSpeakMs": 604.4,
+      "semantic": "ready",
+      "semanticMatch": true,
+      "sessionMs": {
+        "initMs": 4038.9,
+        "setupMs": 8342.0
+      },
+      "spans": [
+        {
+          "duration_us": 2502,
+          "offset_us": 27,
+          "ok": true,
+          "service": "courses",
+          "stage": "authorize"
+        },
+        {
+          "duration_us": 8061,
+          "offset_us": 17283,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 30165,
+          "offset_us": 25589,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_agent"
+        },
+        {
+          "duration_us": 181326,
+          "offset_us": 16217,
+          "ok": true,
+          "service": "courses",
+          "stage": "previous_receipts"
+        },
+        {
+          "duration_us": 1377,
+          "offset_us": 205822,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 30194,
+          "offset_us": 207283,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 120248,
+          "offset_us": 237614,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 168558,
+          "offset_us": 197577,
+          "ok": true,
+          "service": "courses",
+          "stage": "journal"
+        },
+        {
+          "duration_us": 2540,
+          "offset_us": 367815,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 15455,
+          "offset_us": 370592,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 3290,
+          "offset_us": 5022,
+          "ok": true,
+          "service": "memory",
+          "stage": "authorize"
+        },
+        {
+          "duration_us": 28909,
+          "offset_us": 8348,
+          "ok": true,
+          "service": "memory",
+          "stage": "capture"
+        },
+        {
+          "duration_us": 1266044,
+          "offset_us": 37290,
+          "ok": true,
+          "service": "memory",
+          "stage": "recall"
+        },
+        {
+          "duration_us": 1266081,
+          "offset_us": 37289,
+          "ok": true,
+          "service": "memory",
+          "stage": "serial_search"
+        },
+        {
+          "duration_us": 56272,
+          "offset_us": 1334698,
+          "ok": true,
+          "service": "memory",
+          "stage": "history"
+        },
+        {
+          "duration_us": 3367,
+          "offset_us": 1391008,
+          "ok": true,
+          "service": "memory",
+          "stage": "facts_and_commitments"
+        },
+        {
+          "duration_us": 100471,
+          "offset_us": 1303382,
+          "ok": true,
+          "service": "memory",
+          "stage": "assemble"
+        },
+        {
+          "duration_us": 1407033,
+          "offset_us": 386199,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 1425622,
+          "offset_us": 367651,
+          "ok": true,
+          "service": "courses",
+          "stage": "context"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 1793280,
+          "ok": true,
+          "service": "courses",
+          "stage": "semantic_ready"
+        },
+        {
+          "duration_us": 92115,
+          "offset_us": 1794551,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 93418,
+          "offset_us": 1793285,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_before"
+        },
+        {
+          "duration_us": 6,
+          "offset_us": 1886717,
+          "ok": true,
+          "service": "courses",
+          "stage": "style_wait"
+        },
+        {
+          "duration_us": 295,
+          "offset_us": 1886742,
+          "ok": true,
+          "service": "courses",
+          "stage": "prompt"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 1887050,
+          "ok": true,
+          "service": "courses",
+          "size": 1069,
+          "stage": "policy_bytes"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 1887056,
+          "ok": true,
+          "service": "courses",
+          "size": 37,
+          "stage": "bytes_style"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 1887061,
+          "ok": true,
+          "service": "courses",
+          "size": 4,
+          "stage": "bytes_activeExercise"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 1887066,
+          "ok": true,
+          "service": "courses",
+          "size": 53,
+          "stage": "bytes_facts"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 1887096,
+          "ok": true,
+          "service": "courses",
+          "size": 440,
+          "stage": "bytes_history"
+        },
+        {
+          "duration_us": 837260,
+          "offset_us": 1887100,
+          "ok": true,
+          "service": "courses",
+          "size": 868,
+          "stage": "completion_http"
+        },
+        {
+          "duration_us": 92,
+          "offset_us": 2724421,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_completion"
+        },
+        {
+          "duration_us": 837792,
+          "offset_us": 1886738,
+          "ok": true,
+          "service": "courses",
+          "stage": "model"
+        },
+        {
+          "duration_us": 60697,
+          "offset_us": 2724780,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 60910,
+          "offset_us": 2724622,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_after"
+        },
+        {
+          "duration_us": 881,
+          "offset_us": 2787026,
+          "ok": true,
+          "service": "courses",
+          "stage": "save"
+        },
+        {
+          "duration": 59.81620800000019,
+          "offset": 0.0004169999992882367,
+          "stage": "admission"
+        },
+        {
+          "duration": 259.7351660000022,
+          "offset": 61.31720899999709,
+          "stage": "connectPipecat"
+        },
+        {
+          "duration": 332.0653749999983,
+          "offset": 0.9742499999993015,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.004833999999391381,
+          "offset": 337.70633299999827,
+          "stage": "slot"
+        },
+        {
+          "duration": 195.260333000002,
+          "offset": 339.398624999998,
+          "stage": "permission"
+        },
+        {
+          "duration": 195.36908299999777,
+          "offset": 339.35099999999875,
+          "stage": "dispatch_permission"
+        },
+        {
+          "duration": 0,
+          "offset": 535.2311669999981,
+          "stage": "dispatch"
+        },
+        {
+          "duration": 255.1895000000004,
+          "offset": 836.9971669999977,
+          "stage": "permission"
+        },
+        {
+          "duration": 941.2886670000007,
+          "offset": 535.229207999997,
+          "stage": "headers"
+        },
+        {
+          "duration": 0,
+          "offset": 1483.4598749999968,
+          "stage": "provider_pcm"
+        },
+        {
+          "duration": 0.05216599999766913,
+          "offset": 1483.7391669999997,
+          "samples": 0,
+          "stage": "normalize"
+        },
+        {
+          "duration": 13.004916999998386,
+          "offset": 1483.9821249999986,
+          "samples": 355,
+          "stage": "normalize"
+        },
+        {
+          "duration": 1.730374999999185,
+          "offset": 1497.2930419999975,
+          "samples": 373,
+          "stage": "normalize"
+        },
+        {
+          "duration": 10.746499999997468,
+          "offset": 1499.3597919999993,
+          "samples": 372,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.9760840000017197,
+          "offset": 1514.5193329999965,
+          "samples": 373,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.257540999999037,
+          "offset": 1515.7161669999987,
+          "samples": 372,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.1126250000015716,
+          "offset": 1516.1782499999972,
+          "samples": 240,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.1514999999999418,
+          "offset": 1516.4129999999968,
+          "samples": 371,
+          "stage": "normalize"
+        },
+        {
+          "duration": 264.28229100000317,
+          "offset": 1516.8226669999967,
+          "stage": "permission"
+        },
+        {
+          "duration": 0,
+          "offset": 1783.1623329999966,
+          "samples": 2400,
+          "stage": "first_send"
+        },
+        {
+          "duration": 1.269124999998894,
+          "offset": 1784.4016669999983,
+          "samples": 2229,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.5275839999994787,
+          "offset": 1785.7749579999982,
+          "samples": 2229,
+          "stage": "normalize"
+        },
+        {
+          "duration": 263.1009580000027,
+          "offset": 1786.362374999997,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.6640840000000026,
+          "offset": 2051.075832999999,
+          "samples": 2229,
+          "stage": "normalize"
+        },
+        {
+          "duration": 154.0403750000005,
+          "offset": 2051.850499999997,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.5973329999978887,
+          "offset": 2206.0594999999994,
+          "samples": 2229,
+          "stage": "normalize"
+        },
+        {
+          "duration": 57.699290999997174,
+          "offset": 2223.516667,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.895250000001397,
+          "offset": 2281.451624999998,
+          "samples": 2230,
+          "stage": "normalize"
+        },
+        {
+          "duration": 244.7282079999968,
+          "offset": 2370.974542,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.8398750000014843,
+          "offset": 2615.881749999997,
+          "samples": 2229,
+          "stage": "normalize"
+        },
+        {
+          "duration": 81.3492920000026,
+          "offset": 2616.764207999997,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.5946660000008706,
+          "offset": 2698.3169169999965,
+          "samples": 2229,
+          "stage": "normalize"
+        },
+        {
+          "duration": 70.33220799999981,
+          "offset": 2770.609916999998,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.9387500000011642,
+          "offset": 2841.3439999999973,
+          "samples": 1972,
+          "stage": "normalize"
+        },
+        {
+          "duration": 168.42050000000017,
+          "offset": 2870.968249999998,
+          "stage": "permission"
+        },
+        {
+          "duration": 62.675875000000815,
+          "offset": 3042.536874999998,
+          "stage": "permission"
+        },
+        {
+          "duration": 3105.068874999997,
+          "offset": 0.40183299999989686,
+          "stage": "audio_end"
+        }
+      ],
+      "timingOrdered": true,
+      "usefulWordMs": 5256.7,
+      "usefulWordVerified": true
+    },
+    {
+      "acoustic": "unknown",
+      "arm": "A",
+      "bindingVerified": true,
+      "c4Eligible": false,
+      "c4WordMs": null,
+      "dispatchViolation": false,
+      "dispatchWindow": {
+        "X": {
+          "requests": 1,
+          "reservedMicroUsd": 15360
+        },
+        "memory": {
+          "requests": 8,
+          "reservedMicroUsd": 176000
+        },
+        "tutor": {
+          "requests": 3,
+          "reservedMicroUsd": 66000
+        }
+      },
+      "embeddingMainMs": [
+        634,
+        483
+      ],
+      "embeddingSetupMs": [
+        638,
+        1052,
+        539
+      ],
+      "fullCursor": true,
+      "gapsMs": [
+        18.666666666666387,
+        1.3333333333331865,
+        150.66666666666652,
+        13.333333333333197,
+        76.00000000000007,
+        7.999999999999563
+      ],
+      "hindsightMain": {
+        "200": 1
+      },
+      "hindsightSetup": {
+        "200": 1,
+        "404": 1
+      },
+      "kind": "personal",
+      "marksRelativeToSubmitMs": {
+        "browserPCM": 4896.5,
+        "channelReady": 3232.8,
+        "end": 6155.1,
+        "firstPCM": 4897.6,
+        "firstScheduled": 4897.6,
+        "inputReady": -133.0,
+        "openChat": -168.7,
+        "reply": 2714.4,
+        "screen": 2715.5,
+        "socketOpen": 2978.1,
+        "socketStart": 2962.9,
+        "sound": 4937.1,
+        "speak": 3233.0,
+        "submit": 0.0,
+        "ticket": 2962.0
+      },
+      "memory": "ready",
+      "outcome": "lost",
+      "passed": false,
+      "profile": "X",
+      "reason": "unproven",
+      "replyToSpeakMs": 518.6,
+      "semantic": "ready",
+      "semanticMatch": true,
+      "sessionMs": {
+        "initMs": 4051.7,
+        "setupMs": 6817.8
+      },
+      "spans": [
+        {
+          "duration_us": 2995,
+          "offset_us": 2,
+          "ok": true,
+          "service": "courses",
+          "stage": "authorize"
+        },
+        {
+          "duration_us": 8920,
+          "offset_us": 12214,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 33357,
+          "offset_us": 21410,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_agent"
+        },
+        {
+          "duration_us": 53774,
+          "offset_us": 32476,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 20547,
+          "offset_us": 86594,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 59351,
+          "offset_us": 107356,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 175485,
+          "offset_us": 167009,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 76204,
+          "offset_us": 342781,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 417100,
+          "offset_us": 11696,
+          "ok": true,
+          "service": "courses",
+          "stage": "previous_receipts"
+        },
+        {
+          "duration_us": 2507,
+          "offset_us": 445522,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 26761,
+          "offset_us": 448193,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 113516,
+          "offset_us": 475277,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 168235,
+          "offset_us": 428842,
+          "ok": true,
+          "service": "courses",
+          "stage": "journal"
+        },
+        {
+          "duration_us": 2699,
+          "offset_us": 599424,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 24848,
+          "offset_us": 602289,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 3916,
+          "offset_us": 9305,
+          "ok": true,
+          "service": "memory",
+          "stage": "authorize"
+        },
+        {
+          "duration_us": 77971,
+          "offset_us": 13252,
+          "ok": true,
+          "service": "memory",
+          "stage": "capture"
+        },
+        {
+          "duration_us": 752222,
+          "offset_us": 91275,
+          "ok": true,
+          "service": "memory",
+          "stage": "recall"
+        },
+        {
+          "duration_us": 752253,
+          "offset_us": 91273,
+          "ok": true,
+          "service": "memory",
+          "stage": "serial_search"
+        },
+        {
+          "duration_us": 12186,
+          "offset_us": 851927,
+          "ok": true,
+          "service": "memory",
+          "stage": "history"
+        },
+        {
+          "duration_us": 4302,
+          "offset_us": 864164,
+          "ok": true,
+          "service": "memory",
+          "stage": "facts_and_commitments"
+        },
+        {
+          "duration_us": 28348,
+          "offset_us": 843537,
+          "ok": true,
+          "service": "memory",
+          "stage": "assemble"
+        },
+        {
+          "duration_us": 876155,
+          "offset_us": 627329,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 904439,
+          "offset_us": 599115,
+          "ok": true,
+          "service": "courses",
+          "stage": "context"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 1503572,
+          "ok": true,
+          "service": "courses",
+          "stage": "semantic_ready"
+        },
+        {
+          "duration_us": 65005,
+          "offset_us": 1503712,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 65168,
+          "offset_us": 1503585,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_before"
+        },
+        {
+          "duration_us": 13,
+          "offset_us": 1568762,
+          "ok": true,
+          "service": "courses",
+          "stage": "style_wait"
+        },
+        {
+          "duration_us": 398,
+          "offset_us": 1568791,
+          "ok": true,
+          "service": "courses",
+          "stage": "prompt"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 1569210,
+          "ok": true,
+          "service": "courses",
+          "size": 1069,
+          "stage": "policy_bytes"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 1569220,
+          "ok": true,
+          "service": "courses",
+          "size": 37,
+          "stage": "bytes_style"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 1569225,
+          "ok": true,
+          "service": "courses",
+          "size": 4,
+          "stage": "bytes_activeExercise"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 1569231,
+          "ok": true,
+          "service": "courses",
+          "size": 53,
+          "stage": "bytes_facts"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 1569241,
+          "ok": true,
+          "service": "courses",
+          "size": 409,
+          "stage": "bytes_history"
+        },
+        {
+          "duration_us": 1094954,
+          "offset_us": 1569245,
+          "ok": true,
+          "service": "courses",
+          "size": 868,
+          "stage": "completion_http"
+        },
+        {
+          "duration_us": 79,
+          "offset_us": 2664227,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_completion"
+        },
+        {
+          "duration_us": 1095526,
+          "offset_us": 1568790,
+          "ok": true,
+          "service": "courses",
+          "stage": "model"
+        },
+        {
+          "duration_us": 24627,
+          "offset_us": 2664450,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 24773,
+          "offset_us": 2664354,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_after"
+        },
+        {
+          "duration_us": 914,
+          "offset_us": 2690170,
+          "ok": true,
+          "service": "courses",
+          "stage": "save"
+        },
+        {
+          "duration": 35.1165830000009,
+          "offset": 0.0002919999988080235,
+          "stage": "admission"
+        },
+        {
+          "duration": 209.42025000000103,
+          "offset": 35.967499999998836,
+          "stage": "connectPipecat"
+        },
+        {
+          "duration": 306.6757089999992,
+          "offset": 0.8030830000006972,
+          "stage": "permission"
+        },
+        {
+          "duration": 1.0060000000012224,
+          "offset": 312.1229999999996,
+          "stage": "slot"
+        },
+        {
+          "duration": 53.49958300000071,
+          "offset": 316.5397919999996,
+          "stage": "permission"
+        },
+        {
+          "duration": 53.64837500000067,
+          "offset": 316.4719580000001,
+          "stage": "dispatch_permission"
+        },
+        {
+          "duration": 0,
+          "offset": 370.91749999999956,
+          "stage": "dispatch"
+        },
+        {
+          "duration": 53.53191700000025,
+          "offset": 811.3662080000013,
+          "stage": "permission"
+        },
+        {
+          "duration": 42.70012500000303,
+          "offset": 1365.3005829999984,
+          "stage": "permission"
+        },
+        {
+          "duration": 1079.6287499999999,
+          "offset": 370.91291699999965,
+          "stage": "headers"
+        },
+        {
+          "duration": 0,
+          "offset": 1606.2503750000014,
+          "stage": "provider_pcm"
+        },
+        {
+          "duration": 0.0540419999997539,
+          "offset": 1606.5678329999992,
+          "samples": 681,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.001834000002418179,
+          "offset": 1606.805957999999,
+          "samples": 685,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.001374999999825377,
+          "offset": 1606.9007079999992,
+          "samples": 684,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.0011249999988649506,
+          "offset": 1606.9852919999994,
+          "samples": 685,
+          "stage": "normalize"
+        },
+        {
+          "duration": 50.342124999999214,
+          "offset": 1607.1156250000004,
+          "stage": "permission"
+        },
+        {
+          "duration": 0,
+          "offset": 1657.6925829999982,
+          "samples": 2400,
+          "stage": "first_send"
+        },
+        {
+          "duration": 0.00225000000136788,
+          "offset": 1658.5077079999992,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 80.39362500000061,
+          "offset": 1658.5443749999995,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.004915999998047482,
+          "offset": 1739.4304170000014,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 56.75212499999907,
+          "offset": 1819.4515420000007,
+          "stage": "permission"
+        },
+        {
+          "duration": 64.32250000000204,
+          "offset": 1916.2809169999982,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.004333000000769971,
+          "offset": 1980.9117920000008,
+          "samples": 817,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.00412500000311411,
+          "offset": 1981.1772919999985,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 181.71679199999926,
+          "offset": 2045.5092080000013,
+          "stage": "permission"
+        },
+        {
+          "duration": 55.43604199999754,
+          "offset": 2227.3937080000014,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0020830000030400697,
+          "offset": 2283.0933749999986,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 48.638958999999886,
+          "offset": 2393.914208,
+          "stage": "permission"
+        },
+        {
+          "duration": 121.12095899999986,
+          "offset": 2499.4962079999987,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0015840000014577527,
+          "offset": 2620.783458,
+          "samples": 2864,
+          "stage": "normalize"
+        },
+        {
+          "duration": 64.04362499999843,
+          "offset": 2620.818125,
+          "stage": "permission"
+        },
+        {
+          "duration": 58.4554590000007,
+          "offset": 2768.3247079999983,
+          "stage": "permission"
+        },
+        {
+          "duration": 2826.7162910000006,
+          "offset": 0.3541669999995065,
+          "stage": "audio_end"
+        }
+      ],
+      "timingOrdered": false,
+      "usefulWordMs": null,
+      "usefulWordVerified": false
+    },
+    {
+      "acoustic": "unknown",
+      "arm": "D",
+      "bindingVerified": true,
+      "c4Eligible": false,
+      "c4WordMs": null,
+      "dispatchViolation": false,
+      "dispatchWindow": {
+        "X": {
+          "requests": 1,
+          "reservedMicroUsd": 15360
+        },
+        "memory": {
+          "requests": 8,
+          "reservedMicroUsd": 176000
+        },
+        "tutor": {
+          "requests": 3,
+          "reservedMicroUsd": 66000
+        }
+      },
+      "embeddingMainMs": [
+        525
+      ],
+      "embeddingSetupMs": [
+        668,
+        626,
+        494,
+        501
+      ],
+      "fullCursor": true,
+      "gapsMs": [
+        25.333333333333208
+      ],
+      "hindsightMain": {
+        "200": 1
+      },
+      "hindsightSetup": {
+        "200": 2
+      },
+      "kind": "personal",
+      "marksRelativeToSubmitMs": {
+        "browserPCM": 3036.7,
+        "channelReady": 658.5,
+        "end": 4056.1,
+        "firstPCM": 3037.8,
+        "firstScheduled": 3037.8,
+        "inputReady": -122.7,
+        "openChat": -157.6,
+        "reply": 1876.2,
+        "screen": 1877.1,
+        "socketOpen": 311.9,
+        "socketStart": 271.2,
+        "sound": 3080.8,
+        "speak": 1955.9,
+        "submit": 0.0,
+        "ticket": 36.7
+      },
+      "memory": "ready",
+      "outcome": "lost",
+      "passed": false,
+      "profile": "X",
+      "reason": "unproven",
+      "replyToSpeakMs": 79.7,
+      "semantic": "ready",
+      "semanticMatch": true,
+      "sessionMs": {
+        "initMs": 4036.6,
+        "setupMs": 6964.1
+      },
+      "spans": [
+        {
+          "duration_us": 19880,
+          "offset_us": 614,
+          "ok": true,
+          "service": "courses",
+          "stage": "authorize"
+        },
+        {
+          "duration_us": 5605,
+          "offset_us": 51762,
+          "ok": true,
+          "service": "courses",
+          "stage": "previous_receipts"
+        },
+        {
+          "duration_us": 9775,
+          "offset_us": 54259,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 1408,
+          "offset_us": 92809,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 17565,
+          "offset_us": 94357,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 49485,
+          "offset_us": 64257,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_agent"
+        },
+        {
+          "duration_us": 227773,
+          "offset_us": 112077,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 294101,
+          "offset_us": 57399,
+          "ok": true,
+          "service": "courses",
+          "stage": "journal"
+        },
+        {
+          "duration_us": 2182,
+          "offset_us": 352543,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration": 53.14129099999991,
+          "offset": 0.0005420000015874393,
+          "stage": "admission"
+        },
+        {
+          "duration_us": 22224,
+          "offset_us": 354923,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 19796,
+          "offset_us": 8276,
+          "ok": true,
+          "service": "memory",
+          "stage": "authorize"
+        },
+        {
+          "duration_us": 3776,
+          "offset_us": 28306,
+          "ok": true,
+          "service": "memory",
+          "stage": "cold_bank_wait"
+        },
+        {
+          "duration_us": 42510,
+          "offset_us": 32150,
+          "ok": true,
+          "service": "memory",
+          "stage": "capture"
+        },
+        {
+          "duration": 268.268333,
+          "offset": 56.29925000000003,
+          "stage": "connectPipecat"
+        },
+        {
+          "duration_us": 564069,
+          "offset_us": 32209,
+          "ok": true,
+          "service": "memory",
+          "stage": "recall"
+        },
+        {
+          "duration_us": 521666,
+          "offset_us": 74683,
+          "ok": true,
+          "service": "memory",
+          "stage": "join_search"
+        },
+        {
+          "duration_us": 24431,
+          "offset_us": 605530,
+          "ok": true,
+          "service": "memory",
+          "stage": "history"
+        },
+        {
+          "duration_us": 2562,
+          "offset_us": 629988,
+          "ok": true,
+          "service": "memory",
+          "stage": "facts_and_commitments"
+        },
+        {
+          "duration_us": 38493,
+          "offset_us": 596382,
+          "ok": true,
+          "service": "memory",
+          "stage": "assemble"
+        },
+        {
+          "duration_us": 638323,
+          "offset_us": 377327,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 663266,
+          "offset_us": 352439,
+          "ok": true,
+          "service": "courses",
+          "stage": "context"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 1015723,
+          "ok": true,
+          "service": "courses",
+          "stage": "semantic_ready"
+        },
+        {
+          "duration_us": 37614,
+          "offset_us": 1015955,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 37872,
+          "offset_us": 1015732,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_before"
+        },
+        {
+          "duration_us": 3,
+          "offset_us": 1053614,
+          "ok": true,
+          "service": "courses",
+          "stage": "style_wait"
+        },
+        {
+          "duration_us": 196,
+          "offset_us": 1053630,
+          "ok": true,
+          "service": "courses",
+          "stage": "prompt"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 1053836,
+          "ok": true,
+          "service": "courses",
+          "size": 1069,
+          "stage": "policy_bytes"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 1053845,
+          "ok": true,
+          "service": "courses",
+          "size": 37,
+          "stage": "bytes_style"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 1053850,
+          "ok": true,
+          "service": "courses",
+          "size": 4,
+          "stage": "bytes_activeExercise"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 1053855,
+          "ok": true,
+          "service": "courses",
+          "size": 53,
+          "stage": "bytes_facts"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 1053864,
+          "ok": true,
+          "service": "courses",
+          "size": 432,
+          "stage": "bytes_history"
+        },
+        {
+          "duration_us": 22064,
+          "offset_us": 1053949,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 25458,
+          "offset_us": 1053868,
+          "ok": true,
+          "service": "courses",
+          "stage": "authorize_generation"
+        },
+        {
+          "duration_us": 740999,
+          "offset_us": 1079357,
+          "ok": true,
+          "service": "courses",
+          "size": 869,
+          "stage": "completion_http"
+        },
+        {
+          "duration_us": 47,
+          "offset_us": 1820386,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_completion"
+        },
+        {
+          "duration_us": 35454,
+          "offset_us": 1820545,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 35571,
+          "offset_us": 1820457,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_after"
+        },
+        {
+          "duration_us": 1712,
+          "offset_us": 1856042,
+          "ok": true,
+          "service": "courses",
+          "stage": "save"
+        },
+        {
+          "duration": 180.44837499999994,
+          "offset": 0.5168749999993452,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0033339999990857905,
+          "offset": 183.9566250000007,
+          "stage": "slot"
+        },
+        {
+          "duration": 30.521582999999737,
+          "offset": 185.42608400000063,
+          "stage": "permission"
+        },
+        {
+          "duration": 30.62129200000163,
+          "offset": 185.38562499999898,
+          "stage": "dispatch_permission"
+        },
+        {
+          "duration": 0,
+          "offset": 216.53770900000018,
+          "stage": "dispatch"
+        },
+        {
+          "duration": 32.19074999999975,
+          "offset": 683.7664590000004,
+          "stage": "permission"
+        },
+        {
+          "duration": 598.6447499999995,
+          "offset": 216.5356670000001,
+          "stage": "headers"
+        },
+        {
+          "duration": 0,
+          "offset": 1045.9002920000003,
+          "stage": "provider_pcm"
+        },
+        {
+          "duration": 0.04845799999930023,
+          "offset": 1046.2622090000004,
+          "samples": 681,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.0048749999987194315,
+          "offset": 1046.4847090000003,
+          "samples": 685,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.0014160000009724172,
+          "offset": 1046.5867089999992,
+          "samples": 684,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.0011670000003505265,
+          "offset": 1046.6708749999998,
+          "samples": 685,
+          "stage": "normalize"
+        },
+        {
+          "duration": 30.537333000000217,
+          "offset": 1046.7895420000004,
+          "stage": "permission"
+        },
+        {
+          "duration": 0,
+          "offset": 1077.5244999999995,
+          "samples": 2400,
+          "stage": "first_send"
+        },
+        {
+          "duration": 0.0017499999994470272,
+          "offset": 1078.1081670000003,
+          "samples": 1361,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.004083000001628534,
+          "offset": 1107.045791999999,
+          "samples": 681,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.0028330000004643807,
+          "offset": 1107.2233340000002,
+          "samples": 685,
+          "stage": "normalize"
+        },
+        {
+          "duration": 32.47412500000064,
+          "offset": 1107.2631249999995,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0017499999994470272,
+          "offset": 1140.0859170000003,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 40.13533399999869,
+          "offset": 1233.9408750000002,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0012080000014975667,
+          "offset": 1274.237708999999,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 65.39091700000063,
+          "offset": 1338.3629999999994,
+          "stage": "permission"
+        },
+        {
+          "duration": 27.961957999999868,
+          "offset": 1432.5382090000003,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0018749999999272404,
+          "offset": 1460.6834589999999,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 30.186792000000423,
+          "offset": 1559.676292,
+          "stage": "permission"
+        },
+        {
+          "duration": 26.66187499999978,
+          "offset": 1659.6757500000003,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0014580000006390037,
+          "offset": 1686.514459,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 28.352124999999432,
+          "offset": 1758.2763340000001,
+          "stage": "permission"
+        },
+        {
+          "duration": 34.31941699999879,
+          "offset": 1863.3802500000002,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0016669999986334005,
+          "offset": 1897.8596670000006,
+          "samples": 954,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0,
+          "offset": 1898.9502919999995,
+          "stage": "release"
+        },
+        {
+          "duration": 31.218417000000045,
+          "offset": 1959.6126670000012,
+          "stage": "permission"
+        },
+        {
+          "duration": 1990.756124999998,
+          "offset": 0.19308400000045367,
+          "stage": "audio_end"
+        }
+      ],
+      "timingOrdered": false,
+      "usefulWordMs": null,
+      "usefulWordVerified": false
+    },
+    {
+      "acoustic": "verified",
+      "arm": "D",
+      "bindingVerified": true,
+      "c4Eligible": true,
+      "c4WordMs": 3254.0,
+      "dispatchViolation": false,
+      "dispatchWindow": {
+        "F": {
+          "requests": 1,
+          "reservedMicroUsd": 0
+        },
+        "memory": {
+          "requests": 2,
+          "reservedMicroUsd": 44000
+        },
+        "tutor": {
+          "requests": 1,
+          "reservedMicroUsd": 22000
+        }
+      },
+      "embeddingMainMs": [
+        599
+      ],
+      "embeddingSetupMs": [],
+      "fullCursor": true,
+      "gapsMs": [],
+      "hindsightMain": {
+        "200": 1
+      },
+      "hindsightSetup": {},
+      "kind": "role",
+      "marksRelativeToSubmitMs": {
+        "browserPCM": 3214.0,
+        "channelReady": 393.7,
+        "content": 3254.0,
+        "end": 4229.2,
+        "firstPCM": 3216.2,
+        "firstScheduled": 3216.0,
+        "inputReady": -82.0,
+        "openChat": -98.9,
+        "reply": 2054.3,
+        "screen": 2056.1,
+        "socketOpen": 191.5,
+        "socketStart": 175.4,
+        "sound": 3254.0,
+        "speak": 2113.6,
+        "submit": 0.0,
+        "ticket": 15.4
+      },
+      "memory": "ready",
+      "outcome": "ok",
+      "passed": true,
+      "profile": "F",
+      "reason": "complete",
+      "replyToSpeakMs": 59.3,
+      "semantic": "empty",
+      "semanticMatch": true,
+      "sessionMs": {
+        "initMs": 4043.2,
+        "setupMs": 24.6
+      },
+      "spans": [
+        {
+          "duration_us": 1573,
+          "offset_us": 386,
+          "ok": true,
+          "service": "courses",
+          "stage": "authorize"
+        },
+        {
+          "duration_us": 572,
+          "offset_us": 4180,
+          "ok": true,
+          "service": "courses",
+          "stage": "previous_receipts"
+        },
+        {
+          "duration_us": 15505,
+          "offset_us": 4125,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 9657,
+          "offset_us": 10269,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 12343,
+          "offset_us": 20048,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 25123,
+          "offset_us": 19745,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_agent"
+        },
+        {
+          "duration_us": 52735,
+          "offset_us": 32545,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 85342,
+          "offset_us": 4771,
+          "ok": true,
+          "service": "courses",
+          "stage": "journal"
+        },
+        {
+          "duration_us": 1506,
+          "offset_us": 90920,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 10764,
+          "offset_us": 92549,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 7404,
+          "offset_us": 4992,
+          "ok": true,
+          "service": "memory",
+          "stage": "authorize"
+        },
+        {
+          "duration_us": 59563,
+          "offset_us": 12517,
+          "ok": true,
+          "service": "memory",
+          "stage": "cold_bank_wait"
+        },
+        {
+          "duration_us": 1,
+          "offset_us": 76857,
+          "ok": true,
+          "service": "memory",
+          "stage": "capture"
+        },
+        {
+          "duration": 52.52508300000045,
+          "offset": 0.00045899999986431794,
+          "stage": "admission"
+        },
+        {
+          "duration": 140.36762499999986,
+          "offset": 53.76491700000042,
+          "stage": "connectPipecat"
+        },
+        {
+          "duration_us": 652874,
+          "offset_us": 76906,
+          "ok": true,
+          "service": "memory",
+          "stage": "recall"
+        },
+        {
+          "duration_us": 652907,
+          "offset_us": 76898,
+          "ok": true,
+          "service": "memory",
+          "stage": "serial_search"
+        },
+        {
+          "duration_us": 4945,
+          "offset_us": 731331,
+          "ok": true,
+          "service": "memory",
+          "stage": "history"
+        },
+        {
+          "duration_us": 725,
+          "offset_us": 736326,
+          "ok": true,
+          "service": "memory",
+          "stage": "facts_and_commitments"
+        },
+        {
+          "duration_us": 8704,
+          "offset_us": 729813,
+          "ok": true,
+          "service": "memory",
+          "stage": "assemble"
+        },
+        {
+          "duration_us": 740731,
+          "offset_us": 103483,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 753422,
+          "offset_us": 90830,
+          "ok": true,
+          "service": "courses",
+          "stage": "context"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 844264,
+          "ok": true,
+          "service": "courses",
+          "stage": "semantic_empty"
+        },
+        {
+          "duration_us": 4383,
+          "offset_us": 844362,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 4502,
+          "offset_us": 844271,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_before"
+        },
+        {
+          "duration_us": 5,
+          "offset_us": 848782,
+          "ok": true,
+          "service": "courses",
+          "stage": "style_wait"
+        },
+        {
+          "duration_us": 284,
+          "offset_us": 848905,
+          "ok": true,
+          "service": "courses",
+          "stage": "prompt"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 849200,
+          "ok": true,
+          "service": "courses",
+          "size": 1132,
+          "stage": "policy_bytes"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 849209,
+          "ok": true,
+          "service": "courses",
+          "size": 38,
+          "stage": "bytes_scene"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 849216,
+          "ok": true,
+          "service": "courses",
+          "size": 37,
+          "stage": "bytes_style"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 849220,
+          "ok": true,
+          "service": "courses",
+          "size": 4,
+          "stage": "bytes_activeExercise"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 849227,
+          "ok": true,
+          "service": "courses",
+          "size": 144,
+          "stage": "bytes_history"
+        },
+        {
+          "duration_us": 4419,
+          "offset_us": 849331,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 5777,
+          "offset_us": 849232,
+          "ok": true,
+          "service": "courses",
+          "stage": "authorize_generation"
+        },
+        {
+          "duration_us": 1176773,
+          "offset_us": 855019,
+          "ok": true,
+          "service": "courses",
+          "size": 865,
+          "stage": "completion_http"
+        },
+        {
+          "duration_us": 51,
+          "offset_us": 2031821,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_completion"
+        },
+        {
+          "duration_us": 6462,
+          "offset_us": 2031978,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 6579,
+          "offset_us": 2031895,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_after"
+        },
+        {
+          "duration_us": 1593,
+          "offset_us": 2038489,
+          "ok": true,
+          "service": "courses",
+          "stage": "save"
+        },
+        {
+          "duration": 211.62754200000018,
+          "offset": 0.6271660000002157,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.003499999999803549,
+          "offset": 216.74195800000052,
+          "stage": "slot"
+        },
+        {
+          "duration": 11.31841599999916,
+          "offset": 218.79300000000057,
+          "stage": "permission"
+        },
+        {
+          "duration": 11.416457999999693,
+          "offset": 218.7507080000005,
+          "stage": "dispatch_permission"
+        },
+        {
+          "duration": 0,
+          "offset": 230.6987079999999,
+          "stage": "dispatch"
+        },
+        {
+          "duration": 12.556790999999976,
+          "offset": 715.9246250000006,
+          "stage": "permission"
+        },
+        {
+          "duration": 822.7703750000001,
+          "offset": 230.6977910000005,
+          "stage": "headers"
+        },
+        {
+          "duration": 0,
+          "offset": 1056.6060830000006,
+          "stage": "provider_pcm"
+        },
+        {
+          "duration": 0.050416000000041095,
+          "offset": 1056.8403749999998,
+          "samples": 0,
+          "stage": "normalize"
+        },
+        {
+          "duration": 1.805500000000393,
+          "offset": 1057.0593749999998,
+          "samples": 355,
+          "stage": "normalize"
+        },
+        {
+          "duration": 1.126166999999441,
+          "offset": 1058.9676660000005,
+          "samples": 373,
+          "stage": "normalize"
+        },
+        {
+          "duration": 2.5725000000002183,
+          "offset": 1060.25,
+          "samples": 372,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.5152500000003783,
+          "offset": 1063.0341250000001,
+          "samples": 373,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.33533299999999144,
+          "offset": 1063.6702080000005,
+          "samples": 372,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.4107079999994312,
+          "offset": 1064.0778330000003,
+          "samples": 373,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.4778340000002572,
+          "offset": 1064.579041,
+          "samples": 372,
+          "stage": "normalize"
+        },
+        {
+          "duration": 29.476416000000427,
+          "offset": 1065.2288749999998,
+          "stage": "permission"
+        },
+        {
+          "duration": 0,
+          "offset": 1094.8831250000003,
+          "samples": 2400,
+          "stage": "first_send"
+        },
+        {
+          "duration": 0.24937499999941792,
+          "offset": 1095.7817080000004,
+          "samples": 1105,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.14012499999989814,
+          "offset": 1115.3570410000002,
+          "samples": 372,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.1171249999997599,
+          "offset": 1115.6659580000005,
+          "samples": 373,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.008625000000392902,
+          "offset": 1115.878291,
+          "samples": 2,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.097208999999566,
+          "offset": 1115.9481660000001,
+          "samples": 370,
+          "stage": "normalize"
+        },
+        {
+          "duration": 18.941541999999572,
+          "offset": 1116.0769580000006,
+          "stage": "permission"
+        },
+        {
+          "duration": 2.8568750000004,
+          "offset": 1135.2692079999997,
+          "samples": 2230,
+          "stage": "normalize"
+        },
+        {
+          "duration": 2.6254580000004353,
+          "offset": 1138.180375,
+          "samples": 2229,
+          "stage": "normalize"
+        },
+        {
+          "duration": 11.27020900000025,
+          "offset": 1254.4374159999998,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.5100419999998849,
+          "offset": 1265.9005830000006,
+          "samples": 2229,
+          "stage": "normalize"
+        },
+        {
+          "duration": 12.939041999999972,
+          "offset": 1352.630416,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.2645830000001297,
+          "offset": 1365.7277080000003,
+          "samples": 1115,
+          "stage": "normalize"
+        },
+        {
+          "duration": 13.078167000000576,
+          "offset": 1451.9794579999998,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.4614579999997659,
+          "offset": 1465.2912080000006,
+          "samples": 2230,
+          "stage": "normalize"
+        },
+        {
+          "duration": 22.75066700000025,
+          "offset": 1552.840416,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.8517920000003869,
+          "offset": 1575.8766660000001,
+          "samples": 2229,
+          "stage": "normalize"
+        },
+        {
+          "duration": 13.235125000000153,
+          "offset": 1653.3835829999998,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.46545900000000984,
+          "offset": 1666.800666,
+          "samples": 2229,
+          "stage": "normalize"
+        },
+        {
+          "duration": 11.558875000000626,
+          "offset": 1753.1739159999997,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.5431669999998121,
+          "offset": 1764.857833,
+          "samples": 2229,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.4327499999999418,
+          "offset": 1765.4302079999998,
+          "samples": 1844,
+          "stage": "normalize"
+        },
+        {
+          "duration": 12.544417000000976,
+          "offset": 1852.7720829999998,
+          "stage": "permission"
+        },
+        {
+          "duration": 0,
+          "offset": 1866.5914580000008,
+          "stage": "release"
+        },
+        {
+          "duration": 10.069250000000466,
+          "offset": 1953.1010829999996,
+          "stage": "permission"
+        },
+        {
+          "duration": 1963.1394580000006,
+          "offset": 0.1797500000002401,
+          "stage": "audio_end"
+        }
+      ],
+      "timingOrdered": true,
+      "usefulWordMs": 3254.0,
+      "usefulWordVerified": true
+    },
+    {
+      "acoustic": "verified",
+      "arm": "A",
+      "bindingVerified": true,
+      "c4Eligible": false,
+      "c4WordMs": null,
+      "dispatchViolation": false,
+      "dispatchWindow": {
+        "F": {
+          "requests": 1,
+          "reservedMicroUsd": 0
+        },
+        "memory": {
+          "requests": 2,
+          "reservedMicroUsd": 44000
+        },
+        "tutor": {
+          "requests": 1,
+          "reservedMicroUsd": 22000
+        }
+      },
+      "embeddingMainMs": [
+        507
+      ],
+      "embeddingSetupMs": [],
+      "fullCursor": true,
+      "gapsMs": [],
+      "hindsightMain": {
+        "404": 1
+      },
+      "hindsightSetup": {},
+      "kind": "role",
+      "marksRelativeToSubmitMs": {
+        "browserPCM": 3157.7,
+        "channelReady": 2149.0,
+        "content": 3208.8,
+        "end": 4127.6,
+        "firstPCM": 3158.9,
+        "firstScheduled": 3158.9,
+        "inputReady": -96.4,
+        "openChat": -116.2,
+        "reply": 1754.1,
+        "screen": 1755.1,
+        "socketOpen": 1936.0,
+        "socketStart": 1930.6,
+        "sound": 3203.5,
+        "speak": 2149.2,
+        "submit": 0.0,
+        "ticket": 1929.7
+      },
+      "memory": "ready",
+      "outcome": "ok",
+      "passed": false,
+      "profile": "F",
+      "reason": "unproven",
+      "replyToSpeakMs": 395.1,
+      "semantic": "unavailable",
+      "semanticMatch": true,
+      "sessionMs": {
+        "initMs": 5050.5,
+        "setupMs": 27.2
+      },
+      "spans": [
+        {
+          "duration_us": 1243,
+          "offset_us": 1,
+          "ok": true,
+          "service": "courses",
+          "stage": "authorize"
+        },
+        {
+          "duration_us": 84004,
+          "offset_us": 26458,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 109514,
+          "offset_us": 24994,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 25265,
+          "offset_us": 110591,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 20403,
+          "offset_us": 134626,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_agent"
+        },
+        {
+          "duration_us": 30162,
+          "offset_us": 136042,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 25924,
+          "offset_us": 166325,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 29509,
+          "offset_us": 192454,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 224358,
+          "offset_us": 3716,
+          "ok": true,
+          "service": "courses",
+          "stage": "previous_receipts"
+        },
+        {
+          "duration_us": 1748,
+          "offset_us": 235245,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 27771,
+          "offset_us": 237083,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 120152,
+          "offset_us": 265002,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 162268,
+          "offset_us": 228109,
+          "ok": true,
+          "service": "courses",
+          "stage": "journal"
+        },
+        {
+          "duration_us": 1738,
+          "offset_us": 391353,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 12362,
+          "offset_us": 393194,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 2516,
+          "offset_us": 8091,
+          "ok": true,
+          "service": "memory",
+          "stage": "authorize"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 10654,
+          "ok": true,
+          "service": "memory",
+          "stage": "capture"
+        },
+        {
+          "duration_us": 62619,
+          "offset_us": 10668,
+          "ok": true,
+          "service": "memory",
+          "stage": "recall"
+        },
+        {
+          "duration_us": 62646,
+          "offset_us": 10667,
+          "ok": true,
+          "service": "memory",
+          "stage": "serial_search"
+        },
+        {
+          "duration_us": 6525,
+          "offset_us": 75047,
+          "ok": true,
+          "service": "memory",
+          "stage": "history"
+        },
+        {
+          "duration_us": 1801,
+          "offset_us": 81597,
+          "ok": true,
+          "service": "memory",
+          "stage": "facts_and_commitments"
+        },
+        {
+          "duration_us": 11192,
+          "offset_us": 73322,
+          "ok": true,
+          "service": "memory",
+          "stage": "assemble"
+        },
+        {
+          "duration_us": 88376,
+          "offset_us": 405708,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 102962,
+          "offset_us": 391159,
+          "ok": true,
+          "service": "courses",
+          "stage": "context"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 494131,
+          "ok": true,
+          "service": "courses",
+          "stage": "semantic_unavailable"
+        },
+        {
+          "duration_us": 4741,
+          "offset_us": 494227,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 4855,
+          "offset_us": 494138,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_before"
+        },
+        {
+          "duration_us": 5,
+          "offset_us": 499002,
+          "ok": true,
+          "service": "courses",
+          "stage": "style_wait"
+        },
+        {
+          "duration_us": 218,
+          "offset_us": 499098,
+          "ok": true,
+          "service": "courses",
+          "stage": "prompt"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 499327,
+          "ok": true,
+          "service": "courses",
+          "size": 1132,
+          "stage": "policy_bytes"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 499333,
+          "ok": true,
+          "service": "courses",
+          "size": 38,
+          "stage": "bytes_scene"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 499340,
+          "ok": true,
+          "service": "courses",
+          "size": 37,
+          "stage": "bytes_style"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 499344,
+          "ok": true,
+          "service": "courses",
+          "size": 4,
+          "stage": "bytes_activeExercise"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 499349,
+          "ok": true,
+          "service": "courses",
+          "size": 144,
+          "stage": "bytes_history"
+        },
+        {
+          "duration_us": 1230337,
+          "offset_us": 499353,
+          "ok": true,
+          "service": "courses",
+          "size": 870,
+          "stage": "completion_http"
+        },
+        {
+          "duration_us": 43,
+          "offset_us": 1729716,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_completion"
+        },
+        {
+          "duration_us": 1230669,
+          "offset_us": 499097,
+          "ok": true,
+          "service": "courses",
+          "stage": "model"
+        },
+        {
+          "duration_us": 7097,
+          "offset_us": 1729863,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 7216,
+          "offset_us": 1729785,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_after"
+        },
+        {
+          "duration_us": 635,
+          "offset_us": 1738026,
+          "ok": true,
+          "service": "courses",
+          "stage": "save"
+        },
+        {
+          "duration": 38.546291999999994,
+          "offset": 0.0003749999996216502,
+          "stage": "admission"
+        },
+        {
+          "duration": 166.71120799999971,
+          "offset": 39.321084000000155,
+          "stage": "connectPipecat"
+        },
+        {
+          "duration": 144.57929199999944,
+          "offset": 0.6382080000003043,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.002749999999650754,
+          "offset": 148.03420800000004,
+          "stage": "slot"
+        },
+        {
+          "duration": 12.615499999999884,
+          "offset": 149.5223329999999,
+          "stage": "permission"
+        },
+        {
+          "duration": 12.707499999999527,
+          "offset": 149.49629100000038,
+          "stage": "dispatch_permission"
+        },
+        {
+          "duration": 0,
+          "offset": 162.6795830000001,
+          "stage": "dispatch"
+        },
+        {
+          "duration": 12.997958999999355,
+          "offset": 647.1570410000004,
+          "stage": "permission"
+        },
+        {
+          "duration": 826.4793749999999,
+          "offset": 162.67795800000022,
+          "stage": "headers"
+        },
+        {
+          "duration": 0,
+          "offset": 990.4485000000004,
+          "stage": "provider_pcm"
+        },
+        {
+          "duration": 0.039583000000675383,
+          "offset": 990.6323329999996,
+          "samples": 0,
+          "stage": "normalize"
+        },
+        {
+          "duration": 1.5210000000006403,
+          "offset": 990.7761659999996,
+          "samples": 355,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.5068330000003698,
+          "offset": 992.460333,
+          "samples": 373,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.4870839999994132,
+          "offset": 993.0604160000003,
+          "samples": 372,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.2652089999992313,
+          "offset": 993.6432910000003,
+          "samples": 373,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.09691699999984849,
+          "offset": 993.9970830000002,
+          "samples": 372,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.133958999999777,
+          "offset": 994.1585409999998,
+          "samples": 364,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.09966700000040873,
+          "offset": 994.408958,
+          "samples": 372,
+          "stage": "normalize"
+        },
+        {
+          "duration": 9.65954099999999,
+          "offset": 994.6702500000001,
+          "stage": "permission"
+        },
+        {
+          "duration": 0,
+          "offset": 1004.527,
+          "samples": 2400,
+          "stage": "first_send"
+        },
+        {
+          "duration": 0.6010419999993246,
+          "offset": 1005.0783330000004,
+          "samples": 2229,
+          "stage": "normalize"
+        },
+        {
+          "duration": 9.601540999999997,
+          "offset": 1005.7337500000003,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.4555000000000291,
+          "offset": 1015.460333,
+          "samples": 2229,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.4279999999998836,
+          "offset": 1015.932041,
+          "samples": 2229,
+          "stage": "normalize"
+        },
+        {
+          "duration": 18.08812500000022,
+          "offset": 1164.6346249999997,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.2352920000002996,
+          "offset": 1182.8784159999996,
+          "samples": 749,
+          "stage": "normalize"
+        },
+        {
+          "duration": 10.114458000000013,
+          "offset": 1262.7697079999998,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.5731250000008004,
+          "offset": 1273.2777909999995,
+          "samples": 2229,
+          "stage": "normalize"
+        },
+        {
+          "duration": 32.423499999999876,
+          "offset": 1362.4109159999998,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.686957999999322,
+          "offset": 1395.0669580000003,
+          "samples": 2229,
+          "stage": "normalize"
+        },
+        {
+          "duration": 13.767417000000023,
+          "offset": 1462.639083,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.5937919999996666,
+          "offset": 1476.569208,
+          "samples": 2229,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.6434170000002268,
+          "offset": 1477.177041,
+          "samples": 2229,
+          "stage": "normalize"
+        },
+        {
+          "duration": 10.439250000000357,
+          "offset": 1561.9009159999996,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.5644590000001699,
+          "offset": 1572.540916,
+          "samples": 2229,
+          "stage": "normalize"
+        },
+        {
+          "duration": 12.719291999999768,
+          "offset": 1662.0953330000002,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.34558300000026065,
+          "offset": 1675.0407079999995,
+          "samples": 1099,
+          "stage": "normalize"
+        },
+        {
+          "duration": 10.029875000000175,
+          "offset": 1761.453458,
+          "stage": "permission"
+        },
+        {
+          "duration": 25.680374999999913,
+          "offset": 1862.201083,
+          "stage": "permission"
+        },
+        {
+          "duration": 1887.7262089999995,
+          "offset": 0.30404100000032486,
+          "stage": "audio_end"
+        }
+      ],
+      "timingOrdered": true,
+      "usefulWordMs": 3208.8,
+      "usefulWordVerified": true
+    },
+    {
+      "acoustic": "verified",
+      "arm": "A",
+      "bindingVerified": true,
+      "c4Eligible": false,
+      "c4WordMs": null,
+      "dispatchViolation": false,
+      "dispatchWindow": {
+        "X": {
+          "requests": 1,
+          "reservedMicroUsd": 15360
+        },
+        "memory": {
+          "requests": 2,
+          "reservedMicroUsd": 44000
+        },
+        "tutor": {
+          "requests": 1,
+          "reservedMicroUsd": 22000
+        }
+      },
+      "embeddingMainMs": [
+        606
+      ],
+      "embeddingSetupMs": [],
+      "fullCursor": true,
+      "gapsMs": [
+        7.999999999999785,
+        58.66666666666642
+      ],
+      "hindsightMain": {
+        "404": 1
+      },
+      "hindsightSetup": {},
+      "kind": "role",
+      "marksRelativeToSubmitMs": {
+        "browserPCM": 3480.1,
+        "channelReady": 2018.4,
+        "content": 3564.2,
+        "end": 4540.9,
+        "firstPCM": 3482.6,
+        "firstScheduled": 3482.4,
+        "inputReady": -84.7,
+        "openChat": -100.7,
+        "reply": 1586.2,
+        "screen": 1587.6,
+        "socketOpen": 1778.2,
+        "socketStart": 1771.9,
+        "sound": 3524.2,
+        "speak": 2018.7,
+        "submit": 0.0,
+        "ticket": 1770.8
+      },
+      "memory": "ready",
+      "outcome": "ok",
+      "passed": false,
+      "profile": "X",
+      "reason": "unproven",
+      "replyToSpeakMs": 432.5,
+      "semantic": "unavailable",
+      "semanticMatch": true,
+      "sessionMs": {
+        "initMs": 4037.5,
+        "setupMs": 22.4
+      },
+      "spans": [
+        {
+          "duration_us": 1892,
+          "offset_us": 2,
+          "ok": true,
+          "service": "courses",
+          "stage": "authorize"
+        },
+        {
+          "duration_us": 200462,
+          "offset_us": 20805,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 224811,
+          "offset_us": 20385,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 26629,
+          "offset_us": 221454,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 23105,
+          "offset_us": 245398,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_agent"
+        },
+        {
+          "duration_us": 35675,
+          "offset_us": 248359,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 35583,
+          "offset_us": 284254,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 44372,
+          "offset_us": 319971,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 366393,
+          "offset_us": 4531,
+          "ok": true,
+          "service": "courses",
+          "stage": "previous_receipts"
+        },
+        {
+          "duration_us": 1689,
+          "offset_us": 381969,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 13686,
+          "offset_us": 383787,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 74321,
+          "offset_us": 397749,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 106899,
+          "offset_us": 370962,
+          "ok": true,
+          "service": "courses",
+          "stage": "journal"
+        },
+        {
+          "duration_us": 2559,
+          "offset_us": 479495,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 13835,
+          "offset_us": 482181,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 2741,
+          "offset_us": 5477,
+          "ok": true,
+          "service": "memory",
+          "stage": "authorize"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 8243,
+          "ok": true,
+          "service": "memory",
+          "stage": "capture"
+        },
+        {
+          "duration_us": 12380,
+          "offset_us": 8251,
+          "ok": true,
+          "service": "memory",
+          "stage": "recall"
+        },
+        {
+          "duration_us": 12440,
+          "offset_us": 8251,
+          "ok": true,
+          "service": "memory",
+          "stage": "serial_search"
+        },
+        {
+          "duration_us": 8981,
+          "offset_us": 22699,
+          "ok": true,
+          "service": "memory",
+          "stage": "history"
+        },
+        {
+          "duration_us": 1468,
+          "offset_us": 31718,
+          "ok": true,
+          "service": "memory",
+          "stage": "facts_and_commitments"
+        },
+        {
+          "duration_us": 34230,
+          "offset_us": 20718,
+          "ok": true,
+          "service": "memory",
+          "stage": "assemble"
+        },
+        {
+          "duration_us": 57256,
+          "offset_us": 496202,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 74246,
+          "offset_us": 479266,
+          "ok": true,
+          "service": "courses",
+          "stage": "context"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 553542,
+          "ok": true,
+          "service": "courses",
+          "stage": "semantic_unavailable"
+        },
+        {
+          "duration_us": 39566,
+          "offset_us": 553684,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 39735,
+          "offset_us": 553554,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_before"
+        },
+        {
+          "duration_us": 7,
+          "offset_us": 593300,
+          "ok": true,
+          "service": "courses",
+          "stage": "style_wait"
+        },
+        {
+          "duration_us": 318,
+          "offset_us": 593429,
+          "ok": true,
+          "service": "courses",
+          "stage": "prompt"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 593761,
+          "ok": true,
+          "service": "courses",
+          "size": 1132,
+          "stage": "policy_bytes"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 593771,
+          "ok": true,
+          "service": "courses",
+          "size": 38,
+          "stage": "bytes_scene"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 593780,
+          "ok": true,
+          "service": "courses",
+          "size": 37,
+          "stage": "bytes_style"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 593788,
+          "ok": true,
+          "service": "courses",
+          "size": 4,
+          "stage": "bytes_activeExercise"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 593796,
+          "ok": true,
+          "service": "courses",
+          "size": 144,
+          "stage": "bytes_history"
+        },
+        {
+          "duration_us": 949079,
+          "offset_us": 593802,
+          "ok": true,
+          "service": "courses",
+          "size": 870,
+          "stage": "completion_http"
+        },
+        {
+          "duration_us": 48,
+          "offset_us": 1542910,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_completion"
+        },
+        {
+          "duration_us": 949540,
+          "offset_us": 593428,
+          "ok": true,
+          "service": "courses",
+          "stage": "model"
+        },
+        {
+          "duration_us": 22923,
+          "offset_us": 1543083,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 23062,
+          "offset_us": 1542987,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_after"
+        },
+        {
+          "duration_us": 2622,
+          "offset_us": 1568239,
+          "ok": true,
+          "service": "courses",
+          "stage": "save"
+        },
+        {
+          "duration": 41.21149999999943,
+          "offset": 0.0004580000004352769,
+          "stage": "admission"
+        },
+        {
+          "duration": 188.86683399999947,
+          "offset": 42.16070800000034,
+          "stage": "connectPipecat"
+        },
+        {
+          "duration": 221.93804200000068,
+          "offset": 0.5998329999993075,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.004041000000142958,
+          "offset": 237.42624999999953,
+          "stage": "slot"
+        },
+        {
+          "duration": 41.360083999999915,
+          "offset": 239.8036659999998,
+          "stage": "permission"
+        },
+        {
+          "duration": 41.510832999999366,
+          "offset": 239.75187499999993,
+          "stage": "dispatch_permission"
+        },
+        {
+          "duration": 0,
+          "offset": 282.1184579999999,
+          "stage": "dispatch"
+        },
+        {
+          "duration": 14.830082999999831,
+          "offset": 737.1987079999999,
+          "stage": "permission"
+        },
+        {
+          "duration": 915.5338750000001,
+          "offset": 282.1149999999998,
+          "stage": "headers"
+        },
+        {
+          "duration": 17.220291999999972,
+          "offset": 1252.2541659999997,
+          "stage": "permission"
+        },
+        {
+          "duration": 0,
+          "offset": 1434.1350829999992,
+          "stage": "provider_pcm"
+        },
+        {
+          "duration": 0.05375000000003638,
+          "offset": 1434.4559579999996,
+          "samples": 681,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.001584000000548258,
+          "offset": 1434.6981659999992,
+          "samples": 685,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.0013340000004973263,
+          "offset": 1434.7952909999995,
+          "samples": 684,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.0016660000001138542,
+          "offset": 1434.8844999999992,
+          "samples": 685,
+          "stage": "normalize"
+        },
+        {
+          "duration": 21.13945799999965,
+          "offset": 1435.011125,
+          "stage": "permission"
+        },
+        {
+          "duration": 0,
+          "offset": 1456.4006659999995,
+          "samples": 2400,
+          "stage": "first_send"
+        },
+        {
+          "duration": 0.003042000000277767,
+          "offset": 1457.1466659999996,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 16.668832999999722,
+          "offset": 1457.22725,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0024160000002666493,
+          "offset": 1474.1081249999997,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 51.4398340000007,
+          "offset": 1619.1321659999994,
+          "stage": "permission"
+        },
+        {
+          "duration": 17.74174999999923,
+          "offset": 1716.0873329999995,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0022920000010344665,
+          "offset": 1734.030832999999,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 17.257250000000568,
+          "offset": 1814.035833,
+          "stage": "permission"
+        },
+        {
+          "duration": 18.14024999999856,
+          "offset": 1915.5821660000001,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0018339999987802003,
+          "offset": 1933.9491660000003,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 74.53312499999993,
+          "offset": 2053.7175829999996,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0028330000004643807,
+          "offset": 2128.4966249999998,
+          "samples": 151,
+          "stage": "normalize"
+        },
+        {
+          "duration": 29.619457999999213,
+          "offset": 2149.0198330000003,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0042090000006282935,
+          "offset": 2178.984541,
+          "samples": 3530,
+          "stage": "normalize"
+        },
+        {
+          "duration": 15.666709000000992,
+          "offset": 2291.4279159999987,
+          "stage": "permission"
+        },
+        {
+          "duration": 18.180041999999958,
+          "offset": 2390.318207999999,
+          "stage": "permission"
+        },
+        {
+          "duration": 2408.4212500000003,
+          "offset": 0.23416599999927712,
+          "stage": "audio_end"
+        }
+      ],
+      "timingOrdered": true,
+      "usefulWordMs": 3564.2,
+      "usefulWordVerified": true
+    },
+    {
+      "acoustic": "unknown",
+      "arm": "D",
+      "bindingVerified": true,
+      "c4Eligible": false,
+      "c4WordMs": null,
+      "dispatchViolation": false,
+      "dispatchWindow": {
+        "X": {
+          "requests": 1,
+          "reservedMicroUsd": 15360
+        },
+        "memory": {
+          "requests": 3,
+          "reservedMicroUsd": 66000
+        },
+        "tutor": {
+          "requests": 1,
+          "reservedMicroUsd": 22000
+        }
+      },
+      "embeddingMainMs": [
+        629,
+        641
+      ],
+      "embeddingSetupMs": [],
+      "fullCursor": true,
+      "gapsMs": [
+        1.3333333333327424
+      ],
+      "hindsightMain": {
+        "200": 1
+      },
+      "hindsightSetup": {},
+      "kind": "role",
+      "marksRelativeToSubmitMs": {
+        "browserPCM": 3716.6,
+        "channelReady": 637.7,
+        "end": 4708.8,
+        "firstPCM": 3717.6,
+        "firstScheduled": 3717.6,
+        "inputReady": -89.6,
+        "openChat": -106.3,
+        "reply": 2305,
+        "screen": 2306.1,
+        "socketOpen": 232.4,
+        "socketStart": 224.3,
+        "sound": 3757.5,
+        "speak": 2401.2,
+        "submit": 0,
+        "ticket": 20.3
+      },
+      "memory": "ready",
+      "outcome": "lost",
+      "passed": false,
+      "profile": "X",
+      "reason": "unproven",
+      "replyToSpeakMs": 96.2,
+      "semantic": "empty",
+      "semanticMatch": true,
+      "sessionMs": {
+        "initMs": 9107.3,
+        "setupMs": 54.2
+      },
+      "spans": [
+        {
+          "duration_us": 3402,
+          "offset_us": 449,
+          "ok": true,
+          "service": "courses",
+          "stage": "authorize"
+        },
+        {
+          "duration_us": 407,
+          "offset_us": 8494,
+          "ok": true,
+          "service": "courses",
+          "stage": "previous_receipts"
+        },
+        {
+          "duration_us": 47957,
+          "offset_us": 8432,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 36106,
+          "offset_us": 20856,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 25415,
+          "offset_us": 57036,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 27851,
+          "offset_us": 56650,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_agent"
+        },
+        {
+          "duration_us": 212339,
+          "offset_us": 82704,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 304440,
+          "offset_us": 8920,
+          "ok": true,
+          "service": "courses",
+          "stage": "journal"
+        },
+        {
+          "duration_us": 12101,
+          "offset_us": 319979,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration": 117.68779100000029,
+          "offset": 0.0005840000003445311,
+          "stage": "admission"
+        },
+        {
+          "duration_us": 28554,
+          "offset_us": 332267,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 4380,
+          "offset_us": 8781,
+          "ok": true,
+          "service": "memory",
+          "stage": "authorize"
+        },
+        {
+          "duration_us": 52266,
+          "offset_us": 13236,
+          "ok": true,
+          "service": "memory",
+          "stage": "cold_bank_wait"
+        },
+        {
+          "duration_us": 1,
+          "offset_us": 69915,
+          "ok": true,
+          "service": "memory",
+          "stage": "capture"
+        },
+        {
+          "duration": 277.0187500000002,
+          "offset": 118.89737500000047,
+          "stage": "connectPipecat"
+        },
+        {
+          "duration_us": 702622,
+          "offset_us": 69952,
+          "ok": true,
+          "service": "memory",
+          "stage": "recall"
+        },
+        {
+          "duration_us": 702656,
+          "offset_us": 69945,
+          "ok": true,
+          "service": "memory",
+          "stage": "serial_search"
+        },
+        {
+          "duration_us": 9421,
+          "offset_us": 774601,
+          "ok": true,
+          "service": "memory",
+          "stage": "history"
+        },
+        {
+          "duration_us": 3420,
+          "offset_us": 784102,
+          "ok": true,
+          "service": "memory",
+          "stage": "facts_and_commitments"
+        },
+        {
+          "duration_us": 22555,
+          "offset_us": 772610,
+          "ok": true,
+          "service": "memory",
+          "stage": "assemble"
+        },
+        {
+          "duration_us": 799655,
+          "offset_us": 361223,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 841098,
+          "offset_us": 319837,
+          "ok": true,
+          "service": "courses",
+          "stage": "context"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 1160951,
+          "ok": true,
+          "service": "courses",
+          "stage": "semantic_empty"
+        },
+        {
+          "duration_us": 22301,
+          "offset_us": 1161092,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 22476,
+          "offset_us": 1160961,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_before"
+        },
+        {
+          "duration_us": 6,
+          "offset_us": 1183448,
+          "ok": true,
+          "service": "courses",
+          "stage": "style_wait"
+        },
+        {
+          "duration_us": 335,
+          "offset_us": 1183581,
+          "ok": true,
+          "service": "courses",
+          "stage": "prompt"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 1183931,
+          "ok": true,
+          "service": "courses",
+          "size": 1132,
+          "stage": "policy_bytes"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 1183941,
+          "ok": true,
+          "service": "courses",
+          "size": 38,
+          "stage": "bytes_scene"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 1183951,
+          "ok": true,
+          "service": "courses",
+          "size": 37,
+          "stage": "bytes_style"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 1183958,
+          "ok": true,
+          "service": "courses",
+          "size": 4,
+          "stage": "bytes_activeExercise"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 1183967,
+          "ok": true,
+          "service": "courses",
+          "size": 144,
+          "stage": "bytes_history"
+        },
+        {
+          "duration_us": 12448,
+          "offset_us": 1184088,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 14679,
+          "offset_us": 1183975,
+          "ok": true,
+          "service": "courses",
+          "stage": "authorize_generation"
+        },
+        {
+          "duration_us": 1039099,
+          "offset_us": 1198683,
+          "ok": true,
+          "service": "courses",
+          "size": 870,
+          "stage": "completion_http"
+        },
+        {
+          "duration_us": 52,
+          "offset_us": 2237812,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_completion"
+        },
+        {
+          "duration_us": 34310,
+          "offset_us": 2237981,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 34458,
+          "offset_us": 2237888,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_after"
+        },
+        {
+          "duration_us": 10480,
+          "offset_us": 2272382,
+          "ok": true,
+          "service": "courses",
+          "stage": "save"
+        },
+        {
+          "duration": 341.73149999999987,
+          "offset": 0.5827500000004875,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.005624999999781721,
+          "offset": 346.9528330000003,
+          "stage": "slot"
+        },
+        {
+          "duration": 20.56354199999987,
+          "offset": 349.06337500000063,
+          "stage": "permission"
+        },
+        {
+          "duration": 20.763333999999304,
+          "offset": 348.9793330000002,
+          "stage": "dispatch_permission"
+        },
+        {
+          "duration": 0,
+          "offset": 371.08758299999954,
+          "stage": "dispatch"
+        },
+        {
+          "duration": 25.336417000000438,
+          "offset": 846.2912079999996,
+          "stage": "permission"
+        },
+        {
+          "duration": 563.0926250000011,
+          "offset": 371.08095799999955,
+          "stage": "headers"
+        },
+        {
+          "duration": 0,
+          "offset": 1208.8501669999996,
+          "stage": "provider_pcm"
+        },
+        {
+          "duration": 0.06666600000062317,
+          "offset": 1209.2526669999997,
+          "samples": 681,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.006499999999505235,
+          "offset": 1209.583125,
+          "samples": 685,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.0017500000012660166,
+          "offset": 1209.7134579999993,
+          "samples": 684,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.0014159999991534278,
+          "offset": 1209.8111670000008,
+          "samples": 685,
+          "stage": "normalize"
+        },
+        {
+          "duration": 97.21550000000025,
+          "offset": 1213.6576670000004,
+          "stage": "permission"
+        },
+        {
+          "duration": 0,
+          "offset": 1311.0893330000008,
+          "samples": 2400,
+          "stage": "first_send"
+        },
+        {
+          "duration": 0.002207999999882304,
+          "offset": 1311.828375,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 15.287916999999652,
+          "offset": 1311.864708,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0018749999999272404,
+          "offset": 1327.3295000000007,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 18.006874999999127,
+          "offset": 1470.2588750000004,
+          "stage": "permission"
+        },
+        {
+          "duration": 18.82366600000023,
+          "offset": 1568.258917,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0038330000006681075,
+          "offset": 1587.3900000000003,
+          "samples": 817,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.005167000001165434,
+          "offset": 1587.6497499999996,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 33.308875000000626,
+          "offset": 1669.2430830000003,
+          "stage": "permission"
+        },
+        {
+          "duration": 46.47837499999878,
+          "offset": 1768.7882080000009,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0015419999999721767,
+          "offset": 1815.4471249999997,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 20.774124999999913,
+          "offset": 1869.0845419999996,
+          "stage": "permission"
+        },
+        {
+          "duration": 22.46349999999984,
+          "offset": 1969.4888330000003,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0021660000002157176,
+          "offset": 1992.182167,
+          "samples": 2864,
+          "stage": "normalize"
+        },
+        {
+          "duration": 18.204875000001266,
+          "offset": 2069.4072499999993,
+          "stage": "permission"
+        },
+        {
+          "duration": 0,
+          "offset": 2088.9897499999997,
+          "stage": "release"
+        },
+        {
+          "duration": 32.309291999999914,
+          "offset": 2170.0971249999993,
+          "stage": "permission"
+        },
+        {
+          "duration": 2202.3720410000005,
+          "offset": 0.22241699999995035,
+          "stage": "audio_end"
+        }
+      ],
+      "timingOrdered": false,
+      "usefulWordMs": null,
+      "usefulWordVerified": false
+    },
+    {
+      "acoustic": "unknown",
+      "arm": "D",
+      "bindingVerified": true,
+      "c4Eligible": false,
+      "c4WordMs": null,
+      "dispatchViolation": false,
+      "dispatchWindow": {
+        "G": {
+          "requests": 1,
+          "reservedMicroUsd": 120000
+        },
+        "memory": {
+          "requests": 2,
+          "reservedMicroUsd": 44000
+        },
+        "tutor": {
+          "requests": 1,
+          "reservedMicroUsd": 22000
+        }
+      },
+      "embeddingMainMs": [
+        1948
+      ],
+      "embeddingSetupMs": [],
+      "fullCursor": true,
+      "gapsMs": [
+        38.66666666666685,
+        72.00000000000273,
+        89.33333333333415,
+        57.333333333334124,
+        22.666666666666835,
+        38.66666666666774,
+        13.333333333333641
+      ],
+      "hindsightMain": {
+        "200": 1
+      },
+      "hindsightSetup": {},
+      "kind": "role",
+      "marksRelativeToSubmitMs": {
+        "browserPCM": 5585.6,
+        "channelReady": 542.1,
+        "end": 7717.8,
+        "firstPCM": 5587.6,
+        "firstScheduled": 5587.3,
+        "inputReady": -146.1,
+        "openChat": -166.5,
+        "reply": 3569.3,
+        "screen": 3572.1,
+        "socketOpen": 278.2,
+        "socketStart": 270.3,
+        "sound": 5637.4,
+        "speak": 3698.8,
+        "submit": 0.0,
+        "ticket": 37.9
+      },
+      "memory": "ready",
+      "outcome": "lost",
+      "passed": false,
+      "profile": "G",
+      "reason": "unproven",
+      "replyToSpeakMs": 129.5,
+      "semantic": "empty",
+      "semanticMatch": true,
+      "sessionMs": {
+        "initMs": 6127.3,
+        "setupMs": 43.1
+      },
+      "spans": [
+        {
+          "duration_us": 8082,
+          "offset_us": 507,
+          "ok": true,
+          "service": "courses",
+          "stage": "authorize"
+        },
+        {
+          "duration_us": 7924,
+          "offset_us": 33955,
+          "ok": true,
+          "service": "courses",
+          "stage": "previous_receipts"
+        },
+        {
+          "duration_us": 62075,
+          "offset_us": 19640,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 17085,
+          "offset_us": 71449,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 29361,
+          "offset_us": 88709,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 75125,
+          "offset_us": 81855,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_agent"
+        },
+        {
+          "duration_us": 106248,
+          "offset_us": 118287,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 190060,
+          "offset_us": 41923,
+          "ok": true,
+          "service": "courses",
+          "stage": "journal"
+        },
+        {
+          "duration_us": 2962,
+          "offset_us": 233063,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 23739,
+          "offset_us": 236242,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 3689,
+          "offset_us": 7572,
+          "ok": true,
+          "service": "memory",
+          "stage": "authorize"
+        },
+        {
+          "duration": 53.91675000000032,
+          "offset": 0.00041599999985919567,
+          "stage": "admission"
+        },
+        {
+          "duration_us": 83517,
+          "offset_us": 11335,
+          "ok": true,
+          "service": "memory",
+          "stage": "cold_bank_wait"
+        },
+        {
+          "duration_us": 1,
+          "offset_us": 96959,
+          "ok": true,
+          "service": "memory",
+          "stage": "capture"
+        },
+        {
+          "duration": 186.444708,
+          "offset": 64.6063750000003,
+          "stage": "connectPipecat"
+        },
+        {
+          "duration_us": 1999809,
+          "offset_us": 96988,
+          "ok": true,
+          "service": "memory",
+          "stage": "recall"
+        },
+        {
+          "duration_us": 1999848,
+          "offset_us": 96981,
+          "ok": true,
+          "service": "memory",
+          "stage": "serial_search"
+        },
+        {
+          "duration_us": 19951,
+          "offset_us": 2114114,
+          "ok": true,
+          "service": "memory",
+          "stage": "history"
+        },
+        {
+          "duration_us": 2162,
+          "offset_us": 2134443,
+          "ok": true,
+          "service": "memory",
+          "stage": "facts_and_commitments"
+        },
+        {
+          "duration_us": 43457,
+          "offset_us": 2096840,
+          "ok": true,
+          "service": "memory",
+          "stage": "assemble"
+        },
+        {
+          "duration_us": 2144500,
+          "offset_us": 260181,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 2171818,
+          "offset_us": 232916,
+          "ok": true,
+          "service": "courses",
+          "stage": "context"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 2404747,
+          "ok": true,
+          "service": "courses",
+          "stage": "semantic_empty"
+        },
+        {
+          "duration_us": 27544,
+          "offset_us": 2405007,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 27706,
+          "offset_us": 2404892,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_before"
+        },
+        {
+          "duration_us": 8,
+          "offset_us": 2432611,
+          "ok": true,
+          "service": "courses",
+          "stage": "style_wait"
+        },
+        {
+          "duration_us": 241,
+          "offset_us": 2432728,
+          "ok": true,
+          "service": "courses",
+          "stage": "prompt"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 2432980,
+          "ok": true,
+          "service": "courses",
+          "size": 1132,
+          "stage": "policy_bytes"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 2432988,
+          "ok": true,
+          "service": "courses",
+          "size": 38,
+          "stage": "bytes_scene"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 2432994,
+          "ok": true,
+          "service": "courses",
+          "size": 37,
+          "stage": "bytes_style"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 2432999,
+          "ok": true,
+          "service": "courses",
+          "size": 4,
+          "stage": "bytes_activeExercise"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 2433004,
+          "ok": true,
+          "service": "courses",
+          "size": 144,
+          "stage": "bytes_history"
+        },
+        {
+          "duration_us": 23356,
+          "offset_us": 2433096,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 26746,
+          "offset_us": 2433009,
+          "ok": true,
+          "service": "courses",
+          "stage": "authorize_generation"
+        },
+        {
+          "duration_us": 993296,
+          "offset_us": 2459779,
+          "ok": true,
+          "service": "courses",
+          "size": 870,
+          "stage": "completion_http"
+        },
+        {
+          "duration_us": 80,
+          "offset_us": 3453120,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_completion"
+        },
+        {
+          "duration_us": 68045,
+          "offset_us": 3453449,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 69143,
+          "offset_us": 3453237,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_after"
+        },
+        {
+          "duration_us": 6756,
+          "offset_us": 3522432,
+          "ok": true,
+          "service": "courses",
+          "stage": "save"
+        },
+        {
+          "duration": 753.6474999999991,
+          "offset": 0.6885830000010174,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.004708000000391621,
+          "offset": 761.7461249999997,
+          "stage": "slot"
+        },
+        {
+          "duration": 63.71570799999972,
+          "offset": 764.573875,
+          "stage": "permission"
+        },
+        {
+          "duration": 63.84462499999972,
+          "offset": 764.4947080000002,
+          "stage": "dispatch_permission"
+        },
+        {
+          "duration": 0,
+          "offset": 830.3899579999998,
+          "stage": "dispatch"
+        },
+        {
+          "duration": 72.5625,
+          "offset": 1263.5576249999995,
+          "stage": "permission"
+        },
+        {
+          "duration": 1024.6615829999992,
+          "offset": 830.3831250000003,
+          "stage": "headers"
+        },
+        {
+          "duration": 0,
+          "offset": 1856.5371670000004,
+          "stage": "provider_pcm"
+        },
+        {
+          "duration": 0.07725000000027649,
+          "offset": 1856.9516249999997,
+          "samples": 588,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.010624999998981366,
+          "offset": 1857.2959580000006,
+          "samples": 685,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.0017499999994470272,
+          "offset": 1857.4620830000003,
+          "samples": 684,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.0029160000012780074,
+          "offset": 1857.7736669999995,
+          "samples": 685,
+          "stage": "normalize"
+        },
+        {
+          "duration": 19.76800000000003,
+          "offset": 1838.7382500000003,
+          "stage": "permission"
+        },
+        {
+          "duration": 23.420458000000508,
+          "offset": 1858.5712920000005,
+          "stage": "permission"
+        },
+        {
+          "duration": 0,
+          "offset": 1882.154208,
+          "samples": 2400,
+          "stage": "first_send"
+        },
+        {
+          "duration": 0.001374999999825377,
+          "offset": 1882.6949999999997,
+          "samples": 238,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.005042000000685221,
+          "offset": 1978.2890829999997,
+          "samples": 682,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.0027090000003227033,
+          "offset": 1978.5059579999997,
+          "samples": 278,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.0010000000002037268,
+          "offset": 1978.583458000001,
+          "samples": 682,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.0007910000003903406,
+          "offset": 1978.6392919999998,
+          "samples": 278,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.0007089999999152496,
+          "offset": 1978.7079580000009,
+          "samples": 682,
+          "stage": "normalize"
+        },
+        {
+          "duration": 38.92166600000019,
+          "offset": 1978.7372919999998,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0030839999999443535,
+          "offset": 2018.061208000001,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 27.652000000000044,
+          "offset": 2046.9850829999996,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0013330000001587905,
+          "offset": 2074.7800420000003,
+          "samples": 982,
+          "stage": "normalize"
+        },
+        {
+          "duration": 15.359082999999373,
+          "offset": 2192.5101250000007,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.001916999999593827,
+          "offset": 2208.2059580000005,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 18.425916000000143,
+          "offset": 2295.909917000001,
+          "stage": "permission"
+        },
+        {
+          "duration": 15.303083000000697,
+          "offset": 2392.1510419999995,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.00166700000045239,
+          "offset": 2407.7069580000007,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 22.704082999998718,
+          "offset": 2492.093667000001,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.01375000000007276,
+          "offset": 2514.9460419999996,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 80.70291600000019,
+          "offset": 2609.1597920000004,
+          "stage": "permission"
+        },
+        {
+          "duration": 67.80154199999924,
+          "offset": 2692.3394580000004,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.00633400000151596,
+          "offset": 2760.3415829999994,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 28.502042000000074,
+          "offset": 2842.7596250000006,
+          "stage": "permission"
+        },
+        {
+          "duration": 129.3487499999992,
+          "offset": 2952.695042000001,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0020839999997406267,
+          "offset": 3082.1879580000004,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 19.338458000000173,
+          "offset": 3082.2445000000007,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0029579999991256045,
+          "offset": 3101.772667000001,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 18.35283299999901,
+          "offset": 3242.1483750000007,
+          "stage": "permission"
+        },
+        {
+          "duration": 90.96979100000135,
+          "offset": 3341.9825419999997,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0023330000003625173,
+          "offset": 3433.1265000000003,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 101.57591599999978,
+          "offset": 3442.446917000001,
+          "stage": "permission"
+        },
+        {
+          "duration": 108.99854199999936,
+          "offset": 3592.247375000001,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.00225000000136788,
+          "offset": 3701.40525,
+          "samples": 3008,
+          "stage": "normalize"
+        },
+        {
+          "duration": 38.11008299999958,
+          "offset": 3719.205,
+          "stage": "permission"
+        },
+        {
+          "duration": 0,
+          "offset": 3759.8802080000005,
+          "stage": "release"
+        },
+        {
+          "duration": 46.74499999999898,
+          "offset": 3865.762458000001,
+          "stage": "permission"
+        },
+        {
+          "duration": 3912.6502919999984,
+          "offset": 0.2023330000010901,
+          "stage": "audio_end"
+        }
+      ],
+      "timingOrdered": false,
+      "usefulWordMs": null,
+      "usefulWordVerified": false
+    },
+    {
+      "acoustic": "unknown",
+      "arm": "A",
+      "bindingVerified": true,
+      "c4Eligible": false,
+      "c4WordMs": null,
+      "dispatchViolation": false,
+      "dispatchWindow": {
+        "G": {
+          "requests": 1,
+          "reservedMicroUsd": 120000
+        },
+        "memory": {
+          "requests": 2,
+          "reservedMicroUsd": 44000
+        },
+        "tutor": {
+          "requests": 1,
+          "reservedMicroUsd": 22000
+        }
+      },
+      "embeddingMainMs": [
+        644
+      ],
+      "embeddingSetupMs": [],
+      "fullCursor": true,
+      "gapsMs": [
+        28.000000000000025,
+        29.33333333333321,
+        111.99999999999966,
+        53.33333333333279
+      ],
+      "hindsightMain": {
+        "404": 1
+      },
+      "hindsightSetup": {},
+      "kind": "role",
+      "marksRelativeToSubmitMs": {
+        "browserPCM": 4149,
+        "channelReady": 2941.9,
+        "end": 6093.5,
+        "firstPCM": 4150,
+        "firstScheduled": 4149.9,
+        "inputReady": -274.8,
+        "openChat": -308.1,
+        "reply": 1993.3,
+        "screen": 1994.6,
+        "socketOpen": 2318.3,
+        "socketStart": 2304,
+        "sound": 4259.4,
+        "speak": 2942.2,
+        "submit": 0,
+        "ticket": 2302.6
+      },
+      "memory": "ready",
+      "outcome": "lost",
+      "passed": false,
+      "profile": "G",
+      "reason": "unproven",
+      "replyToSpeakMs": 948.9,
+      "semantic": "unavailable",
+      "semanticMatch": true,
+      "sessionMs": {
+        "initMs": 4038.7,
+        "setupMs": 30.2
+      },
+      "spans": [
+        {
+          "duration_us": 4427,
+          "offset_us": 2,
+          "ok": true,
+          "service": "courses",
+          "stage": "authorize"
+        },
+        {
+          "duration_us": 110924,
+          "offset_us": 12533,
+          "ok": true,
+          "service": "courses",
+          "stage": "previous_receipts"
+        },
+        {
+          "duration_us": 65499,
+          "offset_us": 71634,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 17366,
+          "offset_us": 181707,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 159512,
+          "offset_us": 137614,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_agent"
+        },
+        {
+          "duration_us": 135480,
+          "offset_us": 199290,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 329454,
+          "offset_us": 334981,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 546791,
+          "offset_us": 123846,
+          "ok": true,
+          "service": "courses",
+          "stage": "journal"
+        },
+        {
+          "duration_us": 2100,
+          "offset_us": 672808,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_operator"
+        },
+        {
+          "duration_us": 32454,
+          "offset_us": 675133,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 7655,
+          "offset_us": 9050,
+          "ok": true,
+          "service": "memory",
+          "stage": "authorize"
+        },
+        {
+          "duration_us": 1,
+          "offset_us": 17060,
+          "ok": true,
+          "service": "memory",
+          "stage": "capture"
+        },
+        {
+          "duration_us": 153212,
+          "offset_us": 17138,
+          "ok": true,
+          "service": "memory",
+          "stage": "recall"
+        },
+        {
+          "duration_us": 153254,
+          "offset_us": 17136,
+          "ok": true,
+          "service": "memory",
+          "stage": "serial_search"
+        },
+        {
+          "duration_us": 10049,
+          "offset_us": 174812,
+          "ok": true,
+          "service": "memory",
+          "stage": "history"
+        },
+        {
+          "duration_us": 14670,
+          "offset_us": 184905,
+          "ok": true,
+          "service": "memory",
+          "stage": "facts_and_commitments"
+        },
+        {
+          "duration_us": 36168,
+          "offset_us": 170398,
+          "ok": true,
+          "service": "memory",
+          "stage": "assemble"
+        },
+        {
+          "duration_us": 212627,
+          "offset_us": 707744,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 247926,
+          "offset_us": 672496,
+          "ok": true,
+          "service": "courses",
+          "stage": "context"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 920437,
+          "ok": true,
+          "service": "courses",
+          "stage": "semantic_unavailable"
+        },
+        {
+          "duration_us": 57517,
+          "offset_us": 920566,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 58010,
+          "offset_us": 920445,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_before"
+        },
+        {
+          "duration_us": 8,
+          "offset_us": 978479,
+          "ok": true,
+          "service": "courses",
+          "stage": "style_wait"
+        },
+        {
+          "duration_us": 351,
+          "offset_us": 978618,
+          "ok": true,
+          "service": "courses",
+          "stage": "prompt"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 978980,
+          "ok": true,
+          "service": "courses",
+          "size": 1132,
+          "stage": "policy_bytes"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 978989,
+          "ok": true,
+          "service": "courses",
+          "size": 38,
+          "stage": "bytes_scene"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 978996,
+          "ok": true,
+          "service": "courses",
+          "size": 37,
+          "stage": "bytes_style"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 979000,
+          "ok": true,
+          "service": "courses",
+          "size": 4,
+          "stage": "bytes_activeExercise"
+        },
+        {
+          "duration_us": 0,
+          "offset_us": 979007,
+          "ok": true,
+          "service": "courses",
+          "size": 144,
+          "stage": "bytes_history"
+        },
+        {
+          "duration_us": 967368,
+          "offset_us": 979010,
+          "ok": true,
+          "service": "courses",
+          "size": 870,
+          "stage": "completion_http"
+        },
+        {
+          "duration_us": 49,
+          "offset_us": 1946407,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_completion"
+        },
+        {
+          "duration_us": 967847,
+          "offset_us": 978617,
+          "ok": true,
+          "service": "courses",
+          "stage": "model"
+        },
+        {
+          "duration_us": 8085,
+          "offset_us": 1946575,
+          "ok": true,
+          "service": "courses",
+          "stage": "companion_memory"
+        },
+        {
+          "duration_us": 8220,
+          "offset_us": 1946480,
+          "ok": true,
+          "service": "courses",
+          "stage": "validate_after"
+        },
+        {
+          "duration_us": 1101,
+          "offset_us": 1956048,
+          "ok": true,
+          "service": "courses",
+          "stage": "save"
+        },
+        {
+          "duration": 142.76404100000036,
+          "offset": 0.0005419999997684499,
+          "stage": "admission"
+        },
+        {
+          "duration": 461.0043339999993,
+          "offset": 144.03508300000067,
+          "stage": "connectPipecat"
+        },
+        {
+          "duration": 200.8911250000001,
+          "offset": 0.5241670000013983,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.004582999999911408,
+          "offset": 205.04525000000103,
+          "stage": "slot"
+        },
+        {
+          "duration": 17.194667000001573,
+          "offset": 207.6764579999999,
+          "stage": "permission"
+        },
+        {
+          "duration": 17.345499999999447,
+          "offset": 207.5957500000004,
+          "stage": "dispatch_permission"
+        },
+        {
+          "duration": 0,
+          "offset": 225.47420800000145,
+          "stage": "dispatch"
+        },
+        {
+          "duration": 18.817332999999053,
+          "offset": 703.1461250000011,
+          "stage": "permission"
+        },
+        {
+          "duration": 939.5882920000004,
+          "offset": 225.47262500000033,
+          "stage": "headers"
+        },
+        {
+          "duration": 0,
+          "offset": 1168.3245000000006,
+          "stage": "provider_pcm"
+        },
+        {
+          "duration": 0.04545900000084657,
+          "offset": 1168.6723330000004,
+          "samples": 589,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.0057500000002619345,
+          "offset": 1169.0430420000012,
+          "samples": 684,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.001374999999825377,
+          "offset": 1169.1791250000006,
+          "samples": 647,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.003957999999329331,
+          "offset": 1181.9881670000013,
+          "samples": 681,
+          "stage": "normalize"
+        },
+        {
+          "duration": 13.677917000000889,
+          "offset": 1182.2053329999999,
+          "stage": "permission"
+        },
+        {
+          "duration": 0,
+          "offset": 1196.0582920000015,
+          "samples": 2400,
+          "stage": "first_send"
+        },
+        {
+          "duration": 0.001958000000740867,
+          "offset": 1196.6689999999999,
+          "samples": 2199,
+          "stage": "normalize"
+        },
+        {
+          "duration": 0.003457999999227468,
+          "offset": 1294.7471670000014,
+          "samples": 681,
+          "stage": "normalize"
+        },
+        {
+          "duration": 25.015457999999853,
+          "offset": 1294.8170420000006,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.002749999999650754,
+          "offset": 1320.0957500000004,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 36.97204199999942,
+          "offset": 1356.8348330000008,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0021249999990686774,
+          "offset": 1394.1114580000012,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 15.661624999998821,
+          "offset": 1486.2874170000014,
+          "stage": "permission"
+        },
+        {
+          "duration": 43.150666999999885,
+          "offset": 1578.726208,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.002540999999837368,
+          "offset": 1622.135792000001,
+          "samples": 3737,
+          "stage": "normalize"
+        },
+        {
+          "duration": 19.461709000001065,
+          "offset": 1681.049583,
+          "stage": "permission"
+        },
+        {
+          "duration": 33.44629200000054,
+          "offset": 1779.3844580000004,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0020000000004074536,
+          "offset": 1813.5035000000007,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 48.90362500000083,
+          "offset": 1907.8525829999999,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0016250000007858034,
+          "offset": 1956.9299580000006,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 18.566541999998663,
+          "offset": 1979.0960000000014,
+          "stage": "permission"
+        },
+        {
+          "duration": 24.393042000001515,
+          "offset": 2101.959583,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.002207999999882304,
+          "offset": 2126.5461250000008,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 13.273957999999766,
+          "offset": 2201.3158750000002,
+          "stage": "permission"
+        },
+        {
+          "duration": 109.46262500000012,
+          "offset": 2351.233542,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.006292000000030384,
+          "offset": 2460.889625,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 67.30991699999868,
+          "offset": 2461.021958000001,
+          "stage": "permission"
+        },
+        {
+          "duration": 26.525792000000365,
+          "offset": 2630.484083000001,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.0024999999986903276,
+          "offset": 2657.1822920000013,
+          "samples": 4096,
+          "stage": "normalize"
+        },
+        {
+          "duration": 23.222750000000815,
+          "offset": 2728.5653330000005,
+          "stage": "permission"
+        },
+        {
+          "duration": 0.002500000000509317,
+          "offset": 2751.9433750000007,
+          "samples": 2430,
+          "stage": "normalize"
+        },
+        {
+          "duration": 64.83437500000036,
+          "offset": 2850.359125000001,
+          "stage": "permission"
+        },
+        {
+          "duration": 18.220375000000786,
+          "offset": 2927.5196670000005,
+          "stage": "permission"
+        },
+        {
+          "duration": 2945.801874999999,
+          "offset": 0.20116700000107812,
+          "stage": "audio_end"
+        }
+      ],
+      "timingOrdered": false,
+      "usefulWordMs": null,
+      "usefulWordVerified": false
+    }
+  ],
+  "units": {
+    "courseSpans": "microseconds",
+    "marks": "milliseconds from submit",
+    "money": "micro USD",
+    "voiceSpans": "milliseconds"
+  }
+}

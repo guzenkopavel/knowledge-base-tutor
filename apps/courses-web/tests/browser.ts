@@ -11,8 +11,14 @@ import manifest from '../../../packages/courses-contracts/manifest.a1.json'
 const env = process.env
 const url = env.COURSES_URL || 'http://127.0.0.1:18550'
 assert(['127.0.0.1', 'localhost'].includes(new URL(url).hostname))
-assert(env.COURSES_HOME)
-const tokens = JSON.parse(readFileSync(resolve(env.COURSES_HOME, 'logins.json'), 'utf8'))
+const isolated = env.COURSES_TTS_ISOLATED === '1'
+if (isolated) {
+  const db = new URL(env.COURSES_DSN!)
+  assert(url === 'http://127.0.0.1:18850' && env.COURSES_MV_TEST === '1')
+  assert(db.hostname === '127.0.0.1' && db.port === '19549')
+  assert(env.PILOT_VOICE === 'L' && env.COURSES_ROUTE)
+} else assert(env.COURSES_HOME)
+const tokens = isolated ? undefined : JSON.parse(readFileSync(resolve(env.COURSES_HOME!, 'logins.json'), 'utf8'))
 const users = (env.COURSES_STUDENTS || 'a-student,a-other').split(',')
 assert(!env.COURSES_ROUTE || ['independent', 'assisted'].includes(env.COURSES_ROUTE))
 const course = env.COURSES_COURSE || manifest.course
@@ -24,7 +30,7 @@ const timeout = Number(env.COURSES_TIMEOUT || 180000)
 let stage = 'start'
 
 async function route(assisted: boolean) {
-  const token = tokens[users[+assisted]]
+  const token = isolated ? (await import('./live-fixtures.ts')).learner() : tokens[users[+assisted]]
   assert(token)
   const context = await browser.newContext({
     viewport: assisted ? { width: 390, height: 844 } : { width: 1280, height: 900 },
@@ -32,6 +38,13 @@ async function route(assisted: boolean) {
   context.setDefaultTimeout(timeout)
   const page = await context.newPage()
   const errors: string[] = []
+  if (isolated) {
+    context.on('page', (tab) => tab.on('websocket', () => errors.push('unexpected-voice')))
+    page.on('websocket', () => errors.push('unexpected-voice'))
+    context.on('request', (request) => {
+      if (/\/lesson\/(live-)?calls$/.test(request.url())) errors.push('unexpected-call-ticket')
+    })
+  }
   const submissions: string[] = []
   const reports: DTO['Progress'][] = []
   const views: DTO['Enrollment'][] = []
@@ -82,7 +95,7 @@ async function route(assisted: boolean) {
     await click('Отправить')
     stage = 'result'
     await page.getByRole('heading', { name: final ? 'Курс завершён' : 'Результат попытки' }).waitFor()
-    await page.locator('.lesson .feedback').waitFor()
+    await page.locator('.lesson .feedback:has(> strong)').waitFor()
     assert.equal(views.at(-1)?.feedback?.credit.slice().sort().join(','), credits.sort().join(','))
     assert.equal(submissions.at(-1), answer)
   }
@@ -96,7 +109,15 @@ async function route(assisted: boolean) {
     await page.getByLabel('Вопрос').fill('Как попросить вежливо?')
     await click('Спросить')
     await page.getByText(manifest.lessons[0].activities[0].explanation).waitFor()
+    const previous = views.at(-1)?.current?.deliveryId
+    assert(previous)
+    const repeated = page.waitForResponse(async (r) => {
+      if (!r.ok() || !/\/enrollments\/[^/]+$/.test(r.url())) return false
+      const next: DTO['Enrollment'] = await r.json()
+      return !!next.current?.shown && next.current.deliveryId !== previous
+    })
     await click('Повторить')
+    await repeated
     await click('Подсказка')
     await page.getByText('Can I have tea, please?', { exact: true }).waitFor()
     await card('cafe.order')

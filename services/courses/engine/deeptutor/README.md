@@ -204,3 +204,7 @@ DeepTutor. Свободный ключ и объяснение не заменя
 ```sh
 .venv/bin/python -m pytest -q services/courses/tests/test_motion_reference.py services/courses/tests/test_mastery_question_scope.py services/courses/tests/test_mastery_mcp.py services/courses/tests/test_mastery_transport.py
 ```
+
+### Проверка задания с внешним голосом
+
+При создании проверочного задания обязательное поле expected_answer должно содержать непустой эталон. Запрет раскрытия ответа относится к видимой формулировке. В пилоте гостиницы модель иногда опускала служебное поле. Схема инструмента, инструкция модели и валидатор адаптера теперь согласованы. Изменений upstream DeepTutor нет. Для изолированного опыта внешний вызов сначала резервирует расход через Voice. Недоступность журнала блокирует платный запрос. Штатный запуск вне опыта сохраняет настройки модели.

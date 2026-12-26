@@ -44,7 +44,8 @@ export class LiveSession {
   claim(source: string, revision: string | number, scope: Scope) {
     const o = this.origin
     if (!o?.enabled || !this.enabled || source !== o.source ||
-        o.scope.scopeRev !== scope.scopeRev || o.scope.generation !== scope.generation) return false
+        o.scope.scopeRev !== scope.scopeRev || o.scope.generation !== scope.generation ||
+        o.scope.modeRev !== scope.modeRev) return false
     const key = JSON.stringify([source, revision])
     if (this.claimed.has(key)) return false
     this.claimed.add(key)

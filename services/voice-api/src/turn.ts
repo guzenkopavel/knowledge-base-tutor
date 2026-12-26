@@ -8,21 +8,22 @@ export class TurnGate {
   private current?: { id: number; controller: AbortController };
 
   begin(): Turn {
-    this.current?.controller.abort();
-
+    const previous = this.current;
     const id = ++this.nextId;
     const controller = new AbortController();
     this.current = { id, controller };
+    previous?.controller.abort();
     return { id, signal: controller.signal };
   }
 
-  cancel(): number {
-    if (!this.current) return 0;
-
-    const id = this.current.id;
-    this.current.controller.abort();
+  // Only the addressed output may release the active turn. Detach before
+  // aborting: an abort listener can synchronously start the next output.
+  cancel(expected = this.current?.id): number {
+    const current = this.current;
+    if (!current || expected !== current.id) return 0;
     this.current = undefined;
-    return id;
+    current.controller.abort();
+    return current.id;
   }
 
   isActive(id: number): boolean {

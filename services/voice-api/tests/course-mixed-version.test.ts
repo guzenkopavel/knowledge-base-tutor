@@ -2,13 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {once} from 'node:events';
 import {execFileSync} from 'node:child_process';
-import {mkdtempSync,readFileSync,rmSync,symlinkSync,writeFileSync} from 'node:fs';
+import {mkdirSync,mkdtempSync,readFileSync,readdirSync,rmSync,symlinkSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {setTimeout as delay} from 'node:timers/promises';
 import {WebSocket} from 'ws';
 import {courseServer} from '../src/course-call.ts';
+import {speech as currentSpeech} from '@voice/voice-protocol/course-v2';
 import {lessonApi} from '../../../apps/courses-web/src/lesson-api.ts';
 
 const root=resolve(import.meta.dirname,'../../..');
@@ -17,14 +18,27 @@ const origin='http://127.0.0.1:18650';
 test('historical and current Web/Voice exchange only their negotiated course protocol',async t=>{
   const dir=mkdtempSync(join(tmpdir(),'course-mixed-'));
   t.after(()=>rmSync(dir,{recursive:true,force:true}));
-  // The archived server resolves the workspace protocol package. Require its
-  // wire definitions to match the pinned release before exercising it.
-  for(const file of ['packages/voice-protocol/course-v1.ts','packages/voice-protocol/course-v2.ts']){
-    assert.deepEqual(readFileSync(join(root,file)),execFileSync('git',['show','a685864:'+file],{cwd:root}));
-  }
-  const archive=execFileSync('git',['archive','a685864','services/voice-api/src','apps/courses-web/src/lesson-api.ts'],{cwd:root,maxBuffer:32*1024*1024});
+  // v1 is unchanged. Each server loads its own v2 definitions, so optional
+  // additions can be checked for interoperability without assuming equality.
+  const v1='packages/voice-protocol/course-v1.ts';
+  assert.deepEqual(readFileSync(join(root,v1)),execFileSync('git',['show','a685864:'+v1],{cwd:root}));
+  const archive=execFileSync('git',['archive','a685864','services/voice-api/src','apps/courses-web/src/lesson-api.ts','packages/voice-protocol'],{cwd:root,maxBuffer:32*1024*1024});
   execFileSync('tar',['-x','-C',dir],{input:archive});
-  symlinkSync(join(root,'node_modules'),join(dir,'node_modules'),'dir');
+  const modules=join(dir,'node_modules');
+  mkdirSync(join(modules,'@voice'),{recursive:true});
+  for(const entry of readdirSync(join(root,'node_modules'))){
+    if(entry!=='@voice')symlinkSync(join(root,'node_modules',entry),join(modules,entry),'dir');
+  }
+  for(const entry of readdirSync(join(root,'node_modules/@voice'))){
+    const target=entry==='voice-protocol'?join(dir,'packages/voice-protocol'):join(root,'node_modules/@voice',entry);
+    symlinkSync(target,join(modules,'@voice',entry),'dir');
+  }
+  const oldSpeech=(await import(pathToFileURL(join(dir,'packages/voice-protocol/course-v2.ts')).href)).speech;
+  const legacy={status:'accepted',text:'Hello',contentRev:'rev',protected:true};
+  const extended={...legacy,externalTts:{version:1,allowed:true,purpose:'card'}};
+  assert.deepEqual(currentSpeech.parse(oldSpeech.parse(legacy)),legacy);
+  assert.deepEqual(oldSpeech.parse(currentSpeech.parse(extended)),legacy);
+  assert.equal(currentSpeech.parse(legacy).externalTts?.allowed,undefined);
   writeFileSync(join(dir,'package.json'),'{"type":"module"}');
   const oldVoice=await import(pathToFileURL(join(dir,'services/voice-api/src/course-call.ts')).href);
   const oldWeb=await import(pathToFileURL(join(dir,'apps/courses-web/src/lesson-api.ts')).href);

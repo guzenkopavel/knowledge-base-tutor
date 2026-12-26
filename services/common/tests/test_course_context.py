@@ -187,6 +187,141 @@ class ReadModel(unittest.TestCase):
 
 @unittest.skipUnless(DSN, "requires disposable PostgreSQL")
 class Revoke(MemoryEventFixture):
+    def _speaker_remove(self, role="user"):
+        with psycopg.connect(DSN) as db:
+            db.execute(
+                "DELETE FROM memory_speaker_grants WHERE app_id=%s AND principal='backend' AND role=%s",
+                (self.token, role),
+            )
+
+    def _speaker_restore(self, role="user"):
+        with psycopg.connect(DSN) as db:
+            db.execute(
+                """INSERT INTO memory_speaker_grants
+                (app_id,tenant_id,principal,user_id,persona_id,channel,audience,scene_key,branch,role,speaker)
+                VALUES (%s,'test','backend','user','character','web','private','','main',%s,%s)""",
+                (self.token, role, "user" if role == "user" else "app"),
+            )
+
+    def test_course_speaker_revocation_and_regrant(self):
+        from services.memory.events import StaleContext
+        from services.memory.gateway_capture import advance_packet
+
+        self._enable_course()
+        self._student(0, "I play violin.")
+        path = self.path + "/course-context"
+        packet = self.post(path, {"query": "What instrument?"}, "initial")
+        check = {"packet_id": packet["packet_id"], "turn_id": "course"}
+        self.post(self.path + "/turn-inputs", check, "valid")
+        with psycopg.connect(DSN) as db:
+            with self.assertRaises(StaleContext):
+                advance_packet(db, packet["packet_id"])
+        self._speaker_remove()
+        self.post(self.path + "/turn-inputs", check, "revoked", 409)
+        self._speaker_restore()
+        self.post(self.path + "/turn-inputs", check, "regranted", 409)
+        fresh = self.post(path, {"query": "What instrument?"}, "fresh")
+        self.post(self.path + "/turn-inputs", {**check, "packet_id": fresh["packet_id"]}, "fresh-ok")
+
+        # Ordinary context packets keep their original fingerprint and may
+        # still be advanced by the gateway.
+        ordinary = self.post(self.path + "/context", {
+            "turn_id": "chat", "purpose": "direct_answer",
+            "budget": {"tokens": 1024, "encoding": "o200k_base"},
+        }, "ordinary")
+        with psycopg.connect(DSN) as db:
+            derived = advance_packet(db, ordinary["packet_id"])
+        self.post(self.path + "/turn-inputs", {"packet_id": derived, "turn_id": "chat"}, "derived")
+
+    def test_course_speaker_rechecked_after_cold_wait_before_search(self):
+        self._enable_course()
+        with psycopg.connect(DSN) as db:
+            db.execute("""UPDATE applications SET config_revision=3,
+              config=config||'{"semantic_search":true}'::jsonb WHERE app_id=%s""", (self.token,))
+
+        def wait(*args, **kwargs):
+            self._speaker_remove()
+            self._speaker_restore()
+            return True
+
+        with (
+            patch.dict(os.environ, HINDSIGHT_API_URL="http://127.0.0.1:1",
+                       MEMORY_COURSE_COLD_BANK_WAIT="1", MEMORY_ENGINE_WAKEUP="1"),
+            patch("services.memory.course_context.wait_for_bank", side_effect=wait) as waiting,
+            patch("services.memory.course_read.Hindsight.recall_document_ids") as search,
+        ):
+            self.post(self.path + "/course-context", {"query": "Read"}, "cold-race", 409)
+        waiting.assert_called_once()
+        search.assert_not_called()
+
+    def test_course_profile_rechecks_speaker_after_owner_read(self):
+        from types import SimpleNamespace
+
+        from services.common.identity import PostgresCredentialRegistry
+        from services.memory import profile_projection_client as profile
+        from services.memory.events import StaleContext
+
+        self._enable_course()
+        packet = self.post(self.path + "/course-context", {"query": "Read"}, "profile")
+        identity = PostgresCredentialRegistry(lambda: psycopg.connect(DSN)).authenticate("Bearer " + self.token)
+        with psycopg.connect(DSN) as db:
+            db.execute("""UPDATE memory_context_packets SET profile_request='{}',profile_snapshot='snapshot',
+              profile_version=0,profile_dictionary=1,profile_value_hash=%s WHERE packet_id=%s""",
+              (b"h", packet["packet_id"]))
+
+        def fetch(*args, **kwargs):
+            self._speaker_remove()
+            self._speaker_restore()
+            return SimpleNamespace(version=0, dictionary=1, value_hash=b"h", features=[])
+
+        with patch.object(profile, "fetch", side_effect=fetch) as owner_read, psycopg.connect(DSN, autocommit=True) as db:
+            with self.assertRaises(StaleContext):
+                profile.revalidate_packet(db, identity, self.session["session_id"], packet["packet_id"])
+        owner_read.assert_called_once()
+
+    def test_course_own_delivery_rejects_replaced_speaker(self):
+        self._enable_course()
+        path = self.path + "/course-context"
+        packet = self.post(path, {"query": "Read"}, "initial")
+        target = self.append("answer", data={"kind": "message", "stage": "generated", "text": "Hello"})
+        self.append("shown", data={"kind": "delivery", "confirmed": "shown", "prefix_chars": 5,
+                                   "target": target["source"]})
+        self.append("end", data={"kind": "turn_end"})
+        body = {"query": "Check delivery", "recheck": {
+            "packet_id": packet["packet_id"], "source_id": target["source"]["id"], "proof_only": True,
+        }}
+        renewed = self.post(path, body, "renew")
+        self._speaker_remove("agent")
+        self._speaker_restore("agent")
+        self.post(path, body, "replaced", 409)
+        self.post(self.path + "/turn-inputs", {"packet_id": renewed["packet_id"], "turn_id": "course"}, "late", 409)
+
+    def test_course_speaker_insert_during_selection_is_not_issued(self):
+        from services.memory import course_context as course
+
+        self._enable_course()
+        self._student(0, "I play violin.")
+        self._speaker_remove()
+        original_fp, original_project = course.course_grant_fingerprint, course.project
+        calls, selected = [], []
+
+        def fingerprint(*args):
+            result = original_fp(*args)
+            calls.append(result)
+            if len(calls) == 2:
+                self._speaker_restore()
+            return result
+
+        def project_rows(rows, *args, **kwargs):
+            selected.extend(rows)
+            return original_project(rows, *args, **kwargs)
+
+        with (patch.object(course, "course_grant_fingerprint", side_effect=fingerprint),
+              patch.object(course, "project", side_effect=project_rows)):
+            self.post(self.path + "/course-context", {"query": "What instrument?"}, "phantom", 409)
+        self.assertTrue(selected)
+        self.assertGreaterEqual(len(calls), 3)
+
     def _enable_course(self):
         with psycopg.connect(DSN) as db:
             db.execute(
@@ -329,7 +464,7 @@ class Revoke(MemoryEventFixture):
         with (
             patch.dict(os.environ, HINDSIGHT_API_URL="http://127.0.0.1:1"),
             patch(
-                "services.memory.course_context.Hindsight.recall_document_ids",
+                "services.memory.course_read.Hindsight.recall_document_ids",
                 return_value=[],
             ) as search,
         ):
@@ -455,6 +590,95 @@ class Revoke(MemoryEventFixture):
         show("lateB", b, len(second))
         self.assertEqual(counts(), [(2, 1), (1, 0)])
 
+    def test_parallel_profile_observation_may_advance_subject_version(self):
+        from datetime import UTC, datetime, timedelta
+        from services.memory.profile_projection_client import Projection
+
+        with psycopg.connect(DSN) as db:
+            db.execute(
+                """UPDATE applications SET config_revision=2,config=config||
+                '{"agent_actions":true,"semantic_search":true,"profile_integration":true}'::jsonb
+                WHERE app_id=%s""", (self.token,),
+            )
+        self.session = self.open("profile")
+        self.path = "/sessions/" + self.session["session_id"]
+
+        def profile(scope, stamp, body, **kwargs):
+            return Projection(scope, stamp, body, "snapshot", 1, 1,
+                              datetime.now(UTC) + timedelta(minutes=1), (), b"hash")
+
+        def read(key):
+            return self.post(self.path + "/course-context",
+                             {"query": "Что известно?", "tokens": 1024}, key)
+
+        with (patch.dict(os.environ, HINDSIGHT_API_URL="http://127.0.0.1:1",
+                         MEMORY_COURSE_PARALLEL_READ="1", COURSES_CONTEXT_TIMEOUT="15"),
+              patch("services.memory.profile_projection_client.fetch", side_effect=profile),
+              patch("services.memory.course_read.Hindsight.recall_document_ids", return_value=[])):
+            first = read("profile-first")
+            second = read("profile-second")
+            self.assertEqual(first["coverage"]["semantic"], "empty")
+            self.assertEqual(first["facts"], second["facts"])
+            with psycopg.connect(DSN) as db:
+                version = db.execute(
+                    "SELECT version FROM memory_subject_versions WHERE app_id=%s",
+                    (self.token,),
+                ).fetchone()[0]
+                observed = db.execute(
+                    "SELECT profile_version FROM memory_profile_observations WHERE app_id=%s",
+                    (self.token,),
+                ).fetchall()
+            self.assertEqual(version, 1)
+            self.assertEqual(observed, [(1,)])
+
+    def test_parallel_read_discards_correction_during_search(self):
+        from threading import Event, get_ident
+
+        with psycopg.connect(DSN) as db:
+            db.execute(
+                """UPDATE applications SET config_revision=2,config=config||'{"agent_actions":true,"semantic_search":true}'::jsonb WHERE app_id=%s""",
+                (self.token,),
+            )
+        self.session = self.open("course")
+        self.path = "/sessions/" + self.session["session_id"]
+        self._student(1, "Я играю на скрипке.")
+        running, captured = Event(), Event()
+        threads = []
+
+        def recall(bank, query):
+            threads.append(get_ident())
+            running.set()
+            self.assertTrue(captured.wait(15))
+            # A normal journal append on an independent connection while
+            # capture has returned, before the search result can be used.
+            self._student(2, "Я оговорился, я играю на альте, а не на скрипке.")
+            return []
+
+        def capture(*args, **kwargs):
+            self.assertTrue(running.wait(15))
+            self.assertNotEqual(get_ident(), threads[0])
+            captured.set()
+
+        def read(key, status=200):
+            return self.post(self.path + "/course-context",
+                             {"query": "На чём я играю?", "tokens": 1024}, key, status)
+
+        with patch.dict(os.environ, HINDSIGHT_API_URL="http://127.0.0.1:1",
+                        MEMORY_COURSE_PARALLEL_READ="1", COURSES_CONTEXT_TIMEOUT="60"):
+            with (patch("services.memory.course_read.Hindsight.recall_document_ids", side_effect=recall),
+                  patch("services.memory.course_context.capture", side_effect=capture)):
+                read("race", 409)
+                self.assertEqual(len(threads), 1)
+            with patch("services.memory.course_read.Hindsight.recall_document_ids", return_value=[]):
+                packet = read("corrected")
+                self.assertEqual(packet["coverage"]["semantic"], "empty")
+                self.assertEqual([item["value"] for item in packet["facts"]
+                                  if item["field"] == "music.instrument"], ["альте"])
+                with patch.dict(os.environ, MEMORY_COURSE_PARALLEL_READ="0"):
+                    serial = read("serial")
+                for field in ("facts", "history", "commitments", "disputed", "coverage"):
+                    self.assertEqual(packet[field], serial[field])
+
     def test_semantic_first_read_and_revoke(self):
         with psycopg.connect(DSN) as db:
             db.execute(
@@ -489,7 +713,7 @@ class Revoke(MemoryEventFixture):
         with (
             patch.dict(os.environ, HINDSIGHT_API_URL="http://127.0.0.1:1"),
             patch(
-                "services.memory.course_context.Hindsight.recall_document_ids",
+                "services.memory.course_read.Hindsight.recall_document_ids",
                 side_effect=ValueError(),
             ) as search,
         ):

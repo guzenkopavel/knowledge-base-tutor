@@ -1,3 +1,4 @@
+import { monoPcmRate } from './pcm-format.ts';
 import type { SpeechOptions } from './types.ts';
 import { speechQueue } from './speech-queue.ts';
 import { plainSpeechText } from '../voice-capabilities.ts';
@@ -31,11 +32,7 @@ export async function openSpeech(options: SpeechOptions, fetcher: typeof fetch =
       await response.body?.cancel();
       throw new Error(`Fish Audio: HTTP ${response.status}. Проверьте ключ, API-баланс и доступ к модели и голосу.`);
     }
-    const format = response.headers.get('content-type') ?? '';
-    const rate = format.match(/;\s*rate\s*=\s*"?(\d+)/i)?.[1];
-    const channels = format.match(/;\s*channels\s*=\s*"?(\d+)/i)?.[1];
-    if (!format.startsWith('audio/pcm') || !response.body ||
-        (rate && Number(rate) !== 24000) || (channels && Number(channels) !== 1)) {
+    if (!response.body || monoPcmRate(response.headers.get('content-type'), 24000) !== 24000) {
       await response.body?.cancel();
       throw new Error('Fish Audio: ожидается моно PCM16 с частотой 24000 Гц.');
     }

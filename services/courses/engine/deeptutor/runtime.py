@@ -15,6 +15,7 @@ import httpx
 from dotenv import dotenv_values
 
 from ... import local_model
+from ...pilot_billing import metered
 
 
 def timing(stage, start, operation=""):
@@ -106,6 +107,8 @@ def permitted(raw, stream, required):
     return (
         call["name"] == "mastery_quiz"
         and not args.get("questions")
+        and isinstance(args.get("expected_answer"), str)
+        and bool(args["expected_answer"].strip())
         and all(args.get(k) == v for k, v in required.items())
     )
 
@@ -148,6 +151,13 @@ def gateway():
                 fun = offered[0]["function"]
                 for name, value in self.server.required.items():
                     fun["parameters"]["properties"][name]["enum"] = [value]
+                # The stock quiz builder rejects an empty expected_answer.
+                # In the one-card flow it cannot be omitted as in a group quiz.
+                params = fun["parameters"]
+                params["required"] = sorted(
+                    set(params.get("required", [])) | set(self.server.required) | {"expected_answer"}
+                )
+                params["properties"]["expected_answer"]["minLength"] = 1
                 body["tools"] = offered
                 body["tool_choice"] = {
                     "type": "function",
@@ -165,7 +175,7 @@ def gateway():
                     else "https://openrouter.ai/api/v1/chat/completions",
                     json=local_model.prepare(body, self.server.required)
                     if local
-                    else body,
+                    else metered(body, "grader"),
                     headers={} if local else {"Authorization": "Bearer " + key},
                     trust_env=False,
                     timeout=100,

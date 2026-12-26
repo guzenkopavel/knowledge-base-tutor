@@ -27,9 +27,13 @@ def test_artifacts():
 
 def test_public_samples():
     samples = json.loads((CONTRACTS / "examples/learning.v2.json").read_text())
+    api = json.loads((CONTRACTS / "openapi.v2.json").read_text())
     for name, sample in samples.items():
         model = getattr(contracts, name)
         assert contracts.checked(model, sample) == sample
+        Draft202012Validator({
+            "components": api["components"], "$ref": f"#/components/schemas/{name}"
+        }).validate(sample)
         with pytest.raises(Failure) as e:
             contracts.checked(model, {**sample, "evaluationRef": "hidden"})
         assert e.value.status == 422
@@ -37,6 +41,17 @@ def test_public_samples():
         contracts.checked(
             contracts.Submission, {**samples["Submission"], "generation": True}
         )
+
+
+def test_legacy_appeal_and_versioned_manifests():
+    samples = json.loads((CONTRACTS / "examples/learning.v2.json").read_text())
+    legacy = {k: v for k, v in samples["Appeal"].items() if k != "clarification"}
+    assert contracts.checked(contracts.Appeal, legacy) == samples["Appeal"]
+    schema = json.loads((CONTRACTS / "manifest.v2.schema.json").read_text())
+    validator = Draft202012Validator(schema)
+    for subject in ("physics", "appsec"):
+        sample = json.loads((CONTRACTS / f"examples/manifest.v2.{subject}.json").read_text())
+        validator.validate(sample)
 
 
 def test_port_roundtrip():

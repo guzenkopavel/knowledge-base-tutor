@@ -15,7 +15,7 @@ function segment(value: string) {
 
 export function lessonApi(enrollmentId: string) {
   const base = '/v1/courses/enrollments/' + segment(enrollmentId)
-  async function request<T>(path: string, body?: unknown, write?: Mutation): Promise<T> {
+  async function request<T>(path: string, body?: unknown, write?: Mutation, cancel?: AbortSignal): Promise<T> {
     const response = await fetch(base + path, {
       method: write ? (path === '/lesson/mode' ? 'PUT' : 'POST') : 'GET',
       credentials: 'same-origin',
@@ -27,7 +27,8 @@ export function lessonApi(enrollmentId: string) {
         'X-CSRF-Token': write.csrf,
         'Idempotency-Key': write.key,
       },
-      signal: AbortSignal.timeout(path === '/lesson/messages' ? 60000 : 15000),
+      signal: cancel ? AbortSignal.any([cancel, AbortSignal.timeout(15000)])
+        : AbortSignal.timeout(path === '/lesson/messages' ? 60000 : 15000),
       body: JSON.stringify(body),
     })
     if (!response.ok) {
@@ -40,6 +41,9 @@ export function lessonApi(enrollmentId: string) {
     capabilities: () => request<DTO['LiveCapabilities']>('/lesson/live-capabilities'),
     feedback: (body: DTO['FeedbackRequest'], write: Mutation) =>
       request<DTO['FeedbackDelivery']>('/lesson/feedback-deliveries', body, write),
+    prepareLiveCall: ({ lessonId, generation, modeRev, scopeRev }: Lesson, write: Mutation, signal: AbortSignal) =>
+      request<Call>('/lesson/live-call-preparations',
+        { lessonId, generation, modeRev, scopeRev, protocol: 'course.v2' } satisfies DTO['LiveCall'], write, signal),
     openLive: ({ lessonId, generation, modeRev, scopeRev }: Lesson, write: Mutation) =>
       request<Call>('/lesson/live-calls', { lessonId, generation, modeRev, scopeRev, protocol: 'course.v2' }, write),
     read: () => request<Lesson>('/lesson'),

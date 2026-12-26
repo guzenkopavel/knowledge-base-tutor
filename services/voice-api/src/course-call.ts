@@ -1,3 +1,4 @@
+import {measureOutput,voiceTrace} from './course-timing.ts';
 import * as live from '@voice/voice-protocol/course-v2';
 import {LiveOutput,stage} from './course-live.ts';
 import type {LiveIngress} from './course-channel.ts';
@@ -10,10 +11,12 @@ import {connectPipecat,type VoiceInput,type VoiceEvent} from './voice-input.ts';
 import {courseLocal} from './providers/course-local.ts';
 import {CourseBoundary} from './course-boundary.ts';
 import {CourseTransportError,type Ingress} from './course-channel.ts';
+import {TurnGate} from './turn.ts';
 import {PlaybackWindow} from './playback-window.ts';
 import {PlaybackTelemetry} from './playback-telemetry.ts';
 
-type Options={port:number;origin:string;ingress:Ingress;liveIngress?:LiveIngress;inputUrl:string;inputToken:string;
+import type {PilotCalls} from './providers/course-pilot.ts';
+type Options={pilot?:PilotCalls;port:number;origin:string;ingress:Ingress;liveIngress?:LiveIngress;inputUrl:string;inputToken:string;
   liveSynth?:typeof courseLocal;connect?:typeof connectPipecat;synthesize?:typeof courseLocal;diarized?:boolean;speaker?:(live:boolean)=>SpeakerGuard};
 type Turn={turnId:string;deliveryId:string;inputRev:number;text:string;confidence:number|null;echo:string;uncertain:boolean;checks:Promise<boolean>[]};
 type Part={totalSamples:number;spanStart:number;spanEnd:number;last:boolean};
@@ -50,6 +53,8 @@ class CourseCall {
   private playback?:Playback;
   private spoken='';
   private echoUntil=0;
+  private readonly outputs=new TurnGate();
+  private stream?:ReturnType<PilotCalls['open']>;
   private output?:LiveOutput;
   private requests=new Set<string>();
   private vadAt=0;
@@ -77,7 +82,7 @@ class CourseCall {
   private liveControl(c:live.CourseControl){
     if(c.type==='course.v2.open'||c.type==='course.v2.mute')
       return this.control(courseControl.parse({...c,type:c.type.replace('v2','v1')}));
-    if(!this.lease)return this.fail('authority');
+    if(!this.lease||!this.input)return this.fail('authority');
     if(c.type==='course.v2.played')return this.output?.played(c);
     if(this.requests.size>=4096&&!this.requests.has(c.requestId))return this.fail('protocol');
     if(c.type==='course.v2.stop'){
@@ -89,14 +94,14 @@ class CourseCall {
     this.requests.add(c.requestId);
     if(this.turn||this.confirming)return this.liveSend({type:'course.v2.error',code:'stale',requestId:c.requestId});
     this.output?.stop();
-    const output:LiveOutput=new LiveOutput(c,{
+    const output:LiveOutput=new LiveOutput(c,this.outputs,{
       callId:this.callId,generation:this.lease.generation,scopeRev:this.lease.scopeRev,
-      duplex:this.capturing,post:this.o.liveIngress!,send:e=>this.liveSend(e),synthesize:this.o.liveSynth??this.o.synthesize??courseLocal,
+      cloud:this.stream?.(),duplex:this.capturing,post:this.o.liveIngress!,send:e=>this.liveSend(e),synthesize:this.o.liveSynth??this.o.synthesize??courseLocal,
       echo:text=>{this.spoken=text;},
       finish:()=>{if(this.output===output){this.output=undefined;this.echoUntil=performance.now()+900;}}
     });
     this.output=output;
-    void output.run().catch(()=>this.fail('unavailable'));
+    void measureOutput(this.callId,c.requestId,()=>output.run()).catch(()=>this.fail('unavailable'));
   }
   private ingress(event:Parameters<Ingress>[0],signal:AbortSignal){
     if(!this.v2)return this.o.ingress(event,signal);
@@ -116,6 +121,9 @@ class CourseCall {
     clearTimeout(this.opening);clearTimeout(this.timer);clearInterval(this.heartbeat);
     this.output?.stop();this.scope.abort();this.guard?.close();this.input?.close();this.stop(false);this.turn=undefined;this.spoken='';
     this.ws.close();
+    this.releaseCall();
+  }
+  private releaseCall(){
     if(this.lease){
       const event=courseEvent.parse(this.envelope('closed'));
       void this.ingress(event,AbortSignal.timeout(2000)).catch(()=>{});
@@ -143,26 +151,37 @@ class CourseCall {
   }
   private async open(c:Extract<CourseControl,{type:'course.v1.open'}>){
     this.callId=c.callId;
-    const lease=admission.parse(await this.ingress(c,this.scope.signal));
-    if(this.scope.signal.aborted)return;
+    const mark=voiceTrace(c.callId);
+    const admissionStart=performance.now();
+    // Once sent, admission may commit even when the browser disconnects.
+    // Allow its bounded reply to identify and close that exact lease.
+    const lease=admission.parse(await this.ingress(c,AbortSignal.timeout(6000)));
+    mark?.('admission',admissionStart);
     this.lease=lease;
+    if(this.scope.signal.aborted)return this.releaseCall();
+    if(this.v2)this.stream=this.o.pilot?.open(c.callId,()=>this.output?.stop(),this.scope.signal);
     this.guard=this.o.speaker?.(this.v2);
     clearTimeout(this.opening);
+    this.opening=setTimeout(()=>this.fail('stt'),10000);
     // Every real command validates the same call lease. Do not accumulate
     // redundant heartbeats behind a slow command or a pending lease check.
     this.heartbeat=setInterval(()=>{
       if(!this.pending)void this.refresh().catch(()=>this.fail('authority'));
     },1000);
+    const inputStart=performance.now();
     try{
       this.input=await (this.o.connect??connectPipecat)({callId:c.callId,sampleRate:24000,terms:[],
         signal:this.scope.signal,url:this.o.inputUrl,token:this.o.inputToken,diarization:this.o.diarized,
         onEvent:event=>{try{this.receive(event);}catch{this.fail('stt');}}});
-    }catch{this.send({type:'course.v1.error',code:'stt'});}
+    }catch{return this.fail('stt');}
+    clearTimeout(this.opening);
+    if(this.scope.signal.aborted){this.input.close();return;}
+    mark?.('connectPipecat',inputStart);
     this.send({type:'course.v1.ready',callId:c.callId});
   }
   private control(c:CourseControl){
     if(c.type==='course.v1.open'&&!this.callId)return void this.open(c).catch(()=>this.fail('authority'));
-    if(!this.lease)return this.fail('authority');
+    if(!this.lease||!this.input)return this.fail('authority');
     switch(c.type){
       case 'course.v1.mute':
         this.capturing=!c.muted;this.muted=c.muted;this.input?.mute(c.muted);
@@ -177,7 +196,7 @@ class CourseCall {
   }
   private receive(e:VoiceEvent){
     if(this.scope.signal.aborted)return;
-    if(e.type==='error'){this.input?.close();this.input=undefined;this.send({type:'course.v1.error',code:'stt'});return;}
+    if(e.type==='error'){this.fail('stt');return;}
     if(this.muted||this.confirming||!this.lease)return;
     if(e.type==='vad'&&e.phase==='stop')this.guard?.edge?.();
     if(e.type==='vad'&&e.phase==='start'){

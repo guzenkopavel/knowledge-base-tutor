@@ -1,0 +1,191 @@
+{
+  "experiment": "Isolated Hindsight rehearsal",
+  "provider": "synthetic",
+  "externalEgress": false,
+  "paidController": false,
+  "interpretation": "Fresh users, real local Hindsight and PostgreSQL, synthetic tutor and embeddings. Missing status has no established cause. Reply times exclude real model latency.",
+  "denominators": {
+    "slots": 8,
+    "shown": 8,
+    "committed": 8,
+    "semanticUnavailable": 8,
+    "http404": 4,
+    "http200": 0,
+    "unobserved": 4
+  },
+  "slots": [
+    {
+      "wakeup": 0,
+      "kind": "personal",
+      "replyMs": 957.7,
+      "shown": true,
+      "committed": true,
+      "memory": "ready",
+      "semantic": "unavailable",
+      "hindsight": {
+        "404": 1
+      },
+      "statusEvidence": "http"
+    },
+    {
+      "wakeup": 0,
+      "kind": "role",
+      "replyMs": 489.6,
+      "shown": true,
+      "committed": true,
+      "memory": "ready",
+      "semantic": "unavailable",
+      "hindsight": {
+        "404": 1
+      },
+      "statusEvidence": "http"
+    },
+    {
+      "wakeup": 0,
+      "kind": "personal",
+      "replyMs": 3050.1,
+      "shown": true,
+      "committed": true,
+      "memory": "ready",
+      "semantic": "unavailable",
+      "hindsight": {},
+      "statusEvidence": "unobserved"
+    },
+    {
+      "wakeup": 0,
+      "kind": "role",
+      "replyMs": 1217.0,
+      "shown": true,
+      "committed": true,
+      "memory": "ready",
+      "semantic": "unavailable",
+      "hindsight": {
+        "404": 1
+      },
+      "statusEvidence": "http"
+    },
+    {
+      "wakeup": 1,
+      "kind": "personal",
+      "replyMs": 3760.5,
+      "shown": true,
+      "committed": true,
+      "memory": "ready",
+      "semantic": "unavailable",
+      "hindsight": {},
+      "statusEvidence": "unobserved"
+    },
+    {
+      "wakeup": 1,
+      "kind": "role",
+      "replyMs": 3349.2,
+      "shown": true,
+      "committed": true,
+      "memory": "ready",
+      "semantic": "unavailable",
+      "hindsight": {},
+      "statusEvidence": "unobserved"
+    },
+    {
+      "wakeup": 1,
+      "kind": "personal",
+      "replyMs": 3202.8,
+      "shown": true,
+      "committed": true,
+      "memory": "ready",
+      "semantic": "unavailable",
+      "hindsight": {
+        "404": 1
+      },
+      "statusEvidence": "http"
+    },
+    {
+      "wakeup": 1,
+      "kind": "role",
+      "replyMs": 2500.8,
+      "shown": true,
+      "committed": true,
+      "memory": "ready",
+      "semantic": "unavailable",
+      "hindsight": {},
+      "statusEvidence": "unobserved"
+    }
+  ],
+  "initialObservation": {
+    "note": "The four unobserved statuses have no established cause; do not infer timeout or an HTTP response."
+  },
+  "diagnostics": [
+    {
+      "run": "route-check",
+      "result": "failed_before_exercise",
+      "cause": "The generated Docker mount retained the original stub instead of the dynamically ported stub. Fixed by replacing the shell literal and asserting the mount."
+    },
+    {
+      "run": "first-worker-check",
+      "embeddingRoute": "verified_1536",
+      "putSucceeded": true,
+      "submitSucceeded": true,
+      "firstDelivery": "unconfirmed_within_2s",
+      "secondTurn": "not_started",
+      "paid": false
+    },
+    {
+      "run": "two-turn-check",
+      "workerFlag": 1,
+      "embeddingRoute": "verified_1536",
+      "workerStates": {
+        "polling": 1,
+        "ready": 1
+      },
+      "shownAndCommitted": 2,
+      "firstRecallStatus": 404,
+      "secondRecallStatus": "timeout",
+      "traceLimitation": "The second turn overwrote the first trace in the exercise. Per-turn semantic labels from this run are unproven.",
+      "bankFlow": {
+        "recall404ToPutMs": 130.4,
+        "recall404ToSubmitMs": 1029.4
+      },
+      "paid": false
+    },
+    {
+      "run": "direct-container-check",
+      "workerFlag": 1,
+      "embeddingRoute": "verified_1536",
+      "workerStates": {
+        "polling": 1,
+        "skipped": 3
+      },
+      "shownAndCommitted": 2,
+      "first": {
+        "semantic": "unavailable",
+        "status": 404,
+        "replyMs": 1174.6
+      },
+      "second": {
+        "semantic": "empty",
+        "status": 200,
+        "replyMs": 463.7
+      },
+      "bankFlow": {
+        "putSucceeded": true,
+        "submitSucceeded": true,
+        "recallAfterSubmit200": true,
+        "recall404ToPutMs": 9.99,
+        "recall404ToSubmitMs": 148.37
+      },
+      "directRecall": {
+        "status": 200,
+        "results": 0,
+        "ms": 31.8
+      },
+      "paid": false
+    }
+  ],
+  "limitations": [
+    "All runs used synthetic tutor and embeddings inside an outbound-denied sandbox.",
+    "The synthetic Hindsight extractor returns no facts, so HTTP 200/empty establishes availability only.",
+    "The first eight-slot run recorded four HTTP 404 and four unobserved outcomes. Causes cannot be recovered retrospectively.",
+    "The diagnostic drain is bounded and does not wait for consolidation or change product timeouts.",
+    "Direct recall bypasses the host bridge and used the same bank created by the normal worker."
+  ]
+}

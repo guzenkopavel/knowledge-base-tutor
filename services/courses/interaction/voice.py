@@ -14,7 +14,7 @@ from ..contracts import CONTRACTS, Failure
 from ..http.auth import authorize, hashed, require
 from ..rules import POLICIES
 from ..storage import Store, connect, digest
-from . import card, key, lesson, live_enabled, resolve_turn, row, session
+from . import card, key, lesson, live_enabled, resolve_turn, revoke, row, session
 
 schema = Draft202012Validator(
     json.loads((CONTRACTS.parent / "voice-protocol/course-v1.schema.json").read_text())
@@ -58,6 +58,11 @@ async def _ingress(request, validator):
     learning = getattr(request.app.state, "learning_voice", None)
     if learning and validator is schema and event["callId"].startswith("learning-"):
         return await run_in_threadpool(learning, event)
+    negotiate = (
+        validator is schema_v2
+        and event["type"] == "course.v2.speak"
+        and request.headers.getlist("x-course-tts") == ["1"]
+    )
     media = getattr(request.app.state, "media", None)
     if (
         media
@@ -72,7 +77,7 @@ async def _ingress(request, validator):
     ):
         start = time.monotonic()
         try:
-            return await run_in_threadpool(receive, event, media.connection)
+            return await run_in_threadpool(receive, event, media.connection, negotiate)
         finally:
             elapsed = time.monotonic() - start
             if elapsed >= 0.08 and os.getenv("COURSES_TIMINGS") == "1":
@@ -83,10 +88,10 @@ async def _ingress(request, validator):
                     round(time.time() * 1000),
                     flush=True,
                 )
-    return await run_in_threadpool(receive, event)
+    return await run_in_threadpool(receive, event, None, negotiate)
 
 
-def receive(event, acquire=None):
+def receive(event, acquire=None, negotiate=False):
     with (acquire or connect)() as db:
         cid = event["callId"]
         v2 = event["type"].startswith("course.v2.")
@@ -143,12 +148,12 @@ def receive(event, acquire=None):
         ):
             raise Failure(403, "action_denied")
         if kind == "closed":
-            s.q("UPDATE call_grants SET revoked=true WHERE call_id=%s", (cid,))
+            revoke(s, e, cid)
             return {"status": "accepted"}
         if v2 and kind in ("speak", "playback", "interrupted"):
             from .playback import output
 
-            return output(s, e, l, event, kind, g)
+            return output(s, e, l, event, kind, g, negotiate=negotiate)
         if event["seq"] <= g["last_seq"]:
             return {"status": "duplicate"}
         if v2 and event["seq"] != g["last_seq"] + 1:

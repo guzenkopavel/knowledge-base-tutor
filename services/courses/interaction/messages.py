@@ -4,12 +4,14 @@ import json
 import os
 import re
 import time
+from threading import BoundedSemaphore
 from concurrent.futures import ThreadPoolExecutor, TimeoutError
 from functools import lru_cache
 
 import httpx
 from dotenv import dotenv_values
 
+from services.common import course_timing
 from services.common.course_units import unit_id
 
 from .. import local_model
@@ -17,15 +19,30 @@ from ..companion_client import CompanionError
 from ..contracts import Failure
 from ..http.auth import hashed, require, resolve
 from ..lesson import _find
+from ..pilot_billing import metered
 from ..rules import reveals_fragment, reveals_request
 from ..rules.feedback import scene_instruction
 from ..storage import E, U, digest, uid
 from ..storage.commands import version
 from . import available_scenes, card, key, live_enabled, row, session
 from .delivery import basis, load_message
-from .dispatch import contact, enqueue, memory_state, pump, seal
+from .dispatch import _pump_turn, contact, enqueue, memory_state, pump, seal
 
 _styles = ThreadPoolExecutor(max_workers=4, thread_name_prefix="course-style")
+_style_slots = BoundedSemaphore(4)
+
+
+def _style(client):
+    """Do not queue style lookups behind slow or abandoned requests."""
+    if not _style_slots.acquire(blocking=False):
+        return None
+    try:
+        future = _styles.submit(course_timing.wrap(client.style))
+    except BaseException:
+        _style_slots.release()
+        raise
+    future.add_done_callback(lambda _: _style_slots.release())
+    return future
 
 
 @lru_cache(maxsize=1)
@@ -38,6 +55,14 @@ def _router():
 @lru_cache(maxsize=1)
 def _loopback():
     return httpx.Client(timeout=35, follow_redirects=False, trust_env=False)
+
+
+def _post(url, *, local=False, **options):
+    client = _loopback() if local else _router()
+    request = client.build_request("POST", url, **options)
+    # A provider may set cookies. Never replay them across learner requests.
+    request.headers.pop("cookie", None)
+    return client.send(request)
 
 
 def _stage(name, start):
@@ -68,7 +93,8 @@ def _remote_credentials():
     return model, token
 
 
-def generate(text, scene, style, packet, active):
+def generate(text, scene, style, packet, active, *, authorize=None):
+    prep = time.monotonic_ns()
     try:
         local = local_model.enabled()
     except RuntimeError:
@@ -138,37 +164,51 @@ While a learner exercise is open, speak as staff using statements. No questions 
 For an explicit short utterance request, give just the requested utterance.
 Use a single concise sentence (around five words), no extra offer, question or second sentence.
 Preserve necessary detail for explanations, commitments, examples and repeats."""
+    course_timing.emit("prompt", prep)
+    if course_timing.code():
+        course_timing.emit("policy_bytes", size=len(policy.encode()))
+        for block, value in data.items():
+            course_timing.emit("bytes_" + block, size=len(json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode()))
     try:
         for attempt in range(2):
-            response = (_loopback() if local else _router()).post(
+            # A retry is a new disclosure to the provider. Recheck after any
+            # style wait and again before every subsequent request.
+            if authorize:
+                authorize()
+            network = time.monotonic_ns()
+            body = {
+                "model": model,
+                # Keep the authorized model and account provider filters.
+                **(
+                    {"provider": {"sort": "latency"}}
+                    if live_enabled() and not local
+                    else {}
+                ),
+                "messages": [
+                    {"role": "system", "content": policy},
+                    {
+                        "role": "user",
+                        "content": json.dumps(
+                            {"context": data, "message": text},
+                            ensure_ascii=False,
+                            separators=(",", ":"),
+                        ),
+                    },
+                ],
+                "temperature": 0.1,
+                "response_format": {"type": "json_object"},
+                "max_tokens": 512,
+                "reasoning": {"enabled": False},
+            }
+            response = _post(
                 endpoint,
+                local=local,
                 headers=headers,
-                json={
-                    "model": model,
-                    # Keep the authorized model and account provider filters.
-                    **(
-                        {"provider": {"sort": "latency"}}
-                        if live_enabled() and not local
-                        else {}
-                    ),
-                    "messages": [
-                        {"role": "system", "content": policy},
-                        {
-                            "role": "user",
-                            "content": json.dumps(
-                                {"context": data, "message": text},
-                                ensure_ascii=False,
-                                separators=(",", ":"),
-                            ),
-                        },
-                    ],
-                    "temperature": 0.1,
-                    "response_format": {"type": "json_object"},
-                    "max_tokens": 512,
-                    "reasoning": {"enabled": False},
-                },
+                json=body if local else metered(body, "tutor"),
                 timeout=35,
             )
+            course_timing.emit("completion_http", network, size=len(response.content) if course_timing.code() else None)
+            parsing = time.monotonic_ns()
             response.raise_for_status()
             result = response.json()
             if os.getenv("COURSES_TIMINGS") == "1":
@@ -244,6 +284,7 @@ Preserve necessary detail for explanations, commitments, examples and repeats.""
             unit = unit_id(
                 current["id"], current.get("source", {}).get("rev", 1), index
             )
+    course_timing.emit("validate_completion", parsing)
     return answer, unit
 
 
@@ -257,7 +298,35 @@ def result(mid, text, state):
     }
 
 
-def _settle_card(s, e, l):
+def _authorize_generation(s, e, l, token, expected, client, packet):
+    # Memory validation can block. Check local authority afterwards, under
+    # the same locks used by scope and material changes, then release them
+    # before sending anything to the provider.
+    if packet and not client.valid(packet["packet_id"]):
+        raise Failure(412, "stale_version")
+    try:
+        actor = resolve(s.db, token)
+        require(actor, "learn")
+        if actor != s.actor:
+            raise Failure(403, "action_denied")
+        current = s.load(e["enrollmentId"], lock=True)
+        version(current["version"], expected)
+        if (
+            current["generation"] != e["generation"]
+            or current.get("paused")
+            or current.get("transferId")
+            or session(s, current)["scope_rev"] != l["scope_rev"]
+            or not s.accessible(e["editionId"])
+        ):
+            raise Failure(412, "stale_version")
+    except BaseException:
+        s.db.rollback()
+        raise
+    else:
+        s.db.commit()
+
+
+def _settle_card(s, e, l, deadline):
     # A task display goes to its own assessment scene, but advances the
     # subject-wide version. An early first chat can race the spool worker.
     # Flush at most two preceding task and assistance receipts, with
@@ -271,23 +340,140 @@ def _settle_card(s, e, l):
     ).fetchall()
     s.db.commit()
     for (source,) in pending:
-        if pump(source):
-            continue
-        # The worker may already own the write. Poll only an active lease.
-        # On timeout the post-generation packet check still fails closed.
-        deadline = time.monotonic() + 0.4
-        while time.monotonic() < deadline:
-            writing = s.q(
-                f"SELECT 1 FROM memory_dispatch WHERE {E} AND source_id=%s AND state='sent_unknown' AND lease IS NOT NULL",
+        if time.monotonic() >= deadline:
+            break
+        started = time.monotonic()
+        pump(source)
+        # Preserve the existing allowance for this request's own send.
+        deadline += time.monotonic() - started
+        # A skipped row may still look queued while another claim is
+        # uncommitted. Probe without waiting for the row lock, then release
+        # it immediately. Historical failed/unleased deliveries retain the
+        # previous fallback behavior.
+        while True:
+            row = s.q(
+                f"""SELECT state,lease FROM memory_dispatch
+                    WHERE {E} AND source_id=%s FOR UPDATE SKIP LOCKED""",
                 (*key(s, e), source),
             ).fetchone()
             s.db.commit()
-            if not writing:
-                break
-            time.sleep(0.02)
+            if row is not None:
+                if row[0] != "sent_unknown" or not row[1]:
+                    break
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise Failure(503, "unavailable")
+            time.sleep(min(0.02, remaining))
+    return deadline
+
+
+def _settle_delivery(s, e, source, deadline):
+    """Observe the current write and at most one confirmed predecessor."""
+    from cryptography.exceptions import InvalidTag
+    from .dispatch import unseal
+
+    offered = set()
+    predecessor = None
+    pool = getattr(s, "confirmed_dispatch", None)
+    while True:
+        row = s.q(
+            f"""SELECT state,lease IS NOT NULL AND next_try>now()
+                FROM memory_dispatch WHERE {E} AND source_id=%s""",
+            (*key(s, e), source),
+        ).fetchone()
+        if not row or row[0] not in ("queued", "sent_unknown"):
+            s.db.commit()
+            return
+        if row[0] == "sent_unknown" and not row[1]:
+            s.db.commit()
+            return
+        if row[0] == "queued" and not row[1]:
+            if pool is None:
+                s.db.commit()
+                raise Failure(503, "unavailable")
+            # Match the actual claim ordering, including predecessors in
+            # other enrollments. Reject any scope mismatch or ambiguity.
+            prior = s.q(
+                """SELECT p.source_id,p.state,p.lease IS NOT NULL AND p.next_try>now(),
+                          p.eid,p.lesson_id,p.purpose,d.lesson_id,d.purpose,p.ciphertext
+                   FROM memory_dispatch d JOIN memory_dispatch p ON
+                     (p.app_id,p.tenant_id,p.subject_id,p.agent_id)=
+                     (d.app_id,d.tenant_id,d.subject_id,d.agent_id)
+                     AND p.scene_id IS NOT DISTINCT FROM d.scene_id
+                   WHERE d.app_id=%s AND d.tenant_id=%s AND d.subject_id=%s
+                     AND d.eid=%s AND d.source_id=%s
+                     AND p.state IN ('queued','sent_unknown','revoking')
+                     AND (p.created_at,p.source_id)<(d.created_at,d.source_id)
+                   ORDER BY p.created_at,p.source_id LIMIT 2""",
+                (*key(s, e), source),
+            ).fetchall()
+            s.db.commit()
+            if len(prior) > 1:
+                raise Failure(503, "unavailable")
+            target, role = source, "user"
+            if prior:
+                pid, state, leased, eid, lesson, purpose, current_lesson, current_purpose, sealed = prior[0]
+                if (eid != e["enrollmentId"] or lesson != current_lesson or purpose != current_purpose
+                        or state == "revoking" or (state == "sent_unknown" and not leased) or not sealed):
+                    raise Failure(503, "unavailable")
+                try:
+                    payload = unseal(s.u[0], pid, sealed)
+                except (InvalidTag, ValueError, KeyError, TypeError):
+                    raise Failure(503, "unavailable") from None
+                if payload.get("role") != "agent" or payload.get("confirmed") not in ("played", "shown"):
+                    raise Failure(503, "unavailable")
+                if predecessor is not None and predecessor != pid:
+                    raise Failure(503, "unavailable")
+                predecessor = pid
+                target, role = (pid, "agent") if state == "queued" else (None, None)
+            if time.monotonic() >= deadline:
+                raise Failure(503, "unavailable")
+            if target and target not in offered:
+                if not pool.offer_confirmed((*key(s, e), target), role, deadline):
+                    raise Failure(503, "unavailable")
+                offered.add(target)
+        else:
+            s.db.commit()
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise Failure(503, "unavailable")
+        time.sleep(min(0.02, remaining))
 
 
 def send(s, eid, token, body, expected, request_key):
+    # A session lock survives the commits around external I/O, without keeping
+    # a transaction or an enrollment lock open. Connection close also releases it.
+    lock = digest(["course-message", s.u, request_key])
+    acquired = s.q(
+        "SELECT pg_try_advisory_lock(hashtextextended(%s,0))", (lock,)
+    ).fetchone()[0]
+    if not acquired:
+        old = s.q(
+            f"SELECT fingerprint FROM lesson_messages WHERE {U} AND key_hash=%s",
+            (*s.u, digest(request_key)),
+        ).fetchone()
+        if old and old[0] != digest([eid, body, expected]):
+            raise Failure(409, "key_reused")
+        raise Failure(503, "unavailable")
+    try:
+        s.db.commit()
+        reply = _send(s, eid, token, body, expected, request_key)
+        s.db.commit()
+        return reply
+    except BaseException:
+        s.db.rollback()
+        raise
+    finally:
+        s.q("SELECT pg_advisory_unlock(hashtextextended(%s,0))", (lock,))
+        s.db.commit()
+
+
+def _send(s, eid, token, body, expected, request_key):
+    access = time.monotonic_ns()
+    actor = resolve(s.db, token)
+    require(actor, "learn")
+    if actor != s.actor:
+        raise Failure(403, "action_denied")
     text = body["text"].strip()
     if not text:
         raise Failure(422, "invalid_input")
@@ -318,6 +504,7 @@ def send(s, eid, token, body, expected, request_key):
         if old["ciphertext"]:
             m = load_message(s, e, l, old["message_id"], sh)
             return result(m["message_id"], m["text"], m["memory_state"])
+    course_timing.emit("authorize", access)
     mid = old["message_id"] if old else uid()
     source = digest([mid, "user"])
     if not old:
@@ -365,40 +552,65 @@ def send(s, eid, token, body, expected, request_key):
     s.db.commit()
     started = time.monotonic()
     packet = {}
+    client = None
     style = {}
     if state in ("pending", "ready"):
         try:
             client = contact(s, l)
-            style_job = _styles.submit(client.style)
+            style_job = _style(client)
             # Wait for journal acknowledgement only. Windows never block a lesson.
             if not os.getenv("COURSES_DISPATCH_ASYNC"):
+                deadline = time.monotonic() + 0.4
                 if live_enabled():
-                    _settle_card(s, e, l)
-                pump(source)
+                    with course_timing.span("previous_receipts"):
+                        deadline = _settle_card(s, e, l, deadline) or deadline
+                sending = time.monotonic()
+                with course_timing.span("journal"):
+                    claimed = (
+                        _pump_turn(source, s.db)
+                        if os.getenv("COURSES_TURN_DISPATCH_REUSE") == "1"
+                        else pump(source)
+                    )
+                deadline += time.monotonic() - sending
+                if not claimed:
+                    with course_timing.span("journal_observe"):
+                        _settle_delivery(s, e, source, deadline)
             state = memory_state(s, l)
             s.db.commit()
             started = _stage("journal", started)
             if state == "ready":
                 for attempt in range(2):
                     try:
-                        packet = client.context(text)
-                        if client.valid(packet["packet_id"]):
+                        with course_timing.span("context"):
+                            packet = client.context(text)
+                        coverage = packet.get("coverage", {}).get("semantic")
+                        if coverage in ("ready", "empty", "unavailable", "disabled"):
+                            course_timing.emit("semantic_" + coverage)
+                        with course_timing.span("validate_before"):
+                            valid = client.valid(packet["packet_id"])
+                        if valid:
                             break
                         raise CompanionError(409)
                     except CompanionError as stale:
                         if stale.status != 409 or attempt:
                             raise
-                try:
-                    style = style_job.result(timeout=0.25)
-                except (TimeoutError, CompanionError):
-                    style_job.cancel()
+                if style_job:
+                    try:
+                        with course_timing.span("style_wait"):
+                            style = style_job.result(timeout=0.25)
+                    except (TimeoutError, CompanionError):
+                        style_job.cancel()
                 started = _stage("context_style", started)
-            else:
+            elif style_job:
                 style_job.cancel()
         except CompanionError as error:
             print("course context unavailable", error.status, flush=True)
             packet = {}
             state = "unavailable"
+        except BaseException:
+            if style_job:
+                style_job.cancel()
+            raise
     if scene and (
         re.search(r"друг(?:ой|ую) сцен|other scene", text, re.IGNORECASE)
         or any(label in text.casefold() for label in other_scenes)
@@ -410,16 +622,22 @@ def send(s, eid, token, body, expected, request_key):
             if scene
             else None
         )
-        answer, unit = generate(text, role, style, packet, active)
+        def authorize():
+            with course_timing.span("authorize_generation"):
+                _authorize_generation(s, e, l, token, expected, client, packet)
+
+        answer, unit = generate(text, role, style, packet, active, authorize=authorize)
     started = _stage("response", started)
     if activity and reveals_fragment(activity, answer):
         answer, unit = (
             "Разберём это после попытки. Чтобы увидеть образец сейчас, открой подсказку.",
             None,
         )
-    if packet and not client.valid(packet["packet_id"]):
-        raise Failure(412, "stale_version")
+    with course_timing.span("validate_after"):
+        if packet and not client.valid(packet["packet_id"]):
+            raise Failure(412, "stale_version")
     _stage("recheck", started)
+    saving = time.monotonic_ns()
     actor = resolve(s.db, token)
     require(actor, "learn")
     if actor != s.actor:
@@ -455,4 +673,5 @@ def send(s, eid, token, body, expected, request_key):
     if not saved:
         previous = load_message(s, e, l, mid, sh)
         return result(mid, previous["text"], previous["memory_state"])
+    course_timing.emit("save", saving)
     return result(mid, answer, state)

@@ -62,19 +62,21 @@ def test_local_gateway_no_paid_fallback(loopback, monkeypatch):
 def test_local_dialogue_no_paid_fallback(loopback, monkeypatch):
     calls = []
 
-    def unavailable(endpoint, **opts):
-        calls.append((endpoint, opts))
+    def unavailable(request):
+        calls.append(request)
         raise httpx.ConnectError("offline")
 
-    monkeypatch.setattr(messages._loopback(), "post", unavailable)
     monkeypatch.setattr(
         messages, "_router", lambda: pytest.fail("called paid endpoint")
     )
-    with pytest.raises(Failure):
-        messages.generate("Hi", None, {}, {}, False)
-    [(endpoint, opts)] = calls
-    assert endpoint == local_model.URL and opts["headers"] == {}
-    assert opts["json"]["model"] == local_model.MODEL
+    with httpx.Client(transport=httpx.MockTransport(unavailable)) as client:
+        monkeypatch.setattr(messages, "_loopback", lambda: client)
+        with pytest.raises(Failure):
+            messages.generate("Hi", None, {}, {}, False)
+    [request] = calls
+    assert str(request.url) == local_model.URL
+    assert "authorization" not in request.headers
+    assert json.loads(request.content)["model"] == local_model.MODEL
 
 
 def test_model_creates_key_and_chooses_verdict():

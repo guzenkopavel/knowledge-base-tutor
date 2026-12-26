@@ -36,6 +36,8 @@ FLAGS = (
 ARCHIVE = "309d14fdc009e64497058350cb941a81c58abb896115a608cc058b9e4b75a5d6"
 SUMS = "c3e176aca49c7f31944a4f017521ff6efc47e394527b5d223f69da2019270c3b"
 MARKS = {
+    "speechStart", "ticket", "socketStart", "socketOpen", "channelReady", "browserPCM",
+    "openChat", "inputReady", "previousEnd",
     "content",
     "detected",
     "end",

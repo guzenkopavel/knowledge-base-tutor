@@ -9,44 +9,8 @@ export type AudioSegment = {
   text: string;
 };
 
-export type AudioBufferLike = {
-  getChannelData(channel: number): Float32Array;
-};
-
-export type AudioSourceLike = {
-  buffer: AudioBufferLike | null;
-  onended: ((event: Event) => void) | null;
-  connect(node: unknown): void;
-  start(when?: number): void;
-  stop(): void;
-};
-
-export type AudioContextLike = {
-  sampleRate: number;
-  currentTime: number;
-  destination: unknown;
-  createBuffer(channels: number, length: number, sampleRate: number): AudioBufferLike;
-  createBufferSource(): AudioSourceLike;
-  close(): Promise<void> | void;
-};
-
-export function base64ToInt16(base64: string): Int16Array {
-  const binary = atob(base64);
-  const bytes = new Uint8Array(binary.length);
-  for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
-  const result = new Int16Array(Math.floor(bytes.length / 2));
-  for (let index = 0; index < result.length; index += 1) {
-    result[index] = (bytes[index * 2 + 1] << 8) | bytes[index * 2];
-  }
-  return result;
-}
-
-export function createPcmBuffer(context: AudioContextLike, pcm: Int16Array, sampleRate: number): AudioBufferLike {
-  const buffer = context.createBuffer(1, pcm.length, sampleRate);
-  const channel = buffer.getChannelData(0);
-  for (let index = 0; index < pcm.length; index += 1) channel[index] = pcm[index] / 32768;
-  return buffer;
-}
+import { base64ToInt16, preparePcmSource, stopPcmSource, type AudioSourceLike, type AudioContextLike } from '@voice/voice-protocol/browser-audio';
+export { base64ToInt16, createPcmBuffer, type AudioSourceLike, type AudioContextLike, type AudioBufferLike } from '@voice/voice-protocol/browser-audio';
 
 export class AudioPlayer {
   private scheduled = new Map<AudioSourceLike, {segment:AudioSegment;pcm:Int16Array;startAt:number;offset:number}>();
@@ -154,7 +118,7 @@ export class AudioPlayer {
     this.paused=true;
     for(const [source,chunk] of this.scheduled){
       const offset=Math.min(chunk.pcm.length,Math.max(0,Math.floor((this.context.currentTime-chunk.startAt)*chunk.segment.sampleRate)));
-      source.onended=null;source.stop();
+      stopPcmSource(source);
       const pcm=chunk.pcm.slice(offset);if(pcm.length)this.tails.push({segment:chunk.segment,pcm,offset:chunk.offset+offset});
     }
     this.scheduled.clear();this.nextStartAt=0;
@@ -192,9 +156,9 @@ export class AudioPlayer {
 
   private schedule(segment: AudioSegment, pcm:Int16Array,offset:number) {
     if (!pcm.length) return;
-    const source = this.context.createBufferSource();
-    source.buffer = createPcmBuffer(this.context, pcm, segment.sampleRate);
-    source.connect(this.destination);
+    const {source, now, startAt, endAt} = preparePcmSource(
+      this.context, this.destination, pcm, segment.sampleRate, this.nextStartAt, 0.08
+    );
     source.onended = () => {
       if(this.scheduled.has(source))this.playedSamples.set(segment.segmentId,Math.max(this.playedSamples.get(segment.segmentId)??0,offset+pcm.length));
       if (!this.scheduled.delete(source)) return;
@@ -202,14 +166,12 @@ export class AudioPlayer {
     };
     // The audio clock, not delayed main-thread onended events, joins PCM chunks.
     // Buffer 80 ms only at startup/underrun; consecutive chunks stay sample-contiguous.
-    const now = this.context.currentTime;
-    const startAt = this.nextStartAt > now ? this.nextStartAt : now + 0.08;
     if(this.nextStartAt>0 && this.nextStartAt<=now)this.callbacks.onTrace?.('playback.underrun',{turnId:segment.turnId,segmentId:segment.segmentId,gapMs:Math.round((startAt-this.nextStartAt)*1000)});
     if(!this.tracedSegments.has(segment.segmentId)){
       this.tracedSegments.add(segment.segmentId);
       this.callbacks.onTrace?.('playback.scheduled',{turnId:segment.turnId,segmentId:segment.segmentId,startDelayMs:Math.round((startAt-now)*1000),sampleRate:segment.sampleRate});
     }
-    this.nextStartAt = startAt + pcm.length / segment.sampleRate;
+    this.nextStartAt = endAt;
     this.scheduled.set(source, {segment,pcm,startAt,offset});
     if(this.callbacks.onTrace&&!this.startedSegments.has(segment.segmentId)){
       const timer=setTimeout(()=>{
@@ -228,8 +190,7 @@ export class AudioPlayer {
     for(const timer of this.startTimers)clearTimeout(timer);this.startTimers.clear();
     if(this.scheduled.size)this.callbacks.onTrace?.('playback.interrupt',{turnId:this.activeTurnId??0,chunks:this.scheduled.size,remainingMs:Math.round(Math.max(0,this.nextStartAt-this.context.currentTime)*1000)});
     for (const source of this.scheduled.keys()) {
-      source.onended = null;
-      source.stop();
+      stopPcmSource(source);
     }
     this.scheduled.clear();this.tails=[];this.paused=false;
     this.nextStartAt = 0;

@@ -1,5 +1,6 @@
 """Only a verified screen or contiguous playback can confirm a teacher action."""
 
+import json
 import os
 import time
 
@@ -267,7 +268,22 @@ def shown(s, e, l, mid, sh, body):
     return {"status": "shown"}
 
 
-def deliver(s, e, l, event, kind, g, *, checked=False):
+def external_grant(owner, purpose):
+    # Explicit synthetic cohort of the isolated pilot, provisioned by the
+    # server operator. Never infer consent from a demo tenant or memory state.
+    if purpose not in ("card", "feedback", "personal", "role"):
+        return {}
+    allowed = False
+    if os.getenv("COURSES_TTS_PILOT") == "synthetic":
+        try:
+            cohort = json.loads(os.environ["COURSES_TTS_SUBJECTS"])
+            allowed = isinstance(cohort, list) and list(owner) in cohort
+        except (KeyError, ValueError, RecursionError):
+            pass
+    return {"externalTts": {"version": 1, "allowed": allowed, "purpose": purpose}}
+
+
+def deliver(s, e, l, event, kind, g, *, checked=False, negotiate=False):
     did = event["deliveryId"]
     cid = g["call_id"]
     feedback = None
@@ -318,7 +334,12 @@ def deliver(s, e, l, event, kind, g, *, checked=False):
         rev = m["content_digest"]
         text = m["text"]
     if kind == "speak":
+        grant = {}
+        if negotiate and g.get("protocol") == "course.v2":
+            purpose = "feedback" if feedback else l["scope"] if m else "card"
+            grant = external_grant(s.u, purpose)
         return {
+            **grant,
             "status": "accepted",
             "text": text,
             "contentRev": rev,

@@ -47,7 +47,7 @@ def create_app():
     turn_slots = pool_size("MEMORY_COURSE_POOL_SIZE") if service == "memory" else 0
 
     @asynccontextmanager
-    async def lifespan(app):
+    async def pool_lifespan(app):
         if not (read_slots or turn_slots):
             yield
             return
@@ -77,6 +77,25 @@ def create_app():
                 app.state.course_turn_connect = connector(turn_slots)
                 stack.callback(delattr, app.state, 'course_turn_connect')
             yield
+
+    @asynccontextmanager
+    async def lifespan(app):
+        app.state.memory_wakeup = None
+        if service == 'memory':
+            from services.memory.engine_wakeup import Sender, enabled
+            if enabled():
+                try:
+                    app.state.memory_wakeup = Sender(connect)
+                except (RuntimeError, OSError):
+                    pass  # Wakeups are optional; the outbox poll remains active.
+        try:
+            async with pool_lifespan(app):
+                yield
+        finally:
+            sender = app.state.memory_wakeup
+            app.state.memory_wakeup = None
+            if sender is not None:
+                sender.close()
 
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
     app.state.credential_registry = PostgresCredentialRegistry(connect)

@@ -362,13 +362,15 @@ def test_llm_failure_and_revoke_during_generation(monkeypatch):
     body = {"scopeRev": s["scopeRev"], "text": "Explain in English", "modality": "text"}
     k = uid()
 
-    def unavailable(*args):
+    def unavailable(*args, authorize):
+        authorize()
         raise Failure(503, "unavailable")
 
     monkeypatch.setattr(messages, "generate", unavailable)
     x.c.post(x.l + "/messages", body, x.v, k, 503)
 
-    def changed(*args):
+    def changed(*args, authorize):
+        authorize()
         x.c.post(
             x.l + "/settings", {"scopeRev": s["scopeRev"], "agentId": "mentor"}, x.v
         )
@@ -442,7 +444,10 @@ def test_help_policy_and_old_reply(monkeypatch):
     )
     x.state = s
     x.call()
-    monkeypatch.setattr(messages, "generate", lambda *args: ("The word is tea", None))
+    def help_reply(*args, authorize):
+        authorize()
+        return "The word is tea", None
+    monkeypatch.setattr(messages, "generate", help_reply)
     data = {"scopeRev": s["scopeRev"], "text": "Help", "modality": "text"}
     k = uid()
     r = x.c.post(x.l + "/messages", data, x.v, k)
@@ -451,3 +456,40 @@ def test_help_policy_and_old_reply(monkeypatch):
     x.c.post(x.p + "/actions", {"action": "repeat"}, x.v)
     x.c.post(x.l + "/messages", data, x.v, k, 412)
     x.event("speak", 412, deliveryId=r["messageId"])
+
+
+@pytest.mark.parametrize("finish", ["recording", "review", "accepted", "replace"])
+def test_disconnect_preserves_only_finalized_turns(monkeypatch, finish):
+    x = Session(monkeypatch, auto=finish == "accepted")
+    path = x.l + "/turns/" + x.turn
+    x.event("start")
+    assert x.c.get(path)["status"] == "recording"
+    if finish in ("review", "accepted"):
+        decision = x.event("final", text="Could I get a cup of tea, please?")
+        assert decision["status"] == finish
+    if finish == "replace":
+        x.call()
+    else:
+        x.event("closed")
+        x.event("final", 403)
+    receipt = x.c.get(path)
+    if finish == "accepted":
+        assert receipt["operationId"] == decision["operationId"]
+    else:
+        assert "operationId" not in receipt
+    assert receipt["status"] == (
+        finish if finish in ("review", "accepted") else "discarded"
+    )
+
+
+@pytest.mark.parametrize(
+    "change",
+    [{"agentId": "mentor"}, {"scene": "new", "scope": "role", "conversation": True}],
+)
+def test_switch_cannot_submit_an_unfinished_turn(monkeypatch, change):
+    x = Session(monkeypatch, auto=True)
+    x.event("start")
+    x.c.post(x.l + "/settings", {"scopeRev": x.state["scopeRev"], **change}, x.v)
+    x.event("final", 403)
+    receipt = x.c.get(x.l + "/turns/" + x.turn)
+    assert receipt["status"] == "discarded" and "operationId" not in receipt
