@@ -36,4 +36,9 @@ def turn(port, request, timeout=90):
 
 
 def prepare(kp, a):
-    return f"Call mastery_quiz immediately. knowledge_point_id={kp}. question_type=open. Use exactly this question verbatim, without translation, additions or answer: {a['prompt']} {a['cue']}"
+    return (
+        f"Call mastery_quiz immediately. knowledge_point_id={kp}. question_type=open. "
+        "Provide a nonempty expected_answer in its separate private argument. "
+        "Keep the answer out of the question. Set question to this exact text: "
+        f"{a['prompt']} {a['cue']}"
+    )

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {z} from 'zod';
 import * as old from '@voice/voice-protocol/course-v1';
-import {courseEvent,courseControl,courseOutput} from '@voice/voice-protocol/course-v2';
+import {speech,courseEvent,courseControl,courseOutput} from '@voice/voice-protocol/course-v2';
 
 test('v2 control messages are versioned and cannot inject speech',()=>{
   const open={type:'course.v2.open',callId:'c',ticket:'fixture'};
@@ -12,7 +12,7 @@ test('v2 control messages are versioned and cannot inject speech',()=>{
   assert.equal(courseControl.safeParse({...open,type:'course.v1.open'}).success,false);
   const speak={type:'course.v2.speak',deliveryId:'d',contentRev:'h',requestId:'r'};
   assert.deepEqual(courseControl.parse(speak),speak);
-  for (const patch of [{text:'forbidden'},{playbackId:'p'},{requestId:''},{contentRev:undefined}])
+  for (const patch of [{externalTts:{allowed:true}},{text:'forbidden'},{playbackId:'p'},{requestId:''},{contentRev:undefined}])
     assert.equal(courseControl.safeParse({...speak,...patch}).success,false);
   assert.equal(courseControl.safeParse({type:'course.v2.stop'}).success,false);
   const audio={type:'course.v2.audio',requestId:'r',playbackId:'p',deliveryId:'d',segment:0,
@@ -58,3 +58,12 @@ test('v2 accelerates only verified clear turns and preserves a continuation thro
   assert.equal(boundary.classify(event,'',.4).waitMs,420)
   assert.equal(boundary.classify({...event,reason:'watchdog'},'',null).waitMs,420)
 })
+
+test('external speech grants require a known version and server purpose',()=>{
+  const reply={status:'accepted',contentRev:'h',text:'Hello'};
+  assert.equal(speech.parse(reply).externalTts,undefined);
+  const grant={allowed:false,version:1,purpose:'feedback'};
+  assert.deepEqual(speech.parse({...reply,externalTts:grant}).externalTts,grant);
+  for(const patch of [{purpose:'unknown'},{version:2},{allowed:1},{text:'forged'}])
+    assert.equal(speech.safeParse({...reply,externalTts:{...grant,...patch}}).success,false);
+});

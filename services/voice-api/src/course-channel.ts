@@ -5,13 +5,13 @@ import * as live from '@voice/voice-protocol/course-v2';
 export class CourseTransportError extends Error {}
 
 export type Ingress=(event:CourseEvent, signal:AbortSignal)=>Promise<unknown>;
-export type LiveIngress=(event:live.CourseEvent,signal:AbortSignal)=>Promise<unknown>;
+export type LiveIngress=(event:live.CourseEvent,signal:AbortSignal,external?:boolean)=>Promise<unknown>;
 
 // Only the service process may choose this URL. No bearer in the browser or
 // forwarded redirects. The origin of the Web client is checked separately.
 export function courseChannel(origin:string,secret:string):Ingress & LiveIngress{
   if(!/^http:\/\/127\.0\.0\.1:\d{1,5}$/.test(origin)||secret.length<32)throw Error('Invalid Courses service credentials');
-  return async (event,signal)=>{
+  return async (event,signal,external=false)=>{
     const v2=event.type.startsWith('course.v2.');
     const kind=event.type.split('.')[2];
     const started=performance.now();
@@ -24,7 +24,8 @@ export function courseChannel(origin:string,secret:string):Ingress & LiveIngress
     try{
       const res=await fetch(origin+(v2?'/internal/course-v2/turn-events':'/internal/course-v1/turn-events'),{
         method:'POST',redirect:'error',signal:AbortSignal.any([signal,deadline]),
-        headers:{Authorization:'Bearer '+secret,'Content-Type':'application/json'},
+        headers:{Authorization:'Bearer '+secret,'Content-Type':'application/json',
+          ...(external && v2 && kind==='speak'?{'X-Course-TTS':'1'}:{})},
         body:JSON.stringify((v2?live.courseEvent:courseEvent).parse(event)),
       });
       outcome=String(res.status);

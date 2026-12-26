@@ -1,0 +1,102 @@
+[
+  {
+    "index": 0,
+    "from": "L",
+    "to": "G",
+    "stage": "ok",
+    "connections": 1,
+    "windows": 1,
+    "ends": 2,
+    "failed": false,
+    "results": [
+      {
+        "profile": "L",
+        "samples": 17381,
+        "dispatches": 0
+      },
+      {
+        "profile": "G",
+        "samples": 31680,
+        "dispatches": 1
+      }
+    ],
+    "dbComplete": 2,
+    "freshSessionSemantic": "ready",
+    "correctedFact": true
+  },
+  {
+    "index": 1,
+    "from": "G",
+    "to": "X",
+    "stage": "ok",
+    "connections": 1,
+    "windows": 1,
+    "ends": 2,
+    "failed": false,
+    "results": [
+      {
+        "profile": "G",
+        "samples": 33600,
+        "dispatches": 1
+      },
+      {
+        "profile": "X",
+        "samples": 22800,
+        "dispatches": 1
+      }
+    ],
+    "dbComplete": 2,
+    "freshSessionSemantic": "ready",
+    "correctedFact": true
+  },
+  {
+    "index": 2,
+    "from": "X",
+    "to": "F",
+    "stage": "ok",
+    "connections": 1,
+    "windows": 1,
+    "ends": 2,
+    "failed": false,
+    "results": [
+      {
+        "profile": "X",
+        "samples": 22800,
+        "dispatches": 1
+      },
+      {
+        "profile": "F",
+        "samples": 23406,
+        "dispatches": 1
+      }
+    ],
+    "dbComplete": 2,
+    "freshSessionSemantic": "ready",
+    "correctedFact": true
+  },
+  {
+    "index": 3,
+    "from": "F",
+    "to": "L",
+    "stage": "ok",
+    "connections": 1,
+    "windows": 1,
+    "ends": 2,
+    "failed": false,
+    "results": [
+      {
+        "profile": "F",
+        "samples": 22291,
+        "dispatches": 1
+      },
+      {
+        "profile": "L",
+        "samples": 17381,
+        "dispatches": 0
+      }
+    ],
+    "dbComplete": 2,
+    "freshSessionSemantic": "ready",
+    "correctedFact": true
+  }
+]

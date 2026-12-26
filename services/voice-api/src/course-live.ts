@@ -1,8 +1,12 @@
+import { currentVoiceTrace, voiceMark } from './course-timing.ts'
 import { setTimeout as delay } from 'node:timers/promises'
 import * as v2 from '@voice/voice-protocol/course-v2'
 import { z } from 'zod'
 import type { LiveIngress } from './course-channel.ts'
+import type { TurnGate, Turn } from './turn.ts'
 import { PlaybackWindow } from './playback-window.ts'
+import type { CourseStream } from './providers/course-speech.ts'
+import { CoursePcm } from './providers/course-pcm.ts'
 import { courseLocal } from './providers/course-local.ts'
 
 type Speak = Extract<v2.CourseControl, { type: 'course.v2.speak' }>
@@ -29,6 +33,7 @@ type Context = {
   finish: (cancelled: boolean) => void
   echo: (text: string) => void
   duplex?: boolean
+  cloud?: CourseStream
   synthesize: typeof courseLocal
 }
 
@@ -69,45 +74,62 @@ export function stage(name: string, start: number) {
 // never grants delivery or delays VAD, local cancellation or input admission.
 export class LiveOutput {
   readonly playbackId = crypto.randomUUID()
-  private controller = new AbortController()
+  private readonly turn: Turn
+  private mark?: ReturnType<typeof currentVoiceTrace>
   private seq = 0
   private parts: Part[] = []
   private cursor = 0
   private offset = 0
   private total = 0
+  // Cursor writes wait for previously issued speak requests to settle.
+  private speaking = Promise.resolve()
   private writes = Promise.resolve()
   private pending = 0
   private failed = false
   private at = 0
   private to = 0
   private remaining = 0
+  private phraseEnd = true
   private last = false
-  private window = new PlaybackWindow(
-    this.controller.signal,
-    (chunk) => {
-      const samples = Buffer.byteLength(chunk.pcm, 'base64') / 2
-      this.remaining -= samples
-      const end = this.remaining ? this.at : this.to
-      const segment =
-        this.parts.push({ start: this.at, end, samples, last: !this.remaining && this.last }) - 1
-      this.ctx.send({
-        type: 'course.v2.audio',
-        ...this.address,
-        deliveryId: this.request.deliveryId,
-        segment,
-        pcm: chunk.pcm,
-        sampleRate: 24000,
-        spanStart: this.at,
-        spanEnd: end,
-      })
-    },
-    () => this.stop(),
-  )
+  private readonly window: PlaybackWindow
+  private createWindow() {
+    return new PlaybackWindow(
+      this.turn.signal,
+      (chunk) => {
+        const samples = Buffer.byteLength(chunk.pcm, 'base64') / 2
+        this.remaining -= samples
+        const end = this.remaining || !this.phraseEnd ? this.at : this.to
+        const segment =
+          this.parts.push({
+            start: this.at,
+            end,
+            samples,
+            last: !this.remaining && this.phraseEnd && this.last,
+          }) - 1
+        if (!segment) voiceMark('first_send', undefined, samples)
+        this.ctx.send({
+          type: 'course.v2.audio',
+          ...this.address,
+          deliveryId: this.request.deliveryId,
+          segment,
+          pcm: chunk.pcm,
+          sampleRate: 24000,
+          spanStart: this.at,
+          spanEnd: end,
+        })
+      },
+      () => this.stop(),
+    )
+  }
 
   constructor(
     readonly request: Speak,
+    private gate: TurnGate,
     private ctx: Context,
-  ) {}
+  ) {
+    this.turn = gate.begin()
+    this.window = this.createWindow()
+  }
   private get address() {
     return { playbackId: this.playbackId, requestId: this.request.requestId }
   }
@@ -126,18 +148,23 @@ export class LiveOutput {
       ...extra,
     })
   }
-  stop() {
-    if (this.controller.signal.aborted) return
-    this.controller.abort()
+  stop(error = false) {
+    if (!this.gate.cancel(this.turn.id)) return
+    // A WebSocket stop may arrive outside the output's async context.
+    this.mark?.('cancel')
     this.window.close()
-    this.ctx.send({ type: 'course.v2.interrupted', ...this.address })
+    this.ctx.send(
+      error
+        ? { type: 'course.v2.error', requestId: this.request.requestId, code: 'tts' }
+        : { type: 'course.v2.interrupted', ...this.address },
+    )
     this.ctx.finish(true)
     const event = this.event('interrupted')
     void this.writes.then(() => this.ctx.post(event, AbortSignal.timeout(3000))).catch(() => {})
   }
   played(c: Cursor) {
     if (
-      this.controller.signal.aborted ||
+      this.turn.signal.aborted ||
       c.requestId !== this.request.requestId ||
       c.playbackId !== this.playbackId ||
       c.segment !== this.cursor ||
@@ -161,9 +188,12 @@ export class LiveOutput {
       spanEnd: done ? part.end : part.start,
       complete,
     })
+    // Snapshot before enqueueing: a later speak must not block this cursor.
+    const priorSpeak = this.speaking
     if (++this.pending > 80) return this.stop()
     this.writes = this.writes
       .then(async () => {
+        await priorSpeak
         if (this.failed) return
         const reply = v2.decision.parse(await this.ctx.post(event, AbortSignal.timeout(5000)))
         if (reply.status !== 'accepted' && reply.status !== 'duplicate') throw Error('Stale cursor')
@@ -177,27 +207,51 @@ export class LiveOutput {
       })
     if (complete) {
       this.window.close()
-      this.controller.abort()
+      this.gate.cancel(this.turn.id)
       this.ctx.finish(false)
     }
   }
   async run() {
-    const signal = this.controller.signal
+    this.mark = currentVoiceTrace()
+    const signal = this.turn.signal
     const started = performance.now()
     this.ctx.send({ type: 'course.v2.speaking', ...this.address })
+    const cloud = this.ctx.cloud
     const authorize = async () => {
       signal.throwIfAborted()
-      const reply = speech.parse(await this.ctx.post(this.event('speak'), signal))
+      const checking = performance.now()
+      const request = this.ctx.post(this.event('speak'), signal, Boolean(cloud))
+      // Rejection also releases the ordering barrier. The authorization
+      // itself still awaits request and fails closed on any error.
+      this.speaking = request.then(() => {}, () => {})
+      const raw = await request
+      voiceMark('permission', checking)
+      const result = speech.safeParse(raw)
+      if (!result.success) {
+        this.stop()
+        throw Error('Revoked')
+      }
+      const reply = result.data
+      if (cloud && !reply.externalTts?.allowed) throw Error('External synthesis denied')
       signal.throwIfAborted()
       if (reply.contentRev !== this.request.contentRev) throw Error('Stale')
       return reply
     }
     try {
       const msg = await authorize()
-      const guard = async () => {
+      const verify = async () => {
         const next = await authorize()
-        if (next.text !== msg.text || next.protected !== msg.protected) throw Error('Revoked')
+        if (
+          next.text !== msg.text ||
+          next.protected !== msg.protected ||
+          next.externalTts?.purpose !== msg.externalTts?.purpose ||
+          JSON.stringify(next.parts) !== JSON.stringify(msg.parts)
+        )
+          throw Error('Revoked')
       }
+      // Serialize rechecks, never share a positive result across actions.
+      let checking = Promise.resolve()
+      const guard = () => (checking = checking.then(verify))
       const phrases = msg.parts?.length
         ? msg.parts.map((p, i) => ({
             text: p.text,
@@ -208,53 +262,133 @@ export class LiveOutput {
       if (
         msg.parts?.length &&
         (msg.parts.map((p) => p.text).join(' ') !== msg.text ||
-          msg.parts.some((p) => [...msg.text].slice(p.start, p.end).join('') !== p.text))
+          msg.parts.some(
+            (p, i) =>
+              p.start !== (i ? msg.parts![i - 1].end + 1 : 0) ||
+              p.end !== p.start + [...p.text].length ||
+              [...msg.text].slice(p.start, p.end).join('') !== p.text,
+          ))
       )
         throw Error('Invalid delivery parts')
-      const prepare = async (i: number) => {
-        signal.throwIfAborted()
-        const t = performance.now()
-        const pcm = await this.ctx.synthesize(phrases[i].text, phrases[i].voice, signal)
-        stage('synthesis', t)
-        signal.throwIfAborted()
-        if (!pcm.length || pcm.length % 2) throw Error('Invalid PCM')
-        return pcm
-      }
-      let next = prepare(0)
-      for (let i = 0; i < phrases.length; i++) {
-        const pcm = await next
-        signal.throwIfAborted()
-        // An open capture worklet requires 120 ms of sustained input plus
-        // framing. Do not race a simultaneous learner with a hot synthesizer.
-        // Wait before the first packet grant so no authorization is extended.
-        if (i === 0 && this.ctx.duplex) {
-          const remaining = 225 - (performance.now() - started)
-          if (remaining > 0) await delay(remaining, undefined, { signal })
+      if (cloud) {
+        const spoken: typeof phrases = []
+        for (const p of phrases) {
+          if (p.text.trim()) spoken.push(p)
+          else if (spoken.length) spoken[spoken.length - 1].end = p.end
+        }
+        if (!spoken.length) throw Error('Empty phrase')
+        for (let i = 0; i < spoken.length; i++) {
+          const phrase = spoken[i]
+          this.last = i === spoken.length - 1
+          this.to = phrase.end
+          const sink = new CoursePcm(async (pcm, final) => {
+            signal.throwIfAborted()
+            if (!this.parts.length && this.ctx.duplex) {
+              const wait = 225 - (performance.now() - started)
+              if (wait > 0) await delay(wait, undefined, { signal })
+            }
+            this.remaining = pcm.length / 2
+            this.phraseEnd = final
+            await this.window.write(
+              { pcm: pcm.toString('base64'), sampleRate: 24000, segmentId: i, text: '' },
+              () => {
+                this.ctx.echo(msg.text)
+                return true
+              },
+              guard,
+              100,
+            )
+          })
+          const language =
+            phrase.voice === 'auto' ? (/\p{Script=Cyrillic}/u.test(phrase.text) ? 'ru' : 'en') : phrase.voice
+          let timer: ReturnType<typeof setTimeout> | undefined
+          let closed = false
+          const watch = () => {
+            if (closed || signal.aborted) return
+            clearTimeout(timer)
+            timer = setTimeout(() => {
+              void guard().then(watch, () => this.stop())
+            }, 500)
+          }
+          const clear = () => clearTimeout(timer)
+          signal.addEventListener('abort', clear, { once: true })
+          watch()
+          try {
+            await cloud({
+              text: phrase.text,
+              language,
+              signal,
+              authorize: guard,
+              onAudio: async (chunk) => {
+                signal.throwIfAborted()
+                if (chunk.pcm.length > 1400000) throw Error('Oversized audio')
+                clear()
+                await sink.write(Buffer.from(chunk.pcm, 'base64'), chunk.sampleRate)
+                clear()
+                watch()
+              },
+            })
+          } finally {
+            closed = true
+            clear()
+            signal.removeEventListener('abort', clear)
+          }
           signal.throwIfAborted()
+          await sink.finish()
+          this.at = this.to
+          if (!this.last && msg.externalTts?.purpose === 'personal') {
+            while (this.cursor < this.parts.length) await delay(10, undefined, { signal })
+            await this.writes
+            signal.throwIfAborted()
+          }
         }
-        this.ctx.echo(msg.text)
-        this.remaining = pcm.length / 2
-        this.to = phrases[i].end
-        this.last = i + 1 === phrases.length
-        if (!this.last) {
-          next = prepare(i + 1)
-          void next.catch(() => {})
+      } else {
+        const prepare = async (i: number) => {
+          signal.throwIfAborted()
+          const t = performance.now()
+          const pcm = await this.ctx.synthesize(phrases[i].text, phrases[i].voice, signal)
+          stage('synthesis', t)
+          signal.throwIfAborted()
+          if (!pcm.length || pcm.length % 2) throw Error('Invalid PCM')
+          return pcm
         }
-        await this.window.write(
-          { pcm: pcm.toString('base64'), sampleRate: 24000, segmentId: i, text: '' },
-          undefined,
-          guard,
-          100,
-        )
-        signal.throwIfAborted()
-        this.at = this.to
+        let next = prepare(0)
+        for (let i = 0; i < phrases.length; i++) {
+          const pcm = await next
+          signal.throwIfAborted()
+          // An open capture worklet requires 120 ms of sustained input plus
+          // framing. Do not race a simultaneous learner with a hot synthesizer.
+          // Wait before the first packet grant so no authorization is extended.
+          if (i === 0 && this.ctx.duplex) {
+            const remaining = 225 - (performance.now() - started)
+            if (remaining > 0) await delay(remaining, undefined, { signal })
+            signal.throwIfAborted()
+          }
+          this.ctx.echo(msg.text)
+          this.remaining = pcm.length / 2
+          this.to = phrases[i].end
+          this.last = i + 1 === phrases.length
+          if (!this.last) {
+            next = prepare(i + 1)
+            void next.catch(() => {})
+          }
+          await this.window.write(
+            { pcm: pcm.toString('base64'), sampleRate: 24000, segmentId: i, text: '' },
+            undefined,
+            guard,
+            100,
+          )
+          signal.throwIfAborted()
+          this.at = this.to
+        }
       }
+      signal.throwIfAborted()
+      voiceMark('audio_end', started)
       this.window.finish()
       this.ctx.send({ type: 'course.v2.audioEnd', ...this.address })
     } catch {
       if (signal.aborted) return
-      this.stop()
-      this.ctx.send({ type: 'course.v2.error', requestId: this.request.requestId, code: 'tts' })
+      this.stop(true)
     }
   }
 }

@@ -1,0 +1,400 @@
+{
+  "feature": "Persea Courses Low Latency Dialogue",
+  "scope": "T012 diagnostic only",
+  "attempts": [
+    {
+      "attempt": "dialogue1",
+      "A": {
+        "started": true,
+        "valid": false,
+        "failurePhase": "dialogue",
+        "exitCode": 1,
+        "steps": [
+          {
+            "step": 1,
+            "scope": "personal",
+            "status": "unproven",
+            "semanticState": "unavailable"
+          },
+          {
+            "step": 2,
+            "scope": "personal",
+            "status": "completed",
+            "semanticState": "ready"
+          },
+          {
+            "step": 3,
+            "scope": "personal",
+            "status": "completed",
+            "semanticState": "ready"
+          },
+          {
+            "step": 4,
+            "scope": "personal",
+            "status": "completed",
+            "semanticState": "ready"
+          },
+          {
+            "step": 5,
+            "scope": "role",
+            "status": "unproven",
+            "semanticState": "unavailable"
+          },
+          {
+            "step": 6,
+            "scope": "role",
+            "status": "completed",
+            "semanticState": "empty"
+          },
+          {
+            "step": 7,
+            "scope": "mentor",
+            "status": "unproven",
+            "semanticState": "unavailable"
+          },
+          {
+            "step": 8,
+            "scope": "personal",
+            "status": "completed",
+            "semanticState": "ready"
+          },
+          {
+            "step": 9,
+            "scope": "lesson",
+            "status": "completed"
+          },
+          {
+            "step": 10,
+            "scope": "personal",
+            "status": "completed",
+            "semanticState": "ready"
+          },
+          {
+            "step": 11,
+            "scope": "partial",
+            "status": "unproven",
+            "errorType": "reported_exception"
+          },
+          {
+            "step": 12,
+            "scope": "personal",
+            "status": "not_started"
+          },
+          {
+            "step": 13,
+            "scope": "personal",
+            "status": "not_started"
+          },
+          {
+            "step": 14,
+            "scope": "next",
+            "status": "not_started"
+          },
+          {
+            "step": 15,
+            "scope": "fresh",
+            "status": "not_started"
+          },
+          {
+            "step": 16,
+            "scope": "role",
+            "status": "not_started"
+          },
+          {
+            "step": 17,
+            "scope": "role",
+            "status": "not_started"
+          },
+          {
+            "step": 18,
+            "scope": "window",
+            "status": "not_started",
+            "window": "correction"
+          },
+          {
+            "step": 19,
+            "scope": "personal",
+            "status": "not_started"
+          },
+          {
+            "step": 20,
+            "scope": "personal",
+            "status": "not_started"
+          },
+          {
+            "step": 21,
+            "scope": "fresh",
+            "status": "not_started"
+          },
+          {
+            "step": 22,
+            "scope": "window",
+            "status": "not_started",
+            "window": "withdrawal"
+          },
+          {
+            "step": 23,
+            "scope": "fresh",
+            "status": "not_started"
+          },
+          {
+            "step": 24,
+            "scope": "resume",
+            "status": "not_started"
+          },
+          {
+            "step": 25,
+            "scope": "personal",
+            "status": "not_started"
+          }
+        ],
+        "statusCounts": {
+          "unproven": 4,
+          "completed": 7,
+          "not_started": 14
+        },
+        "databaseSnapshot": {
+          "coursesMessages": 10,
+          "memoryStates": {
+            "ready": 10
+          },
+          "packetsPresent": 10,
+          "shown": 9,
+          "dispatchCommitted": 19,
+          "memorySources": 37,
+          "jobs": {
+            "polling": 2,
+            "published": 8,
+            "skipped": 27
+          },
+          "windows": {
+            "summary_polling": 1
+          },
+          "profileClaims": 0
+        }
+      },
+      "D": {
+        "started": false
+      },
+      "billing": {
+        "openingMicroUsd": 2327466,
+        "closingReconciledMicroUsd": 2328473,
+        "deltaMicroUsd": 1007,
+        "dispatches": {
+          "F": 0,
+          "G": 0,
+          "X": 0,
+          "grader": 0,
+          "memory": 37,
+          "tutor": 11
+        },
+        "openingThrough": 7567,
+        "closingThrough": 7615
+      }
+    },
+    {
+      "attempt": "dialogue2",
+      "A": {
+        "started": true,
+        "valid": false,
+        "failurePhase": "dialogue",
+        "exitCode": 1,
+        "steps": [
+          {
+            "step": 1,
+            "scope": "personal",
+            "status": "unproven",
+            "semanticState": "unavailable"
+          },
+          {
+            "step": 2,
+            "scope": "personal",
+            "status": "completed",
+            "semanticState": "ready"
+          },
+          {
+            "step": 3,
+            "scope": "personal",
+            "status": "completed",
+            "semanticState": "ready"
+          },
+          {
+            "step": 4,
+            "scope": "personal",
+            "status": "completed",
+            "semanticState": "ready"
+          },
+          {
+            "step": 5,
+            "scope": "role",
+            "status": "unproven",
+            "semanticState": "unavailable"
+          },
+          {
+            "step": 6,
+            "scope": "role",
+            "status": "completed",
+            "semanticState": "empty"
+          },
+          {
+            "step": 7,
+            "scope": "mentor",
+            "status": "unproven",
+            "semanticState": "unavailable"
+          },
+          {
+            "step": 8,
+            "scope": "personal",
+            "status": "completed",
+            "semanticState": "ready"
+          },
+          {
+            "step": 9,
+            "scope": "lesson",
+            "status": "completed"
+          },
+          {
+            "step": 10,
+            "scope": "personal",
+            "status": "completed",
+            "semanticState": "ready"
+          },
+          {
+            "step": 11,
+            "scope": "partial",
+            "status": "completed",
+            "semanticState": "ready"
+          },
+          {
+            "step": 12,
+            "scope": "personal",
+            "status": "unproven",
+            "semanticState": "unproven"
+          },
+          {
+            "step": 13,
+            "scope": "personal",
+            "status": "unproven",
+            "errorType": "reported_exception"
+          },
+          {
+            "step": 14,
+            "scope": "next",
+            "status": "not_started"
+          },
+          {
+            "step": 15,
+            "scope": "fresh",
+            "status": "not_started"
+          },
+          {
+            "step": 16,
+            "scope": "role",
+            "status": "not_started"
+          },
+          {
+            "step": 17,
+            "scope": "role",
+            "status": "not_started"
+          },
+          {
+            "step": 18,
+            "scope": "window",
+            "status": "not_started",
+            "window": "correction"
+          },
+          {
+            "step": 19,
+            "scope": "personal",
+            "status": "not_started"
+          },
+          {
+            "step": 20,
+            "scope": "personal",
+            "status": "not_started"
+          },
+          {
+            "step": 21,
+            "scope": "fresh",
+            "status": "not_started"
+          },
+          {
+            "step": 22,
+            "scope": "window",
+            "status": "not_started",
+            "window": "withdrawal"
+          },
+          {
+            "step": 23,
+            "scope": "fresh",
+            "status": "not_started"
+          },
+          {
+            "step": 24,
+            "scope": "resume",
+            "status": "not_started"
+          },
+          {
+            "step": 25,
+            "scope": "personal",
+            "status": "not_started"
+          }
+        ],
+        "statusCounts": {
+          "unproven": 5,
+          "completed": 8,
+          "not_started": 12
+        },
+        "databaseSnapshot": {
+          "coursesMessages": 12,
+          "memoryStates": {
+            "ready": 10,
+            "pending": 2
+          },
+          "packetsPresent": 10,
+          "shown": 11,
+          "dispatchCommitted": 24,
+          "memorySources": 48,
+          "jobs": {
+            "published": 12,
+            "skipped": 36
+          },
+          "windows": {
+            "polling": 1,
+            "summarized": 1
+          },
+          "profileExtraction": {
+            "extracting": 1
+          },
+          "profileClaims": 0
+        }
+      },
+      "D": {
+        "started": false
+      },
+      "billing": {
+        "openingMicroUsd": 2328473,
+        "closingReconciledMicroUsd": 2330584,
+        "deltaMicroUsd": 2111,
+        "dispatches": {
+          "F": 0,
+          "G": 0,
+          "X": 0,
+          "grader": 0,
+          "memory": 60,
+          "tutor": 13
+        },
+        "openingThrough": 7615,
+        "closingThrough": 7688
+      }
+    }
+  ],
+  "limitations": [
+    "No acceptance claim. D was not started in either attempt.",
+    "Steps are preserved from sanitized driver output. Per-step memoryState was not recorded.",
+    "Database snapshots are post-run aggregates and do not prove readiness at response time.",
+    "Semantic unavailable and unproven are distinct from a proven empty result.",
+    "Playback was a simulated protocol cursor. No acoustic quality claim is made.",
+    "Earlier source and accounting failures are preserved; reconciliation uses the shared ledger."
+  ]
+}

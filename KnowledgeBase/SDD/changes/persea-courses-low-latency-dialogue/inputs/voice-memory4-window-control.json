@@ -1,0 +1,64 @@
+{
+  "scope": "AT-03 offline control on a disposable stopped-cluster copy",
+  "onlineOutcomeChanged": false,
+  "onlineAttempt": {
+    "arm": "A",
+    "status": "unproven",
+    "failureStage": "window",
+    "failureClass": "BrowserStageError",
+    "diagnosedCause": "read_only_transaction_rejected_owner_share_lock",
+    "observedSteps": 7,
+    "completeSteps": 4,
+    "unprovenSteps": 3,
+    "dispatches": {
+      "G": 0,
+      "X": 0,
+      "F": 0,
+      "tutor": 6,
+      "grader": 1,
+      "memory": 78
+    },
+    "billing": {
+      "openingWindow": 44,
+      "closingWindow": 45,
+      "openingMicroUsd": 2331828,
+      "closingMicroUsd": 2336020,
+      "incrementMicroUsd": 4192,
+      "globalLimitMicroUsd": 10000000
+    },
+    "repeated": false,
+    "candidateArmStarted": false
+  },
+  "control": {
+    "name": "MemoryReadProbe",
+    "connectionDefault": "read_only",
+    "transaction": "read_write_with_unconditional_rollback",
+    "sql": "pinned_evidence_queries_and_transaction_local_timeouts_only",
+    "role": "unchanged_service_owner",
+    "profileConnection": "read_only",
+    "network": "unix_socket_only"
+  },
+  "replay": {
+    "confirmedSources": 2,
+    "confirmedOwnerClaims": 2,
+    "requiredCurrentValuesConfirmed": 2,
+    "obsoleteValueExcluded": true,
+    "originalDatabaseUntouched": true
+  },
+  "migratedPostgresTests": {
+    "passed": 6,
+    "checks": [
+      "two_scoped_sources_and_owner_claims",
+      "source_scope_and_revision_rejection",
+      "authority_and_profile_basis_rejection",
+      "rollback_on_success_and_error",
+      "non_evidence_sql_rejected",
+      "connection_read_only_default_preserved"
+    ]
+  },
+  "limitations": [
+    "Offline replay does not establish online latency or successful completion of the original attempt.",
+    "The original online failure remains an unproven outcome; no paid slot was repeated.",
+    "SQL fingerprints must be reviewed and retested when the underlying evidence queries change."
+  ]
+}

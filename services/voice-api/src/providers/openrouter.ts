@@ -1,3 +1,4 @@
+import { monoPcmRate } from './pcm-format.ts';
 import { speechQueue } from './speech-queue.ts';
 import type { SpeechOptions } from './types.ts';
 import { getVoiceCapabilities,plainSpeechText,renderNativeRecipe } from '../voice-capabilities.ts';
@@ -13,7 +14,7 @@ export function speechInstruction(model: string, override?: string) {
 }
 
 /** One HTTP audio stream per appended utterance. Each turn owns its abort controller. */
-export async function openSpeech(options: SpeechOptions, fetcher:typeof fetch=fetch) {
+export async function openSpeech(options: SpeechOptions, fetcher:typeof fetch=fetch, googleRoute?:'google-vertex/global'|'google-ai-studio') {
   // OpenRouter reserves credit for each in-flight request. Finish downloading
   // the current stream before starting another; its audio may still be playing.
   return speechQueue(options, async (text, segmentId, signal, onAudio) => {
@@ -26,7 +27,7 @@ export async function openSpeech(options: SpeechOptions, fetcher:typeof fetch=fe
     if (options.model === geminiFlashLite) {
       // Same model and voice on both endpoints. Interleaved local probes found
       // lower first-PCM latency on Vertex; keep Studio available on failure.
-      provider = { order: ['google-vertex/global','google-ai-studio'], allow_fallbacks: true };
+      provider = googleRoute ? {only:[googleRoute],allow_fallbacks:false} : { order: ['google-vertex/global','google-ai-studio'], allow_fallbacks: true };
     } else if (qwenTogether) {
       provider = { only: ['together'], allow_fallbacks: false };
     } else if (fish) {
@@ -47,11 +48,9 @@ export async function openSpeech(options: SpeechOptions, fetcher:typeof fetch=fe
     options.trace?.('tts.headers',{segmentId,status:response.status,latencyMs:Math.round(performance.now()-started)});
     if(signal.aborted){await response.body?.cancel();signal.throwIfAborted();}
     if(!response.ok){await response.body?.cancel();throw new Error(`OpenRouter TTS: HTTP ${response.status}. Проверьте ключ, баланс и доступ к модели.`);}
-    if(!response.headers.get('content-type')?.startsWith('audio/pcm') || !response.body){await response.body?.cancel();throw new Error('OpenRouter TTS: expected PCM audio');}
-    const format=response.headers.get('content-type')!;
-    const rate=format.match(/;\s*rate\s*=\s*"?(\d+)/i)?.[1],channels=format.match(/;\s*channels\s*=\s*"?(\d+)/i)?.[1];
-    const sampleRate=rate?Number(rate):(fish || qwenTogether)?NaN:24000;
-    if(!(fish?[24000,44100]:[24000]).includes(sampleRate)||(channels&&Number(channels)!==1)){
+    if(!response.body)throw new Error('OpenRouter TTS: expected PCM audio');
+    const sampleRate=monoPcmRate(response.headers.get('content-type'),fish || qwenTogether ? undefined : 24000);
+    if(!(fish?[24000,44100]:[24000]).includes(sampleRate)){
       await response.body.cancel();throw new Error('OpenRouter TTS: incompatible PCM format; expected mono PCM at a supported sample rate');
     }
     const reader=response.body.getReader();let tail=Buffer.alloc(0);let bytes=0;

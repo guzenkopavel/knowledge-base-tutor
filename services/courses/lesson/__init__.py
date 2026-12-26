@@ -307,7 +307,7 @@ def ack(s, e, op, body, delivery_id):
     if body["status"] == "shown":
         from ..interaction.dispatch import teaching_event
 
-        teaching_event(s, e)
+        s.assessment_dispatch = teaching_event(s, e)
         c["shown"] = True
         a = _attempt(e, c["attemptId"])
         a["state"] = "open"

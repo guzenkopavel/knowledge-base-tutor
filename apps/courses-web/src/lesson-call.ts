@@ -1,3 +1,4 @@
+import { base64ToInt16, preparePcmSource, stopPcmSource } from '@voice/voice-protocol/browser-audio'
 import { courseOutput, type CourseOutput, type CourseControl } from '@voice/voice-protocol/course-v1'
 import * as live from '@voice/voice-protocol/course-v2'
 import worklet from '../../voice-web/public/capture-worklet.js?url&no-inline'
@@ -13,6 +14,7 @@ interface Hooks {
   input: (event: Speech) => void
   playing: (active: boolean) => void
   listening: (active: boolean) => void
+  speechFailed?: () => void
   failed: (reason: string) => void
 }
 interface Segment {
@@ -44,6 +46,7 @@ export class LessonCall {
   private startAt = 0
   private segments: Segment[] = []
   private timer?: number
+  private stopPosition?: number
   private ready = false
   constructor(private hooks: Hooks) {
     this.context.resume().catch((e) => this.fail(e?.name === 'NotAllowedError' ? 'autoplay' : 'audio'))
@@ -180,9 +183,9 @@ export class LessonCall {
   }
   private silence() {
     for (const { source } of this.segments) {
-      source.stop()
-      source.disconnect()
+      stopPcmSource(source)
     }
+    if (this.v2 && this.segments.length) this.stopPosition = this.context.currentTime
     this.segments = []
   }
   private receiveLive(e: live.CourseOutput) {
@@ -206,6 +209,11 @@ export class LessonCall {
         this.stop(false)
         break
       case 'course.v2.error':
+        if(e.code==='tts' && this.hooks.speechFailed){
+          this.stop(false)
+          this.hooks.speechFailed()
+          break
+        }
         this.fail(e.code)
         break
       case 'course.v2.start':
@@ -251,17 +259,13 @@ export class LessonCall {
       this.fail('protocol')
       return
     }
-    const bytes = Uint8Array.from(atob(e.pcm), (x) => x.charCodeAt(0))
-    const pcm = new Int16Array(bytes.buffer)
-    const audio = this.context.createBuffer(1, pcm.length, e.sampleRate)
-    const samples = audio.getChannelData(0)
-    for (let i = 0; i < pcm.length; i++) samples[i] = pcm[i] / 32768
-    const source = this.context.createBufferSource()
-    source.buffer = audio
-    source.connect(this.context.destination)
-    const start = Math.max(this.context.currentTime + 0.025, this.startAt)
+    const pcm = base64ToInt16(e.pcm)
+    if (!pcm.length) return this.fail('protocol')
+    const { source, startAt: start, endAt } = preparePcmSource(
+      this.context, this.context.destination, pcm, e.sampleRate, this.startAt, 0.025, true
+    )
     source.start(start)
-    this.startAt = start + audio.duration
+    this.startAt = endAt
     this.segments.push({ source, start, samples: pcm.length, rate: e.sampleRate, index: e.segment })
     this.timer ??= window.setInterval(() => this.report(false), 25)
   }
@@ -337,6 +341,22 @@ export class LessonCall {
     this.stop()
     this.mute()
     this.socket?.close()
-    void this.context.close()
+    // A scope switch immediately after stop must not tear down the device
+    // while already-rendered frames are still leaving the output buffer.
+    // Sources, capture and socket are already detached. No more receipts.
+    const output = this.context
+    const position = this.stopPosition
+    // Device latency can exceed the 300 ms C5 target. Keep the clock
+    // observable past that target, without delaying the next call.
+    const deadline = performance.now() + 500
+    function release() {
+      if (position !== undefined && output.state === 'running' &&
+          performance.now() < deadline && (output.getOutputTimestamp().contextTime ?? 0) < position) {
+        window.setTimeout(release, 8)
+        return
+      }
+      void output.close()
+    }
+    release()
   }
 }

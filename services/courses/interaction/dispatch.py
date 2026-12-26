@@ -73,6 +73,7 @@ def enqueue(
     unit_id=None,
     turn_id=None,
     end=True,
+    only_new=False,
 ):
     if not l["memory_enabled"]:
         return "off"
@@ -92,10 +93,10 @@ def enqueue(
     }
     try:
         with s.db.transaction():
-            s.q(
+            inserted = s.q(
                 """INSERT INTO memory_dispatch(app_id,tenant_id,subject_id,eid,source_id,purpose,agent_id,scene_id,
                    lesson_id,actor_rev,ciphertext) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
-                   ON CONFLICT(source_id) DO NOTHING""",
+                   ON CONFLICT(source_id) DO NOTHING RETURNING source_id""",
                 (
                     *key(s, e),
                     source,
@@ -106,10 +107,10 @@ def enqueue(
                     s.actor.revision,
                     seal(s.u[0], source, payload),
                 ),
-            )
+            ).fetchone()
     except (psycopg.Error, ValueError, KeyError, Failure):
         return "unavailable"
-    return "pending"
+    return "existing" if only_new and not inserted else "pending"
 
 
 def revoke_pending(s, e):
@@ -133,12 +134,14 @@ def teaching_event(s, e):
     code = "example.shown" if current.get("assistance") == "example" else "task.shown"
     l.update(scope="role", scene_id="assessment-" + l["scene_id"])
     logical = digest([key(s, e), l["agent_id"], current["attemptId"], code])
-    enqueue(s, e, l, logical, "agent", code, modality="structured")
+    if enqueue(s, e, l, logical, "agent", code, modality="structured", only_new=True) == "pending":
+        # Internal hint only. The durable row is committed with the shown ACK.
+        return (*key(s, e), l["agent_id"], l["scene_id"], logical)
+    return None
 
 
-def claim(source=None):
-    with connect() as db:
-        query = """SELECT d.* FROM memory_dispatch d
+def _claim(db, source):
+    query = """SELECT d.* FROM memory_dispatch d
         WHERE state IN ('queued','sent_unknown','revoking') AND next_try<=now() AND (%s::text IS NOT NULL OR created_at<now()-interval '0.5 seconds')
         AND (%s::text IS NULL OR source_id=%s)
         AND NOT EXISTS (SELECT FROM memory_dispatch p WHERE
@@ -146,36 +149,53 @@ def claim(source=None):
          AND p.scene_id IS NOT DISTINCT FROM d.scene_id AND p.state IN ('queued','sent_unknown','revoking')
          AND (p.created_at,p.source_id)<(d.created_at,d.source_id))
         ORDER BY created_at LIMIT 1 FOR UPDATE SKIP LOCKED"""
-        r = (
-            db.cursor(row_factory=dict_row)
-            .execute(query, (source, source, source))
-            .fetchone()
-        )
-        if not r:
-            return None
-        owner = (r["app_id"], r["tenant_id"], r["subject_id"])
-        try:
-            require(authorize(db, *owner, r["actor_rev"]), "learn")
-        except Failure:
-            r["state"] = "revoking"
-        if r["expires_at"] <= datetime.now(UTC):
-            r["state"] = "revoking"
-        r["lease"] = uid()
-        db.execute(
-            """UPDATE memory_dispatch SET state=%s,lease=%s,tries=tries+1,next_try=now()+interval '120 seconds',
-            ciphertext=CASE WHEN %s THEN NULL ELSE ciphertext END WHERE source_id=%s""",
-            (
-                "revoking" if r["state"] == "revoking" else "sent_unknown",
-                r["lease"],
-                r["state"] == "revoking",
-                r["source_id"],
-            ),
-        )
-        return r
+    r = db.cursor(row_factory=dict_row).execute(query, (source, source, source)).fetchone()
+    if not r:
+        return None
+    owner = (r["app_id"], r["tenant_id"], r["subject_id"])
+    try:
+        require(authorize(db, *owner, r["actor_rev"]), "learn")
+    except Failure:
+        r["state"] = "revoking"
+    if r["expires_at"] <= datetime.now(UTC):
+        r["state"] = "revoking"
+    r["lease"] = uid()
+    db.execute(
+        """UPDATE memory_dispatch SET state=%s,lease=%s,tries=tries+1,next_try=now()+interval '120 seconds',
+        ciphertext=CASE WHEN %s THEN NULL ELSE ciphertext END WHERE source_id=%s""",
+        (
+            "revoking" if r["state"] == "revoking" else "sent_unknown",
+            r["lease"],
+            r["state"] == "revoking",
+            r["source_id"],
+        ),
+    )
+    return r
+
+
+def claim(source=None):
+    with connect() as db:
+        return _claim(db, source)
 
 
 def pump(source=None):
-    r = claim(source)
+    return _pump(source)
+
+
+def _pump_turn(source, db):
+    """Synchronous request-thread only. The caller owns the idle connection."""
+    if (not source or db.closed or db.autocommit
+            or db.info.transaction_status != psycopg.pq.TransactionStatus.IDLE):
+        raise Failure(503, "unavailable")
+    return _pump(source, db)
+
+
+def _pump(source, turn_db=None):
+    if turn_db is None:
+        r = claim(source)
+    else:
+        with turn_db.transaction():
+            r = _claim(turn_db, source)
     if not r:
         return False
     source = r["source_id"]
@@ -205,21 +225,29 @@ def pump(source=None):
         )
     except (InvalidTag, ValueError, KeyError, TypeError):
         state = "revoking"
-    with connect() as db:
-        db.execute(
-            """UPDATE memory_dispatch SET state=%s,remote_receipt=%s,lease=NULL,
-            ciphertext=CASE WHEN %s THEN ciphertext ELSE NULL END,
-            next_try=now()+%s*interval '1 second' WHERE source_id=%s AND lease=%s""",
-            (
-                state,
-                J(ref),
-                state == "sent_unknown",
-                min(60, 2 ** min(6, r["tries"])),
-                source,
-                r["lease"],
-            ),
-        )
+    if turn_db is not None:
+        with turn_db.transaction():
+            _receipt(turn_db, r, state, ref)
+    else:
+        with connect() as db:
+            _receipt(db, r, state, ref)
     return True
+
+
+def _receipt(db, r, state, ref):
+    db.execute(
+        """UPDATE memory_dispatch SET state=%s,remote_receipt=%s,lease=NULL,
+        ciphertext=CASE WHEN %s THEN ciphertext ELSE NULL END,
+        next_try=now()+%s*interval '1 second' WHERE source_id=%s AND lease=%s""",
+        (
+            state,
+            J(ref),
+            state == "sent_unknown",
+            min(60, 2 ** min(6, r["tries"])),
+            r["source_id"],
+            r["lease"],
+        ),
+    )
 
 
 def run():

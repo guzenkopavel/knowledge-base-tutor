@@ -1,0 +1,168 @@
+{
+  "courseBrowser": [
+    {
+      "index": 0,
+      "engine": "reference",
+      "state": "completed",
+      "verdicts": 2,
+      "calls": 1,
+      "samples": 32244,
+      "full": 1,
+      "client": {
+        "client": "base",
+        "server": "candidate",
+        "engine": "reference",
+        "bundle": "c9abe63cd392ee0af5a5be85938e7e77f6b8852a5dbfd25a0f903b1da6a79d1d",
+        "entryLoaded": true,
+        "capabilities404": 0,
+        "sockets": 1,
+        "samples": 32244,
+        "played": 32244,
+        "finals": 1,
+        "attempts": 2,
+        "reloaded": true,
+        "stage": "passed",
+        "events": [
+          "origin-true",
+          "port-18862",
+          "response-101",
+          "course.v1.open",
+          "course.v1.ready",
+          "course.v1.speak",
+          "course.v1.audio",
+          "course.v1.audioEnd",
+          "course.v1.played",
+          "course.v1.mute",
+          "course.v1.start",
+          "course.v1.final",
+          "socket-close"
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "engine": "reference",
+      "state": "between_lessons",
+      "verdicts": 1,
+      "calls": 0,
+      "samples": 0,
+      "full": 0,
+      "diagnostic": "selector"
+    },
+    {
+      "index": 2,
+      "engine": "reference",
+      "state": "between_lessons",
+      "verdicts": 2,
+      "calls": 0,
+      "samples": 0,
+      "full": 0,
+      "diagnostic": "selector"
+    },
+    {
+      "index": 3,
+      "engine": "reference",
+      "state": "completed",
+      "verdicts": 2,
+      "calls": 0,
+      "samples": 0,
+      "full": 0,
+      "text": "A02 A07 passed 2 attempts"
+    },
+    {
+      "index": 4,
+      "engine": "reference",
+      "state": "in_lesson",
+      "verdicts": 0,
+      "calls": 0,
+      "samples": 0,
+      "full": 0,
+      "diagnostic": "hint-timeout"
+    },
+    {
+      "index": 5,
+      "engine": "reference",
+      "state": "completed",
+      "verdicts": 4,
+      "calls": 0,
+      "samples": 0,
+      "full": 0,
+      "text": "A04 A05 A06 A09 passed 4 attempts"
+    },
+    {
+      "index": 6,
+      "engine": "deeptutor",
+      "state": "completed",
+      "verdicts": 2,
+      "calls": 1,
+      "samples": 32244,
+      "full": 1,
+      "client": {
+        "client": "base",
+        "server": "candidate",
+        "engine": "deeptutor",
+        "bundle": "c9abe63cd392ee0af5a5be85938e7e77f6b8852a5dbfd25a0f903b1da6a79d1d",
+        "entryLoaded": true,
+        "capabilities404": 0,
+        "sockets": 1,
+        "samples": 32244,
+        "played": 32244,
+        "finals": 1,
+        "attempts": 2,
+        "reloaded": true,
+        "stage": "passed",
+        "events": [
+          "origin-true",
+          "port-18862",
+          "response-101",
+          "course.v1.open",
+          "course.v1.ready",
+          "course.v1.speak",
+          "course.v1.audio",
+          "course.v1.audioEnd",
+          "course.v1.played",
+          "course.v1.mute",
+          "course.v1.start",
+          "course.v1.final",
+          "socket-close"
+        ]
+      }
+    },
+    {
+      "index": 7,
+      "engine": "deeptutor",
+      "state": "completed",
+      "verdicts": 2,
+      "calls": 0,
+      "samples": 0,
+      "full": 0,
+      "text": "A02 A07 passed 2 attempts"
+    },
+    {
+      "index": 8,
+      "engine": "deeptutor",
+      "state": "completed",
+      "verdicts": 4,
+      "calls": 0,
+      "samples": 0,
+      "full": 0,
+      "text": "A04 A05 A06 A09 passed 4 attempts"
+    }
+  ],
+  "ordinaryCall": {
+    "base": "4ef0643",
+    "namesSha256": "52043c7b338035e2919aaf402dc53063bff821b7ad02f7770cd0d7b24471249f",
+    "matched": 171,
+    "initialPassEach": 168,
+    "initialSkippedEach": 3,
+    "memoryRerunPassEach": 4,
+    "memoryRerunSkippedEach": 0,
+    "uniquePassEach": 171,
+    "liveMemory": [
+      "explicit formal address is a narrow instruction, never a quoted example or negation",
+      "protected WebSocket persists verified final input and a source-backed address preference, not guesses",
+      "protected browser sends independent rendered and played acknowledgements to Memory v1",
+      "two calls share a verified pair across voices, never across characters or a lost source"
+    ]
+  }
+}

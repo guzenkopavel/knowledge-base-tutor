@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Слепая проверка озвучки</title>
+<style>
+  body{font:16px system-ui,sans-serif;max-width:42rem;margin:2rem auto;padding:0 1rem;color:#20242a}
+  button,select,input,textarea{font:inherit;padding:.45rem;margin:.2rem 0}
+  label{display:block;margin:.6rem 0} audio,textarea{width:100%} fieldset{margin:1rem 0;border:1px solid #aaa}
+  .muted{color:#555} button{cursor:pointer} [hidden]{display:none!important}
+</style>
+<h1>Слепая проверка озвучки</h1>
+<p class="muted">Работайте самостоятельно. Не обсуждайте записи до завершения обеих проверок. Не включайте личные данные в заметки. При перезагрузке несохранённые ответы исчезнут.</p>
+<label><input type="checkbox" id="independent"> Я провожу независимую проверку</label>
+<p id="progress" aria-live="polite"></p>
+<section id="item" hidden>
+  <fieldset><legend>Что должно быть передано</legend><ul id="claims"></ul></fieldset>
+  <audio id="audio" controls preload="auto"></audio>
+  <button id="play" type="button">Повторить запись</button>
+  <form id="form">
+    <label>Начало первого слова, мс
+      <input id="position" type="number" min="0" max="60000" step="1">
+    </label>
+    <button id="mark" type="button">Отметить текущую позицию</button>
+    <p class="muted">Если граница неясна, оставьте поле пустым.</p>
+    <label>Смысл соответствует критериям
+      <select id="meaning" required><option value="">Выберите</option><option value="yes">Да</option><option value="no">Нет</option><option value="unknown">Неясно</option></select>
+    </label>
+    <label>Разборчивость
+      <select id="intelligible" required><option value="">Выберите</option><option value="yes">Да</option><option value="no">Нет</option><option value="unknown">Неясно</option></select>
+    </label>
+    <label>Естественность
+      <select id="natural" required><option value="">Выберите</option><option value="yes">Да</option><option value="no">Нет</option><option value="unknown">Неясно</option></select>
+    </label>
+    <label>Заметка без личных данных
+      <textarea id="note" maxlength="500" rows="2"></textarea>
+    </label>
+    <button id="save" type="submit">Зафиксировать и перейти дальше</button>
+  </form>
+</section>
+<button id="export" type="button">Выгрузить записанные ответы</button>
+<label id="export-label" hidden>Скопируйте JSON для сохранения в закрытый каталог
+  <textarea id="export-data" readonly rows="4"></textarea>
+</label>
+<p class="muted">Выгрузка остаётся в этой вкладке. Команда сохранения описана в README.</p>
+<script>
+const data = /*DATA*/null;
+const el = id => document.getElementById(id);
+const records = [];
+let index = 0, url, ended = false;
+const audio = el('audio');
+function show() {
+  el('progress').textContent = index + ' / ' + data.items.length;
+  el('item').hidden = index >= data.items.length;
+  if (url) URL.revokeObjectURL(url);
+  if (index >= data.items.length) { audio.removeAttribute('src'); audio.load(); return; }
+  const item = data.items[index];
+  const bytes = Uint8Array.from(atob(item.wav), c => c.charCodeAt(0));
+  url = URL.createObjectURL(new Blob([bytes], {type:'audio/wav'}));
+  audio.src = url;
+  ended = false;
+  el('claims').replaceChildren(...item.claims.map(s => {
+    const li = document.createElement('li'); li.textContent = s; return li;
+  }));
+  el('form').reset();
+}
+audio.addEventListener('ended', () => { ended = true; });
+el('play').onclick = () => { audio.currentTime = 0; void audio.play(); };
+el('mark').onclick = () => { el('position').value = Math.round(audio.currentTime * 1000); };
+const answer = id => ({yes:true,no:false,unknown:null})[el(id).value];
+el('form').onsubmit = event => {
+  event.preventDefault();
+  if (!el('independent').checked || !ended) {
+    alert('Подтвердите независимость и прослушайте запись до конца.'); return;
+  }
+  const position = el('position').value === '' ? null : Number(el('position').value);
+  if (position !== null && (!Number.isFinite(position) || position < 0 ||
+      position > audio.duration * 1000 + 1)) {
+    alert('Позиция должна быть внутри записи.'); return;
+  }
+  records.push({code:data.items[index].code,position,note:el('note').value,
+    meaning:answer('meaning'),intelligible:answer('intelligible'),natural:answer('natural')});
+  index++;
+  show();
+};
+el('export').onclick = () => {
+  el('export-data').value = JSON.stringify({session:data.session,
+    independent:el('independent').checked,records});
+  el('export-label').hidden = false;
+  el('export-data').focus(); el('export-data').select();
+};
+show();
+</script>
+</html>

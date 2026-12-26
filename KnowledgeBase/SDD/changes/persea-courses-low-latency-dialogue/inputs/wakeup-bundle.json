@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "mode": "synthetic_offline_sandbox",
+  "scope": "configuration_bundle",
+  "paidRequests": 0,
+  "arms": [
+    {
+      "arm": "A",
+      "configuration": {
+        "MEMORY_ENGINE_WAKEUP": "0",
+        "MEMORY_COURSE_COLD_BANK_WAIT": "0",
+        "COURSES_ASSESSMENT_EARLY_DISPATCH": "0"
+      },
+      "hindsightStatuses": [
+        "404",
+        "404",
+        "200",
+        "404",
+        "404"
+      ],
+      "trials": [
+        {
+          "scope": "personal",
+          "first": {
+            "status": "shown_commit_unconfirmed",
+            "semantic": "unavailable",
+            "memory": "ready",
+            "replyMs": 4173.6
+          },
+          "second": {
+            "status": "not_started"
+          },
+          "errorClass": "RuntimeError",
+          "hindsight": {
+            "404": 1
+          }
+        },
+        {
+          "scope": "role",
+          "first": {
+            "status": "shown_committed",
+            "semantic": "unavailable",
+            "memory": "ready",
+            "replyMs": 1578.3
+          },
+          "second": {
+            "status": "shown_committed",
+            "semantic": "empty",
+            "memory": "ready",
+            "replyMs": 1968.0
+          },
+          "errorClass": null,
+          "hindsight": {
+            "404": 1
+          }
+        },
+        {
+          "scope": "personal",
+          "first": {
+            "status": "shown_commit_unconfirmed",
+            "semantic": "unavailable",
+            "memory": "ready",
+            "replyMs": 3501.2
+          },
+          "second": {
+            "status": "not_started"
+          },
+          "errorClass": "RuntimeError",
+          "hindsight": {
+            "404": 1
+          }
+        },
+        {
+          "scope": "role",
+          "first": {
+            "status": "shown_commit_unconfirmed",
+            "semantic": "unavailable",
+            "memory": "ready",
+            "replyMs": 1718.1
+          },
+          "second": {
+            "status": "not_started"
+          },
+          "errorClass": "RuntimeError",
+          "hindsight": {
+            "404": 1
+          }
+        }
+      ]
+    },
+    {
+      "arm": "D",
+      "configuration": {
+        "MEMORY_ENGINE_WAKEUP": "1",
+        "MEMORY_COURSE_COLD_BANK_WAIT": "1",
+        "COURSES_ASSESSMENT_EARLY_DISPATCH": "1"
+      },
+      "hindsightStatuses": [
+        "404",
+        "200",
+        "200",
+        "200",
+        "200",
+        "200",
+        "200"
+      ],
+      "trials": [
+        {
+          "scope": "personal",
+          "first": {
+            "status": "shown_commit_unconfirmed",
+            "semantic": "unavailable",
+            "memory": "ready",
+            "replyMs": 3718.1
+          },
+          "second": {
+            "status": "not_started"
+          },
+          "errorClass": "RuntimeError",
+          "hindsight": {
+            "404": 1
+          }
+        },
+        {
+          "scope": "role",
+          "first": {
+            "status": "shown_committed",
+            "semantic": "empty",
+            "memory": "ready",
+            "replyMs": 2569.4
+          },
+          "second": {
+            "status": "shown_committed",
+            "semantic": "empty",
+            "memory": "ready",
+            "replyMs": 1245.5
+          },
+          "errorClass": null,
+          "hindsight": {
+            "200": 1
+          }
+        },
+        {
+          "scope": "personal",
+          "first": {
+            "status": "shown_committed",
+            "semantic": "empty",
+            "memory": "ready",
+            "replyMs": 2086.4
+          },
+          "second": {
+            "status": "shown_committed",
+            "semantic": "empty",
+            "memory": "ready",
+            "replyMs": 927.6
+          },
+          "errorClass": null,
+          "hindsight": {
+            "200": 1
+          }
+        },
+        {
+          "scope": "role",
+          "first": {
+            "status": "shown_committed",
+            "semantic": "empty",
+            "memory": "ready",
+            "replyMs": 2062.5
+          },
+          "second": {
+            "status": "shown_committed",
+            "semantic": "empty",
+            "memory": "ready",
+            "replyMs": 831.9
+          },
+          "errorClass": null,
+          "hindsight": {
+            "200": 1
+          }
+        }
+      ]
+    }
+  ],
+  "coldBankWaitUs": {
+    "D": {
+      "observedPartial": [
+        151233,
+        153966,
+        3224,
+        154288,
+        2821,
+        154139,
+        2305
+      ],
+      "source": "independent live observation of ephemeral spans; no durable per-turn correlation",
+      "complete": false
+    }
+  },
+  "limitations": [
+    "Synthetic provider; no paid model or voice.",
+    "The dispatch acknowledgement deadline is 2 seconds. Unconfirmed does not imply lost.",
+    "No single-flag causal attribution.",
+    "Early assessment dispatch was configured in D. Showing a card can trigger its hook; actual hook execution was not directly measured."
+  ],
+  "assessmentEarlyDispatch": "not_directly_measured"
+}

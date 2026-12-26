@@ -88,6 +88,16 @@ async function lesson(hotel: boolean) {
     let receivedSamples = 0,
       playedSamples = 0,
       stopped = false
+    // A partial stream can acknowledge every received sample and still
+    // terminate with an error. Require a matching audioEnd for live feedback.
+    const ended = new Set<string>()
+    const failed = new Set<string>()
+    let lastPlayback: string | undefined
+    function assertComplete() {
+      assert(lastPlayback && ended.has(lastPlayback) && !failed.has(lastPlayback),
+        'Missing clean end of feedback stream')
+      lastPlayback = undefined
+    }
     let firstPlayback = false
     const measurePlayed = () => {
       if (!firstPlayback) console.log('first playback cursor ms', Date.now()-start)
@@ -137,7 +147,12 @@ async function lesson(hotel: boolean) {
       ws.on('framereceived', (f) => {
         if (typeof f.payload !== 'string') return
         const e = JSON.parse(f.payload)
+        if (e.type.endsWith('.audioEnd')) ended.add(e.playbackId)
+        if (e.type.endsWith('.error') || e.type.endsWith('.interrupted')) {
+          if (lastPlayback) failed.add(lastPlayback)
+        }
         if (e.type.endsWith('.audio')) {
+          lastPlayback = e.playbackId
           receivedSamples += Buffer.byteLength(e.pcm, 'base64') / 2
           audioCallback()
           return
@@ -428,6 +443,7 @@ async function lesson(hotel: boolean) {
         await page.getByRole('button',{name:'Остановить', exact:true}).waitFor()
         await page.getByRole('button',{name:'Повторить разбор', exact:true}).waitFor()
         assert(played > playedBefore && playedSamples === receivedSamples)
+        assertComplete()
       }
       console.log('result', mode, submitted ? Date.now() - submitted : 'unconfirmed', 'ms after submission')
       await page.waitForLoadState('networkidle')
@@ -453,6 +469,7 @@ async function lesson(hotel: boolean) {
         await page.getByRole('button',{name:'Остановить',exact:true}).waitFor()
         await page.getByRole('button',{name:'Повторить разбор',exact:true}).waitFor()
         assert(played > beforeReplay && playedSamples === receivedSamples)
+        assertComplete()
         assert.equal(latest?.attempts.length,hotel ? 2 : 1)
       }
       await click('Выйти')

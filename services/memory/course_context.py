@@ -4,14 +4,16 @@ import os
 import re
 from datetime import timedelta
 
-import requests
+from time import monotonic
 
+from services.common.course_timing import span
 from services.common.course_units import unit_id, unit_tag
 from services.memory.course_candidates import select
 from services.memory.engine_queue import _opaque
 from services.memory.events import MemoryDisabled, StaleContext
-from services.memory.hindsight import Hindsight
-from services.memory.packets import checked_anchor, grant_fingerprint, store_packet
+from services.memory.course_read import Search, read_pair, seconds
+from services.memory.course_cold_bank import enabled as cold_wait_enabled, wait_for_bank
+from services.memory.packets import checked_anchor, course_grant_fingerprint, grant_fingerprint, store_packet
 from services.memory.policies import lock_authorized_session
 from services.memory.profile_extraction import (
     _REPORTED_SPEECH,
@@ -332,11 +334,16 @@ def _check_own_delivery(db, identity, sid, scope, stamp, fingerprint, recheck, n
         JOIN memory_event_revisions r ON
          (r.app_id,r.tenant_id,r.user_id,r.persona_id,r.principal,r.scene_key,r.branch,r.source_id,r.source_rev)=
          (s.app_id,s.tenant_id,s.user_id,s.persona_id,s.principal,s.scene_key,s.branch,s.source_id,s.current_rev)
+        JOIN memory_sessions m ON m.session_id=s.session_id
+        JOIN memory_speaker_grants g ON
+         (g.app_id,g.tenant_id,g.user_id,g.persona_id,g.principal,g.scene_key,g.branch,g.channel,g.audience,g.role,g.speaker)=
+         (s.app_id,s.tenant_id,s.user_id,s.persona_id,s.principal,s.scene_key,s.branch,m.channel,m.audience,
+          r.event->'meta'->>'role',r.event->'meta'->>'speaker')
        WHERE s.session_id=%s AND s.current_rev=1 AND s.revoked_at IS NULL
          AND v.version>%s AND v.version<=%s AND s.principal=%s
          AND r.event->'meta'->>'role'='agent' AND r.event->'meta'->>'origin'='conversation'
          AND NOT EXISTS (SELECT 1 FROM memory_source_redactions x WHERE x.source_id=s.service_id)
-       ORDER BY v.version FOR SHARE OF s""",
+       ORDER BY v.version FOR SHARE OF s,g""",
         (sid, stamp["version"] - 3, stamp["version"], identity.principal),
     ).fetchall()
     if (
@@ -397,6 +404,7 @@ def _verify_projection(db, contact, old, profile):
 
 
 def course_context(db, identity, sid, query, tokens, recheck=None):
+    started = monotonic()
     body = {"purpose": "direct_answer", "turn_id": "course", "query": query}
 
     def read():
@@ -417,38 +425,69 @@ def course_context(db, identity, sid, query, tokens, recheck=None):
             raise MemoryDisabled()
         return session, scope, epoch
 
-    with db.transaction():
+    with span("authorize"), db.transaction():
         session, scope, epoch = read()
         bank_parts = list(scope) + list(session[5:7])
         initial = grant_fingerprint(db, identity, scope)
-    profile = capture(db, identity, sid, body) if not session[5] else None
-    documents = set()
-    status = "disabled"
-    if (
-        not recheck
-        and os.environ.get("HINDSIGHT_API_URL")
-        and identity.config.get("semantic_search") is True
-    ):
-        try:
-            engine = Hindsight(
-                os.environ["HINDSIGHT_API_URL"],
-                timeout=(0.08, float(os.getenv("COURSE_SEARCH_TIMEOUT", "0.42"))),
-            )
-            documents = set(
-                engine.recall_document_ids(_opaque("bank-", bank_parts), query)
-            )
-            status = "ready" if documents else "empty"
-        except (requests.RequestException, ValueError, TypeError):
-            status = "unavailable"
-    with db.transaction():
+        initial_course = course_grant_fingerprint(db, identity, scope, sid, initial)
+        enabled = (not recheck and os.environ.get("HINDSIGHT_API_URL")
+                   and identity.config.get("semantic_search") is True)
+        parallel = bool(enabled and not session[5] and os.getenv("MEMORY_COURSE_PARALLEL_READ") == "1")
+        cold_wait = bool(enabled and cold_wait_enabled() and session and identity.permissions & {"event.write"}
+                         and db.execute("SELECT write_enabled FROM memory_pair_policies WHERE "
+                             "(app_id,tenant_id,user_id,persona_id)=(%s,%s,%s,%s)", scope).fetchone()[0])
+        if parallel or cold_wait:
+            original = db.execute(
+                "SELECT version FROM memory_subject_versions WHERE (app_id,tenant_id,user_id)=(%s,%s,%s) FOR SHARE",
+                scope[:3],
+            ).fetchone()[0]
+    search = None
+    if enabled:
+        timeout = seconds("COURSE_SEARCH_TIMEOUT", 0.42)
+        budget = seconds("COURSES_CONTEXT_TIMEOUT", max(1.2, timeout + 0.2))
+        search = Search(os.environ["HINDSIGHT_API_URL"], _opaque("bank-", bank_parts), query,
+                        started + budget - 0.05 if parallel or cold_wait else float("inf"), timeout)
+    if cold_wait and search is not None and not recheck:
+        # Limit only a newly accepted source in this exact session. No open
+        # transaction or row locks are retained during the bounded wait.
+        with span("cold_bank_wait"):
+            attempted = wait_for_bank(db, identity, sid, scope, session[5:7], search.bank, search.deadline)
+        if attempted:
+            with db.transaction():
+                active, _, policy = read()
+                fp = grant_fingerprint(db, identity, scope)
+                course_fp = course_grant_fingerprint(db, identity, scope, sid, fp)
+                version = db.execute("SELECT version FROM memory_subject_versions WHERE "
+                    "(app_id,tenant_id,user_id)=(%s,%s,%s) FOR SHARE", scope[:3]).fetchone()[0]
+                if (active, policy, fp, course_fp, version) != (
+                    session, epoch, initial, initial_course, original
+                ):
+                    raise StaleContext()
+    deadline = search.deadline if parallel else None
+    expected_stamp = (original, epoch, session[3]) if parallel else None
+
+    def read_profile():
+        if session[5]:
+            return None
+        if parallel:
+            return capture(db, identity, sid, body, deadline=deadline, expected_stamp=expected_stamp)
+        return capture(db, identity, sid, body)
+
+    profile, documents, status = read_pair(search, read_profile, parallel)
+    with span("recheck" if recheck else "assemble"), db.transaction():
         active, _, policy = read()
         fp = grant_fingerprint(db, identity, scope)
-        if (session, epoch, initial) != (active, policy, fp):
+        course_fp = course_grant_fingerprint(db, identity, scope, sid, fp)
+        if (session, epoch, initial, initial_course) != (active, policy, fp, course_fp):
             raise StaleContext()
         version = db.execute(
             "SELECT version FROM memory_subject_versions WHERE (app_id,tenant_id,user_id)=(%s,%s,%s) FOR SHARE",
             scope[:3],
         ).fetchone()[0]
+        if parallel and version != (profile.stamp[0] if profile else original):
+            # Capture checks its starting stamp and may advance the subject
+            # version itself when it observes a new Profile version.
+            raise StaleContext()
         stamp = {"version": version, "policy_epoch": epoch, "branch_rev": session[3]}
         if profile and (
             profile.scope != scope or profile.stamp != tuple(stamp.values())
@@ -457,6 +496,8 @@ def course_context(db, identity, sid, query, tokens, recheck=None):
         contact = scope + (identity.principal, *session[5:8])
         pid = new_id("pkt")
         now = db.execute("SELECT clock_timestamp()").fetchone()[0]
+        if profile and profile.expires <= now:
+            raise StaleContext()
         if recheck:
             _check_own_delivery(db, identity, sid, scope, stamp, fp, recheck, now)
         if recheck and recheck.get("proof_only"):
@@ -470,17 +511,24 @@ def course_context(db, identity, sid, query, tokens, recheck=None):
                 "renewed_from": recheck["packet_id"],
             }
         else:
-            ids = select(db, contact, bank_parts, version, documents, _buckets)
-            rows = db.execute(_SQL, (*contact, ids)).fetchall()
-            packet = project(
-                rows, session[5], documents, bank_parts, profile, tokens - 55, query
-            )
+            with span("history"):
+                ids = select(db, contact, bank_parts, version, documents, _buckets)
+                rows = db.execute(_SQL, (*contact, ids)).fetchall()
+            with span("facts_and_commitments"):
+                packet = project(
+                    rows, session[5], documents, bank_parts, profile, tokens - 55, query
+                )
             if recheck and packet["omitted"]:
                 raise StaleContext()
         expiry = now + timedelta(seconds=90)
         blocks = [
             {"area": "relation", "evidence": [{"ref": {"id": row[0]}} for row in rows]}
         ]
+        # The source query locks every grant it used. A previously absent
+        # grant may have been inserted after the earlier fingerprint query;
+        # do not issue a packet whose evidence is absent from its authority.
+        if course_grant_fingerprint(db, identity, scope, sid, fp) != course_fp:
+            raise StaleContext()
         store_packet(
             db,
             identity,
@@ -488,7 +536,7 @@ def course_context(db, identity, sid, query, tokens, recheck=None):
             body,
             scope,
             stamp,
-            fp,
+            course_fp,
             pid,
             now,
             min(expiry, profile.expires) if profile else expiry,

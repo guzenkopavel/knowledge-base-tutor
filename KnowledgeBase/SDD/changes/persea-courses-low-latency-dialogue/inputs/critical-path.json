@@ -1,0 +1,675 @@
+{
+  "scope": "block5, 12 observed turns; diagnostic only",
+  "sourceSha256": "dfe49d3e7f15e32f558b386b59ea3c656e47c038b9cd1e58062e3942b93698b3",
+  "rows": [
+    {
+      "n": 1,
+      "arm": "A",
+      "profile": "G",
+      "kind": "personal",
+      "eligible": false,
+      "totalMs": 7169.9,
+      "recallMs": 1092.6,
+      "completionHttpMs": 945.7,
+      "dispatchToProviderPcmMs": 1115.8,
+      "residualMs": 4015.9,
+      "searchMode": "serial",
+      "captureMs": 90.2,
+      "joinSearchMs": null,
+      "serialSearchMs": 1092.6,
+      "hypotheticalOverlapUpperMs": 90.2,
+      "previousReceiptsMs": 338.057,
+      "validateBeforeMs": 152.477,
+      "authorizeGenerationMs": null,
+      "validateAfterMs": 175.09,
+      "permissionBeforeDispatchMs": 776.4,
+      "dispatchPermissionMs": 107.7,
+      "pcmToFirstSendMs": 65.8,
+      "routerReceiptPresent": true,
+      "httpStatus": 200,
+      "synthesisOutcome": "ok",
+      "embeddingWindowMs": [
+        567
+      ],
+      "hindsightWindow": {
+        "200": 1
+      },
+      "semantic": "ready"
+    },
+    {
+      "n": 2,
+      "arm": "D",
+      "profile": "G",
+      "kind": "personal",
+      "eligible": false,
+      "totalMs": 3796.1,
+      "recallMs": 669.5,
+      "completionHttpMs": 710.9,
+      "dispatchToProviderPcmMs": 1022.2,
+      "residualMs": 1393.6,
+      "searchMode": "parallel_join",
+      "captureMs": 149.7,
+      "joinSearchMs": 521.1,
+      "serialSearchMs": null,
+      "hypotheticalOverlapUpperMs": 0,
+      "previousReceiptsMs": 0.66,
+      "validateBeforeMs": 86.078,
+      "authorizeGenerationMs": 368.223,
+      "validateAfterMs": 49.775,
+      "permissionBeforeDispatchMs": 413.4,
+      "dispatchPermissionMs": 46.3,
+      "pcmToFirstSendMs": 87.7,
+      "routerReceiptPresent": true,
+      "httpStatus": 200,
+      "synthesisOutcome": "ok",
+      "embeddingWindowMs": [
+        572
+      ],
+      "hindsightWindow": {
+        "200": 1
+      },
+      "semantic": "ready"
+    },
+    {
+      "n": 3,
+      "arm": "D",
+      "profile": "F",
+      "kind": "personal",
+      "eligible": true,
+      "totalMs": 7549.4,
+      "recallMs": 970.0,
+      "completionHttpMs": 1288.9,
+      "dispatchToProviderPcmMs": 839.6,
+      "residualMs": 4450.9,
+      "searchMode": "parallel_join",
+      "captureMs": 107.6,
+      "joinSearchMs": 865.5,
+      "serialSearchMs": null,
+      "hypotheticalOverlapUpperMs": 0,
+      "previousReceiptsMs": 2.423,
+      "validateBeforeMs": 81.387,
+      "authorizeGenerationMs": 108.92,
+      "validateAfterMs": 256.765,
+      "permissionBeforeDispatchMs": 2315.6,
+      "dispatchPermissionMs": 474.1,
+      "pcmToFirstSendMs": 281.5,
+      "routerReceiptPresent": true,
+      "httpStatus": 200,
+      "synthesisOutcome": "ok",
+      "embeddingWindowMs": [
+        497,
+        621
+      ],
+      "hindsightWindow": {
+        "200": 1
+      },
+      "semantic": "ready"
+    },
+    {
+      "n": 4,
+      "arm": "A",
+      "profile": "F",
+      "kind": "personal",
+      "eligible": true,
+      "totalMs": 5246.7,
+      "recallMs": 1266.0,
+      "completionHttpMs": 837.3,
+      "dispatchToProviderPcmMs": 948.2,
+      "residualMs": 2195.1,
+      "searchMode": "serial",
+      "captureMs": 28.9,
+      "joinSearchMs": null,
+      "serialSearchMs": 1266.1,
+      "hypotheticalOverlapUpperMs": 28.9,
+      "previousReceiptsMs": 181.326,
+      "validateBeforeMs": 93.418,
+      "authorizeGenerationMs": null,
+      "validateAfterMs": 60.91,
+      "permissionBeforeDispatchMs": 527.3,
+      "dispatchPermissionMs": 195.4,
+      "pcmToFirstSendMs": 299.7,
+      "routerReceiptPresent": true,
+      "httpStatus": 200,
+      "synthesisOutcome": "ok",
+      "embeddingWindowMs": [
+        801
+      ],
+      "hindsightWindow": {
+        "200": 1
+      },
+      "semantic": "ready"
+    },
+    {
+      "n": 5,
+      "arm": "A",
+      "profile": "X",
+      "kind": "personal",
+      "eligible": false,
+      "totalMs": 4937.1,
+      "recallMs": 752.2,
+      "completionHttpMs": 1095.0,
+      "dispatchToProviderPcmMs": 1235.3,
+      "residualMs": 1854.6,
+      "searchMode": "serial",
+      "captureMs": 78.0,
+      "joinSearchMs": null,
+      "serialSearchMs": 752.3,
+      "hypotheticalOverlapUpperMs": 78.0,
+      "previousReceiptsMs": 417.1,
+      "validateBeforeMs": 65.168,
+      "authorizeGenerationMs": null,
+      "validateAfterMs": 24.773,
+      "permissionBeforeDispatchMs": 360.2,
+      "dispatchPermissionMs": 53.6,
+      "pcmToFirstSendMs": 51.4,
+      "routerReceiptPresent": false,
+      "httpStatus": 200,
+      "synthesisOutcome": "ok",
+      "embeddingWindowMs": [
+        634,
+        483
+      ],
+      "hindsightWindow": {
+        "200": 1
+      },
+      "semantic": "ready"
+    },
+    {
+      "n": 6,
+      "arm": "D",
+      "profile": "X",
+      "kind": "personal",
+      "eligible": false,
+      "totalMs": 3080.8,
+      "recallMs": 564.1,
+      "completionHttpMs": 741.0,
+      "dispatchToProviderPcmMs": 829.4,
+      "residualMs": 946.4,
+      "searchMode": "parallel_join",
+      "captureMs": 42.5,
+      "joinSearchMs": 521.7,
+      "serialSearchMs": null,
+      "hypotheticalOverlapUpperMs": 0,
+      "previousReceiptsMs": 5.605,
+      "validateBeforeMs": 37.872,
+      "authorizeGenerationMs": 25.458,
+      "validateAfterMs": 35.571,
+      "permissionBeforeDispatchMs": 211.0,
+      "dispatchPermissionMs": 30.6,
+      "pcmToFirstSendMs": 31.6,
+      "routerReceiptPresent": false,
+      "httpStatus": 200,
+      "synthesisOutcome": "ok",
+      "embeddingWindowMs": [
+        525
+      ],
+      "hindsightWindow": {
+        "200": 1
+      },
+      "semantic": "ready"
+    },
+    {
+      "n": 7,
+      "arm": "D",
+      "profile": "F",
+      "kind": "role",
+      "eligible": true,
+      "totalMs": 3254.0,
+      "recallMs": 652.9,
+      "completionHttpMs": 1176.8,
+      "dispatchToProviderPcmMs": 825.9,
+      "residualMs": 598.4,
+      "searchMode": "serial",
+      "captureMs": 0.0,
+      "joinSearchMs": null,
+      "serialSearchMs": 652.9,
+      "hypotheticalOverlapUpperMs": 0.0,
+      "previousReceiptsMs": 0.572,
+      "validateBeforeMs": 4.502,
+      "authorizeGenerationMs": 5.777,
+      "validateAfterMs": 6.579,
+      "permissionBeforeDispatchMs": 222.9,
+      "dispatchPermissionMs": 11.4,
+      "pcmToFirstSendMs": 38.3,
+      "routerReceiptPresent": true,
+      "httpStatus": 200,
+      "synthesisOutcome": "ok",
+      "embeddingWindowMs": [
+        599
+      ],
+      "hindsightWindow": {
+        "200": 1
+      },
+      "semantic": "empty"
+    },
+    {
+      "n": 8,
+      "arm": "A",
+      "profile": "F",
+      "kind": "role",
+      "eligible": false,
+      "totalMs": 3203.5,
+      "recallMs": 62.6,
+      "completionHttpMs": 1230.3,
+      "dispatchToProviderPcmMs": 827.8,
+      "residualMs": 1082.8,
+      "searchMode": "serial",
+      "captureMs": 0.0,
+      "joinSearchMs": null,
+      "serialSearchMs": 62.6,
+      "hypotheticalOverlapUpperMs": 0.0,
+      "previousReceiptsMs": 224.358,
+      "validateBeforeMs": 4.855,
+      "authorizeGenerationMs": null,
+      "validateAfterMs": 7.216,
+      "permissionBeforeDispatchMs": 157.2,
+      "dispatchPermissionMs": 12.7,
+      "pcmToFirstSendMs": 14.1,
+      "routerReceiptPresent": true,
+      "httpStatus": 200,
+      "synthesisOutcome": "ok",
+      "embeddingWindowMs": [
+        507
+      ],
+      "hindsightWindow": {
+        "404": 1
+      },
+      "semantic": "unavailable"
+    },
+    {
+      "n": 9,
+      "arm": "A",
+      "profile": "X",
+      "kind": "role",
+      "eligible": false,
+      "totalMs": 3524.2,
+      "recallMs": 12.4,
+      "completionHttpMs": 949.1,
+      "dispatchToProviderPcmMs": 1152.0,
+      "residualMs": 1410.7,
+      "searchMode": "serial",
+      "captureMs": 0.0,
+      "joinSearchMs": null,
+      "serialSearchMs": 12.4,
+      "hypotheticalOverlapUpperMs": 0.0,
+      "previousReceiptsMs": 366.393,
+      "validateBeforeMs": 39.735,
+      "authorizeGenerationMs": null,
+      "validateAfterMs": 23.062,
+      "permissionBeforeDispatchMs": 263.3,
+      "dispatchPermissionMs": 41.5,
+      "pcmToFirstSendMs": 22.3,
+      "routerReceiptPresent": false,
+      "httpStatus": 200,
+      "synthesisOutcome": "ok",
+      "embeddingWindowMs": [
+        606
+      ],
+      "hindsightWindow": {
+        "404": 1
+      },
+      "semantic": "unavailable"
+    },
+    {
+      "n": 10,
+      "arm": "D",
+      "profile": "X",
+      "kind": "role",
+      "eligible": false,
+      "totalMs": 3757.5,
+      "recallMs": 702.6,
+      "completionHttpMs": 1039.1,
+      "dispatchToProviderPcmMs": 837.8,
+      "residualMs": 1178.0,
+      "searchMode": "serial",
+      "captureMs": 0.0,
+      "joinSearchMs": null,
+      "serialSearchMs": 702.7,
+      "hypotheticalOverlapUpperMs": 0.0,
+      "previousReceiptsMs": 0.407,
+      "validateBeforeMs": 22.476,
+      "authorizeGenerationMs": 14.679,
+      "validateAfterMs": 34.458,
+      "permissionBeforeDispatchMs": 362.3,
+      "dispatchPermissionMs": 20.8,
+      "pcmToFirstSendMs": 102.2,
+      "routerReceiptPresent": false,
+      "httpStatus": 200,
+      "synthesisOutcome": "ok",
+      "embeddingWindowMs": [
+        629,
+        641
+      ],
+      "hindsightWindow": {
+        "200": 1
+      },
+      "semantic": "empty"
+    },
+    {
+      "n": 11,
+      "arm": "D",
+      "profile": "G",
+      "kind": "role",
+      "eligible": false,
+      "totalMs": 5637.4,
+      "recallMs": 1999.8,
+      "completionHttpMs": 993.3,
+      "dispatchToProviderPcmMs": 1026.1,
+      "residualMs": 1618.1,
+      "searchMode": "serial",
+      "captureMs": 0.0,
+      "joinSearchMs": null,
+      "serialSearchMs": 1999.8,
+      "hypotheticalOverlapUpperMs": 0.0,
+      "previousReceiptsMs": 7.924,
+      "validateBeforeMs": 27.706,
+      "authorizeGenerationMs": 26.746,
+      "validateAfterMs": 69.143,
+      "permissionBeforeDispatchMs": 817.4,
+      "dispatchPermissionMs": 63.8,
+      "pcmToFirstSendMs": 25.6,
+      "routerReceiptPresent": true,
+      "httpStatus": 200,
+      "synthesisOutcome": "ok",
+      "embeddingWindowMs": [
+        1948
+      ],
+      "hindsightWindow": {
+        "200": 1
+      },
+      "semantic": "empty"
+    },
+    {
+      "n": 12,
+      "arm": "A",
+      "profile": "G",
+      "kind": "role",
+      "eligible": false,
+      "totalMs": 4259.4,
+      "recallMs": 153.2,
+      "completionHttpMs": 967.4,
+      "dispatchToProviderPcmMs": 942.9,
+      "residualMs": 2195.9,
+      "searchMode": "serial",
+      "captureMs": 0.0,
+      "joinSearchMs": null,
+      "serialSearchMs": 153.3,
+      "hypotheticalOverlapUpperMs": 0.0,
+      "previousReceiptsMs": 110.924,
+      "validateBeforeMs": 58.01,
+      "authorizeGenerationMs": null,
+      "validateAfterMs": 8.22,
+      "permissionBeforeDispatchMs": 218.1,
+      "dispatchPermissionMs": 17.3,
+      "pcmToFirstSendMs": 27.7,
+      "routerReceiptPresent": true,
+      "httpStatus": 200,
+      "synthesisOutcome": "ok",
+      "embeddingWindowMs": [
+        644
+      ],
+      "hindsightWindow": {
+        "404": 1
+      },
+      "semantic": "unavailable"
+    }
+  ],
+  "groups": {
+    "A": {
+      "totalMs": {
+        "n": 6,
+        "p50": 4598.2,
+        "p95": 7169.9,
+        "max": 7169.9
+      },
+      "recallMs": {
+        "n": 6,
+        "p50": 452.7,
+        "p95": 1266.0,
+        "max": 1266.0
+      },
+      "completionHttpMs": {
+        "n": 6,
+        "p50": 958.2,
+        "p95": 1230.3,
+        "max": 1230.3
+      },
+      "dispatchToProviderPcmMs": {
+        "n": 6,
+        "p50": 1032.0,
+        "p95": 1235.3,
+        "max": 1235.3
+      },
+      "residualMs": {
+        "n": 6,
+        "p50": 2024.8,
+        "p95": 4015.9,
+        "max": 4015.9
+      },
+      "captureMs": {
+        "n": 6,
+        "p50": 14.4,
+        "p95": 90.2,
+        "max": 90.2
+      },
+      "hypotheticalOverlapUpperMs": {
+        "n": 6,
+        "p50": 14.4,
+        "p95": 90.2,
+        "max": 90.2
+      },
+      "contextMs": {
+        "n": 6,
+        "p50": 576.2,
+        "p95": 1425.6,
+        "max": 1425.6
+      },
+      "previousReceiptsMs": {
+        "n": 6,
+        "p50": 281.2,
+        "p95": 417.1,
+        "max": 417.1
+      },
+      "validateBeforeMs": {
+        "n": 6,
+        "p50": 61.6,
+        "p95": 152.5,
+        "max": 152.5
+      },
+      "authorizeGenerationMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "validateAfterMs": {
+        "n": 6,
+        "p50": 23.9,
+        "p95": 175.1,
+        "max": 175.1
+      },
+      "voicePermissionBeforePcmMs": {
+        "n": 6,
+        "p50": 375.9,
+        "p95": 1040.1,
+        "max": 1040.1
+      }
+    },
+    "D": {
+      "totalMs": {
+        "n": 6,
+        "p50": 3776.8,
+        "p95": 7549.4,
+        "max": 7549.4
+      },
+      "recallMs": {
+        "n": 6,
+        "p50": 686.0,
+        "p95": 1999.8,
+        "max": 1999.8
+      },
+      "completionHttpMs": {
+        "n": 6,
+        "p50": 1016.2,
+        "p95": 1288.9,
+        "max": 1288.9
+      },
+      "dispatchToProviderPcmMs": {
+        "n": 6,
+        "p50": 838.7,
+        "p95": 1026.1,
+        "max": 1026.1
+      },
+      "residualMs": {
+        "n": 6,
+        "p50": 1285.8,
+        "p95": 4450.9,
+        "max": 4450.9
+      },
+      "captureMs": {
+        "n": 6,
+        "p50": 21.2,
+        "p95": 149.7,
+        "max": 149.7
+      },
+      "hypotheticalOverlapUpperMs": {
+        "n": 6,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0
+      },
+      "contextMs": {
+        "n": 6,
+        "p50": 798.8,
+        "p95": 2171.8,
+        "max": 2171.8
+      },
+      "previousReceiptsMs": {
+        "n": 6,
+        "p50": 1.5,
+        "p95": 7.9,
+        "max": 7.9
+      },
+      "validateBeforeMs": {
+        "n": 6,
+        "p50": 32.8,
+        "p95": 86.1,
+        "max": 86.1
+      },
+      "authorizeGenerationMs": {
+        "n": 6,
+        "p50": 26.1,
+        "p95": 368.2,
+        "max": 368.2
+      },
+      "validateAfterMs": {
+        "n": 6,
+        "p50": 42.7,
+        "p95": 256.8,
+        "max": 256.8
+      },
+      "voicePermissionBeforePcmMs": {
+        "n": 6,
+        "p50": 440.5,
+        "p95": 2646.0,
+        "max": 2646.0
+      }
+    },
+    "all": {
+      "totalMs": {
+        "n": 12,
+        "p50": 4027.8,
+        "p95": 7549.4,
+        "max": 7549.4
+      },
+      "recallMs": {
+        "n": 12,
+        "p50": 686.0,
+        "p95": 1999.8,
+        "max": 1999.8
+      },
+      "completionHttpMs": {
+        "n": 12,
+        "p50": 980.3,
+        "p95": 1288.9,
+        "max": 1288.9
+      },
+      "dispatchToProviderPcmMs": {
+        "n": 12,
+        "p50": 945.5,
+        "p95": 1235.3,
+        "max": 1235.3
+      },
+      "residualMs": {
+        "n": 12,
+        "p50": 1514.4,
+        "p95": 4450.9,
+        "max": 4450.9
+      },
+      "captureMs": {
+        "n": 12,
+        "p50": 14.4,
+        "p95": 149.7,
+        "max": 149.7
+      },
+      "hypotheticalOverlapUpperMs": {
+        "n": 12,
+        "p50": 0.0,
+        "p95": 90.2,
+        "max": 90.2
+      },
+      "contextMs": {
+        "n": 12,
+        "p50": 798.8,
+        "p95": 2171.8,
+        "max": 2171.8
+      },
+      "previousReceiptsMs": {
+        "n": 12,
+        "p50": 59.4,
+        "p95": 417.1,
+        "max": 417.1
+      },
+      "validateBeforeMs": {
+        "n": 12,
+        "p50": 48.9,
+        "p95": 152.5,
+        "max": 152.5
+      },
+      "authorizeGenerationMs": {
+        "n": 6,
+        "p50": 26.1,
+        "p95": 368.2,
+        "max": 368.2
+      },
+      "validateAfterMs": {
+        "n": 12,
+        "p50": 35.0,
+        "p95": 256.8,
+        "max": 256.8
+      },
+      "voicePermissionBeforePcmMs": {
+        "n": 12,
+        "p50": 422.0,
+        "p95": 2646.0,
+        "max": 2646.0
+      }
+    }
+  },
+  "limitations": [
+    "Residual = submit-to-sound minus recall, completion HTTP and dispatch-to-provider-PCM; approximate graph attribution, not synchronized clocks.",
+    "Recall and model are nested in the same Courses context/request. Voice timings use the same call and turn only.",
+    "Embedding windows include background requests; no request-level IDs in this run, not subtractable from recall.",
+    "Permission spans can be nested, and their sum is diagnostic only, never added to the partition.",
+    "Overlap upper applies only to serial search; D personal is already parallel, D role has no profile capture. A frozen baseline lacks the flag/read_pair.",
+    "Overlap assumes independent measured spans and ignores additional authorization/recheck costs.",
+    "Missing instrumentation is unknown, including A authorize_generation; absence is not zero.",
+    "The voice ledger window is reconciled by rowid and exact registered slot; provider receipt presence is not an invoice.",
+    "Only 3/12 satisfy the recorded C4 eligibility gate. Timings do not establish word onset.",
+    "Residual subtracts three sequential spans from browser submit-to-sound; cross-clock attribution is approximate.",
+    "Seven of twelve exceed 2500 ms from the three measured sequential stages alone. No residual reduction is proven.",
+    "A role includes three 404 semantic windows; not successful retrieval.",
+    "Parallel personal reads are already active in D. A capture overlap upper is 90.2 ms, before overhead.",
+    "The embedding observer includes background work and has no per-request correlation."
+  ]
+}

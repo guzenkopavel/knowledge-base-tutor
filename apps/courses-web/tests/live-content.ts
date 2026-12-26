@@ -3,6 +3,7 @@
 export function dialogueProbe(personal: boolean, hotel: boolean) {
   const word = personal ? (hotel ? 'guitar' : 'viola') : (hotel ? 'receptionist' : 'barista')
   return {
+    word,
     setup: personal
       ? [
           'Я играю на скрипке.',

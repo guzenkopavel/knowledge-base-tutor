@@ -30,7 +30,10 @@ export const admission=z.object({status:z.literal('accepted'),generation:count,s
 export const decision=z.object({status:z.enum(['accepted','review','duplicate','stale']),
   operationId:id.optional(),intent:z.enum(['answer','clarify','repeat','explain','sample','personal','ignore','dispute']).optional(),
   turnId:id.optional(),inputRev:count.optional(),text:text.optional()});
-export const speech=z.object({status:z.literal('accepted'),text:text.min(1),contentRev:id,protected:z.boolean().default(true)});
+export const externalTts=z.strictObject({
+  version:z.literal(1), allowed:z.boolean(), purpose:z.enum(['card','feedback','role','personal']),
+});
+export const speech=z.object({status:z.literal('accepted'),text:text.min(1),contentRev:id,protected:z.boolean().default(true),externalTts:externalTts.optional()});
 export const courseOutput=z.discriminatedUnion('type',[
   z.strictObject({type:z.literal('course.v2.ready'),callId:id}),
   z.strictObject({type:z.literal('course.v2.start'),turnId:id}),
